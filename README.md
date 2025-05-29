@@ -160,3 +160,178 @@ hugo.toml                     # 添加了目录配置
 - 合理的防抖处理
 
 这个实现提供了完整的导航体验，同时保持了代码的简洁性和可维护性。
+
+
+
+
+
+
+
+
+---
+
+
+
+## 智能侧边栏配置指南
+
+新的侧边栏系统提供了智能的默认行为和灵活的自定义配置选项：
+
+### 默认行为
+
+1. **子目录文章**：当访问 `posts/blog/mac.md` 时，侧边栏自动显示 `posts/blog/` 目录下的所有文章
+2. **数据库文章**：当访问 `posts/db/mysql.md` 时，侧边栏自动显示 `posts/db/` 目录下的所有文章
+3. **根目录文章**：当访问 `posts/article.md` 时，侧边栏显示根目录下的文章
+
+### 自定义配置
+
+通过 `hugo.toml` 中的 `[params.sidebar]` 配置，可以覆盖默认行为。
+
+## 配置语法
+
+在 `hugo.toml` 文件中添加：
+
+```toml
+[params.sidebar]
+  # 基本语法：路径前缀 = 目标目录
+  "路径前缀" = "目标目录"
+  
+  # 多目录显示：路径前缀 = [目录1, 目录2, ...]
+  "路径前缀" = ["目录1", "目录2"]
+```
+
+## 配置示例
+
+### 示例 1：重定向目录
+
+```toml
+[params.sidebar]
+  # 当访问 db 目录的文章时，显示 blog 目录的文章
+  "posts/db" = "posts/blog"
+```
+
+**效果**：访问 `/posts/db/mysql/` 时，侧边栏显示 `posts/blog/` 目录下的文章。
+
+### 示例 2：显示多个目录
+
+```toml
+[params.sidebar]
+  # 当访问 db 目录时，同时显示 blog 和 db 目录的文章
+  "posts/db" = ["posts/blog", "posts/db"]
+```
+
+**效果**：访问 `/posts/db/mysql/` 时，侧边栏显示两个部分：
+- blog 目录的文章
+- db 目录的文章
+
+### 示例 3：特殊路径配置
+
+```toml
+[params.sidebar]
+  # 为特定文章配置特殊的侧边栏
+  "posts/special-article" = ["posts/blog", "posts/db", "posts"]
+```
+
+**效果**：访问 `/posts/special-article/` 时，侧边栏显示三个部分：
+- blog 目录的文章
+- db 目录的文章  
+- 根目录的文章
+
+### 示例 4：根目录重定向
+
+```toml
+[params.sidebar]
+  # 当访问根目录文章时，显示指定目录的内容
+  "posts/hello-hugo" = "posts/blog"
+```
+
+**效果**：访问 `/posts/hello-hugo/` 时，侧边栏显示 `posts/blog/` 目录的文章。
+
+## 路径匹配规则
+
+1. **前缀匹配**：配置使用前缀匹配，`"posts/blog"` 会匹配所有以 `posts/blog` 开头的路径
+2. **优先级**：更具体的路径配置优先级更高
+3. **精确匹配**：可以为特定文章配置专门的侧边栏
+
+### 匹配示例
+
+```toml
+[params.sidebar]
+  "posts/blog" = "posts/db"           # 匹配 posts/blog/* 
+  "posts/blog/special" = "posts/blog" # 匹配 posts/blog/special/*，优先级更高
+```
+
+## 目标目录语法
+
+### 单个目录
+
+```toml
+"posts/db" = "posts/blog"
+```
+
+### 多个目录
+
+```toml
+"posts/db" = ["posts/blog", "posts/db"]
+```
+
+### 根目录
+
+```toml
+"posts/some-path" = "posts"  # 显示根目录文章
+```
+
+## 实际使用场景
+
+### 场景 1：技术文档整合
+
+```toml
+[params.sidebar]
+  # 将数据库相关文章的侧边栏显示为开发相关的所有内容
+  "posts/db" = ["posts/blog", "posts/dev", "posts/tools"]
+```
+
+### 场景 2：系列文章
+
+```toml
+[params.sidebar]
+  # 为教程系列配置统一的侧边栏
+  "posts/tutorial" = ["posts/tutorial", "posts/examples"]
+```
+
+### 场景 3：主题分类
+
+```toml
+[params.sidebar]
+  # 按主题重新组织内容
+  "posts/frontend" = ["posts/html", "posts/css", "posts/js"]
+  "posts/backend" = ["posts/go", "posts/python", "posts/db"]
+```
+
+## 调试和验证
+
+### 检查配置是否生效
+
+1. 修改 `hugo.toml` 配置
+2. 重启 Hugo 服务器（`Ctrl+C` 然后重新运行 `hugo server`）
+3. 访问对应的文章页面
+4. 观察侧边栏内容是否按配置显示
+
+### 常见问题
+
+1. **配置不生效**：确保重启了 Hugo 服务器
+2. **路径不匹配**：检查路径是否正确，注意大小写
+3. **目录不存在**：确保目标目录中有文章存在
+
+## 高级用法
+
+### 动态配置
+
+可以根据不同的环境使用不同的配置：
+
+```toml
+[params.sidebar]
+  # 开发环境显示所有内容
+  "posts/dev" = ["posts/blog", "posts/db", "posts/tools"]
+
+# 生产环境可以有不同的配置
+```

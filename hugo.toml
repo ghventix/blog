@@ -1,6 +1,6 @@
 baseURL = 'http://localhost:1313/'
 languageCode = 'zh-cn'
-title = 'KBlog - 我的探索空间'
+title = 'KBlog - A Hogo Theme'
 
 [params]
   description = "一个记录学习、分享经验的个人博客和知识库。"
