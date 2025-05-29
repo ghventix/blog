@@ -1,0 +1,16 @@
+{{/* kblog/layouts/_partials/css-loader.html */}}
+{{- $cssResourcePath := "css/main.css" -}}
+{{- $styles := resources.Get $cssResourcePath -}}
+
+{{- if $styles -}}
+    {{- if hugo.IsDevelopment -}}
+        {{/* 开发模式下：直接链接原始文件，方便调试 */}}
+        <link rel="stylesheet" href="{{ $styles.RelPermalink }}">
+    {{- else -}}
+        {{/* 生产模式下：压缩并添加指纹 */}}
+        {{- $processedStyles := $styles | minify | fingerprint "sha256" -}}
+        <link rel="stylesheet" href="{{ $processedStyles.RelPermalink }}" integrity="{{ $processedStyles.Data.Integrity }}">
+    {{- end -}}
+{{- else -}}
+    {{- warnf "CSS resource not found at 'assets/%s'. Please create this file." $cssResourcePath -}}
+{{- end -}}

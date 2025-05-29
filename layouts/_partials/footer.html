@@ -1,0 +1,16 @@
+{{/* kblog/layouts/_partials/footer.html */}}
+<footer class="site-footer">
+    <div class="container">
+        <p>
+            {{- /* 1. 获取配置的版权文本，如果未配置则使用默认格式 */ -}}
+            {{- $footerText := .Site.Params.footerCopyright | default (printf "&copy; %d %s. All rights reserved." now.Year .Site.Title) -}}
+            
+            {{- /* 2. 将版权文本中的 {year} 占位符替换为当前年份 */ -}}
+            {{- $footerText = replace $footerText "{year}" now.Year -}}
+
+            {{- /* 3. 安全地输出处理后的文本 (因为它可能包含 HTML 实体如 &copy;) */ -}}
+            {{ $footerText | safeHTML }}
+        </p>
+        {{- /* 你可以在这里添加其他页脚内容，例如指向隐私政策或联系页面的链接 */ -}}
+    </div>
+</footer>

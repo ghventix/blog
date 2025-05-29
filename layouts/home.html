@@ -1,0 +1,38 @@
+{{/* kblog/layouts/home.html */}}
+{{ define "title" }}
+    {{- .Site.Title }}{{- with .Site.Params.description }} - {{ . }}{{ end -}}
+{{ end }}
+
+{{ define "main" }}
+<div class="home-page-content">
+    <header class="home-header">
+        <h1>{{ .Site.Title }}</h1>
+        {{- with .Site.Params.description -}}
+            <p class="site-description">{{ . }}</p>
+        {{- end -}}
+    </header>
+    <section class="latest-posts">
+        <h2>最新文章</h2>
+        {{ $pages := where site.RegularPages "Section" "posts" | first 5 }}
+        {{/* 或者, 如果文章可能不在 "posts" 区段但有 type: "posts":
+             $pages := where site.RegularPages "Type" "posts" | first 5
+           或者, 如果想包含所有区段的最新文章 (不推荐，除非特定设计):
+             $pages := site.RegularPages.ByDate.Reverse | first 5
+        */}}
+
+        {{ if $pages }}
+            <ul class="article-list">
+                {{ range $pages }}
+                <li class="article-summary">
+                    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+                    <p>{{ .Summary }}</p>
+                </li>
+                {{ end }}
+            </ul>
+        {{ else }}
+            <p>暂无博文。</p>
+        {{ end }}
+    </section>
+</div>
+{{ end }}

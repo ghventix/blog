@@ -1,0 +1,24 @@
+baseURL = 'http://localhost:1313/'
+languageCode = 'zh-cn'
+title = 'KBlog - 我的探索空间'
+
+[params]
+  description = "一个记录学习、分享经验的个人博客和知识库。"
+  dateFormat = "2006年1月2日" # 自定义日期格式 (Go的参考时间)
+  footerCopyright = "© {year} KBlog 项目版权所有。" # 页脚版权模板, {year} 会被替换
+
+# [menu] 部分用于定义导航菜单
+[menu]
+  # [[menu.main]] 定义了名为 "main" 的菜单中的一个条目
+  # 你可以有多个 [[menu.main]] 来定义多个主导航链接
+  [[menu.main]]
+    identifier = "home" # (可选) 菜单项的唯一标识符
+    name = "主页"       # 导航链接显示的文本
+    url = "/"           # 链接的目标 URL (相对于 baseURL)
+    weight = 10         # (可选) 菜单项的排序权重，数字越小越靠前
+
+  [[menu.main]]
+    identifier = "blog"
+    name = "博客"
+    url = "/posts/"     # 链接到博客文章列表页 (假设内容在 content/posts/)
+    weight = 20

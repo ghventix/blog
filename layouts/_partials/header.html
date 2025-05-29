@@ -1,0 +1,22 @@
+{{/* kblog/layouts/_partials/header.html */}}
+<header class="site-header">
+    <div class="container nav-container"> {{/* 1. 用于内容居中和布局的容器 */}}
+        <a href="{{ site.BaseURL | relLangURL }}" class="site-logo" aria-label="返回首页"> {{/* 2 */}}
+            {{ .Site.Title }} {{/* 3. 直接使用站点标题作为 Logo 文本 */}}
+        </a>
+        <nav class="site-nav" role="navigation" aria-label="主导航"> {{/* 4 */}}
+            {{- if .Site.Menus.main -}} {{/* 5 */}}
+            <ul>
+                {{- $currentPage := . -}} {{/* 6 */}}
+                {{- range .Site.Menus.main -}} {{/* 7 */}}
+                <li class="{{ if $currentPage.IsMenuCurrent "main" . }}active{{ end }}"> {{/* 8 */}}
+                    <a href="{{ .URL | relLangURL }}">{{ .Name }}</a> {{/* 9 */}}
+                </li>
+                {{- end -}}
+            </ul>
+            {{- else -}}
+            <p>提示：请在 hugo.toml 中配置 [menu.main] 以显示导航。</p>
+            {{- end -}}
+        </nav>
+    </div>
+</header>

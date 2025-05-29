@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode | default "en-us" }}">
+<head>
+    {{- partial "head-content.html" . -}}
+</head>
+<body>
+    <div class="page-wrapper">
+        {{- partial "header.html" . -}} {{/* <-- 修改这里 */}}
+
+        <main class="main-content container" role="main"> {{/* <-- 给 main 添加 container 类 */}}
+            {{- block "main" . }}{{ end -}}
+        </main>
+    </div>
+    {{- partial "footer.html" . -}} {{/* <-- 修改这里 */}}
+</body>
+</html>
