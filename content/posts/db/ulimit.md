@@ -1,12 +1,11 @@
 ---
-article: true
 date: 2025-05-20
 categories: ["Database", "MySQL"]
 tags: ["Database", "MySQL", "ulimit"]
-shortTitle: MySQL5.7内存异常
-title: MySQL5.7在compose部署时内存异常Bug
-order: 30
+title: MySQL5.7内存异常
 ---
+
+MySQL5.7在compose部署时内存异常Bug
 
 
 ### Bug 描述

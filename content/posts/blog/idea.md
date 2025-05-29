@@ -1,11 +1,8 @@
 ---
 article: true
 date: 2021-12-07
-category:
-  - tool
-tag:
-  - IDEA
-shortTitle: JetbrainsIDEA
+categories: ["tool", "IDEA"]
+tags: ["IDEA", "JetbrainsIDEA"]
 title: JetbrainsIDEA
 order: 20
 ---

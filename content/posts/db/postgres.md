@@ -1,11 +1,8 @@
 ---
-article: true
 date: 2025-05-21
 categories: ["Database", "PostgreSQL"]
 tags: ["Database", "PostgreSQL", "PGVector"]
-shortTitle: PostgreSQL
 title: PostgreSQL数据库
-order: 50
 ---
 
 

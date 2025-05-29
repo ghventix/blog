@@ -1,12 +1,11 @@
 ---
-article: true
 date: 2021-02-09
-shortTitle: Binlog
-title: mysqlbinlog | Binlog文件操作 | 数据恢复
+title: mysqlbinlog 
 categories: ["Database", "MySQL"]
 tags: ["Database", "MySQL", "Binlog"]
 ---
 
+mysqlbinlog | Binlog文件操作 | 数据恢复
 
 ## Binlog文件操作
 

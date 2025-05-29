@@ -1,18 +1,15 @@
 ---
-article: true
 date: 2020-05-09
 categories: ["Database", "MySQL"]
 tags: ["Database", "MySQL"]
-shortTitle: MySQL数据库
-title: MySQL数据库 | 起源和分支 | 应用架构演变
-order: 1
+title: MySQL数据库
 ---
 
+MySQL数据库 | 起源和分支 | 应用架构演变
 
+- MySQL5.7文档：https://dev.mysql.com/doc/refman/5.7/en/ 
 
-MySQL5.7文档：https://dev.mysql.com/doc/refman/5.7/en/ 
-
-MySQL8文档：https://dev.mysql.com/doc/refman/8.4/en/ 
+- MySQL8文档：https://dev.mysql.com/doc/refman/8.4/en/ 
 
 
 

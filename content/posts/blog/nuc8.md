@@ -1,14 +1,9 @@
 ---
 article: true
 date: 2025-03-08
-category:
-  - NUC
-  - Ubuntu
-tag:
-  - NUC8
-  - Ubuntu
-shortTitle: Intel NUC8
-title: NUC8折腾记录
+categories: ["NUC8", "Ubuntu"]
+tags: ["NUC8", "Ubuntu"]
+title: Intel NUC8
 order: 40
 ---
 

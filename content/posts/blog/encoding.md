@@ -1,13 +1,9 @@
 ---
 article: true
-icon: pen-to-square
 date: 2020-01-09
-category:
-  - Computer and science
-tag:
-  - CS
-shortTitle: 数制和码制
-title: 数制和码制：源码，反码和补码
+categories: ["Computer and science", "CS"]
+tags: ["Computer and science", "CS"]
+title: 源码，反码和补码
 order: 55
 ---
 

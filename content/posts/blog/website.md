@@ -1,14 +1,8 @@
 ---
-article: true
 date: 2022-08-08
-category:
-  - website
-tag:
-  - website
-  - favicon
-shortTitle: Setup a website
-title: Setup a website for ...
-order: 25
+categories: ["website"]
+tags: ["website", "favicon"]
+title: Setup a website 
 ---
 
 

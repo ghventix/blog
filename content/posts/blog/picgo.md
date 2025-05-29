@@ -1,21 +1,12 @@
 ---
 article: true
 date: 2022-09-09
-category:
-  - Github
-  - Cloudflare
-  - PicGo
-tag:
-  - Github
-  - Cloudflare
-  - PicGo
-  - 图床
-order: 15
-shortTitle: 免费图床搭建
-title: 免费图床搭建：Github+Cloudflare+PicGo
+categories: ["Github", "Cloudflare", "PicGo"]
+tags: ["Github", "Cloudflare", "PicGo"]
+title: 免费图床搭建
 ---
 
-
+免费图床搭建：Github+Cloudflare+PicGo
 
 PicGo: [Github](https://github.com/Molunerfinn/PicGo)， [Download](https://github.com/Molunerfinn/PicGo/releases)
 

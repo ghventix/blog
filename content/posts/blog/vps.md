@@ -1,14 +1,8 @@
 ---
-article: true
 date: 2022-08-08
-category:
-  - vps
-tag:
-  - vps
-  - notwork
-shortTitle: VPS
+categories: ["vps"]
+tags: ["vps", "notwork"]
 title: Virtual Private Server
-order: 30
 ---
 
 

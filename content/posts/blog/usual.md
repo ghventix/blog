@@ -1,19 +1,11 @@
 ---
-article: true
-icon: pen-to-square
-date: 2022-01-12
-category:
-  - resource
-tag:
-  - resource
-star: true
-sticky: true
-shortTitle: 常用网站导航
-title: 常用网站导航 | 资源分享 | 项目 | 优质Blog
-order: 1
+date: 2025-01-12
+categories: ["resource"]
+tags: ["resource"]
+title: 常用网站导航
 ---
 
-
+常用网站导航 | 资源分享 | 项目 | 优质Blog
 
 ## Develop
 

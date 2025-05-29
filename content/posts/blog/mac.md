@@ -1,12 +1,8 @@
 ---
 article: true
 date: 2021-09-02
-category:
-  - tool
-tag:
-  - Homebrew
-  - MacOS
-shortTitle: macos
+categories: ["tool", "MacOS"]
+tags: ["MacOS", "Homebrew"]
 title: Mac常用工具和软件
 order: 10
 ---

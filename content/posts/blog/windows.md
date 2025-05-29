@@ -1,16 +1,8 @@
 ---
-article: true
 date: 2021-06-03
-category:
-  - tool
-tag:
-  - CMD
-  - PowerShell
-  - WSL
-  - Terminal
-shortTitle: windows
+categories: ["tool"]
+tags: ["CMD", "PowerShell","WSL"]
 title: Windows命令和工具
-order: 5
 ---
 
 

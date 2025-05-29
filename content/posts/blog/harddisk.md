@@ -1,14 +1,9 @@
 ---
 article: true
 date: 2024-06-08
-category:
-  - Hard Disk
-tag:
-  - SATA
-  - MBR
-  - GPT
-shortTitle: 硬盘基础介绍
-title: 硬盘接口和协议，硬盘分区
+categories: ["Hard Disk"]
+tags: ["SATA", "MBR", "GPT"]
+title: 硬盘接口和协议
 order: 50
 ---
 

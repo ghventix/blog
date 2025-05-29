@@ -1,12 +1,12 @@
 ---
-article: true
 date: 2023-02-09
 categories: ["Database", "MySQL"]
 tags: ["Database", "MySQL", "Locks", "Transaction"]
-shortTitle: MySQL事务和锁监控
-title: MySQL事务和锁监控 | 锁的范围 | 死锁分析
-order: 20
+title: MySQL事务和锁监控
 ---
+
+
+MySQL事务和锁监控 | 锁的范围 | 死锁分析
 
 ## MySQL事务和锁监控
 
