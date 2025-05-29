@@ -7,7 +7,7 @@
     <div class="page-wrapper">
         {{- partial "header.html" . -}} {{/* <-- 修改这里 */}}
 
-        <main class="main-content container" role="main"> {{/* <-- 给 main 添加 container 类 */}}
+        <main class="main-content" role="main">
             {{- block "main" . }}{{ end -}}
         </main>
     </div>

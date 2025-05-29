@@ -1,0 +1,119 @@
+{{/* kblog/layouts/_partials/sidebar.html - 侧边栏组件 */}}
+<div class="sidebar-content">
+    <h3 class="sidebar-title">目录导航</h3>
+
+    {{/* 获取当前文章的路径信息 */}}
+    {{ $currentPath := .File.Path }}
+    {{ $currentDir := path.Dir $currentPath }}
+
+    {{/* 如果是在 posts 目录下的子目录中 */}}
+    {{ if and (hasPrefix $currentPath "posts/") (ne $currentDir "posts") }}
+        {{/* 获取当前目录下的所有文章 */}}
+        {{ $currentDirPages := slice }}
+        {{ range site.RegularPages }}
+            {{ if eq (path.Dir .File.Path) $currentDir }}
+                {{ $currentDirPages = $currentDirPages | append . }}
+            {{ end }}
+        {{ end }}
+        {{ $currentDirPages = sort $currentDirPages "Title" }}
+
+        {{ if $currentDirPages }}
+            <div class="sidebar-section">
+                <h4 class="sidebar-section-title">{{ path.Base $currentDir }}</h4>
+                <ul class="sidebar-nav">
+                    {{ range $currentDirPages }}
+                        <li class="sidebar-nav-item {{ if eq .File.Path $currentPath }}active{{ end }}">
+                            <a href="{{ .RelPermalink }}" class="sidebar-nav-link">
+                                {{ .Title }}
+                            </a>
+                        </li>
+                    {{ end }}
+                </ul>
+            </div>
+        {{ end }}
+
+        {{/* 显示父级目录的其他子目录 */}}
+        {{ $parentDir := "posts" }}
+        {{ $allPostsPages := where site.RegularPages "Section" "posts" }}
+        {{ $siblingDirs := slice }}
+
+        {{ range $allPostsPages }}
+            {{ $pageDir := path.Dir .File.Path }}
+            {{ if and (ne $pageDir "posts") (ne $pageDir $currentDir) (hasPrefix $pageDir "posts/") }}
+                {{ $dirName := path.Base $pageDir }}
+                {{ if not (in $siblingDirs $dirName) }}
+                    {{ $siblingDirs = $siblingDirs | append $dirName }}
+                {{ end }}
+            {{ end }}
+        {{ end }}
+
+        {{ if $siblingDirs }}
+            <div class="sidebar-section">
+                <h4 class="sidebar-section-title">其他分类</h4>
+                <ul class="sidebar-nav">
+                    {{ range sort $siblingDirs }}
+                        <li class="sidebar-nav-item">
+                            <a href="/posts/{{ . }}/" class="sidebar-nav-link">
+                                {{ . }}
+                            </a>
+                        </li>
+                    {{ end }}
+                </ul>
+            </div>
+        {{ end }}
+
+    {{ else }}
+        {{/* 如果是在 posts 根目录下，显示所有子目录和根目录文章 */}}
+        {{ $rootPosts := slice }}
+        {{ range site.RegularPages }}
+            {{ if eq (path.Dir .File.Path) "posts" }}
+                {{ $rootPosts = $rootPosts | append . }}
+            {{ end }}
+        {{ end }}
+        {{ $rootPosts = sort $rootPosts "Title" }}
+
+        {{ if $rootPosts }}
+            <div class="sidebar-section">
+                <h4 class="sidebar-section-title">博客文章</h4>
+                <ul class="sidebar-nav">
+                    {{ range $rootPosts }}
+                        <li class="sidebar-nav-item {{ if eq .File.Path $currentPath }}active{{ end }}">
+                            <a href="{{ .RelPermalink }}" class="sidebar-nav-link">
+                                {{ .Title }}
+                            </a>
+                        </li>
+                    {{ end }}
+                </ul>
+            </div>
+        {{ end }}
+
+        {{/* 显示所有子目录 */}}
+        {{ $allPostsPages := where site.RegularPages "Section" "posts" }}
+        {{ $subDirs := slice }}
+
+        {{ range $allPostsPages }}
+            {{ $pageDir := path.Dir .File.Path }}
+            {{ if ne $pageDir "posts" }}
+                {{ $dirName := path.Base $pageDir }}
+                {{ if not (in $subDirs $dirName) }}
+                    {{ $subDirs = $subDirs | append $dirName }}
+                {{ end }}
+            {{ end }}
+        {{ end }}
+
+        {{ if $subDirs }}
+            <div class="sidebar-section">
+                <h4 class="sidebar-section-title">分类目录</h4>
+                <ul class="sidebar-nav">
+                    {{ range sort $subDirs }}
+                        <li class="sidebar-nav-item">
+                            <a href="/posts/{{ . }}/" class="sidebar-nav-link">
+                                {{ . }}
+                            </a>
+                        </li>
+                    {{ end }}
+                </ul>
+            </div>
+        {{ end }}
+    {{ end }}
+</div>

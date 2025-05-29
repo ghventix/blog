@@ -1,0 +1,114 @@
+{{/* kblog/layouts/_partials/toc.html - 目录组件 */}}
+<div class="toc-content">
+    <h3 class="toc-title">文章目录</h3>
+
+    {{/* 使用 Hugo 内置的 TableOfContents 功能 */}}
+    {{ $toc := .TableOfContents }}
+
+    {{ if $toc }}
+        <div class="toc-nav" id="toc-nav">
+            {{ $toc }}
+        </div>
+    {{ else }}
+        <p class="toc-empty">本文暂无目录</p>
+    {{ end }}
+
+    {{/* 添加回到顶部按钮 */}}
+    <div class="toc-actions">
+        <button class="back-to-top" onclick="scrollToTop()" title="回到顶部">
+            ↑ 顶部
+        </button>
+    </div>
+</div>
+
+{{/* 添加目录相关的 JavaScript */}}
+<script>
+// 回到顶部功能
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+// 目录高亮功能
+document.addEventListener('DOMContentLoaded', function() {
+    const tocLinks = document.querySelectorAll('#toc-nav a');
+    const headings = document.querySelectorAll('.single-post-content h1, .single-post-content h2, .single-post-content h3, .single-post-content h4, .single-post-content h5, .single-post-content h6');
+
+    if (tocLinks.length === 0 || headings.length === 0) return;
+
+    // 为标题添加 ID（如果没有的话）
+    headings.forEach((heading, index) => {
+        if (!heading.id) {
+            // 生成基于标题文本的ID
+            const text = heading.textContent.trim();
+            const id = text.toLowerCase()
+                .replace(/[^\w\s-]/g, '') // 移除特殊字符
+                .replace(/\s+/g, '-') // 空格替换为连字符
+                .substring(0, 50); // 限制长度
+            heading.id = id || 'heading-' + index;
+        }
+    });
+
+    // 监听滚动事件
+    let ticking = false;
+
+    function updateTOC() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const windowHeight = window.innerHeight;
+
+        let activeHeading = null;
+
+        // 找到当前可见的标题
+        for (let i = headings.length - 1; i >= 0; i--) {
+            const heading = headings[i];
+            const rect = heading.getBoundingClientRect();
+
+            if (rect.top <= windowHeight * 0.3) {
+                activeHeading = heading;
+                break;
+            }
+        }
+
+        // 更新目录高亮
+        tocLinks.forEach(link => {
+            link.classList.remove('active');
+            if (activeHeading && link.getAttribute('href') === '#' + activeHeading.id) {
+                link.classList.add('active');
+            }
+        });
+
+        ticking = false;
+    }
+
+    function requestTick() {
+        if (!ticking) {
+            requestAnimationFrame(updateTOC);
+            ticking = true;
+        }
+    }
+
+    window.addEventListener('scroll', requestTick);
+
+    // 点击目录链接平滑滚动
+    tocLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+
+            if (targetElement) {
+                const offsetTop = targetElement.getBoundingClientRect().top + window.pageYOffset - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // 初始化
+    updateTOC();
+});
+</script>

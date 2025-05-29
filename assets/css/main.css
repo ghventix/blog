@@ -204,7 +204,7 @@ a:hover {
     -webkit-box-orient: vertical; /*  设置或检索伸缩盒对象的子元素的排列方式  */
     overflow: hidden; /*  文本溢出限定的宽度就隐藏内容 */
     text-overflow: ellipsis; /*  文本溢出隐藏部分显示省略号 */
-    
+
     /* 为了兼容性，可能需要一个固定的高度来配合 -webkit-line-clamp */
     /* 这个高度需要根据你的字体大小和行高估算3行的高度 */
     /* 例如：line-height (1.6) * font-size (0.95em) * 3 lines */
@@ -355,4 +355,250 @@ a:hover {
 }
 .article-list li.article-summary-item:last-child {
     border-bottom: none; /* 最后一个列表项通常不需要底部分隔线 */
+}
+
+/* 文章页面三栏布局 */
+.article-layout {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* 左侧边栏 */
+.sidebar-left {
+    width: 250px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 100px; /* 考虑到固定头部的高度 */
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* 主要内容区域 */
+.article-layout .single-post {
+    flex: 1;
+    min-width: 0; /* 防止 flex 项目溢出 */
+    max-width: 800px;
+}
+
+/* 右侧目录 */
+.sidebar-right {
+    width: 250px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* 侧边栏内容样式 */
+.sidebar-content,
+.toc-content {
+    font-size: 0.9em;
+}
+
+.sidebar-title,
+.toc-title {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin: 0 0 15px 0;
+    color: #333;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 8px;
+}
+
+.sidebar-section {
+    margin-bottom: 20px;
+}
+
+.sidebar-section-title {
+    font-size: 1em;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    color: #555;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav-item {
+    margin-bottom: 5px;
+}
+
+.sidebar-nav-link {
+    display: block;
+    padding: 6px 12px;
+    color: #666;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    font-size: 0.9em;
+}
+
+.sidebar-nav-link:hover {
+    background-color: #e9ecef;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.sidebar-nav-item.active .sidebar-nav-link {
+    background-color: #007bff;
+    color: white;
+    font-weight: 500;
+}
+
+/* 目录样式 */
+.toc-nav {
+    line-height: 1.6;
+}
+
+.toc-nav ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.toc-nav ul ul {
+    padding-left: 20px;
+    margin-top: 5px;
+}
+
+.toc-nav li {
+    margin-bottom: 5px;
+}
+
+.toc-nav a {
+    display: block;
+    padding: 4px 8px;
+    color: #666;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+    font-size: 0.85em;
+}
+
+.toc-nav a:hover {
+    background-color: #e9ecef;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.toc-nav a.active {
+    background-color: #007bff;
+    color: white;
+    font-weight: 500;
+}
+
+.toc-empty {
+    color: #999;
+    font-style: italic;
+    margin: 0;
+}
+
+.toc-actions {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e9ecef;
+}
+
+.back-to-top {
+    width: 100%;
+    padding: 8px 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85em;
+    transition: background-color 0.2s ease;
+}
+
+.back-to-top:hover {
+    background-color: #0056b3;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .article-layout {
+        max-width: 1000px;
+    }
+
+    .sidebar-left,
+    .sidebar-right {
+        width: 200px;
+    }
+}
+
+@media (max-width: 992px) {
+    .article-layout {
+        flex-direction: column;
+        max-width: 800px;
+    }
+
+    .sidebar-left,
+    .sidebar-right {
+        position: static;
+        width: 100%;
+        max-height: none;
+        margin-bottom: 20px;
+    }
+
+    .sidebar-left {
+        order: -1; /* 在移动端将侧边栏移到顶部 */
+    }
+
+    .sidebar-right {
+        order: 1; /* 目录在内容后面 */
+    }
+}
+
+@media (max-width: 768px) {
+    .article-layout {
+        padding: 0 15px;
+        gap: 20px;
+    }
+
+    .sidebar-left,
+    .sidebar-right {
+        padding: 15px;
+    }
+}
+
+/* 自定义滚动条样式 */
+.sidebar-left::-webkit-scrollbar,
+.sidebar-right::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-left::-webkit-scrollbar-track,
+.sidebar-right::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.sidebar-left::-webkit-scrollbar-thumb,
+.sidebar-right::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.sidebar-left::-webkit-scrollbar-thumb:hover,
+.sidebar-right::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
 }

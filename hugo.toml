@@ -31,3 +31,13 @@ title = 'KBlog - 我的探索空间'
 # [pagination] 部分用于配置分页行为
 [pagination]
   pagerSize = 5 # 每页显示的文章数量，例如5篇
+
+# [markup] 部分用于配置 Markdown 渲染和目录生成
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2  # 目录开始级别（从 h2 开始）
+    endLevel = 4    # 目录结束级别（到 h4 结束）
+    ordered = false # 是否使用有序列表
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true # 允许原始 HTML
