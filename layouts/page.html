@@ -1,20 +1,56 @@
-{{/* kblog/layouts/page.html */}}
+{{/* kblog/layouts/page.html (更新元信息部分) */}}
 {{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
 
 {{ define "main" }}
-<article class="single-article">
-    <header class="article-header">
+<article class="single-post">
+    <header class="single-post-header">
         <h1>{{ .Title }}</h1>
-        <div class="article-meta">
-            <p>
-                <time datetime="{{ .Date.Format "2006-01-02" }}">
-                    发布于: {{ .Date.Format (.Site.Params.dateFormat | default "January 2, 2006") }}
-                </time>
-            </p>
+        <div class="post-meta">
+            <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+                发布于: {{ .Date.Format (.Site.Params.dateFormat | default "January 2, 2006") }}
+            </time>
+            {{- with .Params.categories -}}
+                <span class="categories">
+                     • 分类:
+                    {{- range $i, $c := . -}}
+                        {{- if $i }}, {{ end -}}
+                        {{- /* 在阶段五，我们会让这里链接到分类页面 */ -}}
+                        <span class="category-term">{{ $c }}</span>
+                    {{- end -}}
+                </span>
+            {{- end -}}
+            {{- with .Params.tags -}}
+                <span class="tags">
+                     • 标签:
+                    {{- range $i, $t := . -}}
+                        {{- if $i }}, {{ end -}}
+                        {{- /* 在阶段五，我们会让这里链接到标签页面 */ -}}
+                        <span class="tag-term">{{ $t }}</span>
+                    {{- end -}}
+                </span>
+            {{- end -}}
+            {{- if .WordCount }}<span> • {{ .WordCount }} 字</span>{{- end -}}
+            {{- if .ReadingTime }}<span> • 阅读约 {{ .ReadingTime }} 分钟</span>{{- end -}}
         </div>
     </header>
-    <div class="article-content">
+
+    <div class="single-post-content">
         {{ .Content }}
     </div>
+
+    {{/* (可选) 相关文章 - 暂时注释掉，如果不需要或想简化 */}}
+    {{/*
+    {{ $related := .Site.RegularPages.Related . | first 5 }}
+    {{ with $related }}
+    <aside class="related-posts">
+        <h3>相关内容</h3>
+        <ul>
+            {{ range . }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            {{ end }}
+        </ul>
+    </aside>
+    {{ end }}
+    */}}
 </article>
 {{ end }}

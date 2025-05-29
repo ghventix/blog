@@ -1,0 +1,24 @@
+{{/* kblog/layouts/section.html */}}
+{{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+<div class="list-page section-posts-list">
+    <header class="list-header">
+        <h1>{{ .Title }}</h1> {{/* 1. 来自 _index.md 的标题 */}}
+        {{- with .Content -}} {{/* 2. 来自 _index.md 的内容 */}}
+            <div class="section-description">{{ . }}</div>
+        {{- end -}}
+    </header>
+
+    <div class="post-grid"> {{/* 3. 用于文章卡片的网格布局 (CSS控制) */}}
+        {{- $paginator := .Paginate .RegularPages.ByDate.Reverse -}} {{/* 4. 分页 */}}
+        {{- range $paginator.Pages -}} {{/* 5. 遍历当前页的文章 */}}
+            {{ partial "post-card.html" . }} {{/* 6. 调用文章卡片 partial */}}
+        {{- else -}} {{/* 7. 如果没有文章 */}}
+            <p>此区段下暂无文章。</p>
+        {{- end -}}
+    </div>
+
+    {{- partial "pagination.html" (dict "paginator" $paginator) -}} {{/* 8. 调用分页 partial */}}
+</div>
+{{ end }}

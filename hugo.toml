@@ -22,3 +22,12 @@ title = 'KBlog - 我的探索空间'
     name = "博客"
     url = "/posts/"     # 链接到博客文章列表页 (假设内容在 content/posts/)
     weight = 20
+
+# [taxonomies] 部分用于定义网站的分类法
+[taxonomies]
+  category = "categories" # 定义一个名为 "category" 的分类法, URL中通常显示为 "categories"
+  tag = "tags"            # 定义一个名为 "tag" 的分类法, URL中通常显示为 "tags"
+
+# [pagination] 部分用于配置分页行为
+[pagination]
+  pagerSize = 5 # 每页显示的文章数量，例如5篇

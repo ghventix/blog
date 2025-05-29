@@ -1,0 +1,25 @@
+{{/* kblog/layouts/_partials/post-card.html */}}
+<article class="post-card">
+    <h2 class="post-card-title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h2>
+    <p class="post-card-meta">
+        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+            {{ .Date.Format (.Site.Params.dateFormat | default "January 2, 2006") }}
+        </time>
+        {{- with .Params.categories -}}
+            <span class="post-card-categories">
+                 • 分类:
+                {{- range $i, $c := . -}}
+                    {{- if $i }}, {{ end -}}
+                    {{- /* 链接目标将在阶段五实现，暂时只显示文本 */ -}}
+                    <span>{{ . }}</span>
+                {{- end -}}
+            </span>
+        {{- end -}}
+    </p>
+    <div class="post-card-summary">
+        {{ .Summary }}
+    </div>
+    <a href="{{ .RelPermalink }}" class="read-more-link">阅读更多 »</a>
+</article>

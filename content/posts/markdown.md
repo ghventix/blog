@@ -2,6 +2,8 @@
 title: "理解 Markdown 基础"
 date: 2024-05-29T11:30:00+08:00
 draft: false
+categories: ["写作工具"]
+tags: ["markdown", "基础"]
 ---
 
 Markdown 是一种轻量级标记语言，创始人为约翰·格鲁伯（John Gruber）。它允许人们使用易读易写的纯文本格式编写文档，然后转换成有效的XHTML（或者HTML）文档。

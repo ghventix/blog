@@ -1,0 +1,80 @@
+{{/* kblog/layouts/_partials/pagination.html */}}
+{{ $pag := "" }} {{/* 初始化 $pag 变量 */}}
+
+{{/* 检查传递给 partial 的上下文是否直接是 paginator 对象, 
+     或者是否通过一个名为 "paginator" 的键在字典中传递 */}}
+{{ if .paginator }}
+    {{ $pag = .paginator }}
+{{ else if .Paginator }} {{/* Hugo 自动将 Paginator 对象注入到列表页上下文的 .Paginator */}}
+    {{ $pag = .Paginator }}
+{{ else }}
+    {{/* 如果找不到 paginator 对象，输出错误或警告，帮助调试 */}}
+    {{ warnf "Pagination partial called without a Paginator object. Page: %s" .Page.Path }}
+{{ end }}
+
+
+{{ if $pag }} {{/* 确保 $pag (Paginator 对象) 存在 */}}
+    {{ if gt $pag.TotalPages 1 }} {{/* 仅当总页数大于1时才显示分页 */}}
+    <nav class="pagination" role="navigation" aria-label="分页导航">
+        <ul class="pagination-list">
+            {{/* 上一页链接 */}}
+            {{ if $pag.HasPrev }}
+                <li><a href="{{ $pag.Prev.URL }}" class="pagination-previous" aria-label="上一页">« 上一页</a></li>
+            {{ else }}
+                <li><span class="pagination-previous" aria-disabled="true">« 上一页</span></li>
+            {{ end }}
+
+            {{/* 页码链接 - 一个更完善的显示逻辑 */}}
+            {{ $currentPageNum := $pag.PageNumber }}
+            {{ $totalPages := $pag.TotalPages }}
+            {{ $linksToShow := 5 }} {{/* 总共显示多少个页码链接 (奇数佳) */}}
+            {{ $sideLinks := div (sub $linksToShow 1) 2 }} {{/* 当前页码两侧各显示多少个 */}}
+
+            {{ $start := math.Max 1 (sub $currentPageNum $sideLinks) }}
+            {{ $end := math.Min $totalPages (add $currentPageNum $sideLinks) }}
+
+            {{/* 如果因靠近首页而导致末尾链接不足，则补充末尾链接 */}}
+            {{ if lt (add (sub $end $start) 1) $linksToShow }}
+                {{ $end = math.Min $totalPages (add $start (sub $linksToShow 1)) }}
+            {{ end }}
+            {{/* 如果因靠近末页而导致开头链接不足，则补充开头链接 */}}
+            {{ if lt (add (sub $end $start) 1) $linksToShow }}
+                {{ $start = math.Max 1 (sub $end (sub $linksToShow 1)) }}
+            {{ end }}
+
+
+            {{ if gt $start 1 }}
+                <li><a href="{{ ($pag.Pagers | index 0).URL }}" class="pagination-link" aria-label="转到第 1 页">1</a></li>
+                {{ if gt $start 2 }}
+                    <li><span class="pagination-ellipsis">…</span></li>
+                {{ end }}
+            {{ end }}
+
+            {{ range $pag.Pagers }}
+                {{ if and (ge .PageNumber $start) (le .PageNumber $end) }}
+                <li>
+                    <a href="{{ .URL }}" class="pagination-link {{ if eq . $pag }}is-current{{ end }}" 
+                       aria-label="转到第 {{ .PageNumber }} 页" {{ if eq . $pag }}aria-current="page"{{ end }}>
+                        {{ .PageNumber }}
+                    </a>
+                </li>
+                {{ end }}
+            {{ end }}
+
+            {{ if lt $end $totalPages }}
+                {{ if lt $end (sub $totalPages 1) }}
+                    <li><span class="pagination-ellipsis">…</span></li>
+                {{ end }}
+                <li><a href="{{ ($pag.Pagers | index (sub $totalPages 1)).URL }}" class="pagination-link" aria-label="转到第 {{ $totalPages }} 页">{{ $totalPages }}</a></li>
+            {{ end }}
+
+            {{/* 下一页链接 */}}
+            {{ if $pag.HasNext }}
+                <li><a href="{{ $pag.Next.URL }}" class="pagination-next" aria-label="下一页">下一页 »</a></li>
+            {{ else }}
+                <li><span class="pagination-next" aria-disabled="true">下一页 »</span></li>
+            {{ end }}
+        </ul>
+    </nav>
+    {{ end }}
+{{ end }}

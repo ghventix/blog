@@ -51,6 +51,14 @@ a:hover {
     color: #ecf0f1; /* 浅灰色文字 */
     padding: 1em 0;
     border-bottom: 3px solid #3498db; /* 蓝色下边框 */
+
+    /* 新增用于固定顶部的样式 */
+    position: sticky; /* 或者使用 position: fixed; */
+    top: 0;
+    left: 0; /* (如果使用 fixed) */
+    right: 0; /* (如果使用 fixed) */
+    z-index: 1000; /* 确保它在其他内容之上 */
+    width: 100%; /* (如果使用 fixed) 确保它横跨整个视口 */
 }
 
 .nav-container { /* 用于页眉内部元素的布局 */
@@ -123,4 +131,228 @@ a:hover {
 .main-content {
     padding-top: 1.5rem;
     padding-bottom: 1.5rem;
+}
+
+/* 阶段三新增：列表页和文章卡片 */
+.section-posts-list .list-header,
+.term-posts-list .list-header { /* (term-posts-list 用于阶段五) */
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+}
+.section-posts-list .list-header h1,
+.term-posts-list .list-header h1 {
+    margin-top: 0;
+}
+.section-description,
+.term-description { /* (term-description 用于阶段五) */
+    font-size: 1.1em;
+    color: #555;
+}
+
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.post-card {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column; /* 重要：使卡片内部元素垂直排列 */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    /* overflow: hidden; */ /* 如果内容确实需要隐藏而不是截断，可以考虑这个，但通常文本截断更好 */
+}
+
+.post-card-title {
+    font-size: 1.3em; /* 或者你喜欢的大小 */
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    line-height: 1.3; /* 控制标题行高 */
+    /* (可选) 标题也做截断，如果可能非常长 */
+    /* display: -webkit-box;
+    -webkit-line-clamp: 2; /* 最多显示2行 */
+    /* -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: calc(1.3em * 2); /* 估算两行的高度，需要根据实际行高调整 */
+}
+.post-card-title a {
+    color: #333;
+}
+
+.post-card-meta {
+    font-size: 0.85em;
+    color: #777;
+    margin-bottom: 1rem;
+    flex-shrink: 0; /* 防止元信息在空间不足时被压缩 */
+}
+
+.post-card-summary {
+    margin-bottom: 1rem;
+    color: #444;
+    font-size: 0.95em;
+    flex-grow: 1; /* 让摘要区域占据多余的垂直空间 */
+
+    /* 多行文本截断关键样式 */
+    display: -webkit-box; /*  将对象作为弹性伸缩盒子模型显示  */
+    -webkit-line-clamp: 3; /*  限制在一个块元素显示的文本的行数 */
+    -webkit-box-orient: vertical; /*  设置或检索伸缩盒对象的子元素的排列方式  */
+    overflow: hidden; /*  文本溢出限定的宽度就隐藏内容 */
+    text-overflow: ellipsis; /*  文本溢出隐藏部分显示省略号 */
+    
+    /* 为了兼容性，可能需要一个固定的高度来配合 -webkit-line-clamp */
+    /* 这个高度需要根据你的字体大小和行高估算3行的高度 */
+    /* 例如：line-height (1.6) * font-size (0.95em) * 3 lines */
+    /* 你可能需要用 JS 来精确计算，或者接受一个近似值 */
+    /* max-height: calc(1.6 * 0.95em * 3); */ /* 这是一个估算，可能不完美 */
+    height: 6.5em; /* 更简单粗暴的方式，假设 1.5em 每行，3行。需要仔细调试 */
+}
+
+.read-more-link {
+    font-size: 0.9em;
+    font-weight: bold;
+    color: var(--primary-color, #007bff);
+    align-self: flex-start; /* 链接在卡片底部左对齐 */
+    margin-top: auto; /* 将“阅读更多”推到底部，如果摘要内容不足3行 */
+    flex-shrink: 0; /* 防止链接被压缩 */
+}
+
+
+
+/* 阶段三新增：单篇文章页 */
+.single-post .single-post-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+}
+.single-post .single-post-header h1 {
+    font-size: 2.2em; /* 更大的标题 */
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+.single-post .post-meta {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+.single-post .post-meta .categories a,
+.single-post .post-meta .tags a { /* (用于阶段五) */
+    /* color: #555; text-decoration: underline; */
+}
+.single-post .single-post-content {
+    font-size: 1.05em; /* 内容区域稍大字体 */
+    line-height: 1.7;
+}
+.single-post .single-post-content h2 { margin-top: 2em; margin-bottom: 0.8em; padding-bottom: 0.3em; border-bottom: 1px solid #eee;}
+.single-post .single-post-content h3 { margin-top: 1.8em; margin-bottom: 0.6em; }
+.single-post .single-post-content p { margin-bottom: 1.2em; }
+.single-post .single-post-content ul,
+.single-post .single-post-content ol { margin-bottom: 1.2em; padding-left: 1.8em; }
+.single-post .single-post-content blockquote {
+    border-left: 3px solid #007bff;
+    padding-left: 1em;
+    margin-left: 0;
+    font-style: italic;
+    color: #555;
+}
+.single-post .single-post-content pre {
+    background-color: #f8f8f8;
+    border: 1px solid #ddd;
+    padding: 1em;
+    overflow-x: auto; /* 代码块横向滚动 */
+    border-radius: 4px;
+}
+.single-post .single-post-content code { /* 行内代码 */
+    background-color: #f0f0f0;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+.single-post .single-post-content img { max-width: 100%; height: auto; border-radius: 4px; display: block; margin: 1em auto; }
+
+
+/* 阶段三新增：分页样式 */
+.pagination {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+}
+.pagination-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center; /* 页码居中 */
+    align-items: center;
+}
+.pagination-list li {
+    margin: 0 0.25rem; /* 页码间距 */
+}
+.pagination-link,
+.pagination-previous,
+.pagination-next,
+.pagination-ellipsis {
+    display: inline-block;
+    padding: 0.6em 1em; /* 页码内边距 */
+    border: 1px solid #dee2e6; /* 边框颜色 */
+    color: var(--primary-color, #007bff);
+    border-radius: 0.25rem; /* 圆角 */
+    min-width: 2.75em; /* 最小宽度，使方形页码好看 */
+    text-align: center;
+    line-height: 1.25; /* 确保数字垂直居中 */
+    font-size: 0.9em;
+}
+.pagination-link:hover,
+.pagination-previous:not([aria-disabled="true"]):hover,
+.pagination-next:not([aria-disabled="true"]):hover {
+    background-color: #e9ecef; /* 悬停背景色 */
+    border-color: #adb5bd;
+    text-decoration: none;
+}
+.pagination-link.is-current {
+    background-color: var(--primary-color, #007bff);
+    color: #fff;
+    border-color: var(--primary-color, #007bff);
+    font-weight: bold;
+    z-index: 1; /* 确保当前页码在最上层 (如果边框重叠) */
+}
+.pagination-previous[aria-disabled="true"],
+.pagination-next[aria-disabled="true"] {
+    color: #6c757d; /* 禁用状态颜色 */
+    cursor: not-allowed;
+    background-color: #fff;
+    border-color: #dee2e6;
+}
+.pagination-ellipsis {
+    border: none;
+    padding: 0.6em 0.4em; /* 调整省略号的间距 */
+    color: #6c757d;
+}
+
+
+
+
+
+.article-list li.article-summary-item {
+    margin-bottom: 1.5rem;
+    padding-bottom: 6rem;
+    border-bottom: 1px dashed #1f0e44; /* 使用虚线分隔 */
+
+    font-size: 0.95em;
+    line-height: 1.6; /* 确保行高一致，方便计算截断高度 */
+
+    /* 多行文本截断关键样式 */
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    /* 这个值需要根据你的实际字体和行高进行仔细调试 */
+    /* height: 8.5em;  */
+    /* 或者使用 max-height，如果希望内容少于3行时元素不高耸 */
+    max-height: 15em;
+}
+.article-list li.article-summary-item:last-child {
+    border-bottom: none; /* 最后一个列表项通常不需要底部分隔线 */
 }

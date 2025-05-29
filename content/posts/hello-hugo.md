@@ -2,6 +2,8 @@
 title: "你好，Hugo！"
 date: 2024-05-28T10:00:00+08:00
 draft: false
+categories: ["技术入门", "Hugo"]
+tags: ["hugo", "静态网站", "教程"]
 ---
 
 这是我的第一篇使用 Hugo 搭建的博客文章。
