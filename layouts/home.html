@@ -10,8 +10,10 @@
         <header class="home-header">
             <div class="header-row">
                 <div class="home-intro">
-                    <h1 class="home-title">{{ .Site.Title }}</h1>
-                    <p class="home-description">{{ .Site.Params.description }}</p>
+                    <h1 class="home-title">{{ .Title }}</h1>
+                    {{ if .Description }}
+                    <p class="home-description">{{ .Description }}</p>
+                    {{ end }}
                 </div>
 
                 <div class="home-stats">
@@ -57,11 +59,12 @@
                 <div class="sidebar-section">
                     <h3>ARCHIVE</h3>
                     <ul class="archive-list">
-                        {{ range (where site.RegularPages "Section" "posts").GroupByDate "2006-01" }}
+                        {{ range (where site.RegularPages "Section" "posts").GroupByDate "2026-01" }}
+                        {{ $month := .Key }}
                         <li>
-                            <a href="{{ "/posts/" | relLangURL }}?period={{ .Key }}">
-                                {{ $date := time (printf "%s-01" .Key) }}
-                                {{ $date.Format "2006年01月" }}
+                            <a href="{{ "months/" | relLangURL }}{{ $month | urlize }}">
+                                {{ $date := time (printf "%s-01" $month) }}
+                                {{ $date.Format "2026年01月" }}
                             </a>
                             <span class="count">{{ len .Pages }}</span>
                         </li>

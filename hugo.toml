@@ -1,10 +1,10 @@
 baseURL = 'http://localhost:1313/'
 languageCode = 'zh-cn'
-title = 'KBlog - A Hogo Theme'
+title = 'KB And Blog'
 
 [params]
   description = "一个记录学习、分享经验的个人博客和知识库。"
-  dateFormat = "2006年1月2日" # 自定义日期格式 (Go的参考时间)
+  dateFormat = "2026年1月2日" # 自定义日期格式 (Go的参考时间)
   footerCopyright = "© {year} KBlog 项目版权所有。" # 页脚版权模板, {year} 会被替换
   github = "https://github.com/ghventix" # GitHub个人主页链接
 
@@ -28,6 +28,7 @@ title = 'KBlog - A Hogo Theme'
 [taxonomies]
   category = "categories" # 定义一个名为 "category" 的分类法, URL中通常显示为 "categories"
   tag = "tags"            # 定义一个名为 "tag" 的分类法, URL中通常显示为 "tags"
+  month = "months"        # 按照月份归档
 
 # [pagination] 部分用于配置分页行为
 [pagination]
