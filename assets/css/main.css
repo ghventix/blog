@@ -129,7 +129,7 @@ a:hover {
 
 /* 主内容区域的基本边距 */
 .main-content {
-    padding-top: 1.5rem;
+    /* padding-top: 1.5rem; */
     padding-bottom: 1.5rem;
 }
 
@@ -636,22 +636,103 @@ a:hover {
 
 /* 新的首页布局样式 */
 .home-layout {
+    padding: 2px 0;
+}
+
+.home-header {
+    margin-bottom: 10px;
+}
+
+.home-intro h1 {
+    font-size: 2.2em;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.home-description {
+    font-size: 1.05em;
+    color: #666;
+    margin: 0;
+}
+
+.home-stats {
     display: flex;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 20px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.home-content {
+    display: grid;
+    grid-template-columns: 280px 1fr;
     gap: 30px;
     align-items: flex-start;
 }
 
-/* 左侧个人信息区域 */
-.home-sidebar-left {
-    width: 280px;
-    flex-shrink: 0;
+/* 首页侧边栏 */
+.home-sidebar {
     position: sticky;
     top: 100px;
     max-height: calc(100vh - 120px);
     overflow-y: auto;
+}
+
+.sidebar-section {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.sidebar-section h3 {
+    font-size: 0.9em;
+    color: #666;
+    margin: 0 0 15px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.directories-list,
+.archive-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.directories-list li,
+.archive-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.directories-list li:last-child,
+.archive-list li:last-child {
+    border-bottom: none;
+}
+
+.directories-list a,
+.archive-list a {
+    color: #555;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.directories-list a:hover,
+.archive-list a:hover {
+    color: #667eea;
+}
+
+.count {
+    background-color: #f8f9fa;
+    color: #666;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
 }
 
 .profile-card {
@@ -829,11 +910,22 @@ a:hover {
     font-size: 0.8em;
 }
 
-/* 中间主要内容区域 */
-.home-main-content {
-    flex: 1;
+/* 首页主内容区域 */
+.home-main {
     min-width: 0;
-    max-width: 700px;
+}
+
+.featured-posts h2 {
+    font-size: 1.4em;
+    color: #333;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 8px;
+}
+
+.view-all {
+    text-align: center;
+    margin-top: 30px;
 }
 
 .featured-post {
@@ -1667,7 +1759,7 @@ a:hover {
     align-items: center;
     flex-wrap: wrap;
     gap: 20px;
-    padding: 20px 0;
+    padding: 0;
     border-bottom: 1px solid #e9ecef;
 }
 
@@ -2187,5 +2279,25 @@ a:hover {
         flex-direction: column;
         align-items: flex-start;
         gap: 5px;
+    }
+
+    /* 首页响应式 */
+    .home-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .home-sidebar {
+        order: -1;
+        position: static;
+        max-height: none;
+    }
+
+    .home-intro h1 {
+        font-size: 2em;
+    }
+
+    .home-stats {
+        justify-content: center;
     }
 }
