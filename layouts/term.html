@@ -1,4 +1,4 @@
-{{/* layouts/categories/term.html - 分类词条模板 */}}
+{{/* layouts/_default/term.html - 词条列表模板 */}}
 {{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
 
 {{ define "main" }}
@@ -9,9 +9,9 @@
                 <nav class="breadcrumb">
                     <a href="{{ "/" | relLangURL }}">首页</a>
                     <span class="separator">›</span>
-                    <a href="{{ "/categories/" | relLangURL }}">分类</a>
+                    <a href="{{ "/" | relLangURL }}{{ .Type }}/">{{ if eq .Type "categories" }}分类{{ else if eq .Type "tags" }}标签{{ else if eq .Type "months" }}归档{{ else }}{{ .Type | title }}{{ end }}</a>
                     <span class="separator">›</span>
-                    <span class="current">{{ .Title }}</span>
+                    <span class="current">{{ if eq .Type "months" }}{{ if (findRE "^\\d{4}-\\d{2}$" .Title) }}{{ $date := time (printf "%s-01" .Title) }}{{ $date.Format "2006年01月" }}{{ else }}{{ .Title }}{{ end }}{{ else }}{{ .Title }}{{ end }}</span>
                 </nav>
 
                 <div class="term-stats">
@@ -21,7 +21,7 @@
                 </div>
             </div>
 
-            <h1 class="term-title">{{ .Title }}</h1>
+            <h1 class="term-title">{{ if eq .Type "months" }}{{ if (findRE "^\\d{4}-\\d{2}$" .Title) }}{{ $date := time (printf "%s-01" .Title) }}{{ $date.Format "2006年01月" }}{{ else }}{{ .Title }}{{ end }}{{ else }}{{ .Title }}{{ end }}</h1>
 
             {{ with .Content }}
             <div class="term-description">
@@ -39,7 +39,7 @@
                 {{- else -}}
                     <div class="empty-state">
                         <h3>暂无文章</h3>
-                        <p>该分类下还没有文章。</p>
+                        <p>该{{ if eq .Type "categories" }}分类{{ else if eq .Type "tags" }}标签{{ else if eq .Type "months" }}月份{{ else }}项目{{ end }}下还没有文章。</p>
                         <a href="{{ "/posts/" | relLangURL }}" class="btn btn-primary">浏览所有文章</a>
                     </div>
                 {{- end -}}
@@ -52,3 +52,6 @@
     </div>
 </div>
 {{ end }}
+
+
+
