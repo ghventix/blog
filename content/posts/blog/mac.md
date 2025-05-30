@@ -1,6 +1,7 @@
 ---
 article: true
 date: 2021-09-02
+months: ["2021-09"]
 categories: ["tool", "MacOS"]
 tags: ["MacOS", "Homebrew"]
 title: Mac常用工具和软件

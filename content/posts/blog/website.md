@@ -1,5 +1,6 @@
 ---
 date: 2022-08-08
+months: ["2022-08"]
 categories: ["website"]
 tags: ["website", "favicon"]
 title: Setup a website 

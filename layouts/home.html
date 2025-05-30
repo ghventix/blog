@@ -59,12 +59,12 @@
                 <div class="sidebar-section">
                     <h3>ARCHIVE</h3>
                     <ul class="archive-list">
-                        {{ range (where site.RegularPages "Section" "posts").GroupByDate "2026-01" }}
+                        {{ range (where site.RegularPages "Section" "posts").GroupByDate "2006-01" }}
                         {{ $month := .Key }}
                         <li>
                             <a href="{{ "months/" | relLangURL }}{{ $month | urlize }}">
                                 {{ $date := time (printf "%s-01" $month) }}
-                                {{ $date.Format "2026年01月" }}
+                                {{ $date.Format "2006年01月" }}
                             </a>
                             <span class="count">{{ len .Pages }}</span>
                         </li>

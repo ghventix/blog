@@ -9,15 +9,12 @@
                 <nav class="breadcrumb">
                     <a href="{{ "/" | relLangURL }}">首页</a>
                     <span class="separator">›</span>
-                    <span class="current">{{ .Title }}</span>
+                    <span class="current">{{ if eq .Type "months" }}归档{{ else }}{{ .Title }}{{ end }}</span>
                 </nav>
 
                 <div class="taxonomy-stats">
                     <span class="stat-item">
-                        <strong>{{ len .Pages }}</strong> 个{{ if eq .Type "categories" }}分类{{ else if eq .Type "tags" }}标签{{ else }}项目{{ end }}
-                    </span>
-                    <span class="stat-item">
-                        <strong>{{ len (where .Site.RegularPages "Section" "posts") }}</strong> 篇文章
+                        <strong>{{ len .Pages }}</strong> 个{{ if eq .Type "categories" }}分类{{ else if eq .Type "tags" }}标签{{ else if eq .Type "months" }}月份{{ else }}项目{{ end }}
                     </span>
                 </div>
             </div>
@@ -27,7 +24,18 @@
             {{ range .Pages }}
             <div class="taxonomy-item">
                 <a href="{{ .RelPermalink }}" class="taxonomy-link">
-                    <h3 class="taxonomy-name">{{ .Title }}</h3>
+                    <h3 class="taxonomy-name">
+                        {{ if eq $.Type "months" }}
+                            {{ if (findRE "^\\d{4}-\\d{2}$" .Title) }}
+                                {{ $date := time (printf "%s-01" .Title) }}
+                                {{ $date.Format "2006年01月" }}
+                            {{ else }}
+                                {{ .Title }}
+                            {{ end }}
+                        {{ else }}
+                            {{ .Title }}
+                        {{ end }}
+                    </h3>
                     <span class="taxonomy-count">{{ len .Pages }} 篇文章</span>
                     {{ if .Summary }}
                     <p class="taxonomy-summary">{{ .Summary | truncate 100 }}</p>

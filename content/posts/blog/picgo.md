@@ -1,6 +1,7 @@
 ---
 article: true
 date: 2022-09-09
+months: ["2022-09"]
 categories: ["Github", "Cloudflare", "PicGo"]
 tags: ["Github", "Cloudflare", "PicGo"]
 title: 免费图床搭建

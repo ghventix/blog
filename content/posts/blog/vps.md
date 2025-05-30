@@ -1,5 +1,6 @@
 ---
 date: 2022-08-08
+months: ["2022-08"]
 categories: ["vps"]
 tags: ["vps", "notwork"]
 title: Virtual Private Server

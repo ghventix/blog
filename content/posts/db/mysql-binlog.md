@@ -1,5 +1,6 @@
 ---
 date: 2021-02-09
+months: ["2021-02"]
 title: mysqlbinlog 
 categories: ["Database", "MySQL"]
 tags: ["Database", "MySQL", "Binlog"]

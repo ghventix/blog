@@ -1,6 +1,7 @@
 ---
 article: true
 date: 2025-03-08
+months: ["2025-03"]
 categories: ["NUC8", "Ubuntu"]
 tags: ["NUC8", "Ubuntu"]
 title: Intel NUC8

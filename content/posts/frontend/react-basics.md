@@ -1,6 +1,7 @@
 ---
 title: "React基础教程"
 date: 2024-05-20T10:00:00+08:00
+months: ["2024-05"]
 draft: false
 categories: ["前端开发", "React"]
 tags: ["react", "javascript", "前端"]

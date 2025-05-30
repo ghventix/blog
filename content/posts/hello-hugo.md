@@ -1,6 +1,7 @@
 ---
 title: "你好，Hugo！"
 date: 2024-05-28T10:00:00+08:00
+months: ["2024-05"]
 draft: false
 star: true
 categories: ["技术入门", "Hugo"]

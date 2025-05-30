@@ -1,6 +1,7 @@
 ---
 title: "普通文章示例"
 date: 2024-12-14T15:30:00+08:00
+months: ["2024-12"]
 draft: false
 categories: ["功能测试"]
 tags: ["普通", "测试"]

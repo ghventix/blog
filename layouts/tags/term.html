@@ -1,0 +1,54 @@
+{{/* layouts/tags/term.html - 标签词条模板 */}}
+{{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+<div class="term-layout">
+    <div class="container">
+        <header class="term-header">
+            <div class="header-row">
+                <nav class="breadcrumb">
+                    <a href="{{ "/" | relLangURL }}">首页</a>
+                    <span class="separator">›</span>
+                    <a href="{{ "/tags/" | relLangURL }}">标签</a>
+                    <span class="separator">›</span>
+                    <span class="current">{{ .Title }}</span>
+                </nav>
+
+                <div class="term-stats">
+                    <span class="stat-item">
+                        <strong>{{ len .Pages }}</strong> 篇文章
+                    </span>
+                </div>
+            </div>
+
+            <h1 class="term-title">{{ .Title }}</h1>
+
+            {{ with .Content }}
+            <div class="term-description">
+                {{ . }}
+            </div>
+            {{ end }}
+        </header>
+
+        <div class="term-posts">
+            {{- $paginator := .Paginate .Pages.ByDate.Reverse -}}
+
+            <div class="posts-grid">
+                {{- range $paginator.Pages -}}
+                    {{ partial "post-card.html" . }}
+                {{- else -}}
+                    <div class="empty-state">
+                        <h3>暂无文章</h3>
+                        <p>该标签下还没有文章。</p>
+                        <a href="{{ "/posts/" | relLangURL }}" class="btn btn-primary">浏览所有文章</a>
+                    </div>
+                {{- end -}}
+            </div>
+
+            {{- if gt $paginator.TotalPages 1 -}}
+                {{ partial "pagination.html" (dict "paginator" $paginator) }}
+            {{- end -}}
+        </div>
+    </div>
+</div>
+{{ end }}

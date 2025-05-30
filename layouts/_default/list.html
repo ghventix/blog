@@ -14,20 +14,20 @@
                 <span class="separator">›</span>
                 <span class="current">{{ .Title }}</span>
             </nav>
-            
+
             <h1 class="list-title">{{ .Title }}</h1>
-            
+
             {{- with .Content -}}
                 <div class="list-description">{{ . }}</div>
             {{- end -}}
-            
+
             <div class="list-stats">
                 <span class="stat-item">
                     <strong>{{ len .RegularPages }}</strong> 篇文章
                 </span>
                 {{ if .Sections }}
                 <span class="stat-item">
-                    <strong>{{ len .Sections }}</strong> 个子分类
+                    <strong>{{ len .Sections }}</strong> 个子目录
                 </span>
                 {{ end }}
             </div>
@@ -59,7 +59,7 @@
             <div class="list-posts">
                 <h2>文章列表</h2>
                 {{- $paginator := .Paginate .RegularPages.ByDate.Reverse -}}
-                
+
                 <div class="posts-grid">
                     {{- range $paginator.Pages -}}
                         {{ partial "post-card.html" . }}

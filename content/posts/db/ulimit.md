@@ -1,5 +1,6 @@
 ---
 date: 2025-05-20
+months: ["2025-05"]
 categories: ["Database", "MySQL"]
 tags: ["Database", "MySQL", "ulimit"]
 title: MySQL5.7内存异常

@@ -5,30 +5,29 @@
 <div class="term-layout">
     <div class="container">
         <header class="term-header">
-            <nav class="breadcrumb">
-                <a href="{{ "/" | relLangURL }}">首页</a>
-                <span class="separator">›</span>
-                <a href="{{ "/" | relLangURL }}{{ .Type }}/">{{ if eq .Type "categories" }}分类{{ else if eq .Type "tags" }}标签{{ else }}{{ .Type | title }}{{ end }}</a>
-                <span class="separator">›</span>
-                <span class="current">{{ .Title }}</span>
-            </nav>
+            <div class="header-row">
+                <nav class="breadcrumb">
+                    <a href="{{ "/" | relLangURL }}">首页</a>
+                    <span class="separator">›</span>
+                    <a href="{{ "/" | relLangURL }}{{ .Type }}/">{{ if eq .Type "categories" }}分类{{ else if eq .Type "tags" }}标签{{ else if eq .Type "months" }}归档{{ else }}{{ .Type | title }}{{ end }}</a>
+                    <span class="separator">›</span>
+                    <span class="current">{{ if eq .Type "months" }}{{ if (findRE "^\\d{4}-\\d{2}$" .Title) }}{{ $date := time (printf "%s-01" .Title) }}{{ $date.Format "2006年01月" }}{{ else }}{{ .Title }}{{ end }}{{ else }}{{ .Title }}{{ end }}</span>
+                </nav>
 
-            <h1 class="term-title">{{ .Title }}</h1>
+                <div class="term-stats">
+                    <span class="stat-item">
+                        <strong>{{ len .Pages }}</strong> 篇文章
+                    </span>
+                </div>
+            </div>
+
+            <h1 class="term-title">{{ if eq .Type "months" }}{{ if (findRE "^\\d{4}-\\d{2}$" .Title) }}{{ $date := time (printf "%s-01" .Title) }}{{ $date.Format "2006年01月" }}{{ else }}{{ .Title }}{{ end }}{{ else }}{{ .Title }}{{ end }}</h1>
 
             {{ with .Content }}
             <div class="term-description">
                 {{ . }}
             </div>
             {{ end }}
-
-            <div class="term-stats">
-                <span class="stat-item">
-                    <strong>{{ len .Pages }}</strong> 篇文章
-                </span>
-                <span class="stat-item">
-                    最后更新：{{ .Lastmod.Format (.Site.Params.dateFormat | default "2006年1月2日") }}
-                </span>
-            </div>
         </header>
 
         <div class="term-content">
@@ -55,7 +54,7 @@
 
         <aside class="term-sidebar">
             <div class="related-terms">
-                <h3>相关{{ if eq .Type "categories" }}分类{{ else if eq .Type "tags" }}标签{{ else }}内容{{ end }}</h3>
+                <h3>相关{{ if eq .Type "categories" }}分类{{ else if eq .Type "tags" }}标签{{ else if eq .Type "months" }}月份{{ else }}内容{{ end }}</h3>
                 <ul class="term-list">
                     {{ if eq .Type "categories" }}
                         {{ range .Site.Taxonomies.categories }}
@@ -79,6 +78,22 @@
                             </li>
                             {{ end }}
                         {{ end }}
+                    {{ else if eq .Type "months" }}
+                        {{ range .Site.Taxonomies.months }}
+                            {{ if ne .Page.Title $.Title }}
+                            <li>
+                                <a href="{{ .Page.RelPermalink }}">
+                                    {{ if (findRE "^\\d{4}-\\d{2}$" .Page.Title) }}
+                                        {{ $date := time (printf "%s-01" .Page.Title) }}
+                                        {{ $date.Format "2006年01月" }}
+                                    {{ else }}
+                                        {{ .Page.Title }}
+                                    {{ end }}
+                                    <span class="count">({{ .Count }})</span>
+                                </a>
+                            </li>
+                            {{ end }}
+                        {{ end }}
                     {{ end }}
                 </ul>
             </div>
@@ -86,3 +101,6 @@
     </div>
 </div>
 {{ end }}
+
+
+

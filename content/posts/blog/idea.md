@@ -1,6 +1,7 @@
 ---
 article: true
 date: 2021-12-07
+months: ["2021-12"]
 categories: ["tool", "IDEA"]
 tags: ["IDEA", "JetbrainsIDEA"]
 title: JetbrainsIDEA

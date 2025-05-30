@@ -1,6 +1,7 @@
 ---
 title: "测试文章 - 侧边栏和目录功能"
 date: 2024-01-01
+months: ["2024-01"]
 categories:
   - 测试
 tags:
