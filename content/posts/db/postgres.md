@@ -3,6 +3,7 @@ date: 2025-05-21
 categories: ["Database", "PostgreSQL"]
 tags: ["Database", "PostgreSQL", "PGVector"]
 title: PostgreSQL数据库
+star: true
 ---
 
 

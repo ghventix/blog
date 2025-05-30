@@ -580,25 +580,641 @@ a:hover {
     }
 }
 
-/* 自定义滚动条样式 */
+/* 自定义滚动条样式 - 更细，平时隐藏 */
+.home-sidebar-left,
+.home-sidebar-right,
+.sidebar-left,
+.sidebar-right {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    transition: scrollbar-color 0.3s ease;
+}
+
+.home-sidebar-left:hover,
+.home-sidebar-right:hover,
+.sidebar-left:hover,
+.sidebar-right:hover {
+    scrollbar-color: rgba(102, 126, 234, 0.6) transparent;
+}
+
+.home-sidebar-left::-webkit-scrollbar,
+.home-sidebar-right::-webkit-scrollbar,
 .sidebar-left::-webkit-scrollbar,
 .sidebar-right::-webkit-scrollbar {
-    width: 6px;
+    width: 4px;
 }
 
+.home-sidebar-left::-webkit-scrollbar-track,
+.home-sidebar-right::-webkit-scrollbar-track,
 .sidebar-left::-webkit-scrollbar-track,
 .sidebar-right::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 3px;
+    background: transparent;
 }
 
+.home-sidebar-left::-webkit-scrollbar-thumb,
+.home-sidebar-right::-webkit-scrollbar-thumb,
 .sidebar-left::-webkit-scrollbar-thumb,
 .sidebar-right::-webkit-scrollbar-thumb {
-    background: #c1c1c1;
-    border-radius: 3px;
+    background: transparent;
+    border-radius: 2px;
+    transition: background 0.3s ease;
 }
 
+.home-sidebar-left:hover::-webkit-scrollbar-thumb,
+.home-sidebar-right:hover::-webkit-scrollbar-thumb,
+.sidebar-left:hover::-webkit-scrollbar-thumb,
+.sidebar-right:hover::-webkit-scrollbar-thumb {
+    background: rgba(102, 126, 234, 0.6);
+}
+
+.home-sidebar-left::-webkit-scrollbar-thumb:hover,
+.home-sidebar-right::-webkit-scrollbar-thumb:hover,
 .sidebar-left::-webkit-scrollbar-thumb:hover,
 .sidebar-right::-webkit-scrollbar-thumb:hover {
-    background: #a8a8a8;
+    background: rgba(102, 126, 234, 0.8);
+}
+
+/* 新的首页布局样式 */
+.home-layout {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* 左侧个人信息区域 */
+.home-sidebar-left {
+    width: 280px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.profile-card {
+    background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+}
+
+.profile-avatar {
+    margin-bottom: 20px;
+}
+
+.avatar-placeholder {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.avatar-icon {
+    font-size: 2em;
+    color: white;
+}
+
+.profile-name {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin: 15px 0 5px 0;
+    color: #333;
+}
+
+.profile-title {
+    color: #666;
+    margin: 0 0 5px 0;
+    font-size: 0.95em;
+}
+
+.profile-location {
+    color: #888;
+    margin: 0 0 20px 0;
+    font-size: 0.9em;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    padding: 15px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.75em;
+    color: #888;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.follow-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-weight: 500;
+    cursor: pointer;
+    margin: 15px 0 25px 0;
+    transition: transform 0.2s ease;
+}
+
+.follow-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.profile-categories {
+    text-align: left;
+    margin-top: 25px;
+}
+
+.profile-categories h3 {
+    font-size: 0.9em;
+    color: #666;
+    margin: 0 0 15px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.profile-categories ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.profile-categories li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.profile-categories li:last-child {
+    border-bottom: none;
+}
+
+.profile-categories a {
+    color: #555;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.profile-categories a:hover {
+    color: #007bff;
+}
+
+.category-count {
+    background-color: #f8f9fa;
+    color: #666;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+}
+
+/* 中间主要内容区域 */
+.home-main-content {
+    flex: 1;
+    min-width: 0;
+    max-width: 700px;
+}
+
+.featured-post {
+    background-color: #fff;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 480px; /* 统一最小高度 */
+}
+
+.featured-post:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border-color: #007bff;
+}
+
+.featured-post::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.featured-post:hover::before {
+    opacity: 1;
+}
+
+.post-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.post-image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2em;
+}
+
+.post-image-placeholder::before {
+    content: "📷";
+    font-size: 2em;
+}
+
+.post-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* 占据剩余空间 */
+}
+
+.post-meta {
+    margin-bottom: 15px;
+    font-size: 0.8em;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.post-meta span {
+    margin-right: 15px;
+}
+
+.star-badge {
+    background: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);
+    color: #333;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75em;
+    font-weight: 500;
+}
+
+.post-title {
+    margin: 0 0 15px 0;
+    font-size: 1.4em;
+    line-height: 1.3;
+}
+
+.post-title a {
+    color: #333;
+    text-decoration: none;
+}
+
+.post-title a:hover {
+    color: #007bff;
+}
+
+.post-summary {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 0.95em;
+    flex: 1; /* 占据剩余空间 */
+
+    /* 限制显示行数 */
+    display: -webkit-box;
+    -webkit-line-clamp: 4; /* 最多显示4行 */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.read-more {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: auto; /* 推到底部 */
+    align-self: flex-start; /* 左对齐 */
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* 右侧边栏 */
+.home-sidebar-right {
+    width: 280px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.recent-posts,
+.site-archive {
+    background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.recent-posts::before,
+.site-archive::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+}
+
+.recent-posts h3,
+.site-archive h3 {
+    font-size: 0.9em;
+    color: #666;
+    margin: 0 0 20px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.recent-post-item {
+    display: flex;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.recent-post-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.recent-post-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.recent-post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.recent-post-image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.8em;
+}
+
+.recent-post-image-placeholder::before {
+    content: "📄";
+    font-size: 1.5em;
+}
+
+.recent-post-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.recent-post-date {
+    font-size: 0.75em;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.recent-post-content h4 {
+    margin: 0;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+.recent-post-content h4 a {
+    color: #333;
+    text-decoration: none;
+}
+
+.recent-post-content h4 a:hover {
+    color: #007bff;
+}
+
+.site-archive ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-archive li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.site-archive li:last-child {
+    border-bottom: none;
+}
+
+.site-archive a {
+    color: #555;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.site-archive a:hover {
+    color: #007bff;
+}
+
+.archive-count {
+    background-color: #f8f9fa;
+    color: #666;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+}
+
+/* 首页响应式设计 */
+@media (max-width: 1200px) {
+    .home-layout {
+        max-width: 1000px;
+    }
+
+    .home-sidebar-left,
+    .home-sidebar-right {
+        width: 240px;
+    }
+}
+
+@media (max-width: 992px) {
+    .home-layout {
+        flex-direction: column;
+        max-width: 800px;
+        gap: 20px;
+    }
+
+    .home-sidebar-left,
+    .home-sidebar-right {
+        position: static;
+        width: 100%;
+        max-height: none;
+        margin-bottom: 20px;
+    }
+
+    .home-sidebar-left {
+        order: -1;
+    }
+
+    .home-sidebar-right {
+        order: 1;
+    }
+
+    .home-main-content {
+        max-width: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .home-layout {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .profile-card,
+    .recent-posts,
+    .site-archive {
+        padding: 20px;
+    }
+
+    .featured-post {
+        margin-bottom: 20px;
+    }
+
+    .post-content {
+        padding: 20px;
+    }
+
+    .post-title {
+        font-size: 1.2em;
+    }
+
+    .profile-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .stat-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+    }
+
+    .stat-number,
+    .stat-label {
+        display: inline;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-layout {
+        padding: 10px;
+    }
+
+    .profile-card,
+    .recent-posts,
+    .site-archive {
+        padding: 15px;
+    }
+
+    .post-content {
+        padding: 15px;
+    }
+
+    .avatar-placeholder {
+        width: 60px;
+        height: 60px;
+    }
+
+    .avatar-icon {
+        font-size: 1.5em;
+    }
+
+    .profile-name {
+        font-size: 1.2em;
+    }
 }

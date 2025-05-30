@@ -1,49 +1,129 @@
-{{/* kblog/layouts/home.html (修改摘要部分) */}}
+{{/* kblog/layouts/home.html - 新的首页布局 */}}
 {{ define "title" }}
     {{- .Site.Title }}{{- with .Site.Params.description }} - {{ . }}{{ end -}}
 {{ end }}
 
 {{ define "main" }}
-<div class="container">
-<div class="home-page-content">
-    <header class="home-header">
-        <h1>{{ .Site.Title }}</h1>
-        {{- with .Site.Params.description -}}
-            <p class="site-description">{{ . }}</p>
-        {{- end -}}
-    </header>
+<div class="home-layout">
+    <!-- 左侧个人信息区域 -->
+    <aside class="home-sidebar-left">
+        <div class="profile-card">
+            <div class="profile-avatar">
+                <div class="avatar-placeholder">
+                    <span class="avatar-icon">📝</span>
+                </div>
+            </div>
+            <h2 class="profile-name">{{ .Site.Title }}</h2>
+            <p class="profile-title">Web Developer</p>
+            <p class="profile-location">🌍 Earth, Solar System</p>
 
-    <section class="latest-posts">
-        <h2>最新文章</h2>
-        {{ $pages := where site.RegularPages "Section" "posts" | first 5 }}
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <span class="stat-number">{{ len (where site.RegularPages "Section" "posts") }}</span>
+                    <span class="stat-label">POSTS</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">{{ len site.Taxonomies.categories }}</span>
+                    <span class="stat-label">CATEGORIES</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">{{ len site.Taxonomies.tags }}</span>
+                    <span class="stat-label">TAGS</span>
+                </div>
+            </div>
 
-        {{ if $pages }}
-            <ul class="article-list"> {{/* <-- 保留原有的 ul 和 li 结构 */}}
-                {{ range $pages }}
-                <li class="article-summary-item"> {{/* <-- 给 li 一个类名，方便整体控制 */}}
-                    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (.Site.Params.dateFormat | default "Jan 2, 2006") }}</time>
-                    <p class="home-article-summary"> {{/* <-- 摘要段落类名 */}}
-                        {{ .Summary }}
-                    </p>
-                    {{/* (可选) 如果希望首页列表项也有“阅读更多”，可以取消注释 */}}
-                    {{/* <a href="{{ .RelPermalink }}" class="read-more-link-simple">阅读更多 »</a> */}}
+            <button class="follow-btn">Follow</button>
+
+            <div class="profile-categories">
+                <h3>CATEGORIES</h3>
+                <ul>
+                    {{ range $name, $taxonomy := site.Taxonomies.categories }}
+                    <li>
+                        <a href="{{ "/categories/" | relLangURL }}{{ $name | urlize }}">{{ $name | title }}</a>
+                        <span class="category-count">{{ len $taxonomy }}</span>
+                    </li>
+                    {{ end }}
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 中间精选文章区域 -->
+    <main class="home-main-content">
+        {{ $starredPosts := where site.RegularPages "Params.star" true }}
+        {{ $allPosts := where site.RegularPages "Section" "posts" }}
+        {{ $featuredPosts := $starredPosts }}
+
+        {{/* 如果精选文章少于10篇，用最新文章补充 */}}
+        {{ if lt (len $starredPosts) 10 }}
+            {{ $needed := sub 10 (len $starredPosts) }}
+            {{ $nonStarredPosts := where $allPosts "Params.star" "ne" true }}
+            {{ $recentPosts := first $needed $nonStarredPosts }}
+            {{ $featuredPosts = union $starredPosts $recentPosts }}
+        {{ end }}
+
+        {{ $featuredPosts = first 10 $featuredPosts }}
+
+        {{ range $featuredPosts }}
+        <article class="featured-post">
+            <div class="post-image">
+                {{ if .Params.image }}
+                    <img src="{{ .Params.image }}" alt="{{ .Title }}">
+                {{ else }}
+                    <div class="post-image-placeholder"></div>
+                {{ end }}
+            </div>
+            <div class="post-content">
+                <div class="post-meta">
+                    <span class="post-date">POSTED ON {{ .Date.Format "2006-01-02" }}</span>
+                    <span class="post-reading-time">{{ .ReadingTime }} MIN READ</span>
+                    {{ if .Params.star }}
+                        <span class="star-badge">⭐ 精选</span>
+                    {{ end }}
+                </div>
+                <h2 class="post-title">
+                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                </h2>
+                <div class="post-summary">{{ .Summary }}</div>
+                <a href="{{ .RelPermalink }}" class="read-more">read more</a>
+            </div>
+        </article>
+        {{ end }}
+    </main>
+
+    <!-- 右侧最近文章列表 -->
+    <aside class="home-sidebar-right">
+        <div class="recent-posts">
+            <h3>RECENTS</h3>
+            {{ $recentPosts := first 6 (where site.RegularPages "Section" "posts") }}
+            {{ range $recentPosts }}
+            <div class="recent-post-item">
+                <div class="recent-post-image">
+                    {{ if .Params.image }}
+                        <img src="{{ .Params.image }}" alt="{{ .Title }}">
+                    {{ else }}
+                        <div class="recent-post-image-placeholder"></div>
+                    {{ end }}
+                </div>
+                <div class="recent-post-content">
+                    <span class="recent-post-date">{{ .Date.Format "2006.01.02" }}</span>
+                    <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+
+        <div class="site-archive">
+            <h3>Site Archive</h3>
+            <ul>
+                {{ range (where site.RegularPages "Section" "posts").GroupByDate "2006-01" }}
+                <li>
+                    <a href="#">{{ .Key }}</a>
+                    <span class="archive-count">{{ len .Pages }}</span>
                 </li>
                 {{ end }}
             </ul>
-        {{ else }}
-            <p>暂无博文。</p>
-        {{ end }}
-
-        {{ $allPostsInSection := where site.RegularPages "Section" "posts" }}
-        {{ if gt (len $allPostsInSection) (len $pages) }}
-        <div class="all-posts-link text-center" style="margin-top: 2rem;">
-            <a href="{{ (site.GetPage "section" "posts").RelPermalink }}" class="button">
-                查看所有博客 »
-            </a>
         </div>
-        {{ end }}
-    </section>
-</div>
+    </aside>
 </div>
 {{ end }}
