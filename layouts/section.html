@@ -1,26 +1,32 @@
-{{/* kblog/layouts/section.html */}}
+{{/* kblog/layouts/section.html - 带筛选功能的两栏布局 */}}
 {{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
 
 {{ define "main" }}
-<div class="container">
-<div class="list-page section-posts-list">
-    <header class="list-header">
-        <h1>{{ .Title }}</h1> {{/* 1. 来自 _index.md 的标题 */}}
-        {{- with .Content -}} {{/* 2. 来自 _index.md 的内容 */}}
-            <div class="section-description">{{ . }}</div>
-        {{- end -}}
-    </header>
+<div class="posts-layout">
+    {{/* 左侧筛选面板 */}}
+    <aside class="posts-sidebar-left">
+        {{ partial "posts-filter.html" . }}
+    </aside>
 
-    <div class="post-grid"> {{/* 3. 用于文章卡片的网格布局 (CSS控制) */}}
-        {{- $paginator := .Paginate .RegularPages.ByDate.Reverse -}} {{/* 4. 分页 */}}
-        {{- range $paginator.Pages -}} {{/* 5. 遍历当前页的文章 */}}
-            {{ partial "post-card.html" . }} {{/* 6. 调用文章卡片 partial */}}
-        {{- else -}} {{/* 7. 如果没有文章 */}}
-            <p>此区段下暂无文章。</p>
-        {{- end -}}
-    </div>
+    {{/* 主要内容区域 */}}
+    <main class="posts-main-content">
+        <header class="posts-header">
+            <h1>{{ .Title }}</h1>
+            {{- with .Content -}}
+                <div class="section-description">{{ . }}</div>
+            {{- end -}}
+        </header>
 
-    {{- partial "pagination.html" (dict "paginator" $paginator) -}} {{/* 8. 调用分页 partial */}}
-</div>
+        {{/* 文章列表容器 - 显示所有文章，不使用分页 */}}
+        <div class="posts-container" id="posts-container">
+            {{- range .RegularPages.ByDate.Reverse -}}
+                {{ partial "post-card.html" . }}
+            {{- else -}}
+                <p class="no-posts">此区段下暂无文章。</p>
+            {{- end -}}
+        </div>
+
+        {{/* 移除分页，因为我们使用JavaScript筛选 */}}
+    </main>
 </div>
 {{ end }}

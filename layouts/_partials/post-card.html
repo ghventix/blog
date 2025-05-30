@@ -1,5 +1,8 @@
-{{/* kblog/layouts/_partials/post-card.html */}}
-<article class="post-card">
+{{/* kblog/layouts/_partials/post-card.html - 带筛选数据属性 */}}
+<article class="post-card"
+         data-date="{{ .Date.Format "2006-01-02" }}"
+         data-categories="{{ delimit .Params.categories "," }}"
+         data-tags="{{ delimit .Params.tags "," }}">
     <h2 class="post-card-title">
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     </h2>
@@ -12,8 +15,16 @@
                  • 分类:
                 {{- range $i, $c := . -}}
                     {{- if $i }}, {{ end -}}
-                    {{- /* 链接目标将在阶段五实现，暂时只显示文本 */ -}}
-                    <span>{{ . }}</span>
+                    <span class="category-tag">{{ . }}</span>
+                {{- end -}}
+            </span>
+        {{- end -}}
+        {{- with .Params.tags -}}
+            <span class="post-card-tags">
+                 • 标签:
+                {{- range $i, $t := . -}}
+                    {{- if $i }}, {{ end -}}
+                    <span class="tag-item">{{ . }}</span>
                 {{- end -}}
             </span>
         {{- end -}}

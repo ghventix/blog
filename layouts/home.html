@@ -118,7 +118,10 @@
             <ul>
                 {{ range (where site.RegularPages "Section" "posts").GroupByDate "2006-01" }}
                 <li>
-                    <a href="#">{{ .Key }}</a>
+                    <a href="{{ "/posts/" | relLangURL }}?period={{ .Key }}">
+                        {{ $date := time (printf "%s-01" .Key) }}
+                        {{ $date.Format "2006年01月" }}
+                    </a>
                     <span class="archive-count">{{ len .Pages }}</span>
                 </li>
                 {{ end }}

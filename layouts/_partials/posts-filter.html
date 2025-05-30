@@ -1,0 +1,354 @@
+{{/* kblog/layouts/_partials/posts-filter.html - 文章筛选组件 */}}
+<div class="filter-panel">
+    {{/* 筛选标签页 */}}
+    <div class="filter-tabs">
+        <button class="filter-tab active" data-tab="timeline">
+            <span class="tab-icon">🕒</span>
+            <span class="tab-text">时间线</span>
+        </button>
+        <button class="filter-tab" data-tab="categories">
+            <span class="tab-icon">📁</span>
+            <span class="tab-text">分类</span>
+        </button>
+        <button class="filter-tab" data-tab="tags">
+            <span class="tab-icon">🏷️</span>
+            <span class="tab-text">标签</span>
+        </button>
+    </div>
+
+    {{/* 时间线面板 */}}
+    <div class="filter-content active" id="timeline-panel">
+        <div class="filter-section">
+            <div class="timeline-filters">
+                <button class="timeline-btn active" data-period="all">全部</button>
+                {{ range (where site.RegularPages "Section" "posts").GroupByDate "2006-01" }}
+                <button class="timeline-btn" data-period="{{ .Key }}">
+                    {{ $date := time (printf "%s-01" .Key) }}
+                    {{ $date.Format "2006年01月" }}
+                </button>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+
+    {{/* 分类面板 */}}
+    <div class="filter-content" id="categories-panel">
+        <div class="filter-section">
+            <div class="filter-items">
+                <button class="filter-item active" data-category="all">
+                    <span class="item-name">全部分类</span>
+                    <span class="item-count">{{ len (where site.RegularPages "Section" "posts") }}</span>
+                </button>
+                {{ range $name, $taxonomy := site.Taxonomies.categories }}
+                <button class="filter-item" data-category="{{ $name | urlize }}">
+                    <span class="item-name">{{ $name | title }}</span>
+                    <span class="item-count">{{ len $taxonomy }}</span>
+                </button>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+
+    {{/* 标签面板 */}}
+    <div class="filter-content" id="tags-panel">
+        <div class="filter-section">
+            <div class="filter-items">
+                <button class="filter-item active" data-tag="all">
+                    <span class="item-name">全部标签</span>
+                    <span class="item-count">{{ len (where site.RegularPages "Section" "posts") }}</span>
+                </button>
+                {{ range $name, $taxonomy := site.Taxonomies.tags }}
+                <button class="filter-item" data-tag="{{ $name | urlize }}">
+                    <span class="item-name">{{ $name | title }}</span>
+                    <span class="item-count">{{ len $taxonomy }}</span>
+                </button>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+</div>
+
+{{/* 筛选功能的JavaScript */}}
+<script>
+// 全局变量
+let allPosts = [];
+let filteredPosts = [];
+let currentFilters = {
+    category: 'all',
+    tag: 'all',
+    period: 'all'
+};
+
+// 初始化
+document.addEventListener('DOMContentLoaded', function() {
+    initializeFilter();
+    collectPostData();
+    handleUrlParams();
+});
+
+// 处理URL参数
+function handleUrlParams() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const period = urlParams.get('period');
+    const category = urlParams.get('category');
+    const tag = urlParams.get('tag');
+
+    if (period) {
+        switchTab('timeline');
+        setTimelineFilter(period);
+    } else if (category) {
+        switchTab('categories');
+        setCategoryFilter(category);
+    } else if (tag) {
+        switchTab('tags');
+        setTagFilter(tag);
+    }
+}
+
+// 初始化筛选器
+function initializeFilter() {
+    // 标签页切换
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            switchTab(this.dataset.tab);
+        });
+    });
+
+    // 时间线筛选
+    document.querySelectorAll('.timeline-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            setTimelineFilter(this.dataset.period);
+        });
+    });
+
+    // 分类筛选
+    document.querySelectorAll('[data-category]').forEach(btn => {
+        btn.addEventListener('click', function() {
+            setCategoryFilter(this.dataset.category);
+        });
+    });
+
+    // 标签筛选
+    document.querySelectorAll('[data-tag]').forEach(btn => {
+        btn.addEventListener('click', function() {
+            setTagFilter(this.dataset.tag);
+        });
+    });
+
+
+}
+
+// 收集文章数据
+function collectPostData() {
+    const postCards = document.querySelectorAll('.post-card');
+    console.log('找到文章卡片数量:', postCards.length);
+
+    allPosts = Array.from(postCards).map(card => {
+        const titleElement = card.querySelector('.post-card-title a');
+        const metaElement = card.querySelector('.post-card-meta');
+        const summaryElement = card.querySelector('.post-card-summary');
+
+        const categories = getPostCategories(card);
+        const tags = getPostTags(card);
+        const date = getPostDate(card);
+
+        console.log('文章数据:', {
+            title: titleElement ? titleElement.textContent : '',
+            categories: categories,
+            tags: tags,
+            date: date
+        });
+
+        return {
+            element: card,
+            title: titleElement ? titleElement.textContent : '',
+            summary: summaryElement ? summaryElement.textContent : '',
+            meta: metaElement ? metaElement.textContent : '',
+            categories: categories,
+            tags: tags,
+            date: date
+        };
+    });
+    filteredPosts = [...allPosts];
+    console.log('收集到的文章总数:', allPosts.length);
+}
+
+// 获取文章分类
+function getPostCategories(card) {
+    const categoriesData = card.getAttribute('data-categories');
+    if (!categoriesData || categoriesData === '') return [];
+    return categoriesData.split(',').map(c => c.trim()).filter(c => c !== '');
+}
+
+// 获取文章标签
+function getPostTags(card) {
+    const tagsData = card.getAttribute('data-tags');
+    if (!tagsData || tagsData === '') return [];
+    return tagsData.split(',').map(t => t.trim()).filter(t => t !== '');
+}
+
+// 获取文章日期
+function getPostDate(card) {
+    const dateData = card.getAttribute('data-date');
+    return dateData ? new Date(dateData) : new Date();
+}
+
+// 切换标签页
+function switchTab(tabName) {
+    // 更新标签页状态
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.tab === tabName);
+    });
+
+    // 更新内容面板
+    document.querySelectorAll('.filter-content').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabName + '-panel');
+    });
+
+    // 重置当前tab的筛选条件，但保持其他tab的筛选状态
+    if (tabName === 'timeline') {
+        currentFilters.category = 'all';
+        currentFilters.tag = 'all';
+        // 重置分类和标签的active状态
+        resetFilterButtons('category');
+        resetFilterButtons('tag');
+    } else if (tabName === 'categories') {
+        currentFilters.period = 'all';
+        currentFilters.tag = 'all';
+        // 重置时间线和标签的active状态
+        resetFilterButtons('period');
+        resetFilterButtons('tag');
+    } else if (tabName === 'tags') {
+        currentFilters.period = 'all';
+        currentFilters.category = 'all';
+        // 重置时间线和分类的active状态
+        resetFilterButtons('period');
+        resetFilterButtons('category');
+    }
+
+    // 重新应用筛选
+    applyFilters();
+}
+
+// 重置筛选按钮状态
+function resetFilterButtons(filterType) {
+    if (filterType === 'period') {
+        document.querySelectorAll('.timeline-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.period === 'all');
+        });
+    } else if (filterType === 'category') {
+        document.querySelectorAll('[data-category]').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.category === 'all');
+        });
+    } else if (filterType === 'tag') {
+        document.querySelectorAll('[data-tag]').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.tag === 'all');
+        });
+    }
+}
+
+// 设置时间线筛选
+function setTimelineFilter(period) {
+    currentFilters.period = period;
+
+    // 更新按钮状态
+    document.querySelectorAll('.timeline-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.period === period);
+    });
+
+    applyFilters();
+}
+
+// 设置分类筛选
+function setCategoryFilter(category) {
+    currentFilters.category = category;
+
+    // 更新按钮状态
+    document.querySelectorAll('[data-category]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.category === category);
+    });
+
+    applyFilters();
+}
+
+// 设置标签筛选
+function setTagFilter(tag) {
+    currentFilters.tag = tag;
+
+    // 更新按钮状态
+    document.querySelectorAll('[data-tag]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tag === tag);
+    });
+
+    applyFilters();
+}
+
+
+
+// 应用筛选
+function applyFilters() {
+    filteredPosts = allPosts.filter(post => {
+
+        // 分类筛选
+        if (currentFilters.category !== 'all') {
+            const hasCategory = post.categories.some(cat => {
+                const normalizedCat = cat.toLowerCase().replace(/\s+/g, '-');
+                const filterCat = currentFilters.category.toLowerCase();
+                return normalizedCat === filterCat || cat.toLowerCase() === filterCat;
+            });
+            if (!hasCategory) {
+                return false;
+            }
+        }
+
+        // 标签筛选
+        if (currentFilters.tag !== 'all') {
+            const hasTag = post.tags.some(tag => {
+                const normalizedTag = tag.toLowerCase().replace(/\s+/g, '-');
+                const filterTag = currentFilters.tag.toLowerCase();
+                return normalizedTag === filterTag || tag.toLowerCase() === filterTag;
+            });
+            if (!hasTag) {
+                return false;
+            }
+        }
+
+        // 时间筛选
+        if (currentFilters.period !== 'all') {
+            const postDate = post.date;
+            const postYearMonth = postDate.getFullYear() + '-' +
+                                 String(postDate.getMonth() + 1).padStart(2, '0');
+
+            if (postYearMonth !== currentFilters.period) {
+                return false;
+            }
+        }
+
+        return true;
+    });
+
+    updatePostDisplay();
+}
+
+// 更新文章显示
+function updatePostDisplay() {
+    allPosts.forEach(post => {
+        const isVisible = filteredPosts.includes(post);
+        post.element.style.display = isVisible ? 'block' : 'none';
+    });
+
+    // 更新结果计数
+    updateResultCount();
+}
+
+// 更新结果计数
+function updateResultCount() {
+    const count = filteredPosts.length;
+    const total = allPosts.length;
+
+    // 可以在这里添加结果计数显示
+    console.log(`显示 ${count} / ${total} 篇文章`);
+}
+
+
+</script>
