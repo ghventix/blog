@@ -89,11 +89,15 @@ document.addEventListener('DOMContentLoaded', function() {
 // 处理URL参数
 function handleUrlParams() {
     const urlParams = new URLSearchParams(window.location.search);
+    const tab = urlParams.get('tab');
     const period = urlParams.get('period');
     const category = urlParams.get('category');
     const tag = urlParams.get('tag');
 
-    if (period) {
+    // 优先处理tab参数
+    if (tab) {
+        switchTab(tab);
+    } else if (period) {
         switchTab('timeline');
         setTimelineFilter(period);
     } else if (category) {

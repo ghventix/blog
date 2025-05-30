@@ -18,29 +18,40 @@
             <p class="profile-location">🌍 Earth, Solar System</p>
 
             <div class="profile-stats">
-                <div class="stat-item">
+                <a href="{{ "/posts/" | relLangURL }}" class="stat-item stat-link">
                     <span class="stat-number">{{ len (where site.RegularPages "Section" "posts") }}</span>
                     <span class="stat-label">POSTS</span>
-                </div>
-                <div class="stat-item">
+                </a>
+                <a href="{{ "/categories/" | relLangURL }}" class="stat-item stat-link">
                     <span class="stat-number">{{ len site.Taxonomies.categories }}</span>
                     <span class="stat-label">CATEGORIES</span>
-                </div>
-                <div class="stat-item">
+                </a>
+                <a href="{{ "/tags/" | relLangURL }}" class="stat-item stat-link">
                     <span class="stat-number">{{ len site.Taxonomies.tags }}</span>
                     <span class="stat-label">TAGS</span>
-                </div>
+                </a>
             </div>
 
-            <button class="follow-btn">Follow</button>
+            <a href="{{ .Site.Params.github | default "#" }}"
+               class="follow-btn"
+               {{ if .Site.Params.github }}target="_blank" rel="noopener noreferrer"{{ end }}>
+                Follow
+            </a>
 
             <div class="profile-categories">
-                <h3>CATEGORIES</h3>
+                <h3>DIRECTORIES</h3>
                 <ul>
-                    {{ range $name, $taxonomy := site.Taxonomies.categories }}
+                    {{ $postsSection := site.GetPage "section" "posts" }}
+                    {{ range $postsSection.Sections }}
                     <li>
-                        <a href="{{ "/categories/" | relLangURL }}{{ $name | urlize }}">{{ $name | title }}</a>
-                        <span class="category-count">{{ len $taxonomy }}</span>
+                        <a href="{{ .RelPermalink }}">
+                            {{ if and .Title (ne .Title "") }}
+                                {{ .Title }}
+                            {{ else }}
+                                {{ .File.BaseFileName | title }}
+                            {{ end }}
+                        </a>
+                        <span class="category-count">{{ len .RegularPages }}</span>
                     </li>
                     {{ end }}
                 </ul>

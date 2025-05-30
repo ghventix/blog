@@ -1,32 +1,104 @@
-{{/* kblog/layouts/section.html - 带筛选功能的两栏布局 */}}
+{{/* layouts/section.html - 标准section模板 */}}
 {{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
 
 {{ define "main" }}
-<div class="posts-layout">
-    {{/* 左侧筛选面板 */}}
-    <aside class="posts-sidebar-left">
-        {{ partial "posts-filter.html" . }}
-    </aside>
+<div class="section-layout">
+    <div class="container">
+        <header class="section-header">
+            <div class="header-row">
+                <nav class="breadcrumb">
+                    <a href="{{ "/" | relLangURL }}">首页</a>
+                    {{ if ne .Section "posts" }}
+                        <span class="separator">›</span>
+                        <a href="{{ "/posts/" | relLangURL }}">文章</a>
+                    {{ end }}
+                    <span class="separator">›</span>
+                    <span class="current">{{ .Title }}</span>
+                </nav>
 
-    {{/* 主要内容区域 */}}
-    <main class="posts-main-content">
-        <header class="posts-header">
-            <h1>{{ .Title }}</h1>
-            {{- with .Content -}}
-                <div class="section-description">{{ . }}</div>
-            {{- end -}}
+                <div class="section-stats">
+                    <span class="stat-item">
+                        <strong>{{ len .RegularPages }}</strong> 篇文章
+                    </span>
+                    {{ if .Sections }}
+                    <span class="stat-item">
+                        <strong>{{ len .Sections }}</strong> 个子分类
+                    </span>
+                    {{ end }}
+                    <span class="stat-item">
+                        最后更新：{{ .Lastmod.Format (.Site.Params.dateFormat | default "2006年1月2日") }}
+                    </span>
+                </div>
+            </div>
         </header>
 
-        {{/* 文章列表容器 - 显示所有文章，不使用分页 */}}
-        <div class="posts-container" id="posts-container">
-            {{- range .RegularPages.ByDate.Reverse -}}
+        <div class="section-content">
+            {{/* 所有section都使用标准布局 */}}
+            {{ template "standard-section" . }}
+        </div>
+    </div>
+</div>
+
+{{ end }}
+
+{{/* 标准section布局模板 */}}
+{{ define "standard-section" }}
+<div class="standard-section">
+    {{/* 子分类导航 */}}
+    {{ if .Sections }}
+    <div class="subsections">
+        <h2>子分类</h2>
+        <div class="subsections-grid">
+            {{ range .Sections }}
+            <div class="subsection-card">
+                <a href="{{ .RelPermalink }}" class="subsection-link">
+                    <div class="subsection-image">
+                        {{ if .Params.image }}
+                            <img src="{{ .Params.image | relURL }}" alt="{{ .Title }}" loading="lazy">
+                        {{ else }}
+                            <div class="default-image">
+                                <span class="default-icon">📁</span>
+                            </div>
+                        {{ end }}
+                    </div>
+                    <div class="subsection-content">
+                        <h3 class="subsection-title">{{ .Title }}</h3>
+                        <p class="subsection-count">{{ len .RegularPages }} 篇文章</p>
+                        {{ with .Summary }}
+                        <p class="subsection-summary">{{ . | truncate 100 }}</p>
+                        {{ end }}
+                    </div>
+                </a>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+    {{ end }}
+
+    {{/* 文章列表 */}}
+    {{ if .RegularPages }}
+    <div class="section-posts">
+        <h2>文章列表</h2>
+        {{- $paginator := .Paginate .RegularPages.ByDate.Reverse -}}
+
+        <div class="posts-grid">
+            {{- range $paginator.Pages -}}
                 {{ partial "post-card.html" . }}
-            {{- else -}}
-                <p class="no-posts">此区段下暂无文章。</p>
             {{- end -}}
         </div>
 
-        {{/* 移除分页，因为我们使用JavaScript筛选 */}}
-    </main>
+        {{- if gt $paginator.TotalPages 1 -}}
+            {{ partial "pagination.html" (dict "paginator" $paginator) }}
+        {{- end -}}
+    </div>
+    {{ end }}
+
+    {{ if and (not .RegularPages) (not .Sections) }}
+    <div class="empty-state">
+        <h3>暂无内容</h3>
+        <p>该分类下还没有文章或子分类。</p>
+        <a href="{{ "/posts/" | relLangURL }}" class="btn btn-primary">浏览所有文章</a>
+    </div>
+    {{ end }}
 </div>
 {{ end }}

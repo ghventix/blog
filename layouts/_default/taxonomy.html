@@ -1,0 +1,49 @@
+{{/* layouts/_default/taxonomy.html - 分类法列表模板 */}}
+{{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+<div class="taxonomy-layout">
+    <div class="container">
+        <header class="taxonomy-header">
+            <div class="header-row">
+                <nav class="breadcrumb">
+                    <a href="{{ "/" | relLangURL }}">首页</a>
+                    <span class="separator">›</span>
+                    <span class="current">{{ .Title }}</span>
+                </nav>
+
+                <div class="taxonomy-stats">
+                    <span class="stat-item">
+                        <strong>{{ len .Pages }}</strong> 个{{ if eq .Type "categories" }}分类{{ else if eq .Type "tags" }}标签{{ else }}项目{{ end }}
+                    </span>
+                    <span class="stat-item">
+                        <strong>{{ len (where .Site.RegularPages "Section" "posts") }}</strong> 篇文章
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <div class="taxonomy-grid">
+            {{ range .Pages }}
+            <div class="taxonomy-item">
+                <a href="{{ .RelPermalink }}" class="taxonomy-link">
+                    <h3 class="taxonomy-name">{{ .Title }}</h3>
+                    <span class="taxonomy-count">{{ len .Pages }} 篇文章</span>
+                    {{ if .Summary }}
+                    <p class="taxonomy-summary">{{ .Summary | truncate 100 }}</p>
+                    {{ end }}
+                </a>
+            </div>
+            {{ end }}
+        </div>
+
+        {{ if eq (len .Pages) 0 }}
+        <div class="empty-state">
+            <h3>暂无内容</h3>
+            <p>还没有任何{{ .Title }}。</p>
+            <a href="{{ "/posts/" | relLangURL }}" class="btn btn-primary">浏览所有文章</a>
+        </div>
+        {{ end }}
+    </div>
+</div>
+{{ end }}

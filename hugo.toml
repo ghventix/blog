@@ -6,6 +6,7 @@ title = 'KBlog - A Hogo Theme'
   description = "一个记录学习、分享经验的个人博客和知识库。"
   dateFormat = "2006年1月2日" # 自定义日期格式 (Go的参考时间)
   footerCopyright = "© {year} KBlog 项目版权所有。" # 页脚版权模板, {year} 会被替换
+  github = "https://github.com/ghventix" # GitHub个人主页链接
 
 # [menu] 部分用于定义导航菜单
 [menu]
