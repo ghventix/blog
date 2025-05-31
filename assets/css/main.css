@@ -35,6 +35,18 @@ a:hover {
     border-bottom: none;
 }
 
+.home-intro {
+    padding-left: 16px!important;
+} 
+
+.home-title {
+    color: #785eb0;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
 /* 阶段二新增：全局容器 */
 .container {
     width: 90%;
@@ -92,13 +104,13 @@ a:hover {
 
 .nav-item {
     position: relative;
-    margin-left: 1.5em;
+    /* margin-left: 1.5em; */
 }
 
 .nav-link {
     color: #fff;
     text-decoration: none;
-    padding: 0.75em 1em;
+    padding: 0.75em 0.85em;
     display: flex;
     align-items: center;
     gap: 0.5em;
@@ -936,7 +948,7 @@ a:hover {
 }
 
 .home-intro h1 {
-    font-size: 2.2em;
+    font-size: 2em;
     color: #333;
     margin-bottom: 8px;
 }

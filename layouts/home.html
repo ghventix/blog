@@ -10,7 +10,10 @@
         <header class="home-header">
             <div class="header-row">
                 <div class="home-intro">
-                    <h1 class="home-title">{{ .Title }}</h1>
+                    <!-- <h1 class="home-title">{{ .Title }}</h1> -->
+                    <a href="{{ "/posts/" | relLangURL }}" class="home-title">
+                        {{ .Title }}
+                    </a>
                     {{ if .Description }}
                     <p class="home-description">{{ .Description }}</p>
                     {{ end }}

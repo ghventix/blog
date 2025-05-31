@@ -1,6 +1,6 @@
 baseURL = "http://localhost:1313/"
 languageCode = "zh-cn"
-title = "KB And Blog"
+title = "Home"
 
 [taxonomies]
   category = "categories"
@@ -13,7 +13,7 @@ title = "KB And Blog"
 [markup]
   [markup.tableOfContents]
     startLevel = 2
-    endLevel = 4
+    endLevel = 3
     ordered = false
   [markup.goldmark]
     [markup.goldmark.renderer]
