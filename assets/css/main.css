@@ -165,18 +165,37 @@ a:hover {
     padding: 0;
 }
 
-/* 网格布局 */
+/* 网格布局 - 动态宽度 */
 .dropdown-grid {
     display: grid;
+}
+
+/* 单列布局 */
+.dropdown-grid-1 {
+    grid-template-columns: 1fr;
+    min-width: 280px;
+    max-width: 320px;
+}
+
+/* 双列布局 */
+.dropdown-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+    min-width: 480px;
+    max-width: 560px;
+}
+
+/* 三列布局 */
+.dropdown-grid-3 {
     grid-template-columns: repeat(3, 1fr);
     min-width: 720px;
     max-width: 800px;
 }
 
-.dropdown-grid-2 {
-    grid-template-columns: repeat(2, 1fr);
-    min-width: 480px;
-    max-width: 560px;
+/* 四列布局（预留） */
+.dropdown-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+    min-width: 960px;
+    max-width: 1040px;
 }
 
 .dropdown-column {
@@ -330,7 +349,10 @@ a:hover {
     }
 
     .dropdown-grid,
-    .dropdown-grid-2 {
+    .dropdown-grid-1,
+    .dropdown-grid-2,
+    .dropdown-grid-3,
+    .dropdown-grid-4 {
         display: block;
         min-width: auto;
         max-width: none;

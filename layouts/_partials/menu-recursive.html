@@ -7,7 +7,6 @@
     {{- $isSubmenu := .isSubmenu | default false -}}
 
     {{- if $menuEntries -}}
-    <ul class="{{ if $isSubmenu }}submenu dropdown-grid{{ else }}nav-menu{{ end }}">
         {{- if $isSubmenu -}}
             {{/* 对子菜单按category分组 */}}
             {{- $categories := slice -}}
@@ -17,7 +16,17 @@
                     {{- $categories = $categories | append $category -}}
                 {{- end -}}
             {{- end -}}
-
+            {{/* 根据分类数量确定网格类 */}}
+            {{- $gridClass := "dropdown-grid-1" -}}
+            {{- $categoryCount := len $categories -}}
+            {{- if eq $categoryCount 2 -}}
+                {{- $gridClass = "dropdown-grid-2" -}}
+            {{- else if eq $categoryCount 3 -}}
+                {{- $gridClass = "dropdown-grid-3" -}}
+            {{- else if ge $categoryCount 4 -}}
+                {{- $gridClass = "dropdown-grid-4" -}}
+            {{- end -}}
+    <ul class="submenu dropdown-grid {{ $gridClass }}">
             {{/* 渲染每个分类列 */}}
             {{- range $categories -}}
                 {{- $category := . -}}
@@ -38,6 +47,7 @@
                 </div>
             {{- end -}}
         {{- else -}}
+    <ul class="nav-menu">
             {{/* 渲染顶级菜单 */}}
             {{- range $menuEntries -}}
                 {{- $hasChildren := .HasChildren -}}

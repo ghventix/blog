@@ -364,12 +364,54 @@
       }
     },
     {
+      "identifier": "tools",
+      "name": "工具",
+      "url": "#",
+      "weight": 55,
+      "params": {
+        "icon": "🔧"
+      }
+    },
+    {
+      "identifier": "tools-git",
+      "name": "Git版本控制",
+      "url": "/tools/git/",
+      "parent": "tools",
+      "weight": 56,
+      "params": {
+        "description": "版本管理、分支操作",
+        "category": "开发工具"
+      }
+    },
+    {
+      "identifier": "tools-docker",
+      "name": "Docker容器",
+      "url": "/tools/docker/",
+      "parent": "tools",
+      "weight": 57,
+      "params": {
+        "description": "容器化部署、镜像管理",
+        "category": "开发工具"
+      }
+    },
+    {
+      "identifier": "tools-vscode",
+      "name": "VS Code",
+      "url": "/tools/vscode/",
+      "parent": "tools",
+      "weight": 58,
+      "params": {
+        "description": "编辑器配置、插件推荐",
+        "category": "开发工具"
+      }
+    },
+    {
       "identifier": "blog",
       "name": "博客",
       "url": "/posts/",
       "weight": 60,
       "params": {
-        "icon": "📝" 
+        "icon": "📝"
       }
     }
   ]
