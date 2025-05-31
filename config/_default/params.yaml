@@ -1,0 +1,7 @@
+params:
+  description: "一个记录学习、分享经验的个人博客和知识库。"
+  dateFormat: "2006年1月2日"
+  footerCopyright: "© {year} KBlog 项目版权所有。"
+  github: "https://github.com/ghventix"
+  sidebar:
+    "posts/db": "posts/blog" 
