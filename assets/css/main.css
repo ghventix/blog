@@ -81,38 +81,300 @@ a:hover {
     color: #e0e0e0; /* 鼠标悬停时稍暗 */
 }
 
-.site-nav ul {
+/* 导航菜单基础样式 */
+.nav-menu {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex; /* 水平排列导航项 */
+    display: flex;
+    align-items: center;
 }
 
-.site-nav ul li {
-    margin-left: 1.5em; /* 导航项之间的间距 */
+.nav-item {
+    position: relative;
+    margin-left: 1.5em;
 }
 
-.site-nav ul li a {
-    color: #fff; /* 导航链接颜色 */
+.nav-link {
+    color: #fff;
     text-decoration: none;
-    padding: 0.5em 0;
-    position: relative; /* 为下划线动画做准备 (可选) */
+    padding: 0.75em 1em;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    white-space: nowrap;
 }
 
-.site-nav ul li a:hover,
-.site-nav ul li.active a { /* 当前激活或悬停的链接 */
-    color: #fff; /* 更亮的颜色 */
-    /* text-decoration: underline; */ /* 或者使用边框 */
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    text-decoration: none;
 }
 
-.site-nav ul li.active a::after { /* 当前激活链接的下划线指示 */
-    content: '';
+.nav-item.active .nav-link {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+.nav-icon {
+    font-size: 1.1em;
+    display: inline-block;
+}
+
+.nav-text {
+    font-weight: 500;
+}
+
+.dropdown-arrow {
+    font-size: 0.8em;
+    transition: transform 0.3s ease;
+    margin-left: 0.25em;
+}
+
+/* 下拉菜单样式 */
+.has-dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
     position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 100%;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.has-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-content {
+    padding: 0;
+}
+
+/* 网格布局 */
+.dropdown-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    min-width: 720px;
+    max-width: 800px;
+}
+
+.dropdown-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+    min-width: 480px;
+    max-width: 560px;
+}
+
+.dropdown-column {
+    padding: 24px 20px;
+    border-right: 1px solid #f0f0f0;
+}
+
+.dropdown-column:last-child {
+    border-right: none;
+}
+
+.dropdown-column-title {
+    margin: 0 0 16px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.dropdown-item {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    margin-bottom: 4px;
+}
+
+.dropdown-item:hover {
+    background: #f8fafc;
+    transform: translateX(4px);
+}
+
+.dropdown-item-content h5 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+    transition: color 0.2s ease;
+}
+
+.dropdown-item-content p {
+    margin: 0;
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.4;
+    transition: color 0.2s ease;
+}
+
+.dropdown-item:hover .dropdown-item-content h5 {
+    color: #4f46e5;
+}
+
+.dropdown-item:hover .dropdown-item-content p {
+    color: #374151;
+}
+
+/* 导航加载状态 */
+.nav-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.nav-loading p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* 移动端菜单按钮 */
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5em;
+    gap: 0.25em;
+}
+
+.hamburger-line {
+    width: 24px;
     height: 2px;
-    background-color: #fffcfc; /* 下划线 */
+    background-color: #fff;
+    transition: all 0.3s ease;
+    border-radius: 1px;
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .site-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: linear-gradient(135deg, #4da8cb 0%, #446585 30%, #667eea 70%, #764ba2 100%);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+    }
+
+    .site-nav.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        padding: 1em 0;
+    }
+
+    .nav-item {
+        margin: 0;
+        width: 100%;
+    }
+
+    .nav-link {
+        padding: 1em 1.5em;
+        justify-content: space-between;
+    }
+
+    .dropdown-menu {
+        position: static;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        box-shadow: none;
+        border: none;
+        background: rgba(255, 255, 255, 0.1);
+        margin: 0;
+        min-width: auto;
+        max-width: none;
+        border-radius: 0;
+    }
+
+    .dropdown-content {
+        padding: 0;
+    }
+
+    .dropdown-grid,
+    .dropdown-grid-2 {
+        display: block;
+        min-width: auto;
+        max-width: none;
+    }
+
+    .dropdown-column {
+        padding: 0;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dropdown-column:last-child {
+        border-bottom: none;
+    }
+
+    .dropdown-column-title {
+        padding: 1em 1.5em 0.5em;
+        margin-bottom: 0;
+        color: #fff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 12px;
+    }
+
+    .dropdown-item {
+        padding: 0.75em 2em;
+        border-radius: 0;
+        margin-bottom: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dropdown-item:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: none;
+    }
+
+    .dropdown-item-content h5,
+    .dropdown-item-content p {
+        color: #fff;
+    }
+
+    .dropdown-item:hover .dropdown-item-content h5,
+    .dropdown-item:hover .dropdown-item-content p {
+        color: #fff;
+    }
 }
 
 

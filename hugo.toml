@@ -4,25 +4,362 @@ title = 'KB And Blog'
 
 [params]
   description = "一个记录学习、分享经验的个人博客和知识库。"
-  dateFormat = "2006年1月2日" # 自定义日期格式 (Go的参考时间)
-  footerCopyright = "© {year} KBlog 项目版权所有。" # 页脚版权模板, {year} 会被替换
-  github = "https://github.com/ghventix" # GitHub个人主页链接
+  dateFormat = "2006年1月2日"
+  footerCopyright = "© {year} KBlog 项目版权所有。"
+  github = "https://github.com/ghventix"
 
-# [menu] 部分用于定义导航菜单
 [menu]
-  # [[menu.main]] 定义了名为 "main" 的菜单中的一个条目
-  # 你可以有多个 [[menu.main]] 来定义多个主导航链接
-  [[menu.main]]
-    identifier = "home" # (可选) 菜单项的唯一标识符
-    name = "主页"       # 导航链接显示的文本
-    url = "/"           # 链接的目标 URL (相对于 baseURL)
-    weight = 10         # (可选) 菜单项的排序权重，数字越小越靠前
 
+  # AI
+  [[menu.main]]
+    identifier = "ai"
+    name = "AI"
+    url = "/ai/"
+    weight = 20
+
+  # Java 父级菜单
+  [[menu.main]]
+    identifier = "java"
+    name = "Java"
+    url = "#"
+    weight = 30
+    [menu.main.params]
+      icon = "☕"
+
+  # Java - 基础知识子菜单
+  [[menu.main]]
+    identifier = "java-base-syntax"
+    name = "Java基础语法"
+    url = "/java/base/"
+    parent = "java"
+    weight = 31
+    [menu.main.params]
+      description = "变量、数据类型、控制结构"
+      category = "基础知识"
+
+  [[menu.main]]
+    identifier = "java-oop"
+    name = "面向对象编程"
+    url = "/java/oop/"
+    parent = "java"
+    weight = 32
+    [menu.main.params]
+      description = "类、对象、继承、多态"
+      category = "基础知识"
+
+  [[menu.main]]
+    identifier = "java-collection"
+    name = "集合框架"
+    url = "/java/collection/"
+    parent = "java"
+    weight = 33
+    [menu.main.params]
+      description = "List、Set、Map等集合类"
+      category = "基础知识"
+
+  [[menu.main]]
+    identifier = "java-io"
+    name = "IO流操作"
+    url = "/java/io/"
+    parent = "java"
+    weight = 34
+    [menu.main.params]
+      description = "文件读写、网络编程"
+      category = "基础知识"
+
+  # Java - 进阶技术子菜单
+  [[menu.main]]
+    identifier = "java-thread"
+    name = "多线程编程"
+    url = "/java/thread/"
+    parent = "java"
+    weight = 35
+    [menu.main.params]
+      description = "线程池、并发控制"
+      category = "进阶技术"
+
+  [[menu.main]]
+    identifier = "java-jvm"
+    name = "JVM虚拟机"
+    url = "/java/jvm/"
+    parent = "java"
+    weight = 36
+    [menu.main.params]
+      description = "内存管理、性能调优"
+      category = "进阶技术"
+
+  [[menu.main]]
+    identifier = "java-design-pattern"
+    name = "设计模式"
+    url = "/java/design-pattern/"
+    parent = "java"
+    weight = 37
+    [menu.main.params]
+      description = "常用设计模式实践"
+      category = "进阶技术"
+
+  [[menu.main]]
+    identifier = "java-annotation"
+    name = "注解与反射"
+    url = "/java/annotation/"
+    parent = "java"
+    weight = 38
+    [menu.main.params]
+      description = "自定义注解、反射机制"
+      category = "进阶技术"
+
+  # Java - 框架技术子菜单
+  [[menu.main]]
+    identifier = "java-spring"
+    name = "Spring框架"
+    url = "/java/spring/"
+    parent = "java"
+    weight = 39
+    [menu.main.params]
+      description = "IoC、AOP、MVC架构"
+      category = "框架技术"
+
+  [[menu.main]]
+    identifier = "java-springboot"
+    name = "SpringBoot"
+    url = "/java/springboot/"
+    parent = "java"
+    weight = 40
+    [menu.main.params]
+      description = "快速开发、自动配置"
+      category = "框架技术"
+
+  [[menu.main]]
+    identifier = "java-mybatis"
+    name = "MyBatis"
+    url = "/java/mybatis/"
+    parent = "java"
+    weight = 41
+    [menu.main.params]
+      description = "ORM框架、SQL映射"
+      category = "框架技术"
+
+  [[menu.main]]
+    identifier = "java-microservice"
+    name = "微服务架构"
+    url = "/java/microservice/"
+    parent = "java"
+    weight = 42
+    [menu.main.params]
+      description = "SpringCloud、分布式"
+      category = "框架技术"
+
+  # Web 父级菜单
+  [[menu.main]]
+    identifier = "web"
+    name = "Web"
+    url = "#"
+    weight = 40
+    [menu.main.params]
+      icon = "🌐"
+
+  # Web - 前端基础子菜单
+  [[menu.main]]
+    identifier = "web-html"
+    name = "HTML结构"
+    url = "/web/html/"
+    parent = "web"
+    weight = 41
+    [menu.main.params]
+      description = "语义化标签、表单元素"
+      category = "前端基础"
+
+  [[menu.main]]
+    identifier = "web-css"
+    name = "CSS样式"
+    url = "/web/css/"
+    parent = "web"
+    weight = 42
+    [menu.main.params]
+      description = "布局、动画、响应式设计"
+      category = "前端基础"
+
+  [[menu.main]]
+    identifier = "web-javascript"
+    name = "JavaScript"
+    url = "/web/javascript/"
+    parent = "web"
+    weight = 43
+    [menu.main.params]
+      description = "ES6+、DOM操作、异步编程"
+      category = "前端基础"
+
+  [[menu.main]]
+    identifier = "web-typescript"
+    name = "TypeScript"
+    url = "/web/typescript/"
+    parent = "web"
+    weight = 44
+    [menu.main.params]
+      description = "类型系统、接口、泛型"
+      category = "前端基础"
+
+  # Web - 前端框架子菜单
+  [[menu.main]]
+    identifier = "web-react"
+    name = "React"
+    url = "/web/react/"
+    parent = "web"
+    weight = 45
+    [menu.main.params]
+      description = "组件化、Hooks、状态管理"
+      category = "前端框架"
+
+  [[menu.main]]
+    identifier = "web-vue"
+    name = "Vue.js"
+    url = "/web/vue/"
+    parent = "web"
+    weight = 46
+    [menu.main.params]
+      description = "响应式、组件、路由"
+      category = "前端框架"
+
+  [[menu.main]]
+    identifier = "web-angular"
+    name = "Angular"
+    url = "/web/angular/"
+    parent = "web"
+    weight = 47
+    [menu.main.params]
+      description = "依赖注入、服务、指令"
+      category = "前端框架"
+
+  [[menu.main]]
+    identifier = "web-nextjs"
+    name = "Next.js"
+    url = "/web/nextjs/"
+    parent = "web"
+    weight = 48
+    [menu.main.params]
+      description = "SSR、静态生成、API路由"
+      category = "前端框架"
+
+  # Web - 工程化子菜单
+  [[menu.main]]
+    identifier = "web-webpack"
+    name = "Webpack"
+    url = "/web/webpack/"
+    parent = "web"
+    weight = 49
+    [menu.main.params]
+      description = "模块打包、代码分割"
+      category = "工程化"
+
+  [[menu.main]]
+    identifier = "web-vite"
+    name = "Vite"
+    url = "/web/vite/"
+    parent = "web"
+    weight = 50
+    [menu.main.params]
+      description = "快速构建、热更新"
+      category = "工程化"
+
+  [[menu.main]]
+    identifier = "web-testing"
+    name = "前端测试"
+    url = "/web/testing/"
+    parent = "web"
+    weight = 51
+    [menu.main.params]
+      description = "单元测试、集成测试"
+      category = "工程化"
+
+  [[menu.main]]
+    identifier = "web-performance"
+    name = "性能优化"
+    url = "/web/performance/"
+    parent = "web"
+    weight = 52
+    [menu.main.params]
+      description = "加载优化、渲染优化"
+      category = "工程化"
+
+  # Python 父级菜单
+  [[menu.main]]
+    identifier = "python"
+    name = "Python"
+    url = "#"
+    weight = 50
+    [menu.main.params]
+      icon = "🐍"
+
+  # Python - 核心技术子菜单
+  [[menu.main]]
+    identifier = "python-base"
+    name = "Python基础"
+    url = "/python/base/"
+    parent = "python"
+    weight = 51
+    [menu.main.params]
+      description = "语法、数据结构、函数"
+      category = "核心技术"
+
+  [[menu.main]]
+    identifier = "python-advanced"
+    name = "高级特性"
+    url = "/python/advanced/"
+    parent = "python"
+    weight = 52
+    [menu.main.params]
+      description = "装饰器、生成器、元类"
+      category = "核心技术"
+
+  [[menu.main]]
+    identifier = "python-data"
+    name = "数据处理"
+    url = "/python/data/"
+    parent = "python"
+    weight = 53
+    [menu.main.params]
+      description = "NumPy、Pandas、数据分析"
+      category = "核心技术"
+
+  # Python - 应用开发子菜单
+  [[menu.main]]
+    identifier = "python-web"
+    name = "Web开发"
+    url = "/python/web/"
+    parent = "python"
+    weight = 54
+    [menu.main.params]
+      description = "Django、Flask、FastAPI"
+      category = "应用开发"
+
+  [[menu.main]]
+    identifier = "python-ai"
+    name = "人工智能"
+    url = "/python/ai/"
+    parent = "python"
+    weight = 55
+    [menu.main.params]
+      description = "机器学习、深度学习"
+      category = "应用开发"
+
+  [[menu.main]]
+    identifier = "python-automation"
+    name = "自动化脚本"
+    url = "/python/automation/"
+    parent = "python"
+    weight = 56
+    [menu.main.params]
+      description = "爬虫、自动化测试"
+      category = "应用开发"
+
+  # 博客
   [[menu.main]]
     identifier = "blog"
     name = "博客"
-    url = "/posts/"     # 链接到博客文章列表页 (假设内容在 content/posts/)
-    weight = 20
+    url = "/posts/"
+    weight = 60
+    [menu.main.params]
+      icon = "📝"
 
 # [taxonomies] 部分用于定义网站的分类法
 [taxonomies]

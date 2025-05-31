@@ -1,0 +1,91 @@
+{{/* layouts/_partials/menu-recursive.html */}}
+{{/* 递归菜单渲染器 - 支持多级下拉菜单 */}}
+
+{{- define "partials/render-menu-level.html" -}}
+    {{- $currentPage := .currentPage -}}
+    {{- $menuEntries := .menuEntries -}}
+    {{- $isSubmenu := .isSubmenu | default false -}}
+
+    {{- if $menuEntries -}}
+    <ul class="{{ if $isSubmenu }}submenu dropdown-grid{{ else }}nav-menu{{ end }}">
+        {{- if $isSubmenu -}}
+            {{/* 对子菜单按category分组 */}}
+            {{- $categories := slice -}}
+            {{- range $menuEntries -}}
+                {{- $category := .Params.category | default "其他" -}}
+                {{- if not (in $categories $category) -}}
+                    {{- $categories = $categories | append $category -}}
+                {{- end -}}
+            {{- end -}}
+
+            {{/* 渲染每个分类列 */}}
+            {{- range $categories -}}
+                {{- $category := . -}}
+                <div class="dropdown-column">
+                    <h4 class="dropdown-column-title">{{ $category }}</h4>
+                    {{- range $menuEntries -}}
+                        {{- if eq (.Params.category | default "其他") $category -}}
+                            <a href="{{ .URL | relLangURL }}" class="dropdown-item">
+                                <div class="dropdown-item-content">
+                                    <h5>{{ .Name }}</h5>
+                                    {{- if .Params.description -}}
+                                        <p>{{ .Params.description }}</p>
+                                    {{- end -}}
+                                </div>
+                            </a>
+                        {{- end -}}
+                    {{- end -}}
+                </div>
+            {{- end -}}
+        {{- else -}}
+            {{/* 渲染顶级菜单 */}}
+            {{- range $menuEntries -}}
+                {{- $hasChildren := .HasChildren -}}
+                <li class="nav-item{{ if $hasChildren }} has-dropdown{{ end }}{{ if $currentPage.IsMenuCurrent "main" . }} active{{ end }}{{ if $currentPage.HasMenuCurrent "main" . }} ancestor{{ end }}">
+                    {{- if and .URL (ne .URL "#") (not $hasChildren) -}}
+                        {{/* 有URL且无子菜单的普通链接 */}}
+                        <a href="{{ .URL | relLangURL }}" class="nav-link">
+                            {{- if .Params.icon -}}
+                                <span class="nav-icon">{{ .Params.icon }}</span>
+                            {{- end -}}
+                            <span class="nav-text">{{ .Name }}</span>
+                        </a>
+                    {{- else if $hasChildren -}}
+                        {{/* 有子菜单的下拉触发器 */}}
+                        <span class="nav-link nav-dropdown-trigger">
+                            {{- if .Params.icon -}}
+                                <span class="nav-icon">{{ .Params.icon }}</span>
+                            {{- end -}}
+                            <span class="nav-text">{{ .Name }}</span>
+                            <span class="dropdown-arrow">▼</span>
+                        </span>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-content">
+                                {{/* 递归调用渲染子菜单 */}}
+                                {{ template "partials/render-menu-level.html" (dict "currentPage" $currentPage "menuEntries" .Children "isSubmenu" true) }}
+                            </div>
+                        </div>
+                    {{- else -}}
+                        {{/* 无URL的普通文本 */}}
+                        <span class="nav-link">
+                            {{- if .Params.icon -}}
+                                <span class="nav-icon">{{ .Params.icon }}</span>
+                            {{- end -}}
+                            <span class="nav-text">{{ .Name }}</span>
+                        </span>
+                    {{- end -}}
+                </li>
+            {{- end -}}
+        {{- end -}}
+    </ul>
+    {{- end -}}
+{{- end -}}
+
+{{/* 主调用入口 */}}
+{{- $menuName := .menuName | default "main" -}}
+{{- $menu := index .page.Site.Menus $menuName -}}
+{{- if $menu -}}
+    {{ template "partials/render-menu-level.html" (dict "currentPage" .page "menuEntries" $menu) }}
+{{- else -}}
+    <p>提示：请在 hugo.toml 中配置 [menu.main] 以显示导航。</p>
+{{- end -}}

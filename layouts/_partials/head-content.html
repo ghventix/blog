@@ -12,4 +12,10 @@
 {{- end -}}</title>
 {{ partial "css-loader.html" . }} {{/* 2 */}}
 
+{{/* 导航栏JavaScript - 仅用于移动端菜单交互 */}}
+{{ $navigationJS := resources.Get "js/navigation.js" }}
+{{ if $navigationJS }}
+<script src="{{ $navigationJS.RelPermalink }}"></script>
+{{ end }}
+
 {{/* 未来可以添加其他 meta 标签, favicon 链接等 */}}
