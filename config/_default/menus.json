@@ -1,0 +1,376 @@
+{
+  "main": [
+    {
+      "identifier": "ai",
+      "name": "AI",
+      "url": "/ai/",
+      "weight": 20
+    },
+    {
+      "identifier": "java",
+      "name": "Java",
+      "url": "#",
+      "weight": 30,
+      "params": {
+        "icon": "☕"
+      }
+    },
+    {
+      "identifier": "java-base-syntax",
+      "name": "Java基础语法",
+      "url": "/java/base/",
+      "parent": "java",
+      "weight": 31,
+      "params": {
+        "description": "变量、数据类型、控制结构",
+        "category": "基础知识"
+      }
+    },
+    {
+      "identifier": "java-oop",
+      "name": "面向对象编程",
+      "url": "/java/oop/",
+      "parent": "java",
+      "weight": 32,
+      "params": {
+        "description": "类、对象、继承、多态",
+        "category": "基础知识"
+      }
+    },
+    {
+      "identifier": "java-collection",
+      "name": "集合框架",
+      "url": "/java/collection/",
+      "parent": "java",
+      "weight": 33,
+      "params": {
+        "description": "List、Set、Map等集合类",
+        "category": "基础知识"
+      }
+    },
+    {
+      "identifier": "java-io",
+      "name": "IO流操作",
+      "url": "/java/io/",
+      "parent": "java",
+      "weight": 34,
+      "params": {
+        "description": "文件读写、网络编程",
+        "category": "基础知识"
+      }
+    },
+    {
+      "identifier": "java-thread",
+      "name": "多线程编程",
+      "url": "/java/thread/",
+      "parent": "java",
+      "weight": 35,
+      "params": {
+        "description": "线程池、并发控制",
+        "category": "进阶技术"
+      }
+    },
+    {
+      "identifier": "java-jvm",
+      "name": "JVM虚拟机",
+      "url": "/java/jvm/",
+      "parent": "java",
+      "weight": 36,
+      "params": {
+        "description": "内存管理、性能调优",
+        "category": "进阶技术"
+      }
+    },
+    {
+      "identifier": "java-design-pattern",
+      "name": "设计模式",
+      "url": "/java/design-pattern/",
+      "parent": "java",
+      "weight": 37,
+      "params": {
+        "description": "常用设计模式实践",
+        "category": "进阶技术"
+      }
+    },
+    {
+      "identifier": "java-annotation",
+      "name": "注解与反射",
+      "url": "/java/annotation/",
+      "parent": "java",
+      "weight": 38,
+      "params": {
+        "description": "自定义注解、反射机制",
+        "category": "进阶技术"
+      }
+    },
+    {
+      "identifier": "java-spring",
+      "name": "Spring框架",
+      "url": "/java/spring/",
+      "parent": "java",
+      "weight": 39,
+      "params": {
+        "description": "IoC、AOP、MVC架构",
+        "category": "框架技术"
+      }
+    },
+    {
+      "identifier": "java-springboot",
+      "name": "SpringBoot",
+      "url": "/java/springboot/",
+      "parent": "java",
+      "weight": 40,
+      "params": {
+        "description": "快速开发、自动配置",
+        "category": "框架技术"
+      }
+    },
+    {
+      "identifier": "java-mybatis",
+      "name": "MyBatis",
+      "url": "/java/mybatis/",
+      "parent": "java",
+      "weight": 41,
+      "params": {
+        "description": "ORM框架、SQL映射",
+        "category": "框架技术"
+      }
+    },
+    {
+      "identifier": "java-microservice",
+      "name": "微服务架构",
+      "url": "/java/microservice/",
+      "parent": "java",
+      "weight": 42,
+      "params": {
+        "description": "SpringCloud、分布式",
+        "category": "框架技术"
+      }
+    },
+    {
+      "identifier": "web",
+      "name": "Web",
+      "url": "#",
+      "weight": 40,
+      "params": {
+        "icon": "🌐"
+      }
+    },
+    {
+      "identifier": "web-html",
+      "name": "HTML结构",
+      "url": "/web/html/",
+      "parent": "web",
+      "weight": 41,
+      "params": {
+        "description": "语义化标签、表单元素",
+        "category": "前端基础"
+      }
+    },
+    {
+      "identifier": "web-css",
+      "name": "CSS样式",
+      "url": "/web/css/",
+      "parent": "web",
+      "weight": 42,
+      "params": {
+        "description": "布局、动画、响应式设计",
+        "category": "前端基础"
+      }
+    },
+    {
+      "identifier": "web-javascript",
+      "name": "JavaScript",
+      "url": "/web/javascript/",
+      "parent": "web",
+      "weight": 43,
+      "params": {
+        "description": "ES6+、DOM操作、异步编程",
+        "category": "前端基础"
+      }
+    },
+    {
+      "identifier": "web-typescript",
+      "name": "TypeScript",
+      "url": "/web/typescript/",
+      "parent": "web",
+      "weight": 44,
+      "params": {
+        "description": "类型系统、接口、泛型",
+        "category": "前端基础"
+      }
+    },
+    {
+      "identifier": "web-react",
+      "name": "React",
+      "url": "/web/react/",
+      "parent": "web",
+      "weight": 45,
+      "params": {
+        "description": "组件化、Hooks、状态管理",
+        "category": "前端框架"
+      }
+    },
+    {
+      "identifier": "web-vue",
+      "name": "Vue.js",
+      "url": "/web/vue/",
+      "parent": "web",
+      "weight": 46,
+      "params": {
+        "description": "响应式、组件、路由",
+        "category": "前端框架"
+      }
+    },
+    {
+      "identifier": "web-angular",
+      "name": "Angular",
+      "url": "/web/angular/",
+      "parent": "web",
+      "weight": 47,
+      "params": {
+        "description": "依赖注入、服务、指令",
+        "category": "前端框架"
+      }
+    },
+    {
+      "identifier": "web-nextjs",
+      "name": "Next.js",
+      "url": "/web/nextjs/",
+      "parent": "web",
+      "weight": 48,
+      "params": {
+        "description": "SSR、静态生成、API路由",
+        "category": "前端框架"
+      }
+    },
+    {
+      "identifier": "web-webpack",
+      "name": "Webpack",
+      "url": "/web/webpack/",
+      "parent": "web",
+      "weight": 49,
+      "params": {
+        "description": "模块打包、代码分割",
+        "category": "工程化"
+      }
+    },
+    {
+      "identifier": "web-vite",
+      "name": "Vite",
+      "url": "/web/vite/",
+      "parent": "web",
+      "weight": 50,
+      "params": {
+        "description": "快速构建、热更新",
+        "category": "工程化"
+      }
+    },
+    {
+      "identifier": "web-testing",
+      "name": "前端测试",
+      "url": "/web/testing/",
+      "parent": "web",
+      "weight": 51,
+      "params": {
+        "description": "单元测试、集成测试",
+        "category": "工程化"
+      }
+    },
+    {
+      "identifier": "web-performance",
+      "name": "性能优化",
+      "url": "/web/performance/",
+      "parent": "web",
+      "weight": 52,
+      "params": {
+        "description": "加载优化、渲染优化",
+        "category": "工程化"
+      }
+    },
+    {
+      "identifier": "python",
+      "name": "Python",
+      "url": "#",
+      "weight": 50,
+      "params": {
+        "icon": "🐍"
+      }
+    },
+    {
+      "identifier": "python-base",
+      "name": "Python基础",
+      "url": "/python/base/",
+      "parent": "python",
+      "weight": 51,
+      "params": {
+        "description": "语法、数据结构、函数",
+        "category": "核心技术"
+      }
+    },
+    {
+      "identifier": "python-advanced",
+      "name": "高级特性",
+      "url": "/python/advanced/",
+      "parent": "python",
+      "weight": 52,
+      "params": {
+        "description": "装饰器、生成器、元类",
+        "category": "核心技术"
+      }
+    },
+    {
+      "identifier": "python-data",
+      "name": "数据处理",
+      "url": "/python/data/",
+      "parent": "python",
+      "weight": 53,
+      "params": {
+        "description": "NumPy、Pandas、数据分析",
+        "category": "核心技术"
+      }
+    },
+    {
+      "identifier": "python-web",
+      "name": "Web开发",
+      "url": "/python/web/",
+      "parent": "python",
+      "weight": 54,
+      "params": {
+        "description": "Django、Flask、FastAPI",
+        "category": "应用开发"
+      }
+    },
+    {
+      "identifier": "python-ai",
+      "name": "人工智能",
+      "url": "/python/ai/",
+      "parent": "python",
+      "weight": 55,
+      "params": {
+        "description": "机器学习、深度学习",
+        "category": "应用开发"
+      }
+    },
+    {
+      "identifier": "python-automation",
+      "name": "自动化脚本",
+      "url": "/python/automation/",
+      "parent": "python",
+      "weight": 56,
+      "params": {
+        "description": "爬虫、自动化测试",
+        "category": "应用开发"
+      }
+    },
+    {
+      "identifier": "blog",
+      "name": "博客",
+      "url": "/posts/",
+      "weight": 60,
+      "params": {
+        "icon": "📝" 
+      }
+    }
+  ]
+}

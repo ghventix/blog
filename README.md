@@ -1,6 +1,4 @@
 
-# Hugo Blog 项目
-
 基于Hugo的现代化博客系统，采用原生CSS实现，支持多级导航、智能侧边栏和响应式设计。
 
 ## 🚀 主要特性
@@ -22,77 +20,31 @@
 
 ## 📁 项目结构
 
-```
-├── hugo.toml                 # 主配置文件（菜单、分类法等）
-├── layouts/
-│   ├── home.html            # 首页模板
-│   ├── page.html            # 文章页面模板
-│   ├── section.html         # 章节页面模板
-│   └── _partials/
-│       ├── header.html      # 头部导航
-│       ├── menu-recursive.html  # 递归菜单渲染器
-│       ├── sidebar.html     # 智能侧边栏
-│       └── toc.html         # 目录组件
-├── assets/
-│   ├── css/main.css         # 主样式文件
-│   └── js/navigation.js     # 移动端菜单交互
-└── content/posts/           # 文章内容
-```
 
 ## ⚙️ 核心配置
 
-### 1. 导航菜单配置
+### 1. 混合配置策略
 
-在 `hugo.toml` 中配置多级菜单：
+采用根目录配置 + 模块化菜单的混合策略：
 
+#### 根目录配置 - hugo.toml
 ```toml
-[menu]
-  # 父级菜单
-  [[menu.main]]
-    identifier = "java"
-    name = "Java"
-    url = "#"
-    weight = 30
-    [menu.main.params]
-      icon = "☕"
+baseURL = "http://localhost:1313/"
+languageCode = "zh-cn"
+title = "KB And Blog"
 
-  # 子菜单
-  [[menu.main]]
-    identifier = "java-base"
-    name = "Java基础语法"
-    url = "/java/base/"
-    parent = "java"
-    weight = 31
-    [menu.main.params]
-      description = "变量、数据类型、控制结构"
-      category = "基础知识"
+[params]
+  description = "一个记录学习、分享经验的个人博客和知识库。"
+  github = "https://github.com/ghventix"
+  [params.sidebar]
+    "posts/db" = "posts/blog"
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  month = "months"
 ```
 
-### 2. 侧边栏配置
-
-```toml
-[params.sidebar]
-  # 自定义侧边栏显示逻辑
-  "posts/db" = "posts/blog"  # 访问db目录时显示blog目录文章
-  "posts/dev" = ["posts/blog", "posts/tools"]  # 显示多个目录
-```
-
-### 3. 目录配置
-
-```toml
-[markup]
-  [markup.tableOfContents]
-    startLevel = 2
-    endLevel = 4
-    ordered = false
-```
-
-## 🎨 设计特点
-
-- **原生CSS**：无外部框架依赖
-- **响应式布局**：适配桌面、平板、移动端
-- **现代化UI**：卡片式设计、平滑动画、悬停效果
-- **性能优化**：使用 `requestAnimationFrame` 优化滚动
 
 
 
@@ -122,31 +74,7 @@
 hugo server --bind 0.0.0.0 --port 1313
 ```
 
-### 添加新菜单项
-1. 在 `hugo.toml` 的 `[menu]` 部分添加配置
-2. 使用 `parent` 属性创建子菜单
-3. 通过 `category` 参数控制多列布局分组
 
-### 自定义侧边栏
-1. 在 `hugo.toml` 的 `[params.sidebar]` 部分添加路径映射
-2. 支持单目录或多目录配置
-3. 重启Hugo服务器使配置生效
-
-## 📚 重要文件
-
-- `hugo.toml` - 主配置文件（菜单、侧边栏、分类法）
-- `layouts/_partials/menu-recursive.html` - 递归菜单渲染器
-- `layouts/_partials/sidebar.html` - 智能侧边栏组件
-- `assets/css/main.css` - 主样式文件
-- `rules.md` - 项目开发规则和注意事项
-- `navigation-config-guide.md` - 导航配置详细指南
-
-## 🔧 维护
-
-### 常见问题
-1. **菜单不显示**：检查 `hugo.toml` 配置语法
-2. **侧边栏异常**：确认文章路径和目录结构
-3. **样式问题**：检查CSS文件加载和媒体查询
 
 ### 版本信息
 - Hugo版本：v0.147.3
