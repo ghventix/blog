@@ -1,9 +1,8 @@
---- 
-
-order: 1
+---
+date: 2022-09-26
+updated: 2022-11-25
 title: Numpy
-icon: sort
-
+weight: 1
 ---
 
 

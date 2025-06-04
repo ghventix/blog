@@ -1,16 +1,8 @@
 ---
-article: true
-date: 2025-04-20
-category:
-  - AI
-  - AI编程工具
-tag:
-  - AI
-  - cursor
-  - trae
-shortTitle: AI编程工具
+date: 2023-04-19
+updated: 2023-06-18
 title: AI编程工具及APIKEY
-order: 99
+weight: 99
 ---
 
 ## AI编程工具

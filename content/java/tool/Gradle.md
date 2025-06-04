@@ -1,10 +1,8 @@
 ---
-
-order: 15
-title:  Gradle项目构建
-shortTitle: Gradle项目构建
-icon: gradle
-
+date: 2022-02-27
+updated: 2022-04-28
+title: Gradle项目构建
+weight: 15
 ---
 
 

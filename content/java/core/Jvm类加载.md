@@ -1,8 +1,8 @@
 ---
-
-order: 50
+date: 2023-11-26
+updated: 2024-01-25
 title: Jvm类加载机制
-
+weight: 20
 ---
 
 

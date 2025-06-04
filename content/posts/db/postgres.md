@@ -5,6 +5,7 @@ categories: ["Database", "PostgreSQL"]
 tags: ["Database", "PostgreSQL", "PGVector"]
 title: PostgreSQL数据库
 star: true
+weight: 50
 ---
 
 

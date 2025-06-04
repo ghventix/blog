@@ -1,8 +1,8 @@
 ---
-
-order: 30
-title:  Redis
-
+date: 2022-09-29
+updated: 2022-11-28
+title: Redis
+weight: 30
 ---
 
 

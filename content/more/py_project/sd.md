@@ -1,9 +1,8 @@
 ---
-
-order: -1
+date: 2022-04-01
+updated: 2022-05-31
 title: Stable diffusion
-icon: tab
-
+weight: -1
 ---
 
 ## Webui的安装 

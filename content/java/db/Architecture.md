@@ -1,8 +1,8 @@
 ---
-
-order: 10
-title:  MySQL体系架构
-
+date: 2022-10-14
+updated: 2022-12-13
+title: MySQL体系架构
+weight: 10
 ---
 
 ## MySQL体系架构

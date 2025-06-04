@@ -1,9 +1,8 @@
 ---
-
-order: 30
-title:  MVC架构及发展史
-shortTitle: MVC架构及发展史
-
+date: 2023-05-17
+updated: 2023-07-16
+title: MVC架构及发展史
+weight: 30
 ---
 
 

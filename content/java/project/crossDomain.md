@@ -1,9 +1,8 @@
 ---
-
-order: 30
-title:  同源策略与跨域请求
-shortTitle: 解决跨域问题
-
+date: 2022-08-07
+updated: 2022-10-06
+title: 同源策略与跨域请求
+weight: 30
 ---
 
 

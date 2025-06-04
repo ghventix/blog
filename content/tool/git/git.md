@@ -1,8 +1,8 @@
 ---
-
-order: 1
-title:  Git版本控制
-
+date: 2022-12-28
+updated: 2023-02-26
+title: Git版本控制
+weight: 1
 ---
 
 ::: details SVN 和 Git的本质区别

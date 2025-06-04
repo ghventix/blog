@@ -1,15 +1,8 @@
 ---
-article: true
-date: 2025-05-06
-category:
-  - AI
-  - Prompt
-tag:
-  - AI
-  - Prompt
-shortTitle: Prompt
+date: 2022-04-11
+updated: 2022-06-10
 title: Prompt Engineering
-order: 10
+weight: 10
 ---
 
 

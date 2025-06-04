@@ -1,8 +1,8 @@
 ---
-
-order: 1
+date: 2022-06-08
+updated: 2022-08-07
 title: JavaScript基础
-
+weight: 1
 ---
 
 

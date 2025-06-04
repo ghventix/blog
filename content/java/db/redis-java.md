@@ -1,8 +1,8 @@
 ---
-
-order: 99
-title:  Java操作Redis
-
+date: 2022-11-17
+updated: 2023-01-16
+title: Java操作Redis
+weight: 99
 ---
 
 

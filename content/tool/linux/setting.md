@@ -1,8 +1,8 @@
 ---
-
-order: 1
-title:  Linux基础设置
-
+date: 2023-08-30
+updated: 2023-10-29
+title: Linux基础设置
+weight: 1
 ---
 
 VM和Linux的安装参照：[VM和Linux](/posts/om/vm.md)，[WSL2](/posts/blog/windows.md#二-wsl-wsl2)

@@ -70,7 +70,7 @@ a:hover {
 /* 阶段二新增：页眉样式 */
 .site-header {
     /* background: linear-gradient(135deg, #4da8cb 0%, #446585 30%, #667eea 70%, #764ba2 100%); */
-    background-color: #000e18cc;
+    background-color: #333E46;
     color: #ecf0f1; /* 浅灰色文字 */
     padding: 0;
     border-bottom: 3px solid transparent;

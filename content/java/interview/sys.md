@@ -1,8 +1,8 @@
 ---
-
-order: 1
-title:  分布式系统
-
+date: 2023-09-01
+updated: 2023-10-31
+title: 分布式系统
+weight: 1
 ---
 
 

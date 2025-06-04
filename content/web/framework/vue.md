@@ -1,8 +1,8 @@
 ---
-
-order: 1
+date: 2023-01-04
+updated: 2023-03-05
 title: Vue.js
-
+weight: 1
 ---
 
 Vue官方文档：https://cn.vuejs.org/guide/introduction.html

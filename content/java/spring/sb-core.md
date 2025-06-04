@@ -1,9 +1,8 @@
 ---
-
-order: 61
-title:  SpringBoot原理深入剖析
-shortTitle: SpringBoot原理
-
+date: 2023-12-09
+updated: 2024-02-07
+title: SpringBoot原理深入剖析
+weight: 61
 ---
 
 ## 一、自动装配原理

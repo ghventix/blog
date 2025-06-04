@@ -1,9 +1,8 @@
---- 
-
+---
+date: 2023-06-12
+updated: 2023-08-11
 title: Python文件操作
-order: 9
-icon: file
-
+weight: 9
 ---
 
 ## Python常见文件操作

@@ -1,6 +1,8 @@
 ---
-weight: 20
+date: 2022-06-02
+updated: 2022-08-01
 title: Java入门语法
+weight: 20
 ---
 
 

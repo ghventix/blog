@@ -1,8 +1,8 @@
 ---
-
-order: 25
+date: 2022-10-07
+updated: 2022-12-06
 title: Carrying bricks
-
+weight: 25
 ---
 
 ## 一 项目环境准备

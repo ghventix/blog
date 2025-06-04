@@ -1,8 +1,8 @@
 ---
-
-order: 100
-title:  JAVA开发AI应用
-
+date: 2023-03-26
+updated: 2023-05-25
+title: JAVA开发AI应用
+weight: 100
 ---
 
 Java应用程序中几种常见的程序调用AI大模型的方法：包括SDK、HTTP API、Spring AI插件以及LangChain4j等。

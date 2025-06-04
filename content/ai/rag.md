@@ -1,9 +1,8 @@
 ---
-
-order: 20
-shortTitle: RAG
-title:  Retrieval-Augmented Generation
-
+date: 2022-08-24
+updated: 2022-10-23
+title: Retrieval-Augmented Generation
+weight: 20
 ---
 
 

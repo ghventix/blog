@@ -1,15 +1,8 @@
 ---
-article: true
-date: 2025-02-21
-category:
-  - AI
-  - MCP
-tag:
-  - AI
-  - MCP
-shortTitle: MCP
+date: 2023-07-26
+updated: 2023-09-24
 title: MCP
-order: 66
+weight: 66
 ---
 
 

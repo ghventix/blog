@@ -1,8 +1,8 @@
 ---
-
-order: 10
+date: 2023-01-15
+updated: 2023-03-16
 title: CSS布局
-
+weight: 10
 ---
 
 在现代Web开发中，最常用的CSS布局方式主要包括以下几种：

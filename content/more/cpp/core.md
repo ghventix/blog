@@ -1,8 +1,8 @@
 ---
-
-order: 10
+date: 2022-07-26
+updated: 2022-09-24
 title: 数组/函数/指针
-
+weight: 10
 ---
 
 ## 数组（Arrays）

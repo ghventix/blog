@@ -4,6 +4,7 @@ months: ["2025-05"]
 categories: ["Database", "MySQL"]
 tags: ["Database", "MySQL", "ulimit"]
 title: MySQL5.7内存异常
+weight: 30
 ---
 
 MySQL5.7在compose部署时内存异常Bug

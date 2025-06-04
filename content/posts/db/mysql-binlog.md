@@ -4,6 +4,7 @@ months: ["2021-02"]
 title: mysqlbinlog 
 categories: ["Database", "MySQL"]
 tags: ["Database", "MySQL", "Binlog"]
+weight: 20
 ---
 
 mysqlbinlog | Binlog文件操作 | 数据恢复

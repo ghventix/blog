@@ -3,29 +3,7 @@
     {{/* 获取当前文章的路径信息 */}}
     {{ $currentPath := .File.Path }}
     {{ $currentDir := path.Dir $currentPath }}
-
-    {{/* 获取侧边栏配置 */}}
-    {{ $sidebarConfig := .Site.Params.sidebar }}
-
-    {{/* 确定要显示的目录路径 */}}
-    {{ $targetDir := "" }}
-    {{ $configFound := false }}
-
-    {{/* 检查是否有自定义配置匹配当前路径 */}}
-    {{ if $sidebarConfig }}
-        {{ range $pathPrefix, $targetPath := $sidebarConfig }}
-            {{ if hasPrefix $currentPath $pathPrefix }}
-                {{ $configFound = true }}
-                {{ $targetDir = $targetPath }}
-                {{ break }}
-            {{ end }}
-        {{ end }}
-    {{ end }}
-
-    {{/* 如果没有找到配置，使用默认行为：显示当前目录 */}}
-    {{ if not $configFound }}
-        {{ $targetDir = $currentDir }}
-    {{ end }}
+    {{ $targetDir := $currentDir }}
 
     {{/* 获取目标目录下的所有文章 */}}
     {{ $dirPages := slice }}
@@ -46,14 +24,17 @@
                 {{ $dirPages = $dirPages | append . }}
             {{ end }}
         {{ end }}
-        {{ $dirTitle = printf "Blog-%s相关博客" (path.Base $targetDir) }}
     {{ end }}
 
-    {{ $dirPages = sort $dirPages "Title" }}
+    {{ $dirPages = $dirPages.ByWeight }}
 
     {{ if $dirPages }}
         <div class="sidebar-section">
-            <h4 class="sidebar-section-title">{{ $dirTitle }}</h4>
+            {{  $dirTitle = .CurrentSection.Title }}
+            {{ if .CurrentSection.Params.sidebarTitle }}
+                {{ $dirTitle = .CurrentSection.Params.sidebarTitle }}
+            {{ end }}
+            <h4 class="sidebar-section-title">{{  $dirTitle }}</h4>
             <ul class="sidebar-nav">
                 {{ range $dirPages }}
                     <li class="sidebar-nav-item {{ if eq .File.Path $currentPath }}active{{ end }}">

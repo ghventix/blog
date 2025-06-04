@@ -1,10 +1,11 @@
 ---
-
-order: 15
-
+date: 2023-11-26
+updated: 2024-01-25
+title: tk-mybatis
+weight: 60
 ---
 
-# tk-mybatis
+
 ## 一 配置tk-mybatis环境
 
 Github：https://github.com/abel533/Mapper 

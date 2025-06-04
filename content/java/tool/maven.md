@@ -1,10 +1,8 @@
 ---
-
-order: 10
+date: 2022-03-08
+updated: 2022-05-07
 title: Maven依赖管理
-shortTitle: Maven依赖管理
-icon: maven
-
+weight: 10
 ---
 
 

@@ -1,7 +1,8 @@
 ---
-
-order: 50
-title:  Nginx服务器
+date: 2023-09-24
+updated: 2023-11-23
+title: Nginx服务器
+weight: 50
 ---
 
 

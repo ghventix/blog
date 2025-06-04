@@ -1,8 +1,8 @@
 ---
-
-order: 40
-title:  SpringMVC快速上手
-
+date: 2022-10-29
+updated: 2022-12-28
+title: SpringMVC快速上手
+weight: 40
 ---
 
 ## 创建Spring MVC项目

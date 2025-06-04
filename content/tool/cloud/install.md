@@ -1,9 +1,8 @@
 ---
-
-order: 10
-title:  常用Docker镜像安装
-shortTitle: 常用镜像安装
-
+date: 2022-04-11
+updated: 2022-06-10
+title: 常用Docker镜像安装
+weight: 10
 ---
 
 

@@ -1,9 +1,8 @@
 ---
-
-order: 60
-title:  SpringBoot
-shortTitle: SpringBoot
-
+date: 2022-10-20
+updated: 2022-12-19
+title: SpringBoot
+weight: 60
 ---
 
 ## 一、SpringBoot 简介

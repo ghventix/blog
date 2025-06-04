@@ -1,8 +1,8 @@
 ---
-
-order: 1
-title:  MySQL数据库
-
+date: 2023-04-30
+updated: 2023-06-29
+title: MySQL数据库
+weight: 1
 ---
 
 MySQL安装和配置：[MySQL](/posts/db/mysql.md)

@@ -1,8 +1,8 @@
 ---
-
-order: 80
+date: 2023-07-16
+updated: 2023-09-14
 title: 虚拟机字节码
-
+weight: 60
 ---
 
 

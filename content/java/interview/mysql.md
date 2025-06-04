@@ -1,8 +1,8 @@
 ---
-
-order: 1
-title:  MySQL
-
+date: 2023-01-04
+updated: 2023-03-05
+title: MySQL
+weight: 1
 ---
 
 ## MySQL数据库基础

@@ -1,8 +1,8 @@
 ---
-
-order: 10
+date: 2022-01-01
+updated: 2022-03-02
 title: IO底层原理
-
+weight: 150
 ---
 
 该篇主要介绍从操作系统的角度来理解传统IO（Blocking IO）、NIO（Non-blocking IO）、AIO（Asynchronous IO）以及多路复用机制的底层原理。

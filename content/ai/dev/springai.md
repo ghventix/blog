@@ -1,8 +1,8 @@
 ---
-
-order: 110
-title:  Spring AI
-
+date: 2023-05-06
+updated: 2023-07-05
+title: Spring AI
+weight: 110
 ---
 
 Spring AI 是一个 Spring Framework 的子项目，旨在简化将人工智能 (AI) 功能集成到 Spring 应用程序中的过程。它提供了一套统一的 API 和抽象，允许开发者与各种 AI 提供商（如 OpenAI, Azure OpenAI, Google Vertex AI Gemini, Ollama 等）进行交互

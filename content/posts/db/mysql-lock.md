@@ -4,6 +4,7 @@ months: ["2023-02"]
 categories: ["Database", "MySQL"]
 tags: ["Database", "MySQL", "Locks", "Transaction"]
 title: MySQL事务和锁监控
+weight: 10
 ---
 
 

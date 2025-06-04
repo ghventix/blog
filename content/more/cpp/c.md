@@ -1,8 +1,8 @@
 ---
-
-order: 1
+date: 2022-04-06
+updated: 2022-06-05
 title: C语言基础语法
-
+weight: 1
 ---
 
 

@@ -1,8 +1,8 @@
 ---
-
-order: 1
+date: 2023-03-01
+updated: 2023-04-30
 title: Java网络编程
-
+weight: 200
 ---
 
 Socket编程：理解TCP/IP套接字，如何在Java中实现客户端和服务端的通信。

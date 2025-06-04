@@ -1,9 +1,8 @@
---- 
-
+---
+date: 2023-04-27
+updated: 2023-06-26
 title: Python面向对象
-order: 7
-icon: class
-
+weight: 7
 ---
 
 ## 面向对象基础

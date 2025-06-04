@@ -1,6 +1,8 @@
 ---
-weight: 70
+date: 2022-12-31
+updated: 2023-03-01
 title: Java泛型
+weight: 70
 ---
 
 

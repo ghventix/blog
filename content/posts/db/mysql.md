@@ -4,6 +4,7 @@ months: ["2020-05"]
 categories: ["Database", "MySQL"]
 tags: ["Database", "MySQL"]
 title: MySQL数据库
+weight: 1
 ---
 
 MySQL数据库 | 起源和分支 | 应用架构演变
