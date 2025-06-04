@@ -1,12 +1,12 @@
 {{/* kblog/layouts/_partials/post-card.html - 带筛选数据属性 */}}
 <article class="post-card"
          data-date="{{ .Date.Format "2006-01-02" }}"
-         data-categories="{{ delimit .Params.categories "," }}"
-         data-tags="{{ delimit .Params.tags "," }}">
-    <h2 class="post-card-title">
+         data-categories="{{ if .Params.categories }}{{ delimit .Params.categories "," }}{{ end }}"
+         data-tags="{{ if .Params.tags }}{{ delimit .Params.tags "," }}{{ end }}">
+    <div class="post-card-title">
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    </h2>
-    <p class="post-card-meta">
+    </div>
+    <div class="post-card-meta">
         <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
             {{ .Date.Format (.Site.Params.dateFormat | default "January 2, 2006") }}
         </time>
@@ -28,7 +28,7 @@
                 {{- end -}}
             </span>
         {{- end -}}
-    </p>
+    </div>
     <div class="post-card-summary">
         {{ .Summary }}
     </div>

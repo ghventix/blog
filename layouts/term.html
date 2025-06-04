@@ -31,7 +31,23 @@
         </header>
 
         <div class="term-posts">
-            {{- $paginator := .Paginate .Pages.ByDate.Reverse -}}
+            {{ $pagesToPaginate := .Pages }}
+            {{ $sortBy := .Params.sort_by | default "date_desc" }}
+
+            {{ if eq $sortBy "weight_asc" }}
+                {{ $pagesToPaginate = .Pages.ByWeight.Reverse }}
+            {{ else if eq $sortBy "weight_desc" }}
+                {{ $pagesToPaginate = .Pages.ByWeight }}
+            {{ else if eq $sortBy "date_asc" }}
+                {{ $pagesToPaginate = .Pages.ByDate }}
+            {{ else if eq $sortBy "title_asc" }}
+                {{ $pagesToPaginate = .Pages.ByTitle }}
+            {{ else }} {{/* Default */}}
+                {{ $pagesToPaginate = .Pages.ByDate.Reverse }}
+            {{ end }}
+
+            {{ $paginator := .Paginate $pagesToPaginate }}
+
 
             <div class="posts-grid">
                 {{- range $paginator.Pages -}}
@@ -52,6 +68,3 @@
     </div>
 </div>
 {{ end }}
-
-
-

@@ -87,7 +87,7 @@
             <!-- 主内容区域 -->
             <main class="home-main">
                 <div class="featured-posts">
-                    <h2>精选文章</h2>
+                    <div class="starred-posts-title">精选文章</div>
 
                     {{ $starredPosts := where site.RegularPages "Params.star" true }}
                     {{ $allPosts := where site.RegularPages "Section" "posts" }}
@@ -102,6 +102,7 @@
                     {{ end }}
 
                     {{ $featuredPosts = first 8 $featuredPosts }}
+                    {{ $featuredPosts = $featuredPosts.ByDate.Reverse }}
 
                     <div class="posts-grid">
                         {{ range $featuredPosts }}

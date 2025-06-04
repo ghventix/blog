@@ -2,14 +2,17 @@
   "main": [
     {
       "identifier": "ai",
-      "name": "AI",
+      "name": " A I ",
       "url": "/ai/",
-      "weight": 20
+      "weight": 20,
+      "params": {
+        "icon": "🎓"
+      }
     },
     {
       "identifier": "java",
       "name": "Java",
-      "url": "#",
+      "url": "/java/",
       "weight": 30,
       "params": {
         "icon": "☕"
@@ -22,394 +25,348 @@
       "parent": "java",
       "weight": 31,
       "params": {
-        "description": "变量、数据类型、控制结构",
-        "category": "基础知识"
+        "description": "OOP,Java集合，反射，Lambda",
+        "category": "JAVA基础知识体系"
       }
     },
     {
-      "identifier": "java-oop",
-      "name": "面向对象编程",
-      "url": "/java/oop/",
+      "identifier": "java-core",
+      "name": "Java核心特性",
+      "url": "/java/core/",
       "parent": "java",
       "weight": 32,
       "params": {
-        "description": "类、对象、继承、多态",
-        "category": "基础知识"
+        "description": "JVM，NIO，JUC并发编程",
+        "category": "JAVA基础知识体系"
       }
     },
     {
-      "identifier": "java-collection",
-      "name": "集合框架",
-      "url": "/java/collection/",
+      "identifier": "java-web",
+      "name": "Javaweb开发",
+      "url": "/java/web/",
       "parent": "java",
       "weight": 33,
       "params": {
-        "description": "List、Set、Map等集合类",
-        "category": "基础知识"
+        "description": "Servlet,MVC,Tomcat,Nginx",
+        "category": "JAVA基础知识体系"
       }
     },
     {
-      "identifier": "java-io",
-      "name": "IO流操作",
-      "url": "/java/io/",
+      "identifier": "java-db",
+      "name": "数据可与ORM框架",
+      "url": "/java/db/",
       "parent": "java",
       "weight": 34,
       "params": {
-        "description": "文件读写、网络编程",
-        "category": "基础知识"
-      }
-    },
-    {
-      "identifier": "java-thread",
-      "name": "多线程编程",
-      "url": "/java/thread/",
-      "parent": "java",
-      "weight": 35,
-      "params": {
-        "description": "线程池、并发控制",
-        "category": "进阶技术"
-      }
-    },
-    {
-      "identifier": "java-jvm",
-      "name": "JVM虚拟机",
-      "url": "/java/jvm/",
-      "parent": "java",
-      "weight": 36,
-      "params": {
-        "description": "内存管理、性能调优",
-        "category": "进阶技术"
-      }
-    },
-    {
-      "identifier": "java-design-pattern",
-      "name": "设计模式",
-      "url": "/java/design-pattern/",
-      "parent": "java",
-      "weight": 37,
-      "params": {
-        "description": "常用设计模式实践",
-        "category": "进阶技术"
-      }
-    },
-    {
-      "identifier": "java-annotation",
-      "name": "注解与反射",
-      "url": "/java/annotation/",
-      "parent": "java",
-      "weight": 38,
-      "params": {
-        "description": "自定义注解、反射机制",
-        "category": "进阶技术"
+        "description": "JDBC，MySQL，Mybatis",
+        "category": "JAVA基础知识体系"
       }
     },
     {
       "identifier": "java-spring",
-      "name": "Spring框架",
+      "name": "Spring Framework",
       "url": "/java/spring/",
       "parent": "java",
-      "weight": 39,
+      "weight": 35,
       "params": {
-        "description": "IoC、AOP、MVC架构",
-        "category": "框架技术"
+        "description": "Spring,IOC,AOP,SpringBoot",
+        "category": "Spring和中间件"
       }
     },
     {
-      "identifier": "java-springboot",
-      "name": "SpringBoot",
-      "url": "/java/springboot/",
+      "identifier": "java-tool",
+      "name": "常用库和工具",
+      "url": "/java/tool/",
       "parent": "java",
-      "weight": 40,
+      "weight": 36,
       "params": {
-        "description": "快速开发、自动配置",
-        "category": "框架技术"
+        "description": "Hutool,Lombok,SaToken,Quartz",
+        "category": "Spring和中间件"
       }
     },
     {
-      "identifier": "java-mybatis",
-      "name": "MyBatis",
-      "url": "/java/mybatis/",
+      "identifier": "java-mq",
+      "name": "缓存和消息队列",
+      "url": "/java/mq/",
       "parent": "java",
-      "weight": 41,
+      "weight": 37,
       "params": {
-        "description": "ORM框架、SQL映射",
-        "category": "框架技术"
+        "description": "Redis,RabbitMQ,Kafka,RocketMQ",
+        "category": "Spring和中间件"
+      }
+    },
+    {
+      "identifier": "java-middleware",
+      "name": "其他常用中间件",
+      "url": "/java/middleware/",
+      "parent": "java",
+      "weight": 38,
+      "params": {
+        "description": "Elasticsearch,Zookeeper，XXL-JOB",
+        "category": "Spring和中间件"
       }
     },
     {
       "identifier": "java-microservice",
-      "name": "微服务架构",
+      "name": "分布式与微服务",
       "url": "/java/microservice/",
+      "parent": "java",
+      "weight": 39,
+      "params": {
+        "description": "分布式系统，Dubbo",
+        "category": "微服务与架构设计"
+      }
+    },
+    {
+      "identifier": "java-springcloud",
+      "name": "Spring Cloud",
+      "url": "/java/springcloud/",
+      "parent": "java",
+      "weight": 40,
+      "params": {
+        "description": "Spring Cloud, SpringCloud Alibaba",
+        "category": "微服务与架构设计"
+      }
+    },
+    {
+      "identifier": "java-project",
+      "name": "综合应用与项目实践",
+      "url": "/java/project/",
+      "parent": "java",
+      "weight": 41,
+      "params": {
+        "description": "常见应用的开发技术与实践",
+        "category": "微服务与架构设计"
+      }
+    },
+    {
+      "identifier": "java-interview",
+      "name": "常见面试题总结",
+      "url": "/java/interview/",
       "parent": "java",
       "weight": 42,
       "params": {
-        "description": "SpringCloud、分布式",
-        "category": "框架技术"
+        "description": "Java常见面试题库整理和总结",
+        "category": "微服务与架构设计"
       }
     },
     {
       "identifier": "web",
       "name": "Web",
-      "url": "#",
+      "url": "/web/",
       "weight": 40,
       "params": {
         "icon": "🌐"
       }
     },
     {
-      "identifier": "web-html",
-      "name": "HTML结构",
-      "url": "/web/html/",
+      "identifier": "web-base",
+      "name": "前端基础入门",
+      "url": "/web/base/",
       "parent": "web",
       "weight": 41,
       "params": {
-        "description": "语义化标签、表单元素",
-        "category": "前端基础"
+        "description": "HTML，CSS，JavaScript，ES6+",
+        "category": "Web前端开发"
       }
     },
     {
-      "identifier": "web-css",
-      "name": "CSS样式",
-      "url": "/web/css/",
+      "identifier": "web-framework",
+      "name": "常用工具和框架",
+      "url": "/web/framework/",
       "parent": "web",
       "weight": 42,
       "params": {
-        "description": "布局、动画、响应式设计",
-        "category": "前端基础"
+        "description": "Node.js, TypeScript, React, Vue, Angular",
+        "category": "Web前端开发"
       }
     },
     {
-      "identifier": "web-javascript",
-      "name": "JavaScript",
-      "url": "/web/javascript/",
+      "identifier": "web-optimization",
+      "name": "性能优化和Web安全",
+      "url": "/web/optimization/",
       "parent": "web",
       "weight": 43,
       "params": {
-        "description": "ES6+、DOM操作、异步编程",
-        "category": "前端基础"
+        "description": "性能优化，Web安全",
+        "category": "Web前端开发"
       }
     },
     {
-      "identifier": "web-typescript",
-      "name": "TypeScript",
-      "url": "/web/typescript/",
+      "identifier": "web3-base",
+      "name": "Web3理论基础",
+      "url": "/web/web3/",
       "parent": "web",
-      "weight": 44,
+      "weight": 43,
       "params": {
-        "description": "类型系统、接口、泛型",
-        "category": "前端基础"
+        "description": "Web3理论基础",
+        "category": "Web3及其开发"
       }
     },
     {
-      "identifier": "web-react",
-      "name": "React",
-      "url": "/web/react/",
-      "parent": "web",
-      "weight": 45,
-      "params": {
-        "description": "组件化、Hooks、状态管理",
-        "category": "前端框架"
-      }
-    },
-    {
-      "identifier": "web-vue",
-      "name": "Vue.js",
-      "url": "/web/vue/",
-      "parent": "web",
-      "weight": 46,
-      "params": {
-        "description": "响应式、组件、路由",
-        "category": "前端框架"
-      }
-    },
-    {
-      "identifier": "web-angular",
-      "name": "Angular",
-      "url": "/web/angular/",
-      "parent": "web",
-      "weight": 47,
-      "params": {
-        "description": "依赖注入、服务、指令",
-        "category": "前端框架"
-      }
-    },
-    {
-      "identifier": "web-nextjs",
-      "name": "Next.js",
-      "url": "/web/nextjs/",
-      "parent": "web",
-      "weight": 48,
-      "params": {
-        "description": "SSR、静态生成、API路由",
-        "category": "前端框架"
-      }
-    },
-    {
-      "identifier": "web-webpack",
-      "name": "Webpack",
-      "url": "/web/webpack/",
-      "parent": "web",
-      "weight": 49,
-      "params": {
-        "description": "模块打包、代码分割",
-        "category": "工程化"
-      }
-    },
-    {
-      "identifier": "web-vite",
-      "name": "Vite",
-      "url": "/web/vite/",
-      "parent": "web",
+      "identifier": "more",
+      "name": "More",
+      "url": "/more/",
       "weight": 50,
       "params": {
-        "description": "快速构建、热更新",
-        "category": "工程化"
+        "icon": "⭐"
       }
     },
     {
-      "identifier": "web-testing",
-      "name": "前端测试",
-      "url": "/web/testing/",
-      "parent": "web",
-      "weight": 51,
-      "params": {
-        "description": "单元测试、集成测试",
-        "category": "工程化"
-      }
-    },
-    {
-      "identifier": "web-performance",
-      "name": "性能优化",
-      "url": "/web/performance/",
-      "parent": "web",
-      "weight": 52,
-      "params": {
-        "description": "加载优化、渲染优化",
-        "category": "工程化"
-      }
-    },
-    {
-      "identifier": "python",
-      "name": "Python",
-      "url": "#",
-      "weight": 50,
-      "params": {
-        "icon": "🐍"
-      }
-    },
-    {
-      "identifier": "python-base",
-      "name": "Python基础",
-      "url": "/python/base/",
-      "parent": "python",
+      "identifier": "more-python",
+      "name": "Python基础语法",
+      "url": "/more/python/",
+      "parent": "more",
       "weight": 51,
       "params": {
         "description": "语法、数据结构、函数",
-        "category": "核心技术"
+        "category": "Python入门与进阶"
       }
     },
     {
-      "identifier": "python-advanced",
-      "name": "高级特性",
-      "url": "/python/advanced/",
-      "parent": "python",
+      "identifier": "more-python-image",
+      "name": "Python图像处理",
+      "url": "/more/py_image/",
+      "parent": "more",
       "weight": 52,
       "params": {
-        "description": "装饰器、生成器、元类",
-        "category": "核心技术"
+        "description": "Pillow,OpenCV,NumPy",
+        "category": "Python入门与进阶"
       }
     },
     {
-      "identifier": "python-data",
-      "name": "数据处理",
-      "url": "/python/data/",
-      "parent": "python",
+      "identifier": "more-python-web",
+      "name": "Python Web开发",
+      "url": "/more/py_web/",
+      "parent": "more",
       "weight": 53,
       "params": {
-        "description": "NumPy、Pandas、数据分析",
-        "category": "核心技术"
+        "description": "Django、Flask、FastAPI",
+        "category": "Python入门与进阶"
       }
     },
     {
-      "identifier": "python-web",
-      "name": "Web开发",
-      "url": "/python/web/",
-      "parent": "python",
+      "identifier": "more-python-project",
+      "name": "Python应用及项目",
+      "url": "/more/py_project/",
+      "parent": "more",
       "weight": 54,
       "params": {
-        "description": "Django、Flask、FastAPI",
-        "category": "应用开发"
+        "description": "数据分析，爬虫",
+        "category": "Python入门与进阶"
       }
     },
     {
-      "identifier": "python-ai",
-      "name": "人工智能",
-      "url": "/python/ai/",
-      "parent": "python",
+      "identifier": "more-cpp",
+      "name": "C/CPP基础",
+      "url": "/more/cpp/",
+      "parent": "more",
       "weight": 55,
       "params": {
-        "description": "机器学习、深度学习",
-        "category": "应用开发"
+        "description": "C,CPP",
+        "category": "C/CPP基础语法"
       }
     },
     {
-      "identifier": "python-automation",
-      "name": "自动化脚本",
-      "url": "/python/automation/",
-      "parent": "python",
+      "identifier": "more-golang",
+      "name": "Go语言基础",
+      "url": "/more/go/",
+      "parent": "more",
       "weight": 56,
       "params": {
-        "description": "爬虫、自动化测试",
-        "category": "应用开发"
+        "description": "Go,Gorutine",
+        "category": "Golang"
       }
     },
     {
       "identifier": "tools",
       "name": "工具",
-      "url": "#",
+      "url": "/tool/",
       "weight": 55,
       "params": {
         "icon": "🔧"
       }
     },
     {
-      "identifier": "tools-git",
-      "name": "Git版本控制",
-      "url": "/tools/git/",
+      "identifier": "tools-linux",
+      "name": "Linux系统",
+      "url": "/tool/linux/",
       "parent": "tools",
       "weight": 56,
       "params": {
-        "description": "版本管理、分支操作",
-        "category": "开发工具"
+        "description": "Linux,vim,shell,grep",
+        "category": "开发/运维工具"
       }
     },
     {
-      "identifier": "tools-docker",
-      "name": "Docker容器",
-      "url": "/tools/docker/",
+      "identifier": "tools-git",
+      "name": "Git和CI/CD",
+      "url": "/tool/git/",
       "parent": "tools",
       "weight": 57,
       "params": {
-        "description": "容器化部署、镜像管理",
-        "category": "开发工具"
+        "description": "git,Jenkins,GitLab",
+        "category": "开发/运维工具"
       }
     },
     {
-      "identifier": "tools-vscode",
-      "name": "VS Code",
-      "url": "/tools/vscode/",
+      "identifier": "tools-cloud",
+      "name": "Docker/Kubernetes",
+      "url": "/tool/cloud/",
       "parent": "tools",
       "weight": 58,
       "params": {
-        "description": "编辑器配置、插件推荐",
-        "category": "开发工具"
+        "description": "Docker,Kubernetes",
+        "category": "开发/运维工具"
+      }
+    },
+    {
+      "identifier": "theory",
+      "name": "Theory",
+      "url": "/theory/",
+      "weight": 60,
+      "params": {
+        "icon": "⚡"
+      }
+    },
+    {
+      "identifier": "theory-cs",
+      "name": "操纵系统和网络",
+      "url": "/theory/cs/",
+      "parent": "theory",
+      "weight": 61,
+      "params": {
+        "description": "Computer Science, Network",
+        "category": "计算机理论基础"
+      }
+    },
+    {
+      "identifier": "theory-ds",
+      "name": "数据结构与算法",
+      "url": "/theory/ds/",
+      "parent": "theory",
+      "weight": 62,
+      "params": {
+        "description": "Data Structure, Algorithm",
+        "category": "计算机理论基础"
+      }
+    },
+    {
+      "identifier": "theory-dp",
+      "name": "设计模式",
+      "url": "/theory/dp/",
+      "parent": "theory",
+      "weight": 63,
+      "params": {
+        "description": "design pattern",
+        "category": "计算机理论基础"
       }
     },
     {
       "identifier": "blog",
       "name": "博客",
       "url": "/posts/",
-      "weight": 60,
+      "weight": 80,
       "params": {
         "icon": "📝"
       }

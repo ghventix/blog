@@ -295,6 +295,10 @@ function applyFilters() {
 
         // 分类筛选
         if (currentFilters.category !== 'all') {
+            // 确保 post.categories 存在且是数组
+            if (!post.categories || !Array.isArray(post.categories) || post.categories.length === 0) {
+                return false;
+            }
             const hasCategory = post.categories.some(cat => {
                 const normalizedCat = cat.toLowerCase().replace(/\s+/g, '-');
                 const filterCat = currentFilters.category.toLowerCase();
@@ -307,6 +311,10 @@ function applyFilters() {
 
         // 标签筛选
         if (currentFilters.tag !== 'all') {
+            // 确保 post.tags 存在且是数组
+            if (!post.tags || !Array.isArray(post.tags) || post.tags.length === 0) {
+                return false;
+            }
             const hasTag = post.tags.some(tag => {
                 const normalizedTag = tag.toLowerCase().replace(/\s+/g, '-');
                 const filterTag = currentFilters.tag.toLowerCase();

@@ -49,7 +49,8 @@
     <div class="subsections">
         <h2>目录/子分类</h2>
         <div class="subsections-grid">
-            {{ range .Sections }}
+            {{ $sortedSections := .Sections.ByWeight }}
+            {{ range $sortedSections }}
             <div class="subsection-card">
                 <a href="{{ .RelPermalink }}" class="subsection-link">
                     <div class="subsection-image">
@@ -78,8 +79,38 @@
     {{/* 文章列表 */}}
     {{ if .RegularPages }}
     <div class="section-posts">
-        <h2>文章列表</h2>
-        {{- $paginator := .Paginate .RegularPages.ByDate.Reverse -}}
+        {{/* <div class="article-list">文章列表</div> */}}
+
+        {{ $currentRelPermalink := .RelPermalink }}
+        {{ $isBlog := false }}
+
+        {{/* 1. 检查是否以 "/posts/" 开头 */}}
+        {{ if strings.HasPrefix $currentRelPermalink "/posts/" }}
+            {{ $isBlog = true }}
+        {{ end }}
+
+        {{/* 2. 如果还未匹配，则检查是否以任何一个已定义分类法的路径开头 */}}
+        {{ if not $isBlog }}
+            {{ range $singularName, $pluralName := .Site.Taxonomies }} {{/* $pluralName 是 "categories", "tags", "months" */}}
+                {{ $taxonomyPath := printf "/%s/" $pluralName }}
+                {{ if strings.HasPrefix $currentRelPermalink $taxonomyPath }}
+                    {{ $isBlog = true }}
+                    {{/* 找到一个匹配就可以停止遍历（对于 "or" 逻辑），但 Go 模板的 range 没有直接 break */}}
+                    {{/* 为了效率，如果 $isBlog 已经是 true，可以不再进行后续的 HasPrefix 判断 */}}
+                    {{/* 但对于少量分类法，完整遍历影响不大 */}}
+                {{ end }}
+            {{ end }}
+        {{ end }}
+
+        {{ $pagesToPaginate := .RegularPages }}
+        {{ if $isBlog }}
+            {{/* 如果是 blog, 按照 Date desc 排序 */}}
+            {{ $pagesToPaginate := .RegularPages.ByDate.Reverse }}
+        {{ else }}
+            {{/* 如果不是 blog, 按照 weight asc 排序 */}}
+            {{ $pagesToPaginate := .RegularPages.ByWeight.Reverse }}
+        {{ end }}
+        {{ $paginator := .Paginate $pagesToPaginate }}
 
         <div class="posts-grid">
             {{- range $paginator.Pages -}}
