@@ -3,5 +3,11 @@ params:
   dateFormat: "2006年1月2日"
   footerCopyright: "© {year} KBlog 项目版权所有。"
   github: "https://github.com/ghventix"
+  # 更新时间显示模式：
+  # - always: 总是显示更新时间（如果存在）
+  # - different-day: 只有当更新日期与发布日期不是同一天时显示
+  # - different-time: 只有当更新时间与发布时间不同时显示（精确到分钟）
+  # - never: 从不显示更新时间
+  showUpdateTime: "always"
   sidebar:
-    "posts/db": "posts/blog" 
+    "posts/db": "posts/db"

@@ -35,7 +35,7 @@ Java 对包、类、方法、参数和变量等要素命名时使用的字符序
 
 - 不能是 Java 中的保留关键字。 
 
-命名规范： （建议） 
+> 命名规范： （建议） 
 
 - 变量名规范：全部小写
 
@@ -58,7 +58,7 @@ Java 对包、类、方法、参数和变量等要素命名时使用的字符序
 | switch     | synchronized | this      | throw      | throws |
 | transient  | try          | void      | volatile   | while  |
 
-
+---
 
 ### 基本数据类型
 
@@ -108,7 +108,8 @@ Java 对包、类、方法、参数和变量等要素命名时使用的字符序
   ```java
   byte a1 = 11;
   byte a2 = 12;
-  byte r1 = a1 + a2; // 报错！ a1 和 a2 进行运算会导致类型提升，结果为int
+  byte r1 = a1 + a2; 
+  // 报错！ a1 和 a2 进行运算会导致类型提升，结果为int
   ```
   
   ```java

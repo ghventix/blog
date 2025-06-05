@@ -40,11 +40,42 @@
                 {{- if .ReadingTime }}<span> • 阅读约 {{ .ReadingTime }} 分钟</span>{{- end -}}
                 {{- /* 添加最近更新时间信息 */ -}}
                 {{- $lastmod := .Lastmod -}}
+                {{- $showUpdate := false -}}
+                {{- $updateSource := "" -}}
+
+                {{- /* 检查显示模式：always, different-day, different-time, never */ -}}
+                {{- $updateMode := .Site.Params.showUpdateTime | default "different-time" -}}
+
                 {{- if .GitInfo -}}
                     {{- $lastmod = .GitInfo.AuthorDate -}}
+                    {{- $updateSource = "git" -}}
+
+                    {{- if eq $updateMode "always" -}}
+                        {{- $showUpdate = true -}}
+                    {{- else if eq $updateMode "different-day" -}}
+                        {{- if ne (.Date.Format "2006-01-02") ($lastmod.Format "2006-01-02") -}}
+                            {{- $showUpdate = true -}}
+                        {{- end -}}
+                    {{- else if eq $updateMode "different-time" -}}
+                        {{- /* 精确到分钟的比较 */ -}}
+                        {{- if ne (.Date.Format "2006-01-02 15:04") ($lastmod.Format "2006-01-02 15:04") -}}
+                            {{- $showUpdate = true -}}
+                        {{- end -}}
+                    {{- end -}}
+                {{- else if .Lastmod -}}
+                    {{- $updateSource = "frontmatter" -}}
+
+                    {{- if eq $updateMode "always" -}}
+                        {{- $showUpdate = true -}}
+                    {{- else if or (eq $updateMode "different-day") (eq $updateMode "different-time") -}}
+                        {{- if ne (.Date.Format "2006-01-02") (.Lastmod.Format "2006-01-02") -}}
+                            {{- $showUpdate = true -}}
+                        {{- end -}}
+                    {{- end -}}
                 {{- end -}}
-                {{- if and $lastmod (ne (.Date.Format "2006-01-02") ($lastmod.Format "2006-01-02")) -}}
-                    <span class="last-updated"> • 最近更新: {{ $lastmod.Format (.Site.Params.dateFormat | default "January 2, 2006") }}</span>
+
+                {{- if and $lastmod $showUpdate (ne $updateMode "never") -}}
+                    <span class="last-updated" data-source="{{ $updateSource }}"> • 最近更新: {{ $lastmod.Format (.Site.Params.dateFormat | default "January 2, 2006") }}</span>
                 {{- end -}}
             </div>
         </header>
