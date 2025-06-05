@@ -1,0 +1,28 @@
+{{/* 代码块渲染钩子 - 添加复制功能 */}}
+{{ $code := .Inner }}
+{{ $lang := .Type | default "" }}
+{{ $ordinal := .Ordinal }}
+
+<div class="codeblock-wrapper" data-ordinal="{{ $ordinal }}">
+    <div class="codeblock-header">
+        <span class="codeblock-language">{{ if $lang }}{{ $lang }}{{ else }}text{{ end }}</span>
+        <button class="copy-code-button"
+                aria-label="复制代码"
+                title="复制代码"
+                data-code="{{ $code | htmlEscape }}">
+            <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span class="copy-text">复制</span>
+        </button>
+    </div>
+    <div class="codeblock-content">
+        {{/* 使用 Hugo 内置的 highlight 函数处理代码高亮 */}}
+        {{ if $lang }}
+            {{ highlight $code $lang "style=github,noClasses=false" }}
+        {{ else }}
+            {{ highlight $code "text" "style=github,noClasses=false" }}
+        {{ end }}
+    </div>
+</div>

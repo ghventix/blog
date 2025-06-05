@@ -573,18 +573,201 @@ a:hover {
     font-style: italic;
     color: #555;
 }
-.single-post .single-post-content pre {
+/* 代码块复制功能样式 */
+.codeblock-wrapper {
+    position: relative;
+    margin: 1.5em 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e1e5e9;
+    background-color: #f8f9fa;
+    transition: all 0.2s ease;
+}
+
+.codeblock-wrapper:hover {
+    border-color: #5f6368;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.codeblock-wrapper:hover .copy-code-button {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.codeblock-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, #f1f3f4 0%, #e8eaed 100%);
+    border-bottom: 1px solid #e1e5e9;
+    font-size: 0.875rem;
+}
+
+.codeblock-language {
+    font-weight: 600;
+    color: #5f6368;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.75rem;
+}
+
+.copy-code-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: #fff;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    color: #5f6368;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+    opacity: 0.7;
+    transform: translateY(2px);
+}
+
+.copy-code-button:hover {
+    background: #f8f9fa;
+    border-color: #5f6368;
+    color: #202124;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.copy-code-button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.copy-code-button.copied {
+    background: #e8f5e8;
+    border-color: #34a853;
+    color: #137333;
+}
+
+.copy-icon {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.copy-code-button:hover .copy-icon {
+    transform: scale(1.1);
+}
+
+.codeblock-content {
+    position: relative;
+}
+
+.codeblock-content pre {
+    margin: 0 !important;
+    padding: 1.25rem !important;
+    background: #fff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.codeblock-content code {
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+}
+
+/* 确保语法高亮的颜色不被覆盖 */
+.codeblock-content .chroma {
+    background-color: #fff !important;
+}
+
+.codeblock-content .chroma code {
+    color: inherit;
+    background: transparent !important;
+}
+
+/* 保持原有的行内代码样式 */
+.single-post .single-post-content code:not(.codeblock-content code) { /* 行内代码 */
+    background-color: #f0f0f0;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+/* 兼容性：保持原有pre样式作为后备 */
+.single-post .single-post-content pre:not(.codeblock-content pre) {
     background-color: #f8f8f8;
     border: 1px solid #ddd;
     padding: 1em;
     overflow-x: auto; /* 代码块横向滚动 */
     border-radius: 4px;
 }
-.single-post .single-post-content code { /* 行内代码 */
-    background-color: #f0f0f0;
-    padding: 0.1em 0.3em;
-    border-radius: 3px;
-    font-size: 0.9em;
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .codeblock-header {
+        padding: 0.5rem 0.75rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .copy-code-button {
+        padding: 0.375rem 0.5rem;
+        font-size: 0.7rem;
+        gap: 0.25rem;
+    }
+
+    .copy-icon {
+        width: 14px;
+        height: 14px;
+    }
+
+    .codeblock-content pre {
+        padding: 1rem !important;
+        font-size: 0.8rem;
+    }
+
+    .codeblock-language {
+        font-size: 0.7rem;
+    }
+}
+
+/* 深色主题支持（可选） */
+@media (prefers-color-scheme: dark) {
+    .codeblock-wrapper {
+        background-color: #1e1e1e;
+        border-color: #333;
+    }
+
+    .codeblock-header {
+        background: linear-gradient(135deg, #2d2d2d 0%, #1e1e1e 100%);
+        border-bottom-color: #333;
+    }
+
+    .codeblock-language {
+        color: #ccc;
+    }
+
+    .copy-code-button {
+        background: #2d2d2d;
+        border-color: #555;
+        color: #ccc;
+    }
+
+    .copy-code-button:hover {
+        background: #3d3d3d;
+        border-color: #777;
+        color: #fff;
+    }
+
+    .codeblock-content pre {
+        background: #1e1e1e !important;
+        color: #f8f8f2 !important;
+    }
 }
 .single-post .single-post-content img { max-width: 100%; height: auto; border-radius: 4px; display: block; margin: 0.5em auto; }
 

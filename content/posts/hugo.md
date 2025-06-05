@@ -140,7 +140,9 @@ Hugo 支持三种主要的配置文件格式：
         startLevel = 2
         endLevel = 3
         ordered = false
-    ```*   **`[outputs]` 和 `[outputFormats]`**: (表) 控制 Hugo 为不同类型的页面生成哪些输出格式 (例如 HTML, RSS, JSON, AMP)。
+    ```
+
+*   **`[outputs]` 和 `[outputFormats]`**: (表) 控制 Hugo 为不同类型的页面生成哪些输出格式 (例如 HTML, RSS, JSON, AMP)。
 *   **`[imaging]`**: (表) 配置 Hugo Pipes 图片处理的默认参数。
 *   **`[services]`**: (表) 配置与第三方服务的集成，例如 `[services.googleAnalytics]` 或 `[services.disqus]`。
 *   **`[privacy]`**: (表) 配置与隐私相关的设置，例如 `[privacy.youtube]` 是否使用 `no-cookie` 域名。
@@ -240,7 +242,7 @@ Hugo Extended 版本内置了 LibSass 编译器，允许你直接在项目中使
         ```
 
 *   **在模板中引入和处理 (通常在 `layouts/_partials/head/css.html`)**:
-    ```html
+    ```go-html-template
     {{/* kblog/layouts/_partials/head/css.html */}}
     {{- $cssResourcePath := "scss/main.scss" -}} {{/* SCSS主入口文件路径 */}}
     {{- $styles := resources.Get $cssResourcePath -}}
@@ -311,7 +313,7 @@ Hugo Extended 版本内置了 LibSass 编译器，允许你直接在项目中使
 
 *   **在模板中引用 `static/` 目录下的资源**:
     *   使用相对于站点根目录的路径，并通常配合 `relURL` 或 `absURL`。
-    ```html
+    ```go-html-template
     <link rel="icon" href="{{ "favicon.ico" | relURL }}">
     <img src="{{ "images/my-logo.png" | relURL }}" alt="My Logo">
     <script src="{{ "js/some-vendor-library.js" | relURL }}"></script>
@@ -467,7 +469,7 @@ Hugo 模板基于 Go 语言的 `html/template` 和 `text/template` 包。
 ### 条件与循环语句
 
 1.  **条件语句 (`if`, `else if`, `else`, `end`)**:
-    ```html
+    ```go-html-template
       {{ if .Params.showAuthor }}
         <p>作者: {{ .Params.authorName }}</p>
       {{ else if .Params.showEditor }}
@@ -479,7 +481,7 @@ Hugo 模板基于 Go 语言的 `html/template` 和 `text/template` 包。
     条件可以是布尔值、指针、数组、切片、字符串、映射等。非零数字、非空字符串/集合/映射、非 `nil` 指针被视为 `true`。
     
 2.  **`with` 语句 (`with/else/end`)**: 用于检查一个变量是否有“真”值，并在其块内将上下文 `.` 重新绑定到该变量的值。如果变量为“假”（如 `nil` 或空字符串），则 `with` 块不执行，可以有 `else` 块。
-    ```html
+    ```go-html-template
       {{ with .Params.featuredImage }}
         <img src="{{ .RelPermalink }}" alt="特色图片"> {{/* 这里的 . 指向 featuredImage 对象 */}}
       {{ else }}
@@ -488,7 +490,7 @@ Hugo 模板基于 Go 语言的 `html/template` 和 `text/template` 包。
       ```
 
 1.  **循环 (`range`, `else`, `end`)**: 用于遍历数组、切片、映射或通道。
-    ```html
+    ```go-html-template
       {{ range .Site.Menus.main }}
         <li><a href="{{ .URL }}">{{ .Name }}</a></li> {{/* 这里的 . 指向当前菜单项 */}}
       {{ else }}
@@ -528,7 +530,7 @@ Hugo 的模板系统通过一套优雅的继承和组合机制，允许开发者
     *   通过**块 (`block`)** 机制，在骨架中预留出可被具体页面模板填充或覆盖的区域。
 
 *   **示例 `layouts/baseof.html`**:
-    ```html
+    ```go-html-template
     <!DOCTYPE html>
     <html lang="{{ .Site.LanguageCode | default "en-us" }}">
     <head>
@@ -574,7 +576,7 @@ Hugo 的模板系统通过一套优雅的继承和组合机制，允许开发者
     *   *可选的默认内容*: 如果子模板没有定义（`define`）这个块，那么块内部的默认内容（如果有的话）将会被渲染。
 
 *   **示例** (在 `baseof.html` 中):
-    ```html
+    ```go-html-template
     <head>
         <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title> {{/* "title" 块，默认显示站点标题 */}}
         {{ block "head-extra" . }}{{ end }} {{/* "head-extra" 块，默认无内容 */}}
@@ -587,7 +589,7 @@ Hugo 的模板系统通过一套优雅的继承和组合机制，允许开发者
     ```
 
 *   **嵌套块**: 你可以在一个 `block` 内部定义另一个 `block`，实现更细粒度的控制。
-    ```html
+    ```go-html-template
     {{ block "content" . }}
         <article>
             {{ block "article-header" . }}<h2>默认文章标题</h2>{{ end }}
@@ -613,7 +615,7 @@ Hugo 的模板系统通过一套优雅的继承和组合机制，允许开发者
         *   如果内容模板中**没有**对应的 `define`，则 `baseof.html` 中的 `block` 区域将使用其自身的**默认内容**（如果块定义时提供了默认内容）。如果块定义时也没有默认内容（如 `{{ block "name" . }}{{ end }}`），则该区域为空。
 
 *   **示例 `layouts/page.html`**:
-    ```html
+    ```go-html-template
     {{/* layouts/page.html */}}
     {{/* 这个模板隐式地继承了 layouts/baseof.html */}}
 
@@ -669,11 +671,11 @@ Hugo 的模板系统通过一套优雅的继承和组合机制，允许开发者
 
 *   **示例**:
     `layouts/_partials/copyright.html`:
-    ```html
+    ```go-html-template
     <p>&copy; {{ now.Year }} {{ .Site.Title }}</p>
     ```
     在 `layouts/_partials/footer.html` 中调用：
-    ```html
+    ```go-html-template
     <footer>
         {{ partial "copyright.html" . }}
         <p>All rights reserved.</p>
@@ -688,7 +690,7 @@ Hugo 的模板系统通过一套优雅的继承和组合机制，允许开发者
 *   **局部模板返回值**:
     局部模板不仅可以输出 HTML，还可以通过 `{{ return $value }}` 语句返回一个值 (任何类型)。这使得 partial 可以像函数一样使用。
     `layouts/_partials/get-featured-image.html`:
-    ```go
+    ```go-html-template
     {{ $image := "" }}
     {{ with .Resources.GetMatch "featured.*" }}
         {{ $image = .RelPermalink }}
@@ -727,7 +729,7 @@ Hugo 的模板系统通过一套优雅的继承和组合机制，允许开发者
     *   最新文章列表、特色内容摘要。
     *   指向网站其他重要部分的链接。
 *   **示例 (`layouts/home.html`)**:
-    ```html
+    ```go-html-template
     {{ define "title" }}{{ .Site.Title }}{{ with .Site.Params.tagline }} - {{ . }}{{ end }}{{ end }}
     {{ define "main" }}
         <h1>{{ .Site.Title }}</h1>
@@ -758,7 +760,7 @@ Hugo 的模板系统通过一套优雅的继承和组合机制，允许开发者
     *   相关文章链接、评论区等。
     *   （如我们教程中）左侧区段导航、右侧内容目录。
 *   **示例 (`layouts/page.html`)**:
-    ```html
+    ```go-html-template
     {{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
     {{ define "main" }}
         <article>
@@ -785,7 +787,7 @@ Hugo 的模板系统通过一套优雅的继承和组合机制，允许开发者
     *   该区段下所有文章或子页面的列表（通常带分页）。
     *   指向子区段的链接 (如果存在)。
 *   **示例 (`layouts/section.html`)**:
-    ```html
+    ```go-html-template
     {{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
     {{ define "main" }}
         <h1>{{ .Title }}</h1>
@@ -818,7 +820,7 @@ Hugo 的模板系统通过一套优雅的继承和组合机制，允许开发者
     *   分类法的标题 (例如 "所有分类")。
     *   该分类法下所有词条的列表，通常每个词条会显示其名称、链接以及关联的文章数量。
 *   **示例 (`layouts/taxonomy.html`)**:
-    ```html
+    ```go-html-template
     {{ define "title" }}{{ .Title }} | {{ .Site.Title }}{{ end }}
     {{ define "main" }}
         <h1>{{ .Title }}</h1>
@@ -849,7 +851,7 @@ Hugo 的模板系统通过一套优雅的继承和组合机制，允许开发者
     *   词条的标题 (例如 "分类：Hugo")。
     *   列出所有属于该词条的文章（通常带分页）。
 *   **示例 (`layouts/term.html`)**:
-    ```html
+    ```go-html-template
     {{ define "title" }}{{ .Title }} ({{ .Data.Singular | humanize }}) | {{ .Site.Title }}{{ end }}
     {{ define "main" }}
         <h1>{{ .Title }}</h1>
@@ -965,7 +967,7 @@ Hugo 不仅仅是一个简单的 Markdown 到 HTML 的转换器。它提供了�
 *   **访问内部内容 (`.Inner`)**: 仅对闭合短代码有效。
     *   `.Inner` 变量包含开始和结束短代码标签之间的原始文本内容。
     *   通常需要用 `| markdownify` (如果内部内容是 Markdown) 或 `.Page.RenderString` (更通用的渲染方式，也会处理短代码) 来处理 `.Inner` 以得到渲染后的 HTML。
-        ```html
+        ```go-html-template
         {{ .Inner | .Page.RenderString (dict "display" "block") }}
         ```
 
@@ -981,7 +983,7 @@ Hugo 不仅仅是一个简单的 Markdown 到 HTML 的转换器。它提供了�
 ---
 
 **示例1：简单的 `youtube.html` 短代码**: `layouts/_shortcodes/youtube.html`:
-```html
+```go-html-template
 {{- $id := .Get 0 | default (.Get "id") -}}
 {{- if $id -}}
 <div class="youtube-embed-wrapper" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
@@ -1002,7 +1004,7 @@ Hugo 不仅仅是一个简单的 Markdown 到 HTML 的转换器。它提供了�
 ---
 
 **示例2：自定义提示框 `alert.html` (闭合短代码)**: `layouts/_shortcodes/alert.html`:
-```html
+```go-html-template
 {{ $type := .Get "type" | default "info" }}
 <div class="alert alert-{{ $type }}" role="alert">
     {{ with .Get "title" }}<h4>{{ . }}</h4>{{ end }}
@@ -1010,7 +1012,7 @@ Hugo 不仅仅是一个简单的 Markdown 到 HTML 的转换器。它提供了�
 </div>
 ```
 在 Markdown 中使用:
-```go
+```markdown
 {{</* alert type="warning" title="重要提示" */>}}
 这是一个**警告**信息，请仔细阅读。
 列表：
@@ -1070,7 +1072,7 @@ Hugo 提供了一些有用的内置短代码，例如：
     *   **`.Page`**: 当前页面的 Page 对象。
   
     **示例: (为外部链接添加 `target="_blank"` 和 `rel="noopener noreferrer"`)**:
-    ```html
+    ```go-html-template
     <a href="{{ .Destination | safeURL }}"
         {{- with .Title }} title="{{ . }}"{{ end -}}
         {{- if strings.HasPrefix .Destination "http" }} target="_blank" rel="noopener noreferrer"{{ end -}}
@@ -1085,7 +1087,7 @@ Hugo 提供了一些有用的内置短代码，例如：
     *   **`.Ordinal`**: 图片在当前内容中的顺序。
    
     **示例 (`layouts/_markup/render-image.html` - 为图片添加一个包裹 `div` 和figcaption)**:
-    ```html
+    ```go-html-template
     <figure class="render-image-figure">
         <img src="{{ .Destination | safeURL }}" alt="{{ .Text | plainify }}"
             {{- with .Title }} title="{{ . }}"{{ end -}}
@@ -1103,7 +1105,7 @@ Hugo 提供了一些有用的内置短代码，例如：
     *   **`.Page`**: 当前页面的 Page 对象。
 
     **示例 (`layouts/_markup/render-heading.html` - 为标题添加一个可点击的锚链接图标)**:
-    ```html
+    ```go-html-template
     <h{{ .Level }} id="{{ .AnchorID }}">
         {{ .Text | safeHTML }}
         <a href="#{{ .AnchorID }}" class="anchor-link" aria-label="锚链接到此标题">#</a>
@@ -1119,7 +1121,7 @@ Hugo 提供了一些有用的内置短代码，例如：
     *   **`.Page`**: 当前页面的 Page 对象。
   
     **示例 (`layouts/_markup/render-codeblock.html` - 添加一个复制按钮，实际复制功能需 JS)**:
-    ```html
+    ```go-html-template
     {{ $code := .Inner }}
     {{ $lang := .Type | default "" }}
     <div class="codeblock-wrapper">
