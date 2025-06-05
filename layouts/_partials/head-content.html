@@ -21,6 +21,12 @@
 <script src="{{ $navigationJS.RelPermalink }}"></script>
 {{ end }}
 
+{{/* 锚点导航 JavaScript - 处理跨页面锚点跳转功能 */}}
+{{ $anchorNavJS := resources.Get "js/anchor-navigation.js" }}
+{{ if $anchorNavJS }}
+<script src="{{ $anchorNavJS.RelPermalink }}"></script>
+{{ end }}
+
 {{/* 代码块复制功能JavaScript */}}
 {{ $codeCopyJS := resources.Get "js/code-copy.js" }}
 {{ if $codeCopyJS }}

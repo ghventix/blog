@@ -1,0 +1,52 @@
+{{/* HintBox Shortcode - 美观的提示框组件 */}}
+{{- $type := .Get "type" | default "info" -}}
+{{- $title := .Get "title" -}}
+
+{{/* 验证类型 */}}
+{{- $validTypes := slice "important" "info" "note" "tips" "warning" "caution" -}}
+{{- if not (in $validTypes $type) -}}
+    {{- $type = "info" -}}
+{{- end -}}
+
+{{/* 设置图标 */}}
+{{- $icon := "" -}}
+{{- if eq $type "important" -}}
+    {{- $icon = "🔔" -}}
+{{- else if eq $type "info" -}}
+    {{- $icon = "ℹ️" -}}
+{{- else if eq $type "note" -}}
+    {{- $icon = "📝" -}}
+{{- else if eq $type "tips" -}}
+    {{- $icon = "💡" -}}
+{{- else if eq $type "warning" -}}
+    {{- $icon = "⚠️" -}}
+{{- else if eq $type "caution" -}}
+    {{- $icon = "⛔" -}}
+{{- end -}}
+
+{{/* 设置默认标题 */}}
+{{- if not $title -}}
+    {{- if eq $type "important" -}}
+        {{- $title = "Important" -}}
+    {{- else if eq $type "info" -}}
+        {{- $title = "Info" -}}
+    {{- else if eq $type "note" -}}
+        {{- $title = "Note" -}}
+    {{- else if eq $type "tips" -}}
+        {{- $title = "Tips" -}}
+    {{- else if eq $type "warning" -}}
+        {{- $title = "Warning" -}}
+    {{- else if eq $type "caution" -}}
+        {{- $title = "Caution" -}}
+    {{- end -}}
+{{- end -}}
+
+<div class="hintbox hintbox-{{ $type }}" role="alert">
+    <div class="hintbox-header">
+        <span class="hintbox-icon">{{ $icon }}</span>
+        <span class="hintbox-title">{{ $title }}</span>
+    </div>
+    <div class="hintbox-content">
+        {{ .Inner | .Page.RenderString (dict "display" "block") }}
+    </div>
+</div>

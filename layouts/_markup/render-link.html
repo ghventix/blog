@@ -1,4 +1,11 @@
-<a href="{{ .Destination | safeURL }}"
+{{/* 链接渲染钩子 - 支持跨页面锚点跳转 */}}
+{{- $destination := .Destination -}}
+{{- $isExternal := strings.HasPrefix $destination "http" -}}
+{{- $hasAnchor := strings.Contains $destination "#" -}}
+{{- $isInternalWithAnchor := and (not $isExternal) $hasAnchor -}}
+
+<a href="{{ $destination | safeURL }}"
     {{- with .Title }} title="{{ . }}"{{ end -}}
-    {{- if strings.HasPrefix .Destination "http" }} target="_blank" rel="noopener noreferrer"{{ end -}}
+    {{- if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end -}}
+    {{- if $isInternalWithAnchor }} class="internal-anchor-link" data-href="{{ $destination }}"{{ end -}}
 >{{ .Text | safeHTML }}</a>

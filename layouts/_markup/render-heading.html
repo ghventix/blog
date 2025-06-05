@@ -1,0 +1,10 @@
+{{/* 标题渲染钩子 - 为标题生成锚点ID */}}
+{{- $level := .Level -}}
+{{- $text := .Text | plainify -}}
+
+{{/* 手动生成锚点ID */}}
+{{- $anchorID := $text | urlize -}}
+
+<h{{ $level }} id="{{ $anchorID }}">
+    {{ .Text | safeHTML }}
+</h{{ $level }}>
