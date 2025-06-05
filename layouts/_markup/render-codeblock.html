@@ -20,9 +20,9 @@
     <div class="codeblock-content">
         {{/* 使用 Hugo 内置的 highlight 函数处理代码高亮 */}}
         {{ if $lang }}
-            {{ highlight $code $lang "style=github,noClasses=false" }}
+            {{ highlight $code $lang }}
         {{ else }}
-            {{ highlight $code "text" "style=github,noClasses=false" }}
+            {{ highlight $code "text" }}
         {{ end }}
     </div>
 </div>

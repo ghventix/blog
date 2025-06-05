@@ -19,7 +19,7 @@ title = "Home"
     [markup.goldmark.renderer]
       unsafe = true
   [markup.highlight]
-    style = "github"
+    style = "solarized-light"
     lineNos = false
     lineNumbersInTable = false
     noClasses = false

@@ -560,9 +560,9 @@ a:hover {
     font-size: 1.05em; /* 内容区域稍大字体 */
     line-height: 1.7;
 }
-.single-post .single-post-content h2 { margin-top: 0.5rem; margin-bottom: 0; padding-bottom: 0; border-bottom: 1px double #c3e0e2; color: #10064c;}
-.single-post .single-post-content h3 { margin-top: 0.8em; margin-bottom: 0.2rem; border-bottom: 1px dashed #ccd5e1; color: #742f87;}
-.single-post .single-post-content h4 { margin-top: 0.8em; margin-bottom: 0; color: #202ab6;}
+.single-post .single-post-content h2 { margin-top: 1.5rem; margin-bottom: 0; padding-bottom: 0; border-bottom: 1px double #c3e0e2; color: #10064c;}
+.single-post .single-post-content h3 { margin-top: 1.2em; margin-bottom: 0.2rem; border-bottom: 1px dashed #ccd5e1; color: #742f87;}
+.single-post .single-post-content h4 { margin-top: 1.2em; margin-bottom: 0; color: #202ab6;}
 .single-post .single-post-content p { margin: 0.3em 0; }
 .single-post .single-post-content ul,
 .single-post .single-post-content ol { margin-bottom: 1.2em; padding-left: 1.8em; }
@@ -579,13 +579,13 @@ a:hover {
     margin: 1.5em 0;
     border-radius: 8px;
     overflow: hidden;
-    border: 1px solid #e1e5e9;
-    background-color: #f8f9fa;
+    border: 1px solid #d6d0bf;
+    background-color: #eee8d5;
     transition: all 0.2s ease;
 }
 
 .codeblock-wrapper:hover {
-    border-color: #5f6368;
+    border-color: #93a1a1;
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
@@ -599,14 +599,14 @@ a:hover {
     justify-content: space-between;
     align-items: center;
     padding: 0.75rem 1rem;
-    background: linear-gradient(135deg, #f1f3f4 0%, #e8eaed 100%);
-    border-bottom: 1px solid #e1e5e9;
+    background: linear-gradient(135deg, #fdf6e3 0%, #eee8d5 100%);
+    border-bottom: 1px solid #d6d0bf;
     font-size: 0.875rem;
 }
 
 .codeblock-language {
     font-weight: 600;
-    color: #5f6368;
+    color: #586e75;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     font-size: 0.75rem;
@@ -665,7 +665,6 @@ a:hover {
 .codeblock-content pre {
     margin: 0 !important;
     padding: 1.25rem !important;
-    background: #fff !important;
     border: none !important;
     border-radius: 0 !important;
     overflow-x: auto;
@@ -680,10 +679,7 @@ a:hover {
     font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
 }
 
-/* 确保语法高亮的颜色不被覆盖 */
-.codeblock-content .chroma {
-    background-color: #fff !important;
-}
+/* 确保语法高亮的颜色不被覆盖 - 移除强制白色背景，使用主题背景色 */
 
 .codeblock-content .chroma code {
     color: inherit;
@@ -739,34 +735,34 @@ a:hover {
 /* 深色主题支持（可选） */
 @media (prefers-color-scheme: dark) {
     .codeblock-wrapper {
-        background-color: #1e1e1e;
-        border-color: #333;
+        background-color: #002b36;
+        border-color: #073642;
     }
 
     .codeblock-header {
-        background: linear-gradient(135deg, #2d2d2d 0%, #1e1e1e 100%);
-        border-bottom-color: #333;
+        background: linear-gradient(135deg, #073642 0%, #002b36 100%);
+        border-bottom-color: #073642;
     }
 
     .codeblock-language {
-        color: #ccc;
+        color: #839496;
     }
 
     .copy-code-button {
-        background: #2d2d2d;
-        border-color: #555;
-        color: #ccc;
+        background: #073642;
+        border-color: #586e75;
+        color: #839496;
     }
 
     .copy-code-button:hover {
-        background: #3d3d3d;
-        border-color: #777;
-        color: #fff;
+        background: #586e75;
+        border-color: #93a1a1;
+        color: #fdf6e3;
     }
 
     .codeblock-content pre {
-        background: #1e1e1e !important;
-        color: #f8f8f2 !important;
+        background: #002b36 !important;
+        color: #839496 !important;
     }
 }
 .single-post .single-post-content img { max-width: 100%; height: auto; border-radius: 4px; display: block; margin: 0.5em auto; }
@@ -2867,4 +2863,16 @@ a:hover {
     .home-stats {
         justify-content: center;
     }
+}
+
+
+/* 行内代码块样式 */
+code {
+    color: #ce6060;
+    font: italic bold 16px/1.5 "Arial", sans-serif;
+}
+
+/* 代码块样式 */
+div.highlight pre code {
+    font-size: 0.9em; /* 确保代码块的字体大小 */
 }
