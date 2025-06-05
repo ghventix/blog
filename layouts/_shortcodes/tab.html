@@ -1,0 +1,36 @@
+{{/* Tab 容器 Shortcode */}}
+{{- $id := .Get "id" | default (printf "tab-%d" now.Unix) -}}
+{{- $titles := .Get "titles" -}}
+{{- $activeIndex := .Get "active" | default "0" | int -}}
+
+{{/* 解析标题 */}}
+{{- $titleList := split $titles "," -}}
+{{- $titleCount := len $titleList -}}
+
+<div class="tab-container" data-tab-id="{{ $id }}">
+    {{/* 标签页头部 */}}
+    <div class="tab-header">
+        {{- range $index, $title := $titleList -}}
+            <button class="tab-button{{ if eq $index $activeIndex }} active{{ end }}" 
+                    data-tab-index="{{ $index }}"
+                    type="button">
+                {{ trim $title " " }}
+            </button>
+        {{- end -}}
+    </div>
+    
+    {{/* 标签页内容 */}}
+    <div class="tab-content">
+        {{- $content := .Inner -}}
+        {{- $sections := split $content "---" -}}
+        
+        {{- range $index, $section := $sections -}}
+            {{- if $section -}}
+                <div class="tab-panel{{ if eq $index $activeIndex }} active{{ end }}"
+                     data-panel-index="{{ $index }}">
+                    {{ trim $section "\n\r " | markdownify }}
+                </div>
+            {{- end -}}
+        {{- end -}}
+    </div>
+</div>

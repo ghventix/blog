@@ -27,6 +27,12 @@
 <script src="{{ $anchorNavJS.RelPermalink }}"></script>
 {{ end }}
 
+{{/* Tab 组件 JavaScript - 处理标签页交互功能 */}}
+{{ $tabsJS := resources.Get "js/tabs.js" }}
+{{ if $tabsJS }}
+<script src="{{ $tabsJS.RelPermalink }}"></script>
+{{ end }}
+
 {{/* 代码块复制功能JavaScript */}}
 {{ $codeCopyJS := resources.Get "js/code-copy.js" }}
 {{ if $codeCopyJS }}

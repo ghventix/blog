@@ -60,9 +60,7 @@ public class WeekdayEnumTest {
 当你调用枚举常量的`toString()`方法时，它会返回枚举常量的名字（即你在定义枚举时所写的字符串，全部大写且单词间用下划线连接）, 如果不重写 `toString()` 方法，那么即使在带有构造方法和附加属性的枚举类中，它仍然会返回枚举常量的名称。
 
 
-
-::: info 比较枚举值的方式
-
+{{< hintbox type="warning" title="比较枚举值的方式" >}}
 在Java中，比较枚举值最直接且推荐的方式是使用`==`操作符。因为枚举类型的每个实例都是唯一的，而且是不可变的，所以使用`==`而不是`equals()`方法来比较枚举值是安全且高效的。例如：
 
 ```java
@@ -79,7 +77,7 @@ public class EnumComparison {
     }
 }
 ```
-:::
+{{< /hintbox >}}
 
 
 
@@ -266,9 +264,7 @@ Java枚举使用建议：
 
 应用场景与代码示例
 
-::: code-tabs#shell
-
-@tab:active 权限控制
+{{< tab titles="权限控制,状态管理,日志级别" active="0" id="java-enum-example" >}}
 ```java
 public enum PermissionLevel {
     GUEST,
@@ -290,7 +286,8 @@ class User {
 }
 ```
 
-@tab 状态管理
+---
+
 ```java
 public enum OrderStatus {
     PENDING,
@@ -314,7 +311,8 @@ class Order {
 }
 ```
 
-@tab 日志级别
+---
+
 ```java
 public enum LogLevel {
     DEBUG, INFO, WARNING, ERROR;
@@ -329,7 +327,7 @@ public enum LogLevel {
 LogLevel.log(LogLevel.DEBUG, "Debugging info.");
 LogLevel.log(LogLevel.ERROR, "An error occurred.");
 ```
-:::
+{{< /tab >}}
 
 
 

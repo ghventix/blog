@@ -3170,3 +3170,179 @@ table td:not(:last-child) {
         font-size: 0.95em;
     }
 }
+
+/* ===== Tab 标签页样式 ===== */
+.tab-container {
+    margin: 1.5em 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e1e8ed;
+    background: white;
+}
+
+.tab-header {
+    display: flex;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e1e8ed;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.tab-header::-webkit-scrollbar {
+    display: none;
+}
+
+.tab-button {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 20px;
+    border: none;
+    background: transparent;
+    color: #666;
+    font-size: 0.9em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+}
+
+.tab-button:hover {
+    background: rgba(102, 126, 234, 0.05);
+    color: #333;
+}
+
+.tab-button.active {
+    background: white;
+    color: #667eea;
+    border-bottom-color: #667eea;
+    font-weight: 600;
+}
+
+.tab-content {
+    position: relative;
+    min-height: 100px;
+}
+
+.tab-panel {
+    display: none;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== CodeTab 代码标签页样式 ===== */
+.codetab-container {
+    margin: 1.5em 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #d6d0bf;
+    background: #eee8d5;
+}
+
+.codetab-header {
+    display: flex;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 1px solid #d6d0bf;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.codetab-header::-webkit-scrollbar {
+    display: none;
+}
+
+.codetab-button {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    color: #586e75;
+    font-size: 0.85em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+}
+
+.codetab-button:hover {
+    background: rgba(88, 110, 117, 0.1);
+    color: #073642;
+}
+
+.codetab-button.active {
+    background: #eee8d5;
+    color: #073642;
+    border-bottom-color: #586e75;
+    font-weight: 600;
+}
+
+.codetab-content {
+    position: relative;
+    background: #eee8d5;
+}
+
+.codetab-panel {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.codetab-panel.active {
+    display: block;
+}
+
+/* CodeTab 内的代码块样式调整 */
+.codetab-panel .codeblock-wrapper {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.codetab-panel .codeblock-header {
+    display: none;
+}
+
+.codetab-panel .codeblock-content {
+    background: #eee8d5;
+}
+
+.codetab-panel .codeblock-content pre {
+    margin: 0;
+    border-radius: 0;
+    background: #eee8d5 !important;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .tab-button, .codetab-button {
+        min-width: 80px;
+        padding: 10px 12px;
+        font-size: 0.8em;
+    }
+
+    .tab-panel {
+        padding: 16px;
+    }
+
+    .tab-container, .codetab-container {
+        margin: 1em 0;
+        border-radius: 6px;
+    }
+}

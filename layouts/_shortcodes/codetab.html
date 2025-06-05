@@ -1,0 +1,36 @@
+{{/* CodeTab 容器 Shortcode */}}
+{{- $id := .Get "id" | default (printf "codetab-%d" now.Unix) -}}
+{{- $languages := .Get "languages" -}}
+{{- $activeIndex := .Get "active" | default "0" | int -}}
+
+{{/* 解析语言列表 */}}
+{{- $langList := split $languages "," -}}
+{{- $langCount := len $langList -}}
+
+<div class="codetab-container" data-codetab-id="{{ $id }}">
+    {{/* 代码标签页头部 */}}
+    <div class="codetab-header">
+        {{- range $index, $lang := $langList -}}
+            <button class="codetab-button{{ if eq $index $activeIndex }} active{{ end }}" 
+                    data-codetab-index="{{ $index }}"
+                    type="button">
+                {{ trim $lang " " }}
+            </button>
+        {{- end -}}
+    </div>
+    
+    {{/* 代码标签页内容 */}}
+    <div class="codetab-content">
+        {{- $content := .Inner -}}
+        {{- $sections := split $content "---" -}}
+        
+        {{- range $index, $section := $sections -}}
+            {{- if $section -}}
+                <div class="codetab-panel{{ if eq $index $activeIndex }} active{{ end }}"
+                     data-codetab-panel-index="{{ $index }}">
+                    {{ trim $section "\n\r " | markdownify }}
+                </div>
+            {{- end -}}
+        {{- end -}}
+    </div>
+</div>
