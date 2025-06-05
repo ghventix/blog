@@ -63,7 +63,7 @@ mysql5_7  |     command was: mysqld --verbose --help
 ---
 
 
-### `ulimit`与内存
+### ulimit与内存
 
 `ulimit` 常用于控制进程可使用的系统资源。对于数据库服务而言，`nofile` 参数尤为重要，因为它直接影响到数据库能够管理的并发连接数和打开的文件数量。
 

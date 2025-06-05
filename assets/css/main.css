@@ -950,7 +950,7 @@ a:hover {
 }
 
 .sidebar-nav-item.active .sidebar-nav-link {
-    background-color: #007bff;
+    background-color: #007bff93;
     color: white;
     font-weight: 500;
 }
@@ -1012,7 +1012,7 @@ a:hover {
 .back-to-top {
     width: 100%;
     padding: 8px 12px;
-    background-color: #007bff;
+    background-color: #778ea7;
     color: white;
     border: none;
     border-radius: 4px;
