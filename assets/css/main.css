@@ -518,6 +518,7 @@ a:hover {
     /* 多行文本截断关键样式 */
     display: -webkit-box; /*  将对象作为弹性伸缩盒子模型显示  */
     -webkit-line-clamp: 5; /*  限制在一个块元素显示的文本的行数 */
+    line-clamp: 5; 
     -webkit-box-orient: vertical; /*  设置或检索伸缩盒对象的子元素的排列方式  */
     overflow: hidden; /*  文本溢出限定的宽度就隐藏内容 */
     text-overflow: ellipsis; /*  文本溢出隐藏部分显示省略号 */
@@ -552,10 +553,7 @@ a:hover {
     padding-bottom: 0.2rem;
     margin-bottom: 0.;
 }
-.single-post .post-meta .categories a,
-.single-post .post-meta .tags a { /* (用于阶段五) */
-    /* color: #555; text-decoration: underline; */
-}
+
 .single-post .single-post-content {
     font-size: 1.05em; /* 内容区域稍大字体 */
     line-height: 1.7;
@@ -1609,6 +1607,7 @@ a:hover {
     /* 限制显示行数 */
     display: -webkit-box;
     -webkit-line-clamp: 4; /* 最多显示4行 */
+    line-clamp: 4; 
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
