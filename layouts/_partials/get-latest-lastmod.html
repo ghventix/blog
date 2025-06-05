@@ -1,0 +1,46 @@
+{{/*
+获取指定页面及其子页面的最新更新时间
+参数：
+- . (context): 当前页面对象
+返回：最新的 Lastmod 时间
+*/}}
+
+{{- $latestTime := .Lastmod -}}
+
+{{/* 如果当前页面有 Git 信息，优先使用 */}}
+{{- if .GitInfo -}}
+    {{- $latestTime = .GitInfo.AuthorDate -}}
+{{- end -}}
+
+{{/* 如果是 section 页面，检查所有子页面的更新时间 */}}
+{{- if .IsSection -}}
+    {{- range .RegularPages -}}
+        {{- $pageTime := .Lastmod -}}
+        {{- if .GitInfo -}}
+            {{- $pageTime = .GitInfo.AuthorDate -}}
+        {{- end -}}
+        {{- if and $pageTime ($pageTime.After $latestTime) -}}
+            {{- $latestTime = $pageTime -}}
+        {{- end -}}
+    {{- end -}}
+
+    {{/* 递归检查子 section */}}
+    {{- range .Sections -}}
+        {{- range .RegularPages -}}
+            {{- $pageTime := .Lastmod -}}
+            {{- if .GitInfo -}}
+                {{- $pageTime = .GitInfo.AuthorDate -}}
+            {{- end -}}
+            {{- if and $pageTime ($pageTime.After $latestTime) -}}
+                {{- $latestTime = $pageTime -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
+{{/* 确保返回有效的时间，如果没有则使用当前时间 */}}
+{{- if not $latestTime -}}
+    {{- $latestTime = now -}}
+{{- end -}}
+
+{{- return $latestTime -}}

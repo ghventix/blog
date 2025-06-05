@@ -38,6 +38,14 @@
                 {{- end -}}
                 {{- if .WordCount }}<span> • {{ .WordCount }} 字</span>{{- end -}}
                 {{- if .ReadingTime }}<span> • 阅读约 {{ .ReadingTime }} 分钟</span>{{- end -}}
+                {{- /* 添加最近更新时间信息 */ -}}
+                {{- $lastmod := .Lastmod -}}
+                {{- if .GitInfo -}}
+                    {{- $lastmod = .GitInfo.AuthorDate -}}
+                {{- end -}}
+                {{- if and $lastmod (ne (.Date.Format "2006-01-02") ($lastmod.Format "2006-01-02")) -}}
+                    <span class="last-updated"> • 最近更新: {{ $lastmod.Format (.Site.Params.dateFormat | default "January 2, 2006") }}</span>
+                {{- end -}}
             </div>
         </header>
 

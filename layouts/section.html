@@ -26,7 +26,8 @@
                     </span>
                     {{ end }}
                     <span class="stat-item">
-                        最后更新：{{ .Lastmod.Format (.Site.Params.dateFormat | default "2006年1月2日") }}
+                        {{- $latestTime := partial "get-latest-lastmod.html" . -}}
+                        最后更新：{{ $latestTime.Format (.Site.Params.dateFormat | default "2006年1月2日") }}
                     </span>
                 </div>
             </div>
