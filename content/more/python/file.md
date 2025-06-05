@@ -1,6 +1,5 @@
 ---
 date: 2023-06-12
-updated: 2023-08-11
 title: Python文件操作
 weight: 9
 ---

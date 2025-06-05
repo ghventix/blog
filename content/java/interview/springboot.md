@@ -1,6 +1,5 @@
 ---
 date: 2022-07-12
-updated: 2022-09-10
 title: SpringBoot
 weight: 60
 ---

@@ -1,7 +1,6 @@
 ---
 title: "KubeSphere离线安装"
 date: 2024-11-10T10:00:00+08:00
-updated: 2024-12-26
 months: ["2024-11"]
 draft: false
 categories: ["Kubernetes"]

@@ -1,6 +1,5 @@
 ---
 date: 2022-10-20
-updated: 2022-12-19
 title: 索引及优化
 weight: 20
 ---

@@ -1,6 +1,5 @@
 ---
 date: 2023-12-31
-updated: 2024-02-29
 title: 应用层（Application Layer）
 weight: 30
 ---

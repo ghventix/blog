@@ -1,6 +1,5 @@
 ---
 date: 2022-09-26
-updated: 2022-11-25
 title: Python函数编程
 weight: 5
 ---

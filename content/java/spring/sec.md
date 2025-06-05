@@ -1,6 +1,5 @@
 ---
 date: 2022-11-13
-updated: 2023-01-12
 title: Spring Security
 weight: 80
 ---

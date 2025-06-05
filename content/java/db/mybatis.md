@@ -1,6 +1,5 @@
 ---
 date: 2022-08-01
-updated: 2022-09-30
 title: Mybatis
 weight: 50
 ---

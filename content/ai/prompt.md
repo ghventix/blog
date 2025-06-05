@@ -1,6 +1,5 @@
 ---
 date: 2022-04-11
-updated: 2022-06-10
 title: Prompt Engineering
 weight: 10
 ---

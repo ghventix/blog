@@ -1,6 +1,5 @@
 ---
 date: 2022-05-12
-updated: 2022-07-11
 title: CSS选择器与盒模型
 weight: 8
 ---

@@ -1,6 +1,5 @@
 ---
 date: 2023-05-12
-updated: 2023-07-11
 title: ECMAScript6+
 weight: 10
 ---

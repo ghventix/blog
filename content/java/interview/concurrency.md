@@ -1,6 +1,5 @@
 ---
 date: 2023-10-13
-updated: 2023-12-12
 title: Java并发编程
 weight: 20
 ---

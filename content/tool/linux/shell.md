@@ -1,6 +1,5 @@
 ---
 date: 2023-09-25
-updated: 2023-11-24
 title: Shell编程
 weight: 20
 ---

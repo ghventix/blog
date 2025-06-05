@@ -1,6 +1,5 @@
 ---
 date: 2023-09-15
-updated: 2023-11-14
 title: OS系统调用
 weight: 90
 ---

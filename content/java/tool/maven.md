@@ -1,6 +1,5 @@
 ---
 date: 2022-03-08
-updated: 2022-05-07
 title: Maven依赖管理
 weight: 10
 ---

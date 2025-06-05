@@ -1,6 +1,5 @@
 ---
 date: 2022-11-21
-updated: 2023-01-20
 title: JavaServer Pages
 weight: 25
 ---

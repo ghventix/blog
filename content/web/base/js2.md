@@ -1,6 +1,5 @@
 ---
 date: 2022-01-19
-updated: 2022-03-20
 title: JavaScript应用
 weight: 5
 ---

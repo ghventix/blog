@@ -1,6 +1,5 @@
 ---
 date: 2022-10-15
-updated: 2022-12-14
 title: YOLOv8
 weight: -15
 ---

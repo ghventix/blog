@@ -1,6 +1,5 @@
 ---
 date: 2023-12-17
-updated: 2024-02-15
 title: Python数据类型
 weight: 3
 ---

@@ -1,6 +1,5 @@
 ---
 date: 2022-01-04
-updated: 2022-03-05
 title: Linux常用命令
 weight: 5
 ---

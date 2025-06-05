@@ -1,6 +1,5 @@
 ---
 date: 2022-05-09
-updated: 2022-07-08
 title: Python入门语法
 weight: 2
 ---

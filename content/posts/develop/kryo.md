@@ -1,7 +1,6 @@
 ---
 title: "Kryo序列化问题"
 date: 2024-11-11T10:00:00+08:00
-updated: 2025-05-22
 months: ["2024-11"]
 draft: false
 categories: ["java"]

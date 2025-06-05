@@ -1,7 +1,6 @@
 ---
 title: "Kubernetes集群搭建"
 date: 2023-11-10T10:00:00+08:00
-updated: 2024-07-26
 months: ["2023-11"]
 draft: false
 categories: ["Kubernetes"]

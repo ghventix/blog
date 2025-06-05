@@ -1,6 +1,5 @@
 ---
 date: 2022-12-15
-updated: 2023-02-13
 title: LangChain4j
 weight: 120
 ---

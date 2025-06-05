@@ -1,6 +1,5 @@
 ---
 date: 2022-12-26
-updated: 2023-02-24
 title: ElasticSearch
 weight: 60
 ---

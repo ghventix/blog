@@ -1,6 +1,5 @@
 ---
 date: 2023-05-17
-updated: 2023-07-16
 title: Redis数据缓存
 weight: 90
 ---

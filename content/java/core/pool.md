@@ -1,6 +1,5 @@
 ---
 date: 2022-04-30
-updated: 2022-06-29
 title: Java线程池
 weight: 100
 ---

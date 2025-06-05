@@ -1,7 +1,6 @@
 ---
 title: "Java简介及发展史"
 date: 2021-11-11T10:00:00+08:00
-updated: 2024-07-22
 months: ["2021-11"]
 draft: false
 categories: ["java"]

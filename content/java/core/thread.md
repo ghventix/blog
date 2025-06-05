@@ -1,6 +1,5 @@
 ---
 date: 2022-06-04
-updated: 2022-08-03
 title: Java多线程基础
 weight: 80
 ---

@@ -1,6 +1,5 @@
 ---
 date: 2022-04-01
-updated: 2022-05-31
 title: Stable diffusion
 weight: -1
 ---

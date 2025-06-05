@@ -1,6 +1,5 @@
 ---
 date: 2022-08-26
-updated: 2022-10-25
 title: TypeScript进阶
 weight: 10
 ---

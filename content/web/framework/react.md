@@ -1,6 +1,5 @@
 ---
 date: 2022-02-22
-updated: 2022-04-23
 title: React.js
 weight: 10
 ---

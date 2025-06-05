@@ -1,6 +1,5 @@
 ---
 date: 2023-06-21
-updated: 2023-08-20
 title: HTML5新特性
 weight: 5
 ---

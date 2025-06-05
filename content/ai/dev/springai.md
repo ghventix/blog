@@ -1,6 +1,5 @@
 ---
 date: 2023-05-06
-updated: 2023-07-05
 title: Spring AI
 weight: 110
 ---

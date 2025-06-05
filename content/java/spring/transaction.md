@@ -1,6 +1,5 @@
 ---
 date: 2023-04-10
-updated: 2023-06-09
 title: Spring事务管理
 weight: 20
 ---

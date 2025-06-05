@@ -1,6 +1,5 @@
 ---
 date: 2023-05-29
-updated: 2023-07-28
 title: TypeScript基础
 weight: 1
 ---

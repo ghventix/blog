@@ -1,6 +1,5 @@
 ---
 date: 2023-03-28
-updated: 2023-05-27
 title: Spring/SpringMVC
 weight: 50
 ---

@@ -1,6 +1,5 @@
 ---
 date: 2023-01-01
-updated: 2023-03-02
 title: HID设备及USB
 weight: 1
 ---

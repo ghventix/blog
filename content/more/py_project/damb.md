@@ -1,6 +1,5 @@
 ---
 date: 2022-10-07
-updated: 2022-12-06
 title: Carrying bricks
 weight: 25
 ---

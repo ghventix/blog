@@ -1,6 +1,5 @@
 ---
 date: 2022-10-18
-updated: 2022-12-17
 title: JVM性能调优
 weight: 50
 ---

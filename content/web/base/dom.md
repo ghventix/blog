@@ -1,6 +1,5 @@
 ---
 date: 2023-10-05
-updated: 2023-12-04
 title: DOM和BOM
 weight: 8
 ---

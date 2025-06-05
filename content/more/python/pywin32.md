@@ -1,6 +1,5 @@
 ---
 date: 2023-07-02
-updated: 2023-08-31
 title: Pywin32
 weight: 15
 ---

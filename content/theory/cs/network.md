@@ -1,6 +1,5 @@
 ---
 date: 2023-04-20
-updated: 2023-06-19
 title: 网络层（Internet Layer）
 weight: 10
 ---

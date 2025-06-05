@@ -1,6 +1,5 @@
 ---
 date: 2022-05-25
-updated: 2022-07-24
 title: Java集合
 weight: 10
 ---

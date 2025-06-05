@@ -1,6 +1,5 @@
 ---
 date: 2023-12-25
-updated: 2024-02-23
 title: Java面向对象
 weight: 30
 ---

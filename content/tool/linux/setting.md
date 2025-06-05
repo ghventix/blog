@@ -1,6 +1,5 @@
 ---
 date: 2023-08-30
-updated: 2023-10-29
 title: Linux基础设置
 weight: 1
 ---

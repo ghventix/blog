@@ -1,7 +1,6 @@
 ---
 title: "VM和Linux安装"
 date: 2022-11-10T10:00:00+08:00
-updated: 2024-07-20
 months: ["2022-11"]
 draft: false
 categories: ["linux"]

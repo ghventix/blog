@@ -1,6 +1,5 @@
 ---
 date: 2023-03-26
-updated: 2023-05-25
 title: JAVA开发AI应用
 weight: 100
 ---

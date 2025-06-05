@@ -1,6 +1,5 @@
 ---
 date: 2023-11-21
-updated: 2024-01-20
 title: 内存管理
 weight: 70
 ---

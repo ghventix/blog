@@ -1,6 +1,5 @@
 ---
 date: 2023-07-26
-updated: 2023-09-24
 title: MCP
 weight: 66
 ---

@@ -1,6 +1,5 @@
 ---
 date: 2023-04-27
-updated: 2023-06-26
 title: Python面向对象
 weight: 7
 ---

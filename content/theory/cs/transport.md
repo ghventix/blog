@@ -1,6 +1,5 @@
 ---
 date: 2023-09-26
-updated: 2023-11-25
 title: 传输层（Transport Layer）
 weight: 20
 ---

@@ -1,6 +1,5 @@
 ---
 date: 2022-11-30
-updated: 2023-01-29
 title: 网络接口层（Network Interface Layer）
 weight: 1
 ---

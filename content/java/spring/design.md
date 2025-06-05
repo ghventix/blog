@@ -1,6 +1,5 @@
 ---
 date: 2022-05-20
-updated: 2022-07-19
 title: Spring设计模式
 weight: 30
 ---

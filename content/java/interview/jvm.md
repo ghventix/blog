@@ -1,6 +1,5 @@
 ---
 date: 2022-07-26
-updated: 2022-09-24
 title: Java虚拟机
 weight: 30
 ---

@@ -1,6 +1,5 @@
 ---
 date: 2023-10-04
-updated: 2023-12-03
 title: HTML基础语法
 weight: 1
 ---

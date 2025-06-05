@@ -1,6 +1,5 @@
 ---
 date: 2023-11-26
-updated: 2024-01-25
 title: tk-mybatis
 weight: 60
 ---

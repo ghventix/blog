@@ -1,6 +1,5 @@
 ---
 date: 2023-04-30
-updated: 2023-06-29
 title: MySQL数据库
 weight: 1
 ---

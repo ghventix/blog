@@ -1,6 +1,5 @@
 ---
 date: 2023-03-06
-updated: 2023-05-05
 title: Netty核心原理
 weight: 180
 ---
