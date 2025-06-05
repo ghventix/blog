@@ -2876,3 +2876,166 @@ code {
 div.highlight pre code {
     font-size: 0.9em; /* 确保代码块的字体大小 */
 }
+
+/* ===== 表格样式 ===== */
+/* 表格容器 */
+.single-post .single-post-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e1e8ed;
+}
+
+/* 表头样式 */
+.single-post .single-post-content table thead {
+    background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+}
+
+.single-post .single-post-content table thead th {
+    color: white;
+    font-weight: 600;
+    text-align: left;
+    padding: 16px 20px;
+    font-size: 0.95em;
+    letter-spacing: 0.5px;
+    border: none;
+    position: relative;
+}
+
+.single-post .single-post-content table thead th:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 25%;
+    height: 50%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* 表格主体样式 */
+.single-post .single-post-content table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.single-post .single-post-content table tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.single-post .single-post-content table tbody tr:hover {
+    background-color: #e3f2fd;
+}
+
+/* 表格单元格样式 */
+.single-post .single-post-content table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #e1e8ed;
+    color: #333;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+.single-post .single-post-content table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 表格单元格垂直分隔线 */
+.single-post .single-post-content table td:not(:last-child) {
+    border-right: 1px solid #f0f0f0;
+}
+
+/* 响应式表格 */
+@media (max-width: 768px) {
+    .single-post .single-post-content table {
+        font-size: 0.85em;
+        margin: 1em 0;
+    }
+
+    .single-post .single-post-content table thead th,
+    .single-post .single-post-content table td {
+        padding: 12px 16px;
+    }
+
+    .single-post .single-post-content table thead th {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    .single-post .single-post-content table {
+        font-size: 0.8em;
+    }
+
+    .single-post .single-post-content table thead th,
+    .single-post .single-post-content table td {
+        padding: 10px 12px;
+    }
+}
+
+/* 表格在其他页面的样式 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e1e8ed;
+}
+
+table thead {
+    background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+}
+
+table thead th {
+    color: white;
+    font-weight: 600;
+    text-align: left;
+    padding: 16px 20px;
+    font-size: 0.95em;
+    letter-spacing: 0.5px;
+    border: none;
+    position: relative;
+}
+
+table thead th:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 25%;
+    height: 50%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+table tbody tr:hover {
+    background-color: #e3f2fd;
+}
+
+table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #e1e8ed;
+    color: #333;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+table td:not(:last-child) {
+    border-right: 1px solid #f0f0f0;
+}
