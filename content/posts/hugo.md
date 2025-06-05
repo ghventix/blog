@@ -19,12 +19,6 @@ Hugo 是一个基于 Go 语言的现代的静态站点生成器。Hugo 提供了
 - `layouts/partials/` → `layouts/_partials/`
 - `layouts/shortcodes/` → `layouts/_shortcodes/`
 
-> 模板文件命名规则
-- `taxonomy.html` - 分类法列表页面（如 `/categories/`）
-- `term.html` - 具体分类页面（如 `/categories/mysql/`）
-- `home.html` - 首页（不再使用 `index.html`）
-- `section.html` - 章节页面
-- `single.html` - 单页文章
 
 ### 安装和初始化
 
