@@ -84,10 +84,7 @@ MySQL从最初的1.0、3.1到后来的8.0，发生了各种各样的变化。
 
 MySQL是一个C/S架构的软件，我们安装的MySQL 是服务端。
 
-::: tabs
-
-@tab Windows平台
-
+{{< tab titles="Windows平台,WSL2-Ubuntu,Linux手动安装,Linux平台-RPM" active="1" >}}
 下载MySQL：https://dev.mysql.com/downloads/mysql/
 
 ![](https://image.ventix.top/java/image-20220318112150056.png)
@@ -155,9 +152,7 @@ mysqld -remove mysql
 
 安装MySQL：参照blog https://blog.csdn.net/drizzletowne/article/details/120896774
 
-
-
-@tab:active WSL2-Ubuntu
+---
 
 微软官网示例：https://learn.microsoft.com/zh-cn/windows/wsl/tutorials/wsl-database
 
@@ -180,8 +175,7 @@ sudo usermod -d /var/lib/mysql/ mysql    # 修改用户的主目录
 
 更多问题参照：[WSL2 Ubuntu 安装Mysql 避坑记录](https://zhuanlan.zhihu.com/p/654729453)
 
-
-@tab Linux手动安装
+---
 
 下为Linux通用版本下载选项（Windows类似）：
 
@@ -311,16 +305,10 @@ mysql> flush   privileges;
 
 ```
 
-
-@tab Linux平台-RPM
+---
 
 [CentOS7安装MySQL8](https://blog.csdn.net/weixin_47940024/article/details/130405027)
-
-:::
-
-
-
-
+{{< /tab >}}
 ### MySql配置文件
 
 查看mysql启动时读取`my.cnf`配置文件的目录
@@ -331,7 +319,7 @@ mysql --help|grep 'my.cnf'
 
 在 MySQL 中，如果某个配置项在多个配置文件中都出现了，MySQL 服务器会按一定的顺序读取这些配置文件，并且后读取的配置文件中的设置会覆盖先前读取的相同配置项。这意味着即使某个配置项在多个文件中出现，最终生效的是最后读取的那个文件中的值。
 
-::: info MySQL配置文件读取顺序
+{{< hintbox type="info" title="MySQL配置文件读取顺序" >}}
 MySQL 服务器在启动时会按以下顺序读取配置文件：
 
 1. **命令行参数**：通过命令行传递的选项。
@@ -346,9 +334,7 @@ MySQL 服务器在启动时会按以下顺序读取配置文件：
 **优先级和覆盖规则**：
 - **最先读取**：最先读取的是 `/etc/my.cnf` 文件，最后是`~/.my.cnf`.
 - **保留的配置**：最终保留的是最后一个读取到的配置文件中的值。
-:::
-
-
+{{< /hintbox >}}
 **配置文件结构与内容**：
 
 MySQL 的配置文件通常由多个节（sections）组成，每个节针对不同的功能进行配置。常见的节包括 `[mysqld]`、`[client]`、`[mysql]` 和 `[mysqld_safe]` 等。以下是一个示例配置文件 `/etc/my.cnf`，包含了常用的关键配置项：
@@ -764,7 +750,7 @@ bind-address = 0.0.0.0  # 监听所有网络接口
 sudo systemctl restart mysql
 ```
 
-::: warning [08001] Public Key Retrieval is not allowed
+{{< hintbox type="warning" title="[08001] Public Key Retrieval is not allowed" >}}
 当使用客户端工具 连接 MySQL 时，如果遇到 `[08001] Public Key Retrieval is not allowed` 的错误，这通常是因为 MySQL 客户端尝试从服务器获取公钥以进行安全连接，但这个功能被禁用了。
 
 MySQL 从 5.7.6 版本开始引入了 `RSA key pair` 用于更安全的密码交换。当客户端连接到服务器时，如果 `caching_sha2_password` 身份验证插件被使用（这是 MySQL 8.0 及以上版本的默认身份验证插件），并且客户端没有本地存储的公钥，那么它会尝试从服务器获取公钥。如果你的客户端配置禁止了公钥检索，就会出现这个错误。
@@ -794,24 +780,14 @@ jdbc:mysql://hostname:3306/db_name?useSSL=false&allowPublicKeyRetrieval=true&ser
    ```
 
    将 `'your_username'` 替换为你要更改的用户名，将 `'your_password'` 替换为该用户的密码。
-
-:::
-
-
-
-
-
-
-
-
+{{< /hintbox >}}
 ## 数据库设计理论
 
 ### 数据完整性
 
 数据完整性是数据库制定的了一些规范，是为了防止用户错误的输入（防止数据库出现错误的数据）
 
-::: info 数据完整性
-
+{{< hintbox type="info" title="数据完整性" >}}
 - **数据库的完整性**：保证存放到数据库中的数据是有效的 => 即在创建表时给表中添加约束
 
 
@@ -831,11 +807,7 @@ jdbc:mysql://hostname:3306/db_name?useSSL=false&allowPublicKeyRetrieval=true&ser
 
 - **引用完整性（参照完整性）**：指外键，外键必须指向另一个表中的主键或唯一键。 
   - 外键约束：FOREIGN KEY
-
-:::
-
-
-
+{{< /hintbox >}}
 常见约束：
 
 | 约束            | 说明                               |
@@ -943,7 +915,7 @@ ALTER TABLE <表名> DROP FOREIGN KEY <外键约束名>;
 2. **第二范式（2NF）**：在满足第一范式的基础上，消除非主键列对部分主键的依赖。也就是说，所有非主键列必须完全依赖于整个主键。
 3. **第三范式（3NF）**：在满足第二范式的基础上，消除非主键列之间的传递依赖。也就是说，非主键列之间不应存在依赖关系。
 
-::: info 三大范式详解
+{{< hintbox type="info" title="三大范式详解" >}}
 - **第一范式**：指每一列保持 <span style='color:red;background:yellow;font-size:文字大小;font-family:字体;'>**原子性**</span>（每一列都是不可分割的基本数据，同一列中不能有多个值）每一个属性不可再分
 
   - 所谓第一范式（1NF)是指在关系模型中，对域添加的一个规范要求，所有的域都应该是原子性的，即数据库表的每一列都是不可分割的原子数据项，而不能是集合，数组，记录等非原子数据项。
@@ -964,8 +936,7 @@ ALTER TABLE <表名> DROP FOREIGN KEY <外键约束名>;
   - 满足 第三范式（3NF）必须先满足第二范式（2NF）。
   
   - 第三范式（3NF）要求一个数据库表中不包含已在其它表中已包含的非主关键字信息。 即指字段不要冗余。
-:::
-
+{{< /hintbox >}}
 【示例】不符合第三范式的表结构：
 ```sql
 CREATE TABLE Students (
@@ -977,7 +948,7 @@ CREATE TABLE Students (
 ```
 在这个表结构中，DepartmentName 依赖于 DepartmentID，而不是直接依赖于主键 StudentID。这意味着 DepartmentName 的值是由 DepartmentID 决定的，而不是由 StudentID 决定的。这种依赖关系导致了数据冗余和潜在的不一致性。
 
-::: tip 在实际的工作中，要不要去冗余字段呢？
+{{< hintbox type="tips" title="在实际的工作中，要不要去冗余字段呢？" >}}
 适当的字段冗余可以帮助我们提高查询的效率，但是会影响到增删改的效率。是否冗余字段需要看具体的业务场景，假如在某个业务场景中：
 
 - 查询的需求远大于增删改的需求，我们可以考虑适当的去冗余数据；
@@ -985,22 +956,17 @@ CREATE TABLE Students (
 - 假如增删改的需求比查询的需求比重要高，那么这个时候就不应该冗余数据。
 
 冗余字段的设计：==反范式化设计==
-:::
-
-
-
-
+{{< /hintbox >}}
 ### 多表设计原则
 
 多表设计是数据库设计中的一个重要方面，通过合理地拆分数据表来减少数据冗余和提高查询效率。
 
-::: tip 设计原则
+{{< hintbox type="tips" title="设计原则" >}}
 1. **规范化**：遵循范式规则，减少数据冗余，提高数据一致性。
 2. **性能优化**：合理设计索引，优化查询性能。
 3. **安全性**：确保数据的安全性和隐私保护，使用适当的权限控制。
 4. **可扩展性**：设计时考虑未来的扩展需求，确保系统的灵活性和可维护性。
-:::
-
+{{< /hintbox >}}
 常见的多表设计模式包括：
 
 1. **一对多关系**：一个表中的记录可以与另一个表中的多个记录相关联。例如，一个订单可以包含多个订单项。
@@ -1176,7 +1142,7 @@ MySQL数据库的备份与恢复是数据库管理中的重要组成部分，它
   gunzip < backup_file.sql.gz | mysql -u username -p database_name
   ```
 
-::: info source命令
+{{< hintbox type="info" title="source命令" >}}
 使用 `SOURCE` 命令是一种非常直接和方便的方式来恢复 MySQL 数据库，特别适用于逻辑备份（如由 `mysqldump` 创建的备份）。
 
 假设你有一个名为 `mydatabase_backup.sql` 的备份文件，你可以按照以下步骤来恢复数据库：
@@ -1212,9 +1178,7 @@ MySQL数据库的备份与恢复是数据库管理中的重要组成部分，它
 - 如果备份文件很大，可能需要一些时间来完成恢复过程。
 - 在执行 `SOURCE` 之前，确保目标数据库已经存在（除非备份文件本身包含了创建数据库的语句）。
 - 如果遇到错误，可以查看 MySQL 的错误日志来获取更多信息。
-:::
-
-
+{{< /hintbox >}}
 #### 2. 从物理备份恢复
 物理备份的恢复过程依赖于使用的工具，通常涉及准备步骤和应用二进制日志。例如，使用 Percona XtraBackup 时：
 

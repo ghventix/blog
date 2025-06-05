@@ -7,8 +7,7 @@ weight: 5
 
 ## HTML5新增标签
 
-::: tip HTML5新增特性
-
+{{< hintbox type="tips" title="HTML5新增特性" >}}
 HTML5带来了许多新特性和改进，以下是一些主要的：
 
 - 离线存储：通过Application Cache（应用程序缓存）和Web Storage API（Web存储API），HTML5允许网页在用户的设备上存储数据，使得网页能在离线状态下工作。
@@ -22,10 +21,7 @@ HTML5带来了许多新特性和改进，以下是一些主要的：
 - Canvas绘图：通过 `<canvas>` 元素和Canvas API，开发者可以在网页上绘制图形、制作动画等。
 
 - 拖放API：HTML5的拖放API允许用户通过拖放操作来与网页元素进行交互。
-:::
-
-
-
+{{< /hintbox >}}
 ### 1. 语义化标签
 
 HTML语义化是指使用具有明确含义的标签来构建网页内容。这样做的好处包括：

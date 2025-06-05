@@ -59,10 +59,9 @@ OutputStream 抽象类 的常用方法：
 - `void flush()`：使用 flush() 方法则可以强制将缓冲区中的数据写入输出流， 并清空缓冲区
 
 
-::: tip 注意
+{{< hintbox type="tips" title="注意" >}}
 在创建 FileOutputStream 类的对象时，如果指定的文件不存在，则创建一个新文件；**如果文件已存在，则清除原文件的内容重新写入**
-:::
-
+{{< /hintbox >}}
 ```java
 public class OutputStreamDemo {
     public static void main(String[] args) throws IOException {
@@ -90,8 +89,7 @@ public class OutputStreamDemo {
 }
 ```
 
-::: info 两种输出换行符
-
+{{< hintbox type="info" title="两种输出换行符" >}}
 - `System.lineSeparator() ` 根据不同的操作系统使用对应的换行符
 
 - 各个操作系统的换行符不同 win: `\r\n` ，  mac: `\r` ,   linux: `\n` ，直接使用 `\r\n` 即可三个平台都生效
@@ -105,11 +103,7 @@ public class OutputStreamDemo {
   - CR：Carriage Return，对应ASCII中转义字符`\r`，表示回车
   - LF：Linefeed，对应ASCII中转义字符`\n`，表示换行
   - CRLF：Carriage Return & Linefeed，`\r\n`，表示回车并换行
-:::
-
-
-
-
+{{< /hintbox >}}
 ### 字节输入流
 
 - **功能**：InputStream 抽象类 用于读取二进制数据。
@@ -209,11 +203,10 @@ BufferedOutputStream(QutputStream out)  // 字节缓冲输出流
 BufferedInputStream(InputStream in)     // 字节缓冲输入流
 ```
 
-::: tip 为什么构造方法需要的是字节流，而不是具体的文件或者路径呢?
+{{< hintbox type="tips" title="为什么构造方法需要的是字节流，而不是具体的文件或者路径呢?" >}}
 - 因为字节缓冲流**仅仅提供缓冲区**（默认为 8kb ），而真正的读写数据还得依靠基本的字节流对象进行操作
 - 这种需要传递底层类对象的， 又称为包装类
-:::
-
+{{< /hintbox >}}
 ```java
 public class BufferStreamDemo {
     public static void main(String[] args) throws Exception{
@@ -296,7 +289,7 @@ Java的字符输入流体系主要基于`java.io.Reader`抽象类及其众多子
 | int read(char[] cbuf)                   | 从输入流中读取若干个字符，并把它们保存到指定的字符数组中     |
 | int read(char[] cbuf, int off, int len) | off 指定在字符数组中开始保存数据的起始下标，len 指定读取的字符数 |
 
-::: info Reader常见子类
+{{< hintbox type="info" title="Reader常见子类" >}}
 - **FileReader**：用于从文件中读取字符数据。它直接继承自`InputStreamReader`，并根据系统默认的字符编码读取文件内容。
 
 - **BufferedReader**：在另一个字符输入流（如`FileReader`）基础上添加了缓冲功能，提高了读取效率。特别是`readLine()`方法可以方便地读取整行文本。
@@ -304,8 +297,7 @@ Java的字符输入流体系主要基于`java.io.Reader`抽象类及其众多子
 - **InputStreamReader**：这是一个桥接字节流到字符流的类，允许指定字符编码来读取字节流中的字符数据。常用于将`InputStream`转换为按指定编码读取的字符流。
 
 - **StringReader**：用于从字符串中读取字符数据，将字符串作为字符源。
-:::
-
+{{< /hintbox >}}
 **使用场景**：
 - **文本文件处理**：当需要逐字符或按行读取文本文件时，使用`FileReader`或`BufferedReader`配合`FileInputStream`是最常见的应用场景。
 - **内存数据读取**：处理程序内部的字符串数据时，可以使用`StringReader`。
@@ -336,16 +328,12 @@ try (FileReader reader = new FileReader("example.txt")) {
 `Writer`是所有字符输出流的基类，它定义了一系列写入字符数据的方法，如`write(char[])`用于写入字符数组，`write(String str)`用于写入字符串等。此外，还提供了`flush()`方法用于刷新缓冲区，以及`close()`方法用于关闭流并释放系统资源。
 
 
-::: info 常见子类
-
+{{< hintbox type="info" title="常见子类" >}}
 - **FileWriter**：用于将字符数据写入文件。创建时可以指定是否追加模式，如果不指定，默认会覆盖原有文件内容。
 - **BufferedWriter**：提供了一个带缓冲区的字符输出流，可以提高写入效率，特别是频繁写入小块数据时。它通常包装一个基本的字符输出流，如`FileWriter`。
 - **PrintWriter**：除了基本的字符写入功能外，还提供了一些便捷的打印方法，如`println()`，可以自动添加换行符，适合于打印日志或简单文本输出。
 - **CharArrayWriter**：将字符数据写入一个可增长的字符数组中，适用于需要将字符数据暂存于内存的情况。
-:::
-
-
-
+{{< /hintbox >}}
 **Writer类中的write()方法和append()方法**：
 
 | 方法名及返回值类型                           | 说明                                                       |
@@ -576,15 +564,11 @@ public class BufferedReaderDemo {
 - 当OutputStream是BufferedOutputStream时，BufferedOutputStream中重写了flush()方法，并在其中调用了flushBuffer()方法以及OutputStream的flush()方法
 
 
-::: tip 字符缓冲流与字节缓冲流的区别
+{{< hintbox type="tips" title="字符缓冲流与字节缓冲流的区别" >}}
 虽然字符流缓冲区大小和字节流缓冲区一样是一个 8192 的常量，但是真正存储数据的 数组的数据类型 并不相同
 - 字节流缓冲区的单位是 byte ，`protected volatile byte buf[]; ` 故其缓冲区实际大小为 8kb
 - 字符流缓冲区的单位是 char ，`private char cb[]; ` 故其缓冲区实际大小为 16kb
-:::
-
-
-
-
+{{< /hintbox >}}
 ## 其他常用流
 
 ### 数据流(Data)
@@ -597,10 +581,9 @@ public class BufferedReaderDemo {
 
 `DataOutputStream`允许程序以适当的方式将基本的Java数据类型写入输出流中。它通常被用来序列化数据，即将内存中的数据结构转换成字节流，以便存储或通过网络传输。
 
-::: tip 
+{{< hintbox type="tips" title="Tips" >}}
 使用`DataOutputStream`写入的数据类型在读取时==必须按照相同的顺序==使用`DataInputStream`读取，以保证数据的正确解析。
-:::
-
+{{< /hintbox >}}
   ```java
   // 构造方法
   DataOutputStream(OutputStream out)        
@@ -650,7 +633,7 @@ public class BufferedReaderDemo {
 - 反序列化: 把二进制数据还原为对象数据 （即把字节序列恢复为Java对象的过程）
 
 
-::: info Serializable接口和transient关键字
+{{< hintbox type="info" title="Serializable接口和transient关键字" >}}
 实现Java对象的序列化只要将类实现标识接口——Serializable接口即可，不需要重写任何方法
 
 - **Serializable是1个空接口, 想要实现序列化功能, 须实现该接口(空接口), 起标记作用** 
@@ -665,9 +648,7 @@ public class BufferedReaderDemo {
       // ... other fields
   }
   ```
-:::
-
-
+{{< /hintbox >}}
 ![](https://image.ventix.top/java/image-20220219145224024.png)
 
 - **ObjectOutputStream**
@@ -757,15 +738,13 @@ Java中的打印流（`PrintStream`和`PrintWriter`）分别是`OutputStream`和
 ![](https://image.ventix.top/java/image-20220219145810616.png)
 
 
-::: info 打印流的特点
+{{< hintbox type="info" title="打印流的特点" >}}
 - 只能操作目的地，不能操作数据来源。即只有输出流,没有1个与之对应的输入流
 
 - 可以操作任意类型的数据。把不同类型的数据转为字符串
 
 - 如果启动了自动刷新，能够自动刷新（但只有在调用 `println`、`printf` 或 `format`  的其中一个方法时才可以）
-:::
-
-
+{{< /hintbox >}}
 **PrintStream（字节打印流）**
 
 `PrintStream`是`OutputStream`的子类，专为输出操作设计，可以将文本数据（经过字符编码转换为字节）输出到文件、控制台或其他输出目标。
@@ -775,14 +754,11 @@ Java中的打印流（`PrintStream`和`PrintWriter`）分别是`OutputStream`和
   - **重定向输出**：可以使用`System.setOut(PrintStream out)`方法改变`System.out`的输出目的地，从而改变标准输出的位置。
   - **编码处理**：所有字符都会使用平台的默认字符编码转换为字节输出。
 
-::: info PrintStream构造方法
-  - `PrintStream(OutputStream out)`：基于一个存在的字节输出流创建打印流。
+{{< hintbox type="info" title="PrintStream构造方法" >}}
+- `PrintStream(OutputStream out)`：基于一个存在的字节输出流创建打印流。
   - `PrintStream(String fileName)`：根据指定的文件名创建打印流，直接写入文件。
   - `PrintStream(File file)`：类似于上面，直接针对`File`对象创建打印流。
-:::
-
-
-
+{{< /hintbox >}}
 **PrintWriter（字符打印流）**:
 
 `PrintWriter`是`Writer`的子类，专为字符输出设计，提供比`PrintStream`更直接的字符处理能力，适合文本数据的输出。
@@ -791,15 +767,14 @@ Java中的打印流（`PrintStream`和`PrintWriter`）分别是`OutputStream`和
   - **自动刷新**：可以通过构造函数参数设置是否自动刷新缓冲区，当缓冲区满或者调用`flush()`、`close()`方法时会刷新。
   - **错误处理**：同样可以选择是否抛出`IOException`，提供了更灵活的错误管理方式。
   
-::: info PrintWriter构造方法
-  - `PrintWriter(OutputStream out)`：基于一个存在的字节输出流创建打印流。
+{{< hintbox type="info" title="PrintWriter构造方法" >}}
+- `PrintWriter(OutputStream out)`：基于一个存在的字节输出流创建打印流。
   - `PrintWriter(String fileName)`：根据指定的文件名创建打印流，直接写入文件。
   - `PrintWriter(File file)`：直接针对`File`对象创建打印流。
 
 构造方法允许设置是否自动刷新缓冲区，如:
 `PrintWriter(OutputStream out, boolean autoFlush)`
-:::
-
+{{< /hintbox >}}
 **使用场景**:
 - **日志记录**：在记录日志时，使用`PrintWriter`或`PrintStream`可以直接打印出信息，方便快捷。
 - **控制台输出**：`System.out`默认就是一个`PrintStream`实例，通常用于程序的标准输出。

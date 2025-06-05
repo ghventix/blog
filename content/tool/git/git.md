@@ -66,25 +66,23 @@ Git官网：https://git-scm.com
 
 Windows下载地址：https://git-scm.com/download/win
 
-::: tabs
-@tab:active Linux
+{{< tab titles="Linux,Windows,MacOS" active="0" >}}
 Linux 用户(以Ubuntu为例) : 
 ```bash
 sudo apt-get install git
 ```
 
-@tab Windows
+---
+
 直接下载安装即可
 
-@tab MacOS
+---
+
 Mac 用户：Xcode Command Line Tools 自带 Git
 ```bash
 xcode-select --install
 ```
-
-:::
-
-
+{{< /tab >}}
 **【Git配置】**: 在使用 git 前，需要告诉 git 你是谁，在向 git 仓库中提交时需要用到。全局配置：
 
 ```bash
@@ -93,8 +91,7 @@ git config --global user.email 提交人邮箱 # 2. 配置提交人姓名
 git config --list                        # 3. 查看git配置信息
 ```
 
-::: info SSH配置
-
+{{< hintbox type="info" title="SSH配置" >}}
 生成秘钥：`ssh-keygen`  (秘钥存储目录：`C:\Users\用户\\.ssh`)
 
 ```bash
@@ -105,9 +102,7 @@ ssh-keygen -t rsa -C "msdrizzle@outlook.com"
 cat ~/.ssh/id_rsa.pub   
 ```
 公钥文件名：`id_rsa.pub`, 私钥文件名：`id_rsa`
-:::
-
-
+{{< /hintbox >}}
 ::: details 管理多个Github账号的SSH密钥
 同一个SSH密钥只能关联一个Github账号，如果需要在一台电脑上同时使用两个Gihub的仓库，需要配置不同的SSH密钥
 
@@ -206,12 +201,9 @@ git clone https://github.com/user/repo.git mylocaldir
 ```
 这条命令会克隆 `repo.git` 远程仓库，并在当前目录下创建一个名为 `mylocaldir` 的目录，然后将仓库的内容克隆到这个目录中。
 
-::: tip
+{{< hintbox type="tips" title="Tips" >}}
 注意 远程仓库的 `.git` 拓展名克隆到本地时会被去除。它表明了本地仓库的非裸状态
-:::
-
-
-
+{{< /hintbox >}}
 ### 忽略文件
 
 `git` 的忽略文件（`.gitignore`）是一个非常有用的工具，用于指定哪些文件或目录不应该被 `git` 跟踪。
@@ -220,14 +212,13 @@ git clone https://github.com/user/repo.git mylocaldir
 2. **位置**：通常放在==仓库的根目录下==，文件名是 `.gitignore`。
 3. **格式**：每一行指定一个模式，用于匹配文件或目录。
 
-::: info 特殊字符
+{{< hintbox type="info" title="特殊字符" >}}
 - **`*`**：匹配任意数量的任意字符。
 - **`?`**：匹配任意单个字符。
 - **`[abc]`**：匹配括号内的任意一个字符。
 - **`[a-z]`**：匹配范围内的任意一个字符。
 - **`**`**：匹配任意数量的目录层次。
-:::
-
+{{< /hintbox >}}
 **常见的忽略规则**
 #### 1. 忽略特定文件
 ```plaintext
@@ -384,18 +375,15 @@ git commit -m "<message>"
 ```
 
 
-::: info 自动将所有已跟踪文件的更改添加到暂存区，然后提交
- 一次性完成暂存和提交操作，适用于已跟踪文件的更改：
+{{< hintbox type="info" title="自动将所有已跟踪文件的更改添加到暂存区，然后提交" >}}
+一次性完成暂存和提交操作，适用于已跟踪文件的更改：
 ```bash
 git commit -a -m "Fixed typo in README"
 ```
 该命令相当于执行了 `git add` 和 `git commit` 两个命令
 
 【注意】：`git commit -a` 只会处理==已跟踪==文件的更改，不会处理新添加的未跟踪文件。如果你有新的文件需要添加到仓库中，仍然需要手动使用 `git add` 命令。
-:::
-
-
-
+{{< /hintbox >}}
 3. 修改最近一次提交的信息或内容
 
 `git commit --amend` 允许你在不创建新提交记录的情况下，更新最近的一次提交。这在以下几种情况下特别有用：
@@ -650,10 +638,7 @@ itdrizzle 这时先将远程仓库的代码拉取到本地，而且使用了 git
 ### 分支的使用场景
 
 
-::: tabs
-
-@tab 功能开发分支
-
+{{< tab titles="功能开发分支,Bug修复分支,发布分支,热修复分支" active="3" >}}
 每个新的功能或特性开发都在一个独立的分支上进行
 ```bash
 # 1. 创建功能分支
@@ -667,7 +652,7 @@ git merge feature-branch
 ```
 这样可以避免开发过程中对主分支的影响，确保主分支始终处于可部署状态。
 
-@tab Bug修复分支
+---
 
 当发现生产环境中存在Bug时，可以在一个独立的分支上进行修复
 ```bash
@@ -681,7 +666,7 @@ git checkout main
 git merge bugfix-branch
 ```
 
-@tab 发布分支
+---
 
 发布分支用于准备即将发布的版本，包含最终的测试、文档更新和构建优化等工作。
 ```bash
@@ -699,7 +684,7 @@ git tag v1.0
 git push origin v1.0
 ```
 
-@tab:active 热修复分支
+---
 
 当生产环境中出现紧急问题时，需要快速修复并发布热修复版本
 ```bash
@@ -718,19 +703,13 @@ git merge hotfix-branch
 git tag v1.0.1
 git push origin v1.0.1
 ```
-:::
-
-
-
+{{< /tab >}}
 ## 其他常用功能及命令
 
 
 ### 撤销本地修改
 
-::: tabs
-
-@tab:active 撤销/删除工作区中修改
-
+{{< tab titles="撤销/删除工作区中修改,撤销暂存区中的修改,撤销已提交的修改" active="0" >}}
 场景描述: 已经对一些文件进行了修改，但还没有执行 `git add` 操作，这些修改还未被暂存。
 
 - **撤销所有未暂存的修改**：
@@ -745,7 +724,7 @@ git push origin v1.0.1
   ```
   将指定文件恢复到最近一次提交的状态，未暂存的修改将被删除。
 
-@tab 撤销暂存区中的修改
+---
 
 场景描述：已经对一些文件进行了修改，并且已经执行了 `git add` 操作，这些修改已经被暂存。
 
@@ -763,7 +742,7 @@ git push origin v1.0.1
 
 【注意】`git rm --cached <file>`：用于从版本控制中移除文件，但仍然保留文件在本地工作区中，通常用于移除敏感文件或不再需要版本控制的文件。
 
-@tab 撤销已提交的修改
+---
 
 场景描述: 已经对一些文件进行了修改，并且已经提交了这些修改。
 
@@ -789,15 +768,7 @@ git push origin v1.0.1
   git revert <commit-hash>
   ```
   创建一个新的提交，撤销指定提交的更改。这种方法不会改变提交历史，适用于已经推送的提交。
-
-:::
-
-
-
-
-
-
-
+{{< /tab >}}
 ### 撤销远程修改
 
 开发过程中发现自己提交到远程仓库的代码有问题，需要撤销
@@ -822,8 +793,7 @@ git push origin v1.0.1
 
 
 
-::: info 情景2： 远程仓库被新人提交了大量的依赖文件，需要删除
-
+{{< hintbox type="info" title="情景2： 远程仓库被新人提交了大量的依赖文件，需要删除" >}}
 1. **通知团队成员暂停提交代码**：发送邮件或即时消息，告知团队成员暂停提交代码，直到问题解决。
 
 2. **找到需要回退的提交的哈希值**：
@@ -848,13 +818,7 @@ git push origin v1.0.1
      ```sh
      git pull --rebase
      ```
-:::
-
-
-
-
-
-
+{{< /hintbox >}}
 ### git stash
 
 `git stash` 允许你暂时保存当前工作目录中的更改，而不需要提交这些更改。这对于以下几种场景特别有用：
@@ -862,8 +826,7 @@ git push origin v1.0.1
 1. **切换任务**：当你正在开发一个功能，但突然需要切换到另一个任务时，可以使用 `git stash` 暂存当前的更改，以便稍后恢复。
 2. **解决冲突**：当你需要拉取最新的代码，但本地有未提交的更改时，可以使用 `git stash` 暂存更改，然后再拉取最新的代码。
 
-::: info git stash 基本用法
-
+{{< hintbox type="info" title="git stash 基本用法" >}}
 #### 1. 暂存当前更改
 ```sh
 git stash
@@ -911,11 +874,8 @@ git stash drop stash@{n}
 git stash clear
 ```
 这个命令会从暂存列表中删除所有的暂存。
-:::
-
-
-::: tip 进阶用法
-
+{{< /hintbox >}}
+{{< hintbox type="tips" title="进阶用法" >}}
 #### 1. 暂存部分更改
 如果你只想暂存部分更改，可以使用 `git add` 选择性地暂存某些文件或文件的部分内容，然后再使用 `git stash`。
 
@@ -944,8 +904,7 @@ git stash save "这是一个临时保存的更改"
 ```sh
 git stash show stash@{n} -p
 ```
-:::
-
+{{< /hintbox >}}
 示例: 假设你在开发一个新的功能，但突然需要修复一个紧急的Bug。你可以按照以下步骤操作：
 
 1. **暂存当前更改**：
@@ -1008,7 +967,7 @@ git rebase main
 ```
 rebase 会使项目历史呈现出完美的线性，但也会失去安全性和可跟踪性
 
-::: danger The golden rule of rebasing
+{{< hintbox type="danger" title="The golden rule of rebasing" >}}
 Rebase 的黄金法则: ==绝不要在公共的分支上使用它==。
 
 For example:  rebased main onto feature branch
@@ -1019,9 +978,7 @@ For example:  rebased main onto feature branch
 ```bash
 git push --force        # 小心 不推荐使用这个命令！
 ```
-:::
-
-
+{{< /hintbox >}}
 rebase的使用场景一：
 
 ::: details 清理本地正在开发的分支
@@ -1059,7 +1016,7 @@ rebase 到远程分支而不是 master 也是完全合理的。当你和另一�
 :::
 
 
-::: info 交互式 rebase
+{{< hintbox type="info" title="交互式 rebase" >}}
 交互式 rebase 是 Git 中一个非常强大的功能，它允许你在提交历史中进行各种操作，比如重排、合并或编辑特定的提交。
 
 可以通过以下命令启动交互式 rebase：
@@ -1091,5 +1048,4 @@ git rebase --continue
 ```
 
 如果遇到冲突，解决冲突后也需要手动添加已解决的文件，然后继续 rebase。
-
-:::
+{{< /hintbox >}}

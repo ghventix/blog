@@ -349,14 +349,13 @@ public class GreetingController {
 
 Spring MVC（Model-View-Controller）是一个建立在Spring Framework上的Web框架，提供了一种分离关注点的方法来开发Web应用程序。
 
-::: info SpringMVC特性
+{{< hintbox type="info" title="SpringMVC特性" >}}
 - **灵活性：** Spring MVC允许灵活的URL映射和视图解析。
 - **可扩展性：** 可以引入拦截器、全局异常处理等。
 - **易于测试：** 可以通过Mock对象对Controller进行单元测试。
 
 Spring MVC的设计允许您清晰地分离应用程序逻辑，控制器逻辑和渲染逻辑，繁重的工作交由DispatcherServlet来处理，您只需要关注您的应用程序特有的业务逻辑。它是一个成熟的MVC框架，广泛用于企业级Java应用程序。
-:::
-
+{{< /hintbox >}}
 SpringMVC核心组件和工作流程如下所述：
 
 ### SpringMVC核心组件
@@ -381,7 +380,7 @@ Spring MVC的前端控制器（Front Controller）。它是一个servlet，拦�
 
 ### 传统开发模式下的工作流程
 
-::: tip SpringMVC在传统开发模式下的工作流程
+{{< hintbox type="tips" title="SpringMVC在传统开发模式下的工作流程" >}}
 1. 用户发起请求到服务器。
 2. DispatcherServlet接收到请求，并调用HandlerMapping来找到处理该请求的Controller。
 3. HandlerMapping返回一个HandlerExecutionChain（包含Handler和一系列拦截器）给DispatcherServlet。
@@ -391,8 +390,7 @@ Spring MVC的前端控制器（Front Controller）。它是一个servlet，拦�
 7. ViewResolver返回一个具体的View实例给DispatcherServlet。
 8. DispatcherServlet将模型数据渲染到视图中。
 9. 响应被返回给用户。
-::: 
-
+{{< /hintbox >}}
 ```mermaid
 ---
 title: SpringMVC在传统开发模式下的工作流程图
@@ -449,16 +447,14 @@ Spring MVC控制器中的方法通过特定的注解（比如 `@GetMapping`, `@P
 
 ### 前后端分离时的工作流程
 
-::: tip SpringMVC在前后端分离开发模式下的工作流程
+{{< hintbox type="tips" title="SpringMVC在前后端分离开发模式下的工作流程" >}}
 1. 用户在前端应用上发起一个HTTP请求。
 2. DispatcherServlet 接收到请求，并询问 HandlerMapping 找到对应处理请求的 Controller。
 3. Controller 处理请求，访问 Service 层处理业务逻辑。
 4. Service 层可能会使用 DAO 来操作数据库并返回数据。
 5. Controller 接收到数据后，构建响应体（通常是JSON或XML格式），并将其返回。
 6. DispatcherServlet 将响应转发给客户端。
-:::
-
-
+{{< /hintbox >}}
 ```mermaid
 ---
 title: SpringMVC在前后端分离开发模式下的工作流程图

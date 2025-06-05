@@ -237,13 +237,13 @@ weight: 50
    
    正则表达式`.+`确保`filename`可以包括点（`.`）后的文件扩展名。
 
-::: tip 注意事项
+{{< hintbox type="tips" title="注意事项" >}}
 - **路径唯一性：** 确保不同的控制器方法不要映射到相同的路径，否则可能导致意外的行为。
 - **尾斜杠：** 默认情况下，Spring MVC对于URL路径末尾的斜杠是有区别的。你可以通过配置来改变这个行为。
 - **路径前缀：** 如果在控制器类级别也使用了`@RequestMapping`，那么类级别的路径会作为该控制器中所有方法的前缀。
 - **合理组织：** 为了增强代码的可理解性，建议将相关功能的处理方法组织在同一个控制器中，并通过路径反映它们之间的关系。
 - **避免与静态资源冲突：** 确保映射的路径不要与应用中使用的静态资源的路径相冲突，例如 `/images`, `/js`, `/css` 等路径。
-:::
+{{< /hintbox >}}
 通过合理利用`value`属性及其通配符和变量，开发者可以创建灵活且强大的URL路径映射规则，根据项目结构和需求设计出清晰和结构化的URL模式。这是有效组织Spring MVC控制器的关键部分，有助于保证应用程序的清晰性和可维护性。
 
 
@@ -533,7 +533,7 @@ public class RegistrationController {
         }
     }
     ```
-::: tip 区别和使用场景
+{{< hintbox type="tips" title="区别和使用场景" >}}
 - **@InitBinder：**
   - 通常用于Controller内部特有的数据绑定和验证需求。
   - 用于自定义WebDataBinder以应对特定的绑定策略，例如日期和集合类型。
@@ -550,9 +550,7 @@ public class RegistrationController {
 - **ConversionService：**
   - 作为应用程序中所有类型转换的中心服务。
   - 可以在服务层或其他组件中重用已经注册的Converter和Formatter。
-:::
-
-
+{{< /hintbox >}}
 ### Formatter转换器
 - 实现`org.springframework.format.Formatter`接口，用于自定义格式转换规则。
 - 适用于文本和特定对象类型之间的转换。
@@ -819,7 +817,7 @@ public class AppConfig {
 
 一旦注册了`ConversionService`，Spring就可以自动使用它进行类型转换。例如，在Spring MVC中，如果你有一个`@RequestParam`或者`@ModelAttribute`标注的日期参数，Spring会自动使用注册到`ConversionService`中的转换器将字符串转换为日期类型。
 
-::: tip 注意手动调用和自动调用转换器的情形
+{{< hintbox type="tips" title="注意手动调用和自动调用转换器的情形" >}}
 在Spring MVC中，确实，如果您已经通过`@Configuration`类将自定义的转换器注册到了`ConversionService`并且这个`ConversionService`是Spring上下文管理的一部分，那么对于使用了`@RequestParam`或`@ModelAttribute`注解的方法参数，Spring会自动使用这些注册到`ConversionService`中的转换器来进行类型转换。这意味着，对于大多数标准的用例，您不需要手动调用`ConversionService`的`convert`方法进行转换。
 
 以下是这种自动转换的例子：
@@ -857,10 +855,8 @@ public class EventService {
 ```
 
 因此，是否手动调用`ConversionService`取决于您的具体需求和上下文。在Web层处理由`@RequestParam`或`@ModelAttribute`注解的参数时，通常可以依赖Spring自动进行转换；而在更复杂或自定义的逻辑中，手动调用可能提供更高的灵活性和控制。
-:::
-
-
-::: danger 在Spring框架中注册自定义转换器的两种方式
+{{< /hintbox >}}
+{{< hintbox type="danger" title="在Spring框架中注册自定义转换器的两种方式" >}}
 1. 使用`WebMvcConfigurer`接口：
    这种方式通常用于Spring MVC项目中。通过实现`WebMvcConfigurer`接口并重写`addFormatters`方法，可以将自定义转换器直接添加到FormatterRegistry中。这种方式不需要显式定义`ConversionService`的`Bean`，因为Spring MVC将自动使用它来进行数据绑定和类型转换，尤其是对于HTTP请求和响应。
 
@@ -872,9 +868,7 @@ public class EventService {
    这种方式提供了更多的灵活性，因为它允许将`ConversionService`注入到任何需要进行类型转换的组件中。如果你的应用不仅仅是Web应用，或者你想要在非Web层（如服务层或数据访问层）使用自定义转换器，这种方式可能更符合需求。
 
 简单来说，第一种方法更专注于Web层面的转换（如HTTP请求到控制器方法的参数转换），而第二种更通用，可以用于整个应用程序范围内的类型转换。根据应用程序的结构和需求，开发者可以选择最合适的注册方式。
-:::
-
-
+{{< /hintbox >}}
 ## 请求参数校验与结果处理
 
 ### 使用Validation API
@@ -903,14 +897,13 @@ Bean Validation API是一套Java规范，允许通过注解来声明如何对Jav
 </dependency>
 ```
 
-::: tip 一些常用的Bean Validation注解
+{{< hintbox type="tips" title="一些常用的Bean Validation注解" >}}
 - `@NotNull`：确保Bean的属性值不为null。
 - `@Min(value)`和`@Max(value)`：确保Bean的属性值在给定的范围内。
 - `@Size(min=, max=)`：确保Bean的属性值（字符串、集合、数组等）的大小在给定的范围内。
 - `@Email`：确保Bean的属性值为电子邮件格式。
 - `@NotBlank`：确保Bean的字符串属性值非空且不仅包含空白字符。
-:::
-
+{{< /hintbox >}}
 #### 使用Validation API进行验证
 
 要使用Validation API，首先要在你的Java Bean属性上添加相应的验证注解。然后，你可以在接受用户输入的地方（如Spring MVC的控制器中）使用`@Valid`或`@Validated`注解来触发验证。
@@ -1132,15 +1125,13 @@ public class UserController {
 ```
 通过上述代码，可以在创建或更新`User`实例时根据情境选择适当的验证规则。
 
-::: tip 分组验证的应用场景
+{{< hintbox type="tips" title="分组验证的应用场景" >}}
 - 创建和更新操作：在RESTful API设计中，创建（POST）和更新（PUT）通常使用相同的对象模型。但在创建时可能不需要ID字段（由系统生成），而在更新时则是必须的。通过分组验证，你可以为创建和更新定义不同的验证规则。
 - 分步骤的表单提交：在复杂的表单流程中，用户可能需要分多个步骤提交数据。每个步骤可能只需要验证表单的一部分。可以为每个步骤创建不同的验证组，确保只验证当前步骤的数据。
 - 用户角色和权限：根据用户的角色或权限来决定是否执行特定字段的验证。例如，普通用户可能不需要验证某些只有管理员才需要填写的字段。
 - 条件性验证：在某些条件下，某些字段可能是必填的，而在其他条件下则不是。可以通过分组检验来根据条件决定是否需要验证这些字段。
 - 视图层验证：在多视图应用中，不同的视图可能需要验证不同的字段集。分组验证允许你为每个视图定义一个专门的验证逻辑。
-:::
-
-
+{{< /hintbox >}}
 ### 跨字段验证(Cross-field validation)
 
 跨字段验证涉及到了基于多个字段的值进行逻辑判断的需求，例如，确认密码字段是否与密码字段相匹配。为了实现跨字段验证，你通常需要自定义验证注解并创建相应的验证器。
@@ -1211,15 +1202,13 @@ public class UserRegistrationDto {
 
 这种方式使得验证逻辑更加灵活和强大，可以应对各种复杂的业务需求。
 
-::: tip 跨字段验证的应用场景
+{{< hintbox type="tips" title="跨字段验证的应用场景" >}}
 - 字段比较：最常见的跨字段验证情况就是密码和确认密码必须匹配，需要验证其中两个字段是否一致。
 - 依赖关系验证：当一个字段的值依赖于另一个字段的值时，比如“结束日期”不能早于“开始日期”。
 - 复杂规则的业务逻辑验证：例如，地址验证中，如果国家是“美国”，则要求“州”字段必须是有效的美国州名称；对于其它国家，则无此要求。
 - 全局业务规则：可能涉及到多个字段，比如一组字段的总和不得超过特定的数值。
 - 条件式验证：如果字段A的值满足某一条件，则字段B必须非空，否则可以为空。
-:::
-
-
+{{< /hintbox >}}
 ### 使用AOP进行参数校验
 
 面向切面编程（AOP）是一种编程范式，旨在通过将横切关注点（如日志、事务管理、安全性和参数校验）从业务逻辑中分离出来，提高代码的模块化。在Spring框架中，通常可以使用AOP来实现参数校验，从而使得代码更加简洁和易于管理。
@@ -1418,7 +1407,7 @@ public class UserController {
 
 通过这种方式，我们能够在用户注册对象`UserRegistrationRequest`中进行复杂的跨字段验证（确保密码和确认密码一致），并且通过全局异常处理器`GlobalExceptionHandler`来统一处理不符合验证规则的情况，返回统一格式的错误信息。这样，无论是单字段验证还是跨字段验证，所有校验失败的情况都可以得到统一且友好的处理。
 
-::: danger MethodArgumentNotValidException统一校验异常处理
+{{< hintbox type="danger" title="MethodArgumentNotValidException统一校验异常处理" >}}
 在Spring框架中，当使用 `@Valid` 或 `@Validated` 注解对控制器层(Controller)方法的参数进行校验，并且校验失败时，Spring会自动抛出 `MethodArgumentNotValidException` 异常。这个异常包含了所有验证失败的详细信息。通过全局异常处理器（使用 `@ControllerAdvice` 或 `@RestControllerAdvice` 注解标记的类）中定义一个方法，并用 `@ExceptionHandler(MethodArgumentNotValidException.class)` 标记这个方法，就可以捕获到这个异常，并进行自定义的处理。
 
 这里是更详细的实现代码示例：
@@ -1449,9 +1438,7 @@ public class GlobalExceptionHandler {
 ```
 
 这个方法的关键是，它利用了 `MethodArgumentNotValidException` 异常中包含的 `BindingResult` 对象，该对象保存了所有的字段错误(`FieldError`)。方法通过映射(`map`)每个 `FieldError` 到其默认消息(`getDefaultMessage()`)来获取所有验证消息，并将它们收集到一个列表中，最终返回这个包含错误消息的列表。通过这种方式，前端可以收到一个包含所有验证错误信息的响应体，从而能提供更准确的用户反馈。
-:::
-
-
+{{< /hintbox >}}
 ## 过滤器和拦截器的应用
 
 在Spring MVC中，拦截器（Interceptors）和过滤器（Filters）是两种在请求处理生命周期中不同阶段拦截请求进行处理的组件。它们都能实现类似的功能，但它们的使用范围和控制粒度不同。

@@ -21,8 +21,7 @@ weight: 10
 ### more/less
  more、less 不仅可以分页查看文件，less还支持文件内容搜索
  
-::: info more 和 less 
-
+{{< hintbox type="info" title="more 和 less" >}}
 - **more**: 一页一页的显示文件内容
 
   ```shell
@@ -64,9 +63,7 @@ weight: 10
 ```bash
 less -N content.txt     # 显示文件内容并显示行号
 ```
-:::
-
-
+{{< /hintbox >}}
 ### head/tail
 
   ==head、tail 从头（尾）查看文件（指定行数）== : 		
@@ -106,10 +103,8 @@ find [路径] [表达式]
 - **路径**：指定查找的起始目录，默认为当前目录（`.`）。
 - **表达式**：定义查找条件，如文件名、类型、大小等。
 
-::: tabs
-
-@tab 文件名
-   - `-name`：按文件名匹配（区分大小写）。
+{{< tab titles="文件名,文件类型,文件大小,时间,权限,用户,组合条件,执行操作,grep" active="8" >}}
+- `-name`：按文件名匹配（区分大小写）。
    - `-iname`：按文件名匹配（不区分大小写）。
    - `-regex`：按正则表达式匹配。
 
@@ -119,8 +114,9 @@ find [路径] [表达式]
    find /var/log -regex ".*\.log"    # 查找 /var/log 目录下所有 .log 文件
    ```
 
-@tab 文件类型
-   - `-type`：按文件类型查找。
+---
+
+- `-type`：按文件类型查找。
      - `f`：普通文件。
      - `d`：目录。
      - `l`：符号链接。
@@ -131,8 +127,9 @@ find [路径] [表达式]
    find /usr/bin -type l             # 查找 /usr/bin 目录下所有符号链接
    ```
 
-@tab 文件大小
-   - `-size`：按文件大小查找。
+---
+
+- `-size`：按文件大小查找。
      - `+n`：大于 n 个单位。
      - `-n`：小于 n 个单位。
      - `n`：等于 n 个单位。
@@ -144,8 +141,9 @@ find [路径] [表达式]
    find /home -size 1G               # 查找 /home 目录下等于 1GB 的文件
    ```
 
-@tab 时间
-   - `-mtime`：按文件修改时间查找（天数）。
+---
+
+- `-mtime`：按文件修改时间查找（天数）。
    - `-atime`：按文件访问时间查找（天数）。
    - `-ctime`：按文件状态变更时间查找（天数）。
    - `-mmin`：按文件修改时间查找（分钟）。
@@ -158,8 +156,9 @@ find [路径] [表达式]
    find /tmp -cmin -60               # 查找 /tmp 目录下 60 分钟内状态变更的文件
    ```
 
-@tab 权限
-   - `-perm`：按文件权限查找。
+---
+
+- `-perm`：按文件权限查找。
      - `mode`：精确匹配权限。
      - `-mode`：包含指定权限。
      - `/mode`：任意权限位匹配。
@@ -170,8 +169,9 @@ find [路径] [表达式]
    find /var -perm /u=x              # 查找 /var 目录下用户可执行的文件
    ```
 
-@tab 用户
-   - `-user`：按文件所有者查找。
+---
+
+- `-user`：按文件所有者查找。
    - `-group`：按文件所属用户组查找。
 
    ```bash
@@ -179,8 +179,9 @@ find [路径] [表达式]
    find /var -group www-data         # 查找 /var 目录下属于用户组 www-data 的文件
    ```
 
-@tab 组合条件
-   - `-a` 或 `-and`：逻辑与（默认）。
+---
+
+- `-a` 或 `-and`：逻辑与（默认）。
    - `-o` 或 `-or`：逻辑或。
    - `!` 或 `-not`：逻辑非。
 
@@ -190,8 +191,9 @@ find [路径] [表达式]
    find /home -user bob -not -name "*.tmp"  # 查找 /home 目录下属于 bob 且不是 .tmp 的文件
    ```
 
-@tab 执行操作
-   - `-exec`：对查找到的文件执行命令。
+---
+
+- `-exec`：对查找到的文件执行命令。
    - `-delete`：删除查找到的文件。
    - `-print`：打印查找到的文件路径（默认行为）。
 
@@ -200,7 +202,9 @@ find [路径] [表达式]
    find . -name "*.bak" -exec rm {} \;   # 删除当前目录下所有 .bak 文件
    find /var/log -name "*.log" -exec gzip {} \;  # 压缩 /var/log 目录下所有 .log 文件
    ```
-@tab:active grep
+
+---
+
 通过结合 `find` 和 `grep`，可以高效地查找某目录下包含指定内容的文件
 ```bash
 # 查找当前目录下包含 "hello" 的文件
@@ -214,8 +218,7 @@ find /home -type f -name "*.txt" -exec grep -l "password" {} +
 # 查找 /etc 目录下包含 "127.0.0.1" 的文件，并显示匹配行的内容
 find /etc -type f -exec grep -H "127.0.0.1" {} +
 ```
-::: 
-
+{{< /tab >}}
 高级用法示例：
    ```bash
    find . -empty                      # 查找当前目录下所有空文件或空目录
@@ -422,7 +425,7 @@ ls non_existent_file 2>> error_log.txt        # 错误追加 (Append Error)
 ls non_existent_file &>> combined_log.txt     # 同时追加 stdout 和 stderr
 ```
 
-::: info 重定向 (Redirection) 与 追加 (Appending)
+{{< hintbox type="info" title="重定向 (Redirection) 与 追加 (Appending)" >}}
 #### 重定向 (Redirection)
 重定向：如果文件不存在，那么会创建文件。如果文件已经存在，那么会覆盖文件中的内容
 - 输出重定向 (`>`)：将标准输出重定向到文件，覆盖现有内容。
@@ -435,9 +438,7 @@ ls non_existent_file &>> combined_log.txt     # 同时追加 stdout 和 stderr
 - 输出追加 (`>>`)：将标准输出追加到文件的末尾，不覆盖现有内容。
 - 错误追加 (`2>>`)：将标准错误追加到文件的末尾，不覆盖现有内容。
 - 同时追加 stdout 和 stderr (`&>>`)：将标准输出和标准错误追加到同一个文件的末尾，不覆盖现有内容。
-:::
-
-
+{{< /hintbox >}}
 利用 `tee` 结合 Here Document ，实现多行内容的插入：
 
 ```bash

@@ -92,7 +92,7 @@ show variables like 'innodb_buffer_pool_size';  # 推荐设置为物理内存的
 set global innodb_buffer_pool_size = 256 * 1024 * 1024;  # MySQL5.7开始可以在线动态调整
 ```
 
-::: info Page管理机制
+{{< hintbox type="info" title="Page管理机制" >}}
 缓冲池以Page页为单位，==默认大小16K==，底层采用链表数据结构管理Page。
 
 ```bash
@@ -110,8 +110,7 @@ show variables like '%innodb_page_size%'; # 查看page页大小
 - ==lru list==：表示正在使用的缓冲区，管理`clean page`和`dirty page`，缓冲区以`midpoint`为基点，前面链表称为new列表区，存放经常访问的数据，占63%；后面的链表称为old列表区，存放使用较少数据，占37%。 （LRU：least recently used algorithm）
 
 脏页即存在于flush链表，也在LRU链表中，但是两种互不影响，LRU链表负责管理page的可用性和释放，而flush链表负责管理脏页的刷盘操作。
-:::
-
+{{< /hintbox >}}
 缓冲池作为一个列表进行管理，使用了一种变体的 LRU 算法 -->[a variation of the LRU algorithm](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html)
 
 ![](https://image.ventix.top/img02/20220118130345103.png)
@@ -128,10 +127,9 @@ Change Buffer：写缓冲区。在进行DML操作时，如果BP没有其相应�
 
 ChangeBuffer占用BufferPool空间，默认占`25%`，最大允许占`50%`，可以根据读写业务量来进行调整。参数`innodb_change_buffer_max_size`;
 
-::: warning 写缓冲区为什么仅适用于非唯一普通索引页
+{{< hintbox type="warning" title="写缓冲区为什么仅适用于非唯一普通索引页" >}}
 如果索引具备唯一性，在进行修改时，InnoDB必须要做`唯一性校验`，因此必须查询磁盘，做一次IO操作。会直接将记录查询到BufferPool中，然后在缓冲池修改，不会在ChangeBuffer操作。
-:::
-
+{{< /hintbox >}}
 Adaptive Hash Index：自适应哈希索引，用于优化对BP数据的查询。InnoDB存储引擎会监控对表索引的查找，如果观察到建立哈希索引可以带来速度的提升，则建立哈希索引，所以称之为自适应。InnoDB存储引擎会自动根据访问的频率和模式来为某些页建立哈希索引。
 
 
@@ -182,12 +180,11 @@ Select执行流程: 一条SQL查询语句是如何执行的？
 ### 通讯机制与线程
 
 通过客户端/服务器通信协议与MySQL建立连接（Connectors&Connection Pool）。MySQL 客户端与服务端的通信方式是 ==半双工==。
-::: info 通讯机制
-  - 全双工：能同时发送和接收数据，例如平时打电话。
+{{< hintbox type="info" title="通讯机制" >}}
+- 全双工：能同时发送和接收数据，例如平时打电话。
   - 半双工：指的某一时刻，要么发送数据，要么接收数据，不能同时。例如早期对讲机
   - 单工：只能发送数据或只能接收数据。例如单行道
-:::
-
+{{< /hintbox >}}
 对于每一个 MySQL 的连接，时刻都有一个线程状态来标识这个连接正在做什么。
 
 ```bash
@@ -245,18 +242,17 @@ SET GLOBAL query_cache_type = DEMAND; # 不建议使用查询缓存
 query_cache_type = DEMAND
 ```
 
-::: info MySQL缓存的作用和注意事项
+{{< hintbox type="info" title="MySQL缓存的作用和注意事项" >}}
 - 缓存Select查询的结果和SQL语句
 - 执行Select查询时，先查询缓存，判断是否存在可用的记录集，要求是否完全相同（包括参数值），这样才会匹配缓存数据命中。
 - 即使开启查询缓存，以下情形也不能缓存
   - 查询语句使用`SQL_NO_CACHE`
   - 查询的结果大于 `query_cache_limit`设置
   - 查询中有一些不确定的参数，比如`now()`
-:::
-
+{{< /hintbox >}}
 注意，MySQL 8.0 版本直接将查询缓存的整块功能删掉了。
 
-::: warning 为什么 MySQL8.0 版本中移除了查询缓存功能
+{{< hintbox type="warning" title="为什么 MySQL8.0 版本中移除了查询缓存功能" >}}
 查询缓存的初衷是通过缓存完整的 SQL 查询结果来加速相同查询的执行。但其设计存在以下问题：
 
 #### （1）缓存粒度过大
@@ -272,9 +268,7 @@ query_cache_type = DEMAND
 - 在高并发写入场景中，频繁的缓存失效和清理操作会导致严重的性能瓶颈。且限制了其在多核 CPU 和分布式场景下的扩展性。
 
 移除查询缓存后，推荐使用 **InnoDB 缓冲池** 和 **外部缓存系统（如 Redis）** 来优化查询性能，以满足现代应用的需求。
-:::
-
-
+{{< /hintbox >}}
 ### 解析器和优化器
 
 **解析器（Parser）** 将客户端发送的SQL进行语法解析，生成 **"解析树"**。 ==预处理器==根据一些MySQL规则进一步检查“解析树”是否合法，例如这里将检查数据表和数据列是否存在，还会解析名字和别名，看看它们是否有歧义，最后生成==新的“解析树”==。
@@ -301,16 +295,14 @@ query_cache_type = DEMAND
 
 如果缓存的内容更新好了，但磁盘的内容还是旧的，何时更新到磁盘呢？如何保证数据一致性呢？
 
-::: warning  WAL（Write-Ahead Logging）
-
+{{< hintbox type="warning" title="WAL（Write-Ahead Logging）" >}}
 **WAL 技术：先写日志，再刷入磁盘**。保证每个更新请求都是更新内存`Buffer Pool`，然后==顺序写日志文件==，同时还能保证各种异常情况下的数据一致性。
 
 - 先写日志：记录 `undo log` 和 `Redo Log`日志文件（顺序写）
   - redo log称为重做日志，每当有操作时，在数据变更之前将操作写入redo log，这样当发生掉电之类的情况时系统可以在重启后继续操作。（事务的持久性）
   - undo log又称为撤销日志，当一些变更执行到一半无法完成时，可以根据撤销日志恢复到变更之间的状态。(事务的原子性)
 - 再刷入磁盘：将`Buffer Pool`中的脏页写入磁盘（随机写）
-:::
-
+{{< /hintbox >}}
 为什么Mysql不能直接更新磁盘上的数据, 而设置这么一套复杂的机制来执行SQL了？
 - InnoDB是以页为单位来进行磁盘IO的, 一个微小的更新就刷新一个完整的数据页到磁盘太浪费了
 - 随机IO刷起来比较慢, Redo Log 的顺序写减少了随机 I/O，对传统机械硬盘性能提升显著。
@@ -362,17 +354,16 @@ update table_name set a=a+1 where id=2
 两阶段提交（2PC）在 Redo Log 和 Binlog 的协调中起到核心作用，确保两者一致性。
 
 1. **Prepare 阶段：** Redo Log 的 Prepare 状态在 Binlog 写入之前完成。 即使系统崩溃，只要有 Redo Log 的 Prepare 日志，数据仍可以恢复到一致性状态。
-::: important XA事务--extra disk flush for transaction preparation
+{{< hintbox type="important" title="XA事务--extra disk flush for transaction preparation" >}}
 MySQL官方文档明确指出了在 XA 事务的两阶段提交过程中，prepare 阶段也会涉及到磁盘刷新操作。详见：[innodb_support_xa](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_support_xa)
 
 禁用 `innodb_support_xa` 可能会导致复制不安全，因此MySQL禁止了与二进制日志组提交相关的性能提升，这也是为什么从 MySQL 5.7.10 版本开始，这个功能始终是开启的，不允许再禁用。
-::: 
+{{< /hintbox >}}
 2. **Binlog 写入：** Binlog 写入成功后，再进入 Redo Log 的 Commit 阶段。 确保 Binlog 和 Redo Log 的位置（LSN）一致。
 
 3. **Commit 阶段：** Redo Log 写入 Commit 标记，表示事务完成。 若系统崩溃后只找到 Prepare 状态的 Redo Log，事务会被回滚（保证一致性）。
 
-::: info Redo Log -- 崩溃恢复（自动恢复机制）
-
+{{< hintbox type="info" title="Redo Log -- 崩溃恢复（自动恢复机制）" >}}
 MySQL 的恢复过程是完全自动的，发生在实例启动时（启动时崩溃恢复）：
    - MySQL 检查 InnoDB 的事务日志（Redo Log）和 Server 层的 Binlog。
    - 根据 Redo Log 的 **Prepare** 和 **Commit** 状态确定事务的完成情况。
@@ -387,9 +378,7 @@ MySQL 的恢复过程是完全自动的，发生在实例启动时（启动时�
 #### **（3）结合 Binlog 和 Redo Log 的一致性恢复：**
 
 对于绝大多数场景，恢复过程是全自动的，但建议定期备份数据以应对极端情况。
-:::
-
-
+{{< /hintbox >}}
 **关键参数的提示和优化**
 
 1. **`innodb_flush_log_at_trx_commit`：** 控制 Redo Log 的刷盘策略：
@@ -404,14 +393,11 @@ MySQL 的恢复过程是完全自动的，发生在实例启动时（启动时�
 3. **`innodb_log_buffer_size`：** 增大日志缓冲区可以减少磁盘 I/O，但过大可能浪费内存。
 
 
-::: warning 总结
+{{< hintbox type="warning" title="总结" >}}
 - **MySQL 自动恢复数据**：当机器断电或崩溃时，MySQL 会根据 **Redo Log** 和 **Binlog** 自动恢复事务，确保数据一致性和持久性。
 - **两阶段提交保障一致性**：通过两阶段提交机制，确保 Redo Log 和 Binlog 的一致性，无需手动介入。
 - **建议启用安全参数**：如 `innodb_flush_log_at_trx_commit=1` 和 `sync_binlog=1`，以最大程度减少数据丢失风险。
-:::
-
-
-
+{{< /hintbox >}}
 ### Redo Log
 
 Redo Log 是物理增量日志，核心在于持久性、性能优化和崩溃恢复。
@@ -419,7 +405,7 @@ Redo Log 是物理增量日志，核心在于持久性、性能优化和崩溃�
 - **持久性保证（Durability）：** 确保事务的修改在提交前已写入日志，即使系统崩溃也能恢复。
 - **崩溃恢复：** 万一断电或者数据库挂了，在重启时根据redo日志中的记录就可以将数据自动恢复。
 
-::: important Redo Log 文件
+{{< hintbox type="important" title="Redo Log 文件" >}}
 - **日志条目结构：** 包括事务 ID、数据页编号、页偏移量、修改内容等信息。
 - **文件组成：** Redo Log 由多个日志文件组成（如 `ib_logfile0`、`ib_logfile1`，默认为 2 个, 位于 MySQL 数据目录中），以环形方式写入
 
@@ -429,8 +415,7 @@ Redo Log 是物理增量日志，核心在于持久性、性能优化和崩溃�
 - 只有对应日志刷入数据文件（即数据页写入磁盘）后，checkpoint 才能推进。
 
 如果 write pos 追上了 checkpoint，说明环形日志空间已满，MySQL 暂时停止写入。此时应该推进 checkpoint，擦除已刷入磁盘的数据日志，释放更多空间。
-:::
-
+{{< /hintbox >}}
 从 MySQL 8.0 开始，Redo Log 文件有所变化：`/var/lib/mysql/'#innodb_redo'/'#ib_redo13'`
 
 ```bash
@@ -462,7 +447,7 @@ Redo Log刷盘时机由`innodb_flush_log_at_trx_commit`参数控制，详见：[
 - 0：每秒执行一次刷盘，可能丢失一秒内的事务数据
 - 2：每次事务提交执行 `Redo Buffer -> OS cache`，由后台Master线程每隔1秒调用`fsync()`
 
-::: tip 刷盘机制相关的性能优化
+{{< hintbox type="tips" title="刷盘机制相关的性能优化" >}}
 1. **参数调优：**
    - 增大 `innodb_log_file_size` 和 `innodb_log_buffer_size`，减少日志切换和刷盘频率。
    - 根据业务需求调整 `innodb_flush_log_at_trx_commit`（如设置为 `2` 提升性能）。
@@ -470,10 +455,7 @@ Redo Log刷盘时机由`innodb_flush_log_at_trx_commit`参数控制，详见：[
    - 使用高速存储设备（如 NVMe SSD）提升刷盘速度。
    - 为日志存储独立分区，避免与数据文件竞争 I/O。
 3. **批量事务：** 合并多个小事务为一个大事务，降低日志写入频率。
-:::
-
-
-
+{{< /hintbox >}}
 ### Binlog
 
 Binary log（二进制日志），简称Binlog（MySQL Server自己的日志）。Binlog是记录所有数据库==表结构变更==以及==表数据修改==的**二进制日志**，不会记录SELECT和SHOW这类操作。Binlog日志是以**事件形式**记录，还包含语句所执行的消耗时间。开启Binlog日志有以下两个最重要的使用场景。
@@ -508,7 +490,7 @@ client-cert.pem  ib_logfile0     mysql        mysql-bin.index   performance_sche
 - 服务器刷新日志，执行命令`flush logs`
 - 日志文件大小达到 `max_binlog_size` 值，默认值为 1GB
 
-::: info binlog-format（Binlog文件格式）
+{{< hintbox type="info" title="binlog-format（Binlog文件格式）" >}}
 `binlog_format` 参数可以设置binlog日志的记录格式，详见：[binlog_format](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html#sysvar_binlog_format)
 
 - ROW（row-based replication, RBR）：日志中会记录每一行数据被修改的情况，然后在slave端对相同的数据进行修改。
@@ -518,19 +500,16 @@ client-cert.pem  ib_logfile0     mysql        mysql-bin.index   performance_sche
   优点：日志量小，减少磁盘IO，提升存储和恢复速度
   缺点：在某些情况下会导致主从数据不一致，比如last_insert_id()、now()等函数。
 - MIXED（mixed-based replication, MBR）：以上两种模式的混合使用，一般会使用STATEMENT模式保存binlog，对于STATEMENT模式无法复制的操作使用ROW模式保存binlog，MySQL会根据执行的SQL语句选择写入模式。
-
-:::
+{{< /hintbox >}}
 该参数在MySQL5.7.7默认值为`STATEMENT`. MySQL5.7.7及以后默认值为 `ROW`. 8.0.34中被弃用，未来可能会移除，默认使用`ROW`
 
 
 
-::: important sync_binlog（Binlog刷盘机制）
+{{< hintbox type="important" title="sync_binlog（Binlog刷盘机制）" >}}
 - 0(default): 表示每次提交事务都只 write 到 `page cache`，由系统自行判断什么时候执行 `fsync` 写入磁盘。虽然性能得到提升，但是机器宕机，`page cache`里面的 binlog 会丢失。
 - 1：表示每次提交事务都会执行 `fsync` 写入磁盘，这种方式最安全。
 - N(N>1)：表示每次提交事务都 write 到`page cache`，但累积N个事务后才 `fsync` 写入磁盘，这种如果机器宕机会丢失N个事务的binlog。
-:::
-
-
+{{< /hintbox >}}
 关于MySQL的Binlog文件操作和数据恢复参照：[mysqlbinlog](/posts/db/mysql-binlog.md)
 
 
@@ -574,10 +553,7 @@ MySQL 中的日志是数据库管理和故障恢复的重要组成部分。包�
 - **慢查询日志（Slow Query Log）**：记录执行时间超过阈值的查询语句。
 - **查询日志（General Query Log）**：记录所有客户端发送的查询语句。
 
-::: tabs
-
-@tab BinLog
-
+{{< tab titles="BinLog,Redo Log,Undo Log,错误日志,慢查询日志,查询日志" active="2" >}}
 二进制日志记录了所有对数据库的更改操作，包括数据修改（如 `INSERT`、`UPDATE`、`DELETE`）和结构修改（如 `CREATE`、`ALTER`）。这些日志以二进制格式存储，主要用于数据恢复、主从复制和审计。
 
 在 MySQL 配置文件（通常是 `my.cnf` 或 `my.ini`）中启用二进制日志：
@@ -594,7 +570,7 @@ server_id = 1
   PURGE BINARY LOGS BEFORE '2023-10-01 00:00:00';
   ```
 
-@tab Redo Log
+---
 
 重做日志是 InnoDB 存储引擎特有的日志，用于实现事务的持久性和崩溃恢复。每次事务提交时，InnoDB 会将事务的更改记录到重做日志中。如果数据库发生崩溃，可以通过重做日志恢复未完成的事务。
 
@@ -613,7 +589,7 @@ innodb_log_files_in_group = 2
   systemctl start mysql
   ```
 
-@tab:active Undo Log
+---
 
 回滚日志也是 InnoDB 存储引擎特有的日志，用于实现事务的回滚和多版本并发控制（MVCC）。每个事务开始时，InnoDB 会记录事务开始时的数据快照，以便在事务回滚或读取历史版本数据时使用。回滚日志的配置参数包括日志段的数量和大小：
 
@@ -625,8 +601,7 @@ innodb_undo_logs = 128
 
 **回滚日志的空间管理**：长时间运行的事务可能会导致回滚日志空间占用过大，可以通过调整 `innodb_max_undo_log_size` 参数来控制最大回滚日志大小。
 
-
-@tab 错误日志
+---
 
 错误日志记录了 MySQL 服务器的错误信息、警告信息和启动信息。这些信息对于诊断和解决数据库问题非常有用。
 
@@ -644,7 +619,7 @@ log_error = /path/to/error.log
   show variables like '%log_error%'
   ```
 
-@tab 慢查询日志
+---
 
 慢查询日志记录了执行时间超过指定阈值的查询语句。这些日志有助于识别和优化性能瓶颈。
 
@@ -671,7 +646,7 @@ long_query_time = 2
   SET GLOBAL slow_query_log = 'OFF';
   ```
 
-@tab 查询日志
+---
 
 查询日志记录了所有客户端发送到服务器的查询语句。这些日志对于调试和审计非常有用。
 
@@ -695,47 +670,4 @@ general_log_file = /path/to/general-query.log
 
   show variables like '%general%';
   ```
-:::
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+{{< /tab >}}

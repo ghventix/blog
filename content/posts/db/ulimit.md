@@ -52,11 +52,10 @@ mysql5_7  |     command was: mysqld --verbose --help
     # ...
 ```
 
-::: info `ulimit` 配置建议
-  * `nofile`：软限制 (soft) 和硬限制 (hard) 均建议从 `65536` 开始尝试。社区中的成功案例表明，此范围通常能有效解决问题。根据具体需求和系统能力，此值可在 20000 至 100000+ 之间调整。关键在于提供一个明确且合理的值，避免继承可能存在问题的系统默认值。
+{{< hintbox type="info" title="`ulimit` 配置建议" >}}
+* `nofile`：软限制 (soft) 和硬限制 (hard) 均建议从 `65536` 开始尝试。社区中的成功案例表明，此范围通常能有效解决问题。根据具体需求和系统能力，此值可在 20000 至 100000+ 之间调整。关键在于提供一个明确且合理的值，避免继承可能存在问题的系统默认值。
   * `nproc`：用户最大进程数限制，通常设置为 `65535` 已能满足绝大多数应用场景。
-:::
-
+{{< /hintbox >}}
 然后重新部署：`docker compose down -v && docker compose up -d` ，果然一切正常了。
 
 但是问题来了，为什么呢？ulimit 是什么？有什么用呢？
@@ -143,8 +142,7 @@ MySQL Performance Schema 是一个强大的用于监控服务器内部执行细�
 
 **实施方法**：在 Docker 环境中，这通常通过构建一个自定义的 Docker 镜像来实现。以 `jemalloc` 为例，可以在官方 `mysql:5.7` 镜像（通常基于 Debian/Ubuntu）的基础上，安装 `libjemalloc1` 包，然后通过 `LD_PRELOAD` 环境变量在 MySQL 服务器启动前预加载 `jemalloc` 的共享库。
 
-::: important Dockerfile for `mysql:5.7` with `jemalloc`
-
+{{< hintbox type="important" title="Dockerfile for `mysql:5.7` with `jemalloc`" >}}
 ```dockerfile
 # Dockerfile for mysql:5.7 with jemalloc
 FROM mysql:5.7
@@ -160,8 +158,7 @@ RUN apt-get update && \
 # Ensure the path to libjemalloc.so.1 is correct for the base image.
 ENV LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.1
 ```
-:::
-
+{{< /hintbox >}}
 构建此自定义镜像后（例如，`docker build -t my-mysql57-jemalloc .`），在 `docker-compose.yml` 文件中将 `image` 指令指向这个新构建的镜像名即可。
 
 ---

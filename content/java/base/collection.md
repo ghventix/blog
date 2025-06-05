@@ -560,10 +560,9 @@ Iterator（迭代器）是一个接口，它的作用就是遍历容器的所有
 
 Iterator 接口隐藏了各种 Collection 实现类的底层细节，向应用程序提供了遍历 Collection 集合元素的统一编程接口
 
-::: info 遍历集合
+{{< hintbox type="info" title="遍历集合" >}}
 可以通过Collection的iterator方法获得了一个Iterator对象, 这个对象是用来遍历数据的, 并且这个数据的遍历是依赖于源数据直接进行的(没有创建新的数据, 获得Iterator对象只是维护了一些指向源数据的标记)
-:::
-
+{{< /hintbox >}}
 Iterator 接口里定义了如下 4 个方法：
 
 ```java
@@ -579,7 +578,7 @@ void remove()
 remove 不能在未遍历之前删除, 也不能做连续的删除, 而且如果要删除, 删除的还是原Collection对象的数据。 (实际上iterator主要不是用来做删除, 主要是用来做遍历的) 
 
 
-::: warning Iterator和并发修改异常原理
+{{< hintbox type="warning" title="Iterator和并发修改异常原理" >}}
 在Iterator设计的时候,  担心一种情况出现: 一个线程在通过Iterator遍历源数据, 另一个线程在修改源数据, 这会导致Iterator遍历的结果没有意义(遍历结果可能不对)
 
 - 我们又不想在Collection对象加锁以保证同步(因为加锁会导致效率降低), 所以我们给Collection对象持有了一个`modCount`的参数, 用来记录Collection对象被修改的次数
@@ -589,7 +588,7 @@ remove 不能在未遍历之前删除, 也不能做连续的删除, 而且如果
 - 当别的线程(非Iterator迭代线程)修改了Collection对象, 会导致Collection对象的modCount参数加一, 这样Iterator对象在遍历的时候就会发现自己的`expModCount`和Collection对象的`modCount`不一致, 从而知道源数据被别人修改, 并抛出并发修改异常
 
 但是上述情况, 也会导致单线程的情况下有并发修改异常出现, 那就是在Iterator遍历的过程中, 直接调用原集合类的修改方法修改了源集合类(Iterator是没有感知的), 所以: Iterator对象在遍历的时候还是会发现自己的`expModCount`和Collection对象的`modCount`不一致, 认为遍历的数据已经被别人修改, 并抛出并发修改异常
-:::
+{{< /hintbox >}}
 当使用 Iterator 迭代访问 Collection 集合元素时，只能通过 Iterator 的 remove() 方法删除上一次 next() 方法返回的集合元素，否则将会引发 `java.util.ConcurrentModificationException` 异常
 
 
@@ -620,7 +619,7 @@ public class IteratorTest {
 }
 ```
 
-::: tip Java集合-快速失败（fail-fast）机制 和 失败安全机制
+{{< hintbox type="tips" title="Java集合-快速失败（fail-fast）机制 和 失败安全机制" >}}
 #### 快速失败（fail-fast）机制
 **现象**：在用迭代器遍历一个集合对象时，如果遍历过程中使用非迭代器本身对集合对象的内容进行了增加、删除、修改操作，或被其他线程修改，则会抛出ConcurrentModificationException。
 
@@ -638,9 +637,7 @@ public class IteratorTest {
 **缺点**：基于拷贝内容的优点是避免了`ConcurrentModificationException`，但同样地，迭代器并不能访问到修改后的内容，即：迭代器遍历的是开始遍历那一刻拿到的集合拷贝，在遍历期间原集合发生的修改迭代器是不知道的。这也就是他的缺点，同时，由于是需要拷贝的，所以比较吃内存。
 
 **场景**：`java.util.concurrent`包下的容器都是安全失败，可以在多线程下并发使用，并发修改。例如：`CopyOnWriteArrayList` 和 `ConcurrentHashMap`
-:::
-
-
+{{< /hintbox >}}
 ### 3) foreach
 
 除了使用 Iterator 接口迭代访问 Collection 集合里的元素，jdk1.5 还提供的 foreach 循环迭代访问集合元素，而且更加便捷。
@@ -652,14 +649,13 @@ public class IteratorTest {
 
 我们可以使用foreach循环对Collection对象进行遍历,  foreach循环遍历Collection对象,  在编译的时候本质还是Iterator遍历
 
-::: warning foreach的本质
+{{< hintbox type="warning" title="foreach的本质" >}}
 - foreach循环底层会编译成Iterator迭代
   - 推论1: 必须具有Iterator方法才可以使用foreach循环 (数组例外)
   - 推论2: 不要在使用foreach循环的时候通过源数据的修改结构的方法修改源数据
 
 - 虽然数组也可以使用foreach循环, 但是在真正编译的时候, 会被编译成fori循环
-:::
-
+{{< /hintbox >}}
 Java开发手册强制规定：
 
 ![](https://image.ventix.top/java/image-20220309090951234.png)

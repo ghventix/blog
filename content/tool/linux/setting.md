@@ -335,14 +335,12 @@ unset https_proxy
 unset ftp_proxy
 ```
 
-::: tip `sudo` 的环境变量处理机制
-
+{{< hintbox type="tips" title="`sudo` 的环境变量处理机制" >}}
 当使用`wget`等命令时，如果在前面加了 `sudo` 命令可能代理不会生效：
 
 - `wget` 依赖环境变量（如 `http_proxy`）指定代理。当用 `sudo wget` 时，默认使用 root 的环境变量。
 - 需用 `sudo -E wget` 保留用户环境，或在 `sudo` 命令内显式声明代理，否则 `wget` 会尝试直接连接。
-:::
-
+{{< /hintbox >}}
 若设置后无效，注意检查Windows防火墙设置，可用以下命令保证代理设置生效：
 ```bash
 netsh advfirewall firewall add rule name="verge-mihomo" dir=in action=allow protocol=UDP localport=7897
@@ -367,7 +365,7 @@ source /etc/profile
 
 注意：ping 使用的是 ICMP 协议，不支持代理。可以执行 `curl -I https://www.google.com ` 看看有没有走代理。
 
-::: important Kubernetes 和 Docker 代理设置
+{{< hintbox type="important" title="Kubernetes 和 Docker 代理设置" >}}
 Docker 配置代理，编辑代理配置文件：
 ```bash
 sudo mkdir -p /etc/systemd/system/docker.service.d
@@ -383,8 +381,7 @@ Environment="NO_PROXY=localhost,127.0.0.1,192.168.0.0/16,172.17.16.0/20"
 systemctl daemon-reload && systemctl restart docker
 ```
 如果 Kubernetes 集群的组件需要访问本地服务（例如 API Server 或 etcd），确保在环境变量 NO_PROXY 中添加 Kubernetes 的服务网段（如 10.96.0.0/12）。
-:::
-
+{{< /hintbox >}}
 <br>
 
 单独为 Git 设置代理： 
@@ -540,10 +537,7 @@ Linux分区工具介绍：
 
 
 
-::: tabs
-
-@tab fdisk
-
+{{< tab titles="fdisk,gdisk" active="1" >}}
 使用 `fdisk` 创建新分区（默认为`MBR`分区，也就是`DOS` 分区表）
 
 1. **启动 `fdisk` 工具**：使用 `fdisk` 启动交互式分区程序：
@@ -573,7 +567,7 @@ Linux分区工具介绍：
    Command (m for help): w
    ```
 
-@tab:active gdisk
+---
 
 使用 `gdisk` 进行分区的过程与 `fdisk` 类似，它是专门设计用于 GPT（GUID Partition Table）分区表的工具
 
@@ -612,14 +606,7 @@ Linux分区工具介绍：
 9. **检查分区表**: 再次输入 `p` 查看新的分区表，确认分区是否正确创建。
 
 10. **保存并退出**:  输入 `w` 保存更改并退出 `gdisk`
-
-:::
-
-
-
-
-
-
+{{< /tab >}}
 ### 格式化分区
 
 1. 确定文件系统类型
@@ -649,8 +636,7 @@ sudo mkdir /mnt/newdisk
 sudo mount /dev/sdb1 /mnt/newdisk
 ```
 
-::: important 设置开机自动挂载
-
+{{< hintbox type="important" title="设置开机自动挂载" >}}
 1. 编辑 `/etc/fstab` 文件：打开 `/etc/fstab` 文件进行编辑：
 ```bash
 vim /etc/fstab
@@ -668,10 +654,7 @@ sudo blkid /dev/sdb1
 
 lsblk -f
 ```
-
-:::
-
-
+{{< /hintbox >}}
 ---
 
 
@@ -742,7 +725,7 @@ vgcreate vg01 /dev/sda /dev/sdb1
 vgextend vg01 /dev/sdb2
 ```
 
-::: info 从VG中删除PV
+{{< hintbox type="info" title="从VG中删除PV" >}}
 首先，查看目标物理卷的状态以及它是否包含活跃的数据，若有则使用 `pvmove` 命令将目标物理卷上的所有数据迁移到卷组中的其他物理卷上
 ```bash
 pvmove /dev/sdb2
@@ -751,9 +734,7 @@ pvmove /dev/sdb2
 ```bash
 vgreduce vg01 /dev/sdb2
 ```
-:::
-
-
+{{< /hintbox >}}
 可以通过 ·`vgs`、`vgscan`、`vgdisplay` 查看卷组信息：
 
 ```bash
@@ -815,8 +796,7 @@ lvextend  -L +500M  /dev/vg01/lv01
 ```
 注意：如果扩容的逻辑卷已经挂载到具体文件系统，则需要执行 `resize2fs` 或者 `xfs_growfs`（针对xfs文件系统）命令使修改生效
 
-::: info 格式化LV并挂载
-
+{{< hintbox type="info" title="格式化LV并挂载" >}}
 建完逻辑卷之后，还需要对其进行格式化和挂载，以便实际使用这块存储空间
 
 ```bash
@@ -831,12 +811,7 @@ mount /dev/vg01/lv01 /mnt/mylv01
 vim /etc/fstab
 /dev/vg01/lv01 /mnt/mylv ext4 defaults 0 0
 ```
-
-:::
-
-
-
-
+{{< /hintbox >}}
 ## Linux发行版及镜像
 
 

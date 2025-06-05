@@ -28,7 +28,7 @@ weight: 20
 为什么索引就更快呢? 这就要探究索引使用的数据结构了
 
 
-::: info 常见的可作为索引的数据结构
+{{< hintbox type="info" title="常见的可作为索引的数据结构" >}}
 #### 1. 数组和链表
 
 ![](https://image.ventix.top/java/image-20220324204029868.png)
@@ -56,9 +56,7 @@ weight: 20
 <br/>
 
 ![](https://image.ventix.top/java/image-20220324204910192.png)
-
-:::
-
+{{< /hintbox >}}
 - 在数据库中B+树的高度一般都在2～4层，也就是说查找某一行记录时最多只需要2到4次IO
 - B+树索引的主要特点在于：
   - ==非叶子节点只存储关键字和子节点指针==：非叶子节点用于引导查找，存储关键字和指向子节点的指针，但不存储数据记录。
@@ -76,7 +74,7 @@ B+树（B+ Tree）是一种广泛应用于数据库和文件系统中的数据�
 3. **支持范围查询**：由于叶子节点通过指针链接在一起，B+树非常适合进行范围查询。
 4. **数据集中存储**：所有数据记录都存储在叶子节点中，非叶子节点只用于引导查找，提高了查找效率。
 
-::: info B+树的节点结构
+{{< hintbox type="info" title="B+树的节点结构" >}}
 1. **内部节点（非叶子节点）**：
    - 存储关键字和指向子节点的指针。
    - 关键字用于引导查找，指针指向子节点。
@@ -86,8 +84,7 @@ B+树（B+ Tree）是一种广泛应用于数据库和文件系统中的数据�
    - 存储关键字和数据记录（或数据记录的指针）。
    - 通过指针链接在一起，形成一个双向链表。
    - 每个叶子节点最多有 L个关键字，最少有 L/2个关键字（其中L是节点的最大容量）。
-:::
-
+{{< /hintbox >}}
 ::: details B+树的插入与删除
 #### 插入操作
 
@@ -106,7 +103,7 @@ B+树（B+ Tree）是一种广泛应用于数据库和文件系统中的数据�
 
 
 B+树索引可以分为聚集索引（clustered inex）和 非聚集索引（secondary index，辅助索引）
-::: tip 聚集索引（clustered inex） 和 非聚集索引（secondary index）
+{{< hintbox type="tips" title="聚集索引（clustered inex） 和 非聚集索引（secondary index）" >}}
 聚集索引（Clustered Index）和非聚集索引（Secondary Index）是数据库中两种重要的索引类型，它们在数据存储和查询性能方面有着显著的区别。
 
 #### 聚集索引（Clustered Index）
@@ -148,37 +145,32 @@ CREATE TABLE employees (
 | **查询性能**        | 范围查询和排序查询性能高               | 需要额外的 I/O 操作，但灵活性高         |
 | **插入和更新开销**  | 插入和更新可能导致数据行重新排序       | 插入和更新开销相对较小                 |
 | **应用场景**        | 主键索引、范围查询、排序查询           | 多列查询、覆盖索引、辅助查询           |
-:::
-
+{{< /hintbox >}}
 【注】许多数据库的文档会这样告诉读者：聚集索引按照顺序物理地存储数据。但是试想一下，如果聚集索引必须按照特定顺序存放物理记录，则维护成本显得非常之高。所以，聚集索引的存储并不是物理上连续的，而是逻辑上连续的。这其中有两点：
 
 - 一是页通过双向链表链接，页按照主键的顺序排序；
 
 - 另一点是每个页中的记录也是通过双向链表进行维护的，物理存储上可以同样不按照主键存储。
 
-::: info B+树索引的应用场景
+{{< hintbox type="info" title="B+树索引的应用场景" >}}
 1. **数据库索引**：B+树广泛用于数据库的索引结构，如 MySQL 的 InnoDB 存储引擎。
 2. **文件系统**：B+树用于文件系统的目录结构，如 NTFS 文件系统。
 3. **搜索引擎**：B+树用于索引大量的文档和网页，支持高效的检索操作。
 4. **内存数据库**：B+树也用于内存数据库中，如 Redis 的有序集合。
-:::
-
-
+{{< /hintbox >}}
 ### 回表/覆盖索引
 
 **回表（Table Lookup）** 是指在使用非聚集索引（Secondary Index）进行查询时，数据库引擎需要先通过非聚集索引找到数据行的指针，然后再访问实际的数据行的过程(即需要再返回到主键索引树查询一次)。
 
-::: tip 如何避免回表呢？
+{{< hintbox type="tips" title="如何避免回表呢？" >}}
 1. 尽量避免写 `select *` ，仅查询需要的字段，如果这些字段均包含在索引字段内且符合最左前缀原则，就可以不用回表了
 
 2. 合理设计索引，可以考虑使用联合索引
-:::
-
+{{< /hintbox >}}
 **联合索引**：针对多列值来构建B+树。（若查询的所有列是一个联合索引，则使用非聚集索引一次就可以查询到数据），也可以称这种方式为：==覆盖索引== （即将被查询的字段建立到联合索引中）
 
 
-::: info 覆盖索引
-
+{{< hintbox type="info" title="覆盖索引" >}}
 最左前缀原则的一个重要应用是覆盖索引（Covering Index）。覆盖索引是指查询条件和返回结果都在索引列中，数据库引擎可以直接从索引中获取数据，而不需要访问实际的数据行。
 
 示例: 假设有一个表 `orders`，并且在 `(customer_id, order_date, order_amount)` 上创建了一个组合索引：
@@ -200,19 +192,14 @@ SELECT order_date, order_amount FROM orders WHERE customer_id = 123;
 ```
 
 这个查询的条件 `customer_id` 是索引的最左列，返回的结果 `order_date` 和 `order_amount` 也在索引列中，因此可以利用覆盖索引，提高查询性能。
-:::
-
-
-
-
+{{< /hintbox >}}
 ### 最左前缀原则
 
 最左前缀原则指的是在组合索引中，查询条件必须从索引的最左边的列开始匹配，才能有效利用索引。换句话说，查询条件中的列必须是索引列的前缀，这样才能利用索引进行快速查找。
 
-::: tip 原理解释
+{{< hintbox type="tips" title="原理解释" >}}
 组合索引是一个多列索引，索引的顺序决定了数据的存储顺序。数据库引擎在查找数据时，会按照索引列的顺序进行匹配。如果查询条件中的列不是索引列的前缀，那么数据库引擎无法利用索引进行快速查找，只能进行全表扫描。
-:::
-
+{{< /hintbox >}}
 示例：假设有一个表 `employees`，并且在 `(last_name, first_name, hire_date)` 上创建了一个组合索引：
 
 ```sql
@@ -304,14 +291,11 @@ CREATE TABLE employees (
 
 MySQL默认使用主键列作为索引（若不设置主键、mysql会自动设置一个隐藏列作为索引）
 
-::: tip 数据和索引的存储位置
-
+{{< hintbox type="tips" title="数据和索引的存储位置" >}}
 对于mac系统默认在 `/usr/local/mysql` 文件夹中，对于win系统默认在：`c:/programdata/mysql` (隐藏文件夹). 
 
 不在默认位置的情况下，一般是安装时初始化MySQL自定义了数据文件的存放位置，比如修改为安装目录的 data 目录下
-:::
-
-
+{{< /hintbox >}}
 存储文件的详细说明：
 
 - InnoDB存储引擎的表∶将索引和数据存放在同一个文件里。` *.ibd` 
@@ -337,7 +321,7 @@ MySQL默认使用主键列作为索引（若不设置主键、mysql会自动设�
 
 MySQL支持多种存储引擎。其中最常用的两种存储引擎是 InnoDB 和 MyISAM。
 
-::: info MySQL存储引擎：InnoDB和MyISAM
+{{< hintbox type="info" title="MySQL存储引擎：InnoDB和MyISAM" >}}
 #### InnoDB索引
 
 ![](https://image.ventix.top/java/image-20220325121029629.png)
@@ -346,11 +330,9 @@ MySQL支持多种存储引擎。其中最常用的两种存储引擎是 InnoDB �
 #### MyISAM索引
 
 ![](https://image.ventix.top/java/image-20220325121053355.png)
-
-:::
-
+{{< /hintbox >}}
 InnoDB和MyISAM有什么区别？什么情况下使用MyISAM？
-::: tip InnoDB和MyISAM的区别
+{{< hintbox type="tips" title="InnoDB和MyISAM的区别" >}}
 1. InnoDB 支持事务，MyISAM不支持事务，对于 InnoDB，每条SQL语句都自动封装成事务，自动提交，影响速度 
 
 2. InnoDB 支持外键，MyISAM不支持外键 
@@ -372,8 +354,7 @@ InnoDB和MyISAM有什么区别？什么情况下使用MyISAM？
 - 是否需要事务？如果不需要（如历史记录数据），则可以使用MyISAM 。绝大多数操作是否是查询？如果是，可以选择MyISAM，
 
 - 有读也有写，则选择 InnoDB
-:::
-
+{{< /hintbox >}}
 MySQL如何指定存储引擎？
 
 1. 创建表时指定存储引擎
@@ -397,7 +378,7 @@ default-storage-engine = InnoDB
 ```
 也可以通过 SQL 语句设置默认存储引擎: `SET GLOBAL default_storage_engine = InnoDB;`
 
-::: info 查看默认存储引擎
+{{< hintbox type="info" title="查看默认存储引擎" >}}
 可以使用 SHOW VARIABLES 语句来查看当前的默认存储引擎
 ```sql
 SHOW VARIABLES LIKE 'default_storage_engine';
@@ -407,10 +388,7 @@ SHOW VARIABLES LIKE 'default_storage_engine';
 ```bash
 SHOW CREATE TABLE table_name;
 ```
-:::
-
-
-
+{{< /hintbox >}}
 ### 索引的分类和创建
 
 - 主键索引: 主键自带索引效果，也就意味着通过主键来查询表中的记录，性能是非常好的
@@ -444,7 +422,7 @@ SHOW CREATE TABLE table_name;
   ```
 
 
-::: info MySQL中创建/删除索引的方式
+{{< hintbox type="info" title="MySQL中创建/删除索引的方式" >}}
 创建索引的三种方式：
 
 ```sql
@@ -481,11 +459,7 @@ alter table 表名  drop index 索引名
 # 查看表的全部索引
 show index from 表名;
 ```
-:::
-
-
-
-
+{{< /hintbox >}}
 ### 使用EXPLAIN
 
 在 SQL语句 前面加上 `explain` 关键字，MySQL 就不会真正去执行这条语句，而是模拟优化器执行 SQL 查询语句，最后会输出一系列的指标告诉我们这条语句的性能如何。
@@ -495,8 +469,7 @@ EXPLAIN [EXTENDED] query;   -- `EXPLAIN`：显示查询的执行计划。
                             -- `EXTENDED`：可选参数，显示更详细的执行计划信息。
 ```
 
-::: info EXPLAIN 输出的字段及其含义
-
+{{< hintbox type="info" title="EXPLAIN 输出的字段及其含义" >}}
 1. **id**：查询的标识符，表示查询的顺序。
     - ID 越大的组，其执行优先级越高。ID 相同的为一组，其执行优先级按照其顺序由上到下
     - 如果一个查询中有子查询，每个子查询会有一个独立的 id。
@@ -545,8 +518,7 @@ EXPLAIN [EXTENDED] query;   -- `EXPLAIN`：显示查询的执行计划。
       - `Using join buffer`：使用连接缓冲区。
       - `Impossible WHERE`：WHERE 子句总是返回 FALSE，不会有任何结果。
       - `No tables used`：查询中没有表，例如 `SELECT 1`。
-:::
-
+{{< /hintbox >}}
 通过 `EXPLAIN` 工具，可以深入了解查询的执行计划，从而优化查询性能。
 更多更详细的信息参考：[EXPLAIN](https://dev.mysql.com/doc/refman/8.0/en/explain-output.html)
 
@@ -556,10 +528,7 @@ EXPLAIN [EXTENDED] query;   -- `EXPLAIN`：显示查询的执行计划。
 
 MySQL 的慢查询日志（Slow Query Log）是一个非常有用的工具，可以帮助你识别那些执行时间较长的查询，从而优化数据库性能。
 
-::: tabs
-
-@tab:active 通过配置文件开启
-
+{{< tab titles="通过配置文件开启,通过动态配置开启" active="0" >}}
 编辑 MySQL 的配置文件（通常是 `my.cnf` 或 `my.ini`），添加或修改以下配置项：
 
 ```ini
@@ -583,7 +552,7 @@ log_queries_not_using_indexes = 1
 sudo systemctl restart mysql
 ```
 
-@tab 通过动态配置开启
+---
 
 如果你不想重启 MySQL 服务，可以通过动态配置来开启慢查询日志。登录到 MySQL 并执行以下命令：
 
@@ -600,9 +569,7 @@ SET GLOBAL long_query_time = 2;
 -- 记录不使用索引的查询
 SET GLOBAL log_queries_not_using_indexes = 1;
 ```
-:::
-
-
+{{< /tab >}}
 慢查询日志文件通常是一个文本文件，你可以使用文本编辑器或命令行工具来查看。
 
 ```sh

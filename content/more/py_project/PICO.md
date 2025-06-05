@@ -52,7 +52,7 @@ VSCode的Raspberry Pi Pico插件支持一键创建项目并自动配置工具链
 
 首次创建项目安装插件时，工具链（如CMake、交叉编译器）和SDK会被下载到本地固定路径（用户目录下的 `.pico-sdk` 或自定义路径）。后续新建项目时，插件会直接引用本地已存在的文件，无需重复下载
 
-::: info 安装驱动（Zadig）
+{{< hintbox type="info" title="安装驱动（Zadig）" >}}
 Raspberry Pi Pico 驱动问题解决方案：使用 Zadig 工具安装正确的驱动程序：
 
 1. 下载 Zadig 工具：https://zadig.akeo.ie/
@@ -68,8 +68,7 @@ Raspberry Pi Pico 驱动问题解决方案：使用 Zadig 工具安装正确的�
    - 点击 "Install Driver" 或 "Replace Driver"
 
 5. 安装完成后，断开并重新连接您的 Pico（保持在 BOOTSEL 模式）
-:::
-
+{{< /hintbox >}}
 更多相关内容参照：[Get started with Raspberry Pi Pico-series and VS Code](https://www.raspberrypi.com/news/get-started-with-raspberry-pi-pico-series-and-vs-code/)
 
 ---
@@ -183,8 +182,7 @@ target_compile_definitions(my_pico_project PRIVATE
 
 ---
 
-::: info 常见问题
-
+{{< hintbox type="info" title="常见问题" >}}
 **Q1: 如何修改 UF2 文件名？**
 - 在 `project()` 中定义的名称会作为 UF2 文件名。
 
@@ -199,16 +197,7 @@ target_compile_definitions(my_pico_project PRIVATE
   ```cmake
   target_link_libraries(my_project pico_stdlib -flto)
   ```
-:::
-
-
-
-
-
-
-
-
-
+{{< /hintbox >}}
 ---
 
 

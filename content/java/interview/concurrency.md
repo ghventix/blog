@@ -112,34 +112,25 @@ Java 线程池中 shutdown 与 shutdownNow 的区别是什么？
 - **`shutdownNow()`**：尝试停止所有活动任务，并返回未执行的任务列表。
 
 
-::: info ForkJoinPool
+{{< hintbox type="info" title="ForkJoinPool" >}}
 ForkJoinPool是Fork/Join框架的核心执行器，它是一个特殊的线程池，用于管理和调度任务。它使用了==工作窃取（Work-Stealing）算法==，这意味着当一个线程完成其分配的任务并且没有更多任务可执行时，它会尝试“窃取”其他线程的任务，从而提高CPU利用率。 具体使用方法参照：[ForkJoinPool使用示例](/java/core/thread/pool.md#使用及代码示例)
-:::
-
-
-
-
-
+{{< /hintbox >}}
 ### synchronized 
 
 synchronized 的本质是通过 监视器锁（Monitor） 来实现对共享资源的访问控制。它可以通过两种形式使用：同步方法和同步代码块。
 
 synchronized的底层实现与Java对象头的`Mark Word`紧密相关
 
-::: info synchronized锁的升级
+{{< hintbox type="info" title="synchronized锁的升级" >}}
 - 偏向锁: 当一个线程第一次获取锁时， 会将该线程标记为“偏向”状态，后续若该线程再获取该锁，几乎没有开销,。
 - 轻量级锁: 当另一个线程尝试获取已经被偏向的锁时，锁会升级为轻量级锁，使用CAS 操作来减少锁竞争的开销。
 - 重量级锁: 当 CAS 失败无法获取锁，锁会升级为重量级锁，线程会被挂起，直到锁被释放。
-:::
-
-
-
-
+{{< /hintbox >}}
 ### Locks.Lock
 
 与synchronized的区别：Lock提供了更多的控制权，比如尝试获取锁、定时获取锁、可中断的锁等待等。Lock支持中断等待锁的线程，而synchronized不支持。使用Lock需要更仔细地管理锁的获取和释放。synchronized的有一个锁升级的过程，实测两者性能差异不大。
 
-::: info Lock接口
+{{< hintbox type="info" title="Lock接口" >}}
 #### ReentrantLock（可重入锁）
 
 最常用的Lock实现之一，支持公平和非公平策略。
@@ -158,13 +149,8 @@ ReentrantLock 其实就是基于 AQS 实现的一个可重入锁，支持公平�
 
 #### StampedLock
 
-一种更高级的锁，提供了乐观读锁、悲观读锁、写锁以及尝试转换锁状态的能力，使用“邮票”（stamp）来标识锁状态。 
-:::
-
-
-
-
-
+一种更高级的锁，提供了乐观读锁、悲观读锁、写锁以及尝试转换锁状态的能力，使用“邮票”（stamp）来标识锁状态。
+{{< /hintbox >}}
 ## AQS及相关工具
 
 底层使用到AQS的并发工具:
@@ -239,7 +225,7 @@ CAS自旋（Compare-And-Swap）是一种在多线程环境下的非阻塞同步�
 
 这种机制特别适合于锁持有时间短且线程竞争不激烈的场景。
 
-::: info CAS & ABA
+{{< hintbox type="info" title="CAS & ABA" >}}
 #### CAS操作
 CAS操作包含三个参数：内存位置（V）、预期原值（A）和新值(B)。具体流程如下：
 - 比较：首先，它会比较内存位置V的值是否等于预期原值A。
@@ -248,13 +234,7 @@ CAS操作包含三个参数：内存位置（V）、预期原值（A）和新值
 
 #### ABA问题
 CAS操作可能会遇到ABA问题，即内存位置的值从A变为B再变回A，但实际发生了变化。为解决这个问题，通常会配合版本号或者使用带有标记的引用（如AtomicStampedReference）。
-
-:::
-
-
-
-
-
+{{< /hintbox >}}
 - **`AtomicInteger`**：原子整数。
 - **`AtomicLong`**：原子长整数。
 - **`AtomicBoolean`**：原子布尔值。

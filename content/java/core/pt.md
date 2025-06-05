@@ -20,8 +20,7 @@ JVM监控工具主要包括：常用基础命令，可视化工具（如jconsole
 
 JVM（Java Virtual Machine）提供了一系列命令行工具，用于监控和管理正在运行的Java应用程序。
 
-::: info JVM相关命令工具
-
+{{< hintbox type="info" title="JVM相关命令工具" >}}
 #### jps (JVM Process Status Tool)
 
 - **用途**：列出本地或远程主机上所有正在运行的Java应用程序的进程ID（JVM ID）和主类名。
@@ -76,17 +75,14 @@ JVM（Java Virtual Machine）提供了一系列命令行工具，用于监控和
 - **参数**：
   - `option`：如`-Joption`用于向jhat JVM传递JVM选项。
   - `heapfile`：由jmap生成的堆转储文件。
-:::
-
-
+{{< /hintbox >}}
 **使用场景**：
 - **性能监控**：jstat、jmap、jstack常用于性能监控和问题排查，帮助理解内存使用、线程状态和垃圾回收行为。
 - **配置查询**：jinfo用于查询和修改运行中的Java应用程序的JVM配置。
 - **远程监控**：jstatd在远程主机上启用jstat的远程监控能力，配合jps和jstat使用。
 - **堆分析**：jmap和jhat用于分析堆内存，检测内存泄漏等问题。
 
-::: info jcmd (Java Command Line Tool)
-
+{{< hintbox type="info" title="jcmd (Java Command Line Tool)" >}}
 `jcmd` 是一个非常强大的命令行工具，用于控制和调试正在运行的Java应用程序。它可以执行各种操作，包括但不限于垃圾收集、线程堆栈转储、JVM配置查询、系统属性查看以及对HotSpot虚拟机的低级操作。`jcmd` 的功能类似于`jinfo`, `jmap`, `jstack` 等工具的组合，并且提供了更统一的接口来执行这些任务。
 
 ```shell
@@ -115,9 +111,7 @@ jcmd [options] <pid> | <remote id>
 - **故障排除**：在应用程序崩溃或挂起时，通过`jcmd` 获取线程堆栈或系统状态信息来帮助诊断问题。
 
 `jcmd` 的引入简化了Java应用程序的管理和调试过程，使得开发者和运维人员能够更加高效地处理与JVM相关的各种问题。
-:::
-
-
+{{< /hintbox >}}
 ### JConsole
 
 JConsole是Java Development Kit (JDK) 中的一个图形化工具，用于监控和管理运行在Java虚拟机(JVM)上的应用程序。它允许用户查看JVM的各个方面，如内存使用、垃圾收集(GC)活动、线程信息、类加载情况等，并且可以远程监控JVM实例。
@@ -187,8 +181,7 @@ VisualVM是Java Development Kit (JDK) 的一部分，它是一个免费的、开
 6. **保存和导出数据**：
    - VisualVM允许你保存会话，以便以后再次查看。你也可以导出图表和报告。
 
-::: info JDK中找不到VisualVM的原因
-
+{{< hintbox type="info" title="JDK中找不到VisualVM的原因" >}}
 如果发现JDK安装目录下的`bin`文件夹中没有有`visualvm`或`jvisualvm.exe`文件，可能是因为：
 
 1. **JDK版本**：从JDK 9开始，Oracle JDK不再捆绑VisualVM作为标准分发的一部分。这意味着如果您安装的是JDK 9或更高版本的Oracle JDK，您将不会在默认安装中找到VisualVM。然而，对于OpenJDK，某些构建仍然可能会包含VisualVM。
@@ -200,8 +193,7 @@ VisualVM是Java Development Kit (JDK) 的一部分，它是一个免费的、开
 另外，如果您使用的是Linux或macOS系统，可以考虑使用包管理器（如apt、yum、brew等）来安装VisualVM。
 
 最后，如果您使用的是IntelliJ IDEA、Eclipse或NetBeans等IDE，这些IDE通常也内置了类似VisualVM的性能监控和分析工具，可以作为替代方案。
-:::
-
+{{< /hintbox >}}
 VisualVM是一个非常有用的工具，特别是在进行性能调优和故障排除时。它不仅提供了实时的监控数据，还允许你进行深入的分析，以理解应用程序的运行行为和性能瓶颈。
 
 
@@ -248,13 +240,12 @@ GC日志通常包含以下信息：
 
 GCViewer是一个开源的图形化工具，专门设计用于分析Java虚拟机(JVM)的垃圾回收(Garbage Collection, GC)日志。它能够将复杂的GC日志转换成易于理解的图表和统计信息，帮助开发者和系统管理员诊断和优化JVM的内存使用和GC行为。
 
-::: info GCViewer的作用
+{{< hintbox type="info" title="GCViewer的作用" >}}
 1. **可视化GC日志**：GCViewer将GC日志中的数据转换成图表，直观显示GC事件的频率、停顿时间、内存使用情况等。
 2. **GC性能分析**：通过分析GC日志，GCViewer可以帮助识别性能瓶颈，如频繁的GC、长时间的Full GC等。
 3. **JVM配置优化**：基于GC日志分析，GCViewer可以提供JVM参数调优建议，比如年轻代和老年代的大小、GC算法选择等。
 4. **异常检测**：能够检测出异常的GC行为，如内存泄漏、配置不当等问题。
-:::
-
+{{< /hintbox >}}
 **使用GCViewer的方法**:
 
 首先，你需要在运行Java应用时启用GC日志记录。这通常通过在JVM启动参数中加入如下命令实现：
@@ -276,11 +267,10 @@ GCViewer是一个开源的图形化工具，专门设计用于分析Java虚拟�
 
 使用GCViewer的过滤和缩放功能来聚焦特定时间段或GC类型，深入分析问题所在。
 
-::: tip
+{{< hintbox type="tips" title="Tips" >}}
 - 在分析GC日志时，注意观察GC停顿时间是否超出可接受范围，以及Full GC的频率和触发原因。
 - 根据GCViewer提供的信息，尝试调整JVM参数，比如改变年轻代和老年代的大小，选择不同的GC算法，或调整其他相关参数，以达到最佳性能。
-:::
-
+{{< /hintbox >}}
 通过上述步骤，你可以利用GCViewer有效地分析和优化Java应用的GC行为，提高应用的稳定性和响应速度。
 
 
@@ -302,15 +292,14 @@ GCViewer是一个开源的图形化工具，专门设计用于分析Java虚拟�
 - **硬件资源**：CPU核心数量、内存大小。
 - **业务需求**：响应时间要求、系统稳定性。
 
-::: info 选择垃圾回收器
+{{< hintbox type="info" title="选择垃圾回收器" >}}
 - **串行回收器**：适用于单核CPU的小型应用，使用 `-XX:+UseSerialGC`。
 - **并行回收器**：适用于多核CPU的场景，关注高吞吐量的应用，使用 `-XX:+UseParallelGC` 或 `-XX:+UseParallelOldGC`。
 - **并发标记清扫回收器（CMS）**：适用于对停顿时间敏感的应用，使用 `-XX:+UseConcMarkSweepGC`。
 - **G1回收器**：适用于大堆内存的应用，具有可预测的停顿时间，使用 `-XX:+UseG1GC`。
-:::
-
+{{< /hintbox >}}
 在确定使用何种垃圾回收器后，可以据其调整与之相关的其他参数，如：
-::: info 垃圾回收器参数调优
+{{< hintbox type="info" title="垃圾回收器参数调优" >}}
 - **Serial**：
   - 无特别参数，主要关注堆内存分配。
 
@@ -326,13 +315,7 @@ GCViewer是一个开源的图形化工具，专门设计用于分析Java虚拟�
   - `-XX:MaxGCPauseMillis`：设置期望的最长GC停顿时间。
   - `-XX:InitiatingHeapOccupancyPercent`：设置触发混合GC的堆使用百分比。
   - `-XX:G1ReservePercent`：设置G1预留的内存百分比，用于防止堆耗尽。
-:::
-
-
-
-
-
-
+{{< /hintbox >}}
 ### 查看配置参数
 
 可以使用`-XX:+PrintCommandLineFlags`选项来查看JVM启动时使用的默认参数：
@@ -357,8 +340,7 @@ java -XX:+PrintCommandLineFlags -version
 
 `-Xms`和`-Xmx`参数并没有预设的默认值，它们取决于你的系统环境和JVM的版本。JVM通常会根据系统可用的内存和一些预设的规则来确定默认的堆大小。例如，对于64位JVM，默认的初始堆大小（`-Xms`）可能是物理内存的1/64，而最大堆大小（`-Xmx`）可能是物理内存的1/4。具体的默认值可能会因JVM的具体版本和系统配置有所不同。
 
-::: info 自定义堆内存配置思路
-
+{{< hintbox type="info" title="自定义堆内存配置思路" >}}
 1. **了解应用需求**：分析你的应用在生产环境中需要多少内存。如果应用主要是CPU密集型而非内存密集型，你可能不需要很大的堆。如果应用需要处理大量数据，可能需要更大的堆。
 
 2. **平衡初始和最大堆大小**：通常推荐`-Xms`和`-Xmx`设置为相同的值，这样可以避免JVM在运行过程中动态调整堆大小，减少不必要的性能损耗。
@@ -366,8 +348,7 @@ java -XX:+PrintCommandLineFlags -version
 3. **参考物理内存**：一个好的起点是将`-Xms`和`-Xmx`设置为你机器物理内存的一定比例，例如，如果你的服务器有16GB的RAM，你可能希望设置`-Xms`和`-Xmx`为大约12GB的30%至50%，即3.6GB至8GB，具体取决于应用的需求和你是否需要保留内存给其他系统进程。
 
 4. **监控和调优**：在应用上线后，应使用性能监控工具（如VisualVM或JConsole）来监控JVM的内存使用情况，根据监控结果调整`-Xms`和`-Xmx`的值，直到找到最佳的配置。
-:::
-
+{{< /hintbox >}}
 例如，如果你的服务器有8GB的RAM，你可能想要设置`-Xms`和`-Xmx`如下：
 
 ```bash
@@ -376,16 +357,14 @@ java -Xms2g -Xmx2g -jar yourapplication.jar  # 为JVM分配2GB的初始堆和最
 
 实际的配置应根据具体需求和监测结果进行调整。在生产环境中，通常会设置更高的值，例如4GB或更高，特别是对于大型应用或数据密集型服务。
 
-::: tip `-XX:InitialHeapSize`和`-XX:MaximumHeapSize`
+{{< hintbox type="tips" title="`-XX:InitialHeapSize`和`-XX:MaximumHeapSize`" >}}
 在JDK5及之后的版本中，`-Xms`和`-Xmx`参数的默认行为已经可以被`-XX:InitialHeapSize`和`-XX:MaximumHeapSize`所取代。也就是说，如果不显式指定`-XX:InitialHeapSize`和`-XX:MaximumHeapSize`，JVM才会使用`-Xms`和`-Xmx`
 
 示例配置：假设希望JVM的堆内存初始大小为1GB，最大大小为2GB，可以使用以下参数：
 ```bash
 java -XX:InitialHeapSize=1g -XX:MaximumHeapSize=2g yourApp.jar
 ```
-:::
-
-
+{{< /hintbox >}}
 ### 年轻代和老年代
 
 **年轻代和老年代比例**：通过 `-XX:NewRatio` 或 `-XX:NewSize` 和 `-XX:MaxNewSize` 控制年轻代与老年代的比例。
@@ -404,7 +383,7 @@ java -XX:InitialHeapSize=1g -XX:MaximumHeapSize=2g yourApp.jar
 - **功能**：该参数用于控制年轻代中Eden区与两个Survivor区的大小比例。默认情况下，年轻代由一个Eden区和两个Survivor区组成，比例为8:1:1。如果`-XX:SurvivorRatio=8`，则意味着Eden区与每个Survivor区的大小比例为8:1。
 - **适用场景**：当需要调整年轻代内部的Eden区与Survivor区的大小比例以优化短生命周期对象的垃圾回收效率时，使用此参数。
 
-::: info `-XX:PretenureSizeThreshold` 和 `-XX:MaxTenuringThreshold`
+{{< hintbox type="info" title="`-XX:PretenureSizeThreshold` 和 `-XX:MaxTenuringThreshold`" >}}
 `-XX:PretenureSizeThreshold` 和 `-XX:MaxTenuringThreshold` 是两个与对象晋升到老年代（Old Generation）有关的重要参数。它们分别控制了对象直接进入老年代的大小阈值和对象在年轻代（Young Generation）中经历的垃圾回收次数阈值，对于优化JVM的内存管理和垃圾回收行为具有重要作用。
 
 **`-XX:PretenureSizeThreshold`**：
@@ -418,12 +397,10 @@ java -XX:InitialHeapSize=1g -XX:MaximumHeapSize=2g yourApp.jar
 - **功能**：此参数用于设置对象在年轻代中经过多少次垃圾回收后将晋升到老年代。对象在年轻代中的每一次幸存（即未被垃圾回收）都会增加其“年龄”（Tenuring）。当对象的年龄达到`-XX:MaxTenuringThreshold`设定的值时，它将被移动到老年代。
 
 - **默认值**：`-XX:MaxTenuringThreshold`的默认值通常为15。这意味着默认情况下，一个对象必须在年轻代中幸存15次垃圾回收才能晋升到老年代。
-:::
-
-
+{{< /hintbox >}}
 注意：以上参数适用于 G1垃圾收集器（如Serial、Parallel、CMS）之前的 版本中。
 
-::: info `-XX:G1NewSizePercent` 和 `-XX:G1MaxNewSizePercent`
+{{< hintbox type="info" title="`-XX:G1NewSizePercent` 和 `-XX:G1MaxNewSizePercent`" >}}
 `-XX:G1NewSizePercent` 和 `-XX:G1MaxNewSizePercent` 是Java虚拟机（JVM）中专用于G1（Garbage-First）垃圾收集器的参数，用于控制年轻代在堆总大小中所占的百分比。G1收集器旨在提供更可预测的暂停时间，同时尽量减少全局垃圾回收的频率和持续时间。
 
 #### `-XX:G1NewSizePercent`
@@ -445,8 +422,7 @@ java -XX:G1NewSizePercent=5 -XX:G1MaxNewSizePercent=60 yourApp.jar
 - 设置`-XX:G1NewSizePercent`和`-XX:G1MaxNewSizePercent`时，应考虑到应用程序的特性，比如对象的生命周期、内存使用模式等。如果应用程序产生大量短暂生存期的对象，可能需要增大年轻代的大小，以减少频繁的垃圾回收操作。
 
 - 过大或过小的年轻代大小都可能影响性能。年轻代太小会导致频繁的Minor GC，而年轻代太大则可能导致Full GC的频率增加，因为G1收集器需要更多的Region来处理老年代的垃圾回收。
-:::
-
+{{< /hintbox >}}
 G1垃圾收集器采用了自适应的晋升策略，它会根据当前的堆内存使用情况和垃圾回收的频率来自动调整晋升规则。这意味着G1会根据运行时的实际条件动态决定对象的晋升时机。而不再需要用户显式指定`-XX:PretenureSizeThreshold`或`-XX:MaxTenuringThreshold`这样的参数。
 
 
@@ -455,7 +431,7 @@ G1垃圾收集器采用了自适应的晋升策略，它会根据当前的堆内
 
 **永久代或元空间**：在JDK 8及以前版本，通过 `-XX:PermSize` 和 `-XX:MaxPermSize` 控制永久代大小；在JDK 8及以上版本，使用 `-XX:MetaspaceSize` 和 `-XX:MaxMetaspaceSize` 控制元空间大小。垃圾收集器主要关注堆内存的管理，特别是年轻代和老年代的垃圾回收，因此元空间相关的参数也与垃圾回收器没什么关系了。
 
-::: info 方法区（Method Area）参数调优
+{{< hintbox type="info" title="方法区（Method Area）参数调优" >}}
 方法区（Method Area），在JDK 8及以前的版本中被称为永久代（Permanent Generation，PermGen），是JVM的一部分，用于存储类的信息、静态变量、常量池等内容。在JDK 8中，永久代被元空间（Metaspace）所替代，元空间的实现不再局限于JVM的堆内存中，而是使用本机的直接内存。
 
 #### 永久代（PermGen）相关的JVM参数
@@ -483,17 +459,14 @@ G1垃圾收集器采用了自适应的晋升策略，它会根据当前的堆内
 4. **类卸载**：如果应用中包含大量动态加载和卸载的类，可以考虑实现类的卸载机制，以便在不再需要类信息时将其从元空间中移除。
 
 5. **类数据共享（CDS）**：在JDK 8及以后的版本中，可以使用类数据共享（Class Data Sharing）来减少元空间的占用。CDS允许多个JVM实例共享相同的类信息，从而节省内存。
-:::
-
-
-
+{{< /hintbox >}}
 ### 其他调优参数
 
 - `-XX:+UseCompressedOops`：使用压缩的对象指针，节省内存。
 - `-XX:+UseStringDeduplication`：减少字符串重复，节省内存。
 - `-XX:+HeapDumpOnOutOfMemoryError` 和 `-XX:HeapDumpPath=<path>`：在OOM错误时自动创建堆转储文件。
 
-::: info 参数详解
+{{< hintbox type="info" title="参数详解" >}}
 #### `-XX:+UseCompressedOops`
 
 **含义**：此参数指示JVM使用压缩的对象指针（Ordinary Object Pointers，简称OOPs）。在64位JVM中，如果不启用该参数，对象指针会占用64位（即8字节）。启用后，JVM会使用32位（4字节）来表示对象指针，从而节省内存空间。
@@ -530,16 +503,13 @@ G1垃圾收集器采用了自适应的晋升策略，它会根据当前的堆内
 **适用场景**：
 - 生产环境中，当应用出现不可预期的`OutOfMemoryError`时，为了快速定位问题。
 - 开发和测试阶段，用于分析和预防潜在的内存泄漏。
-:::
-
-
+{{< /hintbox >}}
 JIT编译优化：
 
 - **逃逸分析**：使用-XX:+DoEscapeAnalysis，允许JVM优化局部变量的存储位置。
 - **标量替换**：使用-XX:+EliminateAllocations来减少对象创建。
 
-::: info JIT编译优化
-
+{{< hintbox type="info" title="JIT编译优化" >}}
 #### 逃逸分析：`-XX:+DoEscapeAnalysis`
 
 **含义**：`-XX:+DoEscapeAnalysis` 参数开启逃逸分析（Escape Analysis），用于分析局部变量的生命周期和作用域，判断局部变量是否“逃逸”出方法的作用域，即是否被外部访问或存储到堆上。
@@ -552,10 +522,7 @@ JIT编译优化：
 **含义**：`-XX:+EliminateAllocations` 参数用于开启标量替换（Scalar Replacement），旨在减少对象的创建，从而减少内存分配和垃圾收集的压力。
 
 - **标量替换**（Scalar Replacement）是指将对象字段替换为其原始类型的标量变量的过程。例如，如果一个对象仅包含几个简单的字段（如整数、浮点数等），JIT编译器可能会决定不创建整个对象，而是直接使用这些字段的值。这样可以避免不必要的对象创建和随后的垃圾回收开销，提高程序的运行效率。
-:::
-
-
-
+{{< /hintbox >}}
 ## 测试与最佳实践
 
 - **持续监控和调优**：性能调优是一个迭代过程，需要不断测试和调整。

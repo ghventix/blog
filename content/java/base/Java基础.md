@@ -544,7 +544,7 @@ public class Demo {
 - 错误理解二：Java是引用传递。
 - 错误理解三：传递的参数如果是普通类型，那就是值传递，如果是对象，那就是引用传递。
 
-::: info 值传递（pass by value）和引用传递（pass by reference）
+{{< hintbox type="info" title="值传递（pass by value）和引用传递（pass by reference）" >}}
 #### 值传递（pass by value）
 
 是指在调用函数时将实际参数复制一份传递到函数中，这样在函数中如果对参数进行修改，将不会影响到实际参数。
@@ -554,8 +554,7 @@ public class Demo {
 是指在调用函数时将实际参数的地址直接传递到函数中，那么在函数中对参数所进行的修改，将影响到实际参数。
 
 => 判断值传递和引用传递的依据就是函数中的修改是否影响到了**实际参数**；
-:::
-
+{{< /hintbox >}}
 下面先看看java中基本数据类型的传递：
 
 ```java

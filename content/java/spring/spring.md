@@ -348,7 +348,7 @@ Spring的XML配置文件通常以`beans`元素作为根节点，位于`http://ww
 <bean id="myService" class="com.example.MyService" autowire="byType"/>
 ```
 
-::: info 注意事项
+{{< hintbox type="info" title="注意事项" >}}
 - **避免循环依赖**：Spring容器在初始化过程中不能解决所有的循环依赖问题，特别是通过构造器注入或使用prototype作用域的Bean。
 - **命名规范**：保持Bean的id具有描述性和唯一性，有助于阅读和维护配置文件。
 - **使用`xsd`验证**：确保XML配置文件符合Spring的schema定义，有助于提前发现配置错误。
@@ -358,8 +358,7 @@ Spring的XML配置文件通常以`beans`元素作为根节点，位于`http://ww
     <import resource="classpath*:service-context.xml"/>
     <import resource="classpath*:controller-context.xml"/>
     ```
-:::
-
+{{< /hintbox >}}
 通过XML配置方式注册Bean虽然不如注解配置那样简洁，但在某些场景下（如需要高度定制化的配置或团队习惯）仍是非常有用和灵活的。
 
 ### 注解配置方式
@@ -427,7 +426,7 @@ public class EmailService {
 }
 ```
 
-::: info scope作用域
+{{< hintbox type="info" title="scope作用域" >}}
 在Spring框架中，`scope`属性用于定义Bean的作用域，决定了Bean实例的创建方式和生命周期。Spring提供了多种作用域，每种作用域都有其特定的使用场景和行为特点。下面详细介绍几种常见的scope参数及其使用场景
 
 ### 1. Singleton (单例)
@@ -503,9 +502,7 @@ public class MyApplicationBean {
 
 - 使用非Singleton（如Prototype、Request、Session等）作用域时，如果需要在Singleton作用域的Bean中注入这些Bean，通常需要使用ScopedProxy（如`proxyMode = ScopedProxyMode.TARGET_CLASS`），以确保正确地处理作用域代理。
 - 在非Web环境中，只有Singleton和Prototype两种作用域是可用的。
-:::
-
-
+{{< /hintbox >}}
 ### Java配置方式
 Java配置方式是Spring框架提供的现代化配置方式，它允许开发者通过Java类而非传统的XML文件来定义和配置Bean。这种方式更加灵活，便于利用IDE的代码补全和编译时检查等特性，提高开发效率和配置的可维护性。
 
@@ -619,7 +616,7 @@ public class MyService {
 通过这种方式，Spring框架利用注解大大简化了配置，促进了面向切面编程（AOP）、事务管理等高级特性的无缝集成，同时也保持了代码的整洁和可维护性。
 
 
-::: info `@ComponentScan`注解与`context:component-scan`元素
+{{< hintbox type="info" title="`@ComponentScan`注解与`context:component-scan`元素" >}}
 `@ComponentScan`注解与`<context:component-scan>`元素都服务于同一个目的：在Spring框架中自动发现和注册带有特定注解的类作为Bean。这两个机制允许开发者避免编写大量的XML配置，转而采用更简洁的注解驱动的配置方式。尽管它们的目标相同，但在使用场景、配置方式和一些细节上存在差异。
 
 ### @ComponentScan
@@ -667,9 +664,7 @@ public class MyService {
 - **集成便利性**：Spring Boot等现代框架默认支持并鼓励使用Java配置和`@ComponentScan`，这使得集成第三方库和服务更为便捷。
 
 总的来说，选择哪种方式取决于项目的需求、团队的偏好以及是否需要向新式配置风格过渡。随着Spring Boot的流行，越来越多的新项目倾向于使用`@ComponentScan`和Java配置方式。然而，了解两者并能根据实际情况灵活选择，对于维护和开发跨时代的Spring应用是必要的。
-:::
-
-
+{{< /hintbox >}}
 ### XML与注解配置对比
 
 XML配置与注解配置是Spring框架中两种主要的Bean定义和管理方式，它们各有特点和适用场景。以下是两者之间的一些关键对比：
@@ -694,11 +689,11 @@ XML配置与注解配置是Spring框架中两种主要的Bean定义和管理方�
 
 4. **耦合度**：注解将配置信息直接嵌入到代码中，可能会增加代码间的耦合度，尤其是在需要频繁调整配置的情况下。
 
-::: tip 使用场景
+{{< hintbox type="tips" title="使用场景" >}}
 - **XML配置**更适合于大型项目或团队，特别是当配置需要跨多个模块共享，或者需要非开发人员（如运维人员）参与配置管理时。此外，在需要保持配置与代码解耦，或者有严格的配置版本控制需求时，也倾向于使用XML。
 
 - **注解配置**则更适合小型项目或敏捷开发环境，特别是当追求快速开发、代码简洁性和开发效率时。它也是现代Spring Boot应用的标准配置方式，因为Spring Boot默认提倡“约定优于配置”的理念，大量使用注解来减少配置负担。
-:::
+{{< /hintbox >}}
 在实际应用中，XML配置与注解配置往往不是非此即彼的选择，而是可以根据项目需求灵活组合使用，以达到最佳的配置管理效果。Spring框架也支持两者的混合使用，允许在XML中引用注解配置的Bean，或在注解配置中通过`@ImportResource`导入XML配置，实现配置方式的互补。
 
 ### 注解与Java配置对比
@@ -785,12 +780,11 @@ Spring框架中的依赖注入（Dependency Injection, DI）是一种设计模�
    - **字段注入**：虽然Spring支持直接注入到字段（字段注入），但这通常不推荐，因为它降低了代码的清晰度和测试性。
 
 
-::: info 实现细节
-
+{{< hintbox type="info" title="实现细节" >}}
 - **反射**：Spring使用Java反射API来创建Bean实例，并调用相应的构造函数或setter方法来注入依赖。反射允许程序在运行时动态地访问和修改对象的属性和方法。
 
 - **Autowiring**：Spring提供了自动装配功能，通过`@Autowired`、`@Resource`等注解，Spring容器可以自动解析并注入合适的Bean，减少了显式配置的需要。
-::: 
+{{< /hintbox >}}
 总之，Spring的依赖注入机制通过将对象的创建和依赖管理从代码中抽象出来，实现了组件之间的解耦，提高了系统的灵活性和可测试性。通过灵活的配置和强大的容器管理，开发者可以更加专注于业务逻辑的实现。
 
 ### 依赖注入常用注解
@@ -846,15 +840,14 @@ public class ExampleService {
 - 在多个同类型的Bean可用时，可配合`@Qualifier`注解来指定要注入的Bean名称。
 - `@Autowired`支持使用`@Primary`来标记优先注入的Bean，当有多个同类型的Bean时会首选标记了`@Primary`的Bean。
 
-::: info @Resource和@Autowired对比总结
+{{< hintbox type="info" title="@Resource和@Autowired对比总结" >}}
 1. 来源：`@Resource`源自JDK标准注解，`@Autowired`源自Spring框架。
 2. 按类型 vs 按名称：`@Autowired`默认按类型装配；`@Resource`默认按名称进行装配，如未指定则按类型。
 3. 可选性：`@Autowired(required=false)`可以用来标注一个非必须的依赖，而`@Resource`没有这样的特性。
 4. 自定义装配：`@Autowired`配合`@Qualifier`能够更精细地控制装配过程。
 
 在选择使用`@Resource`还是`@Autowired`时，考虑依赖注入的精确性和便利性。如果需要JDK标准的注解且按名称注入，使用`@Resource`。如果需要Spring框架提供的高级自动装配功能，使用`@Autowired`。
-:::
-
+{{< /hintbox >}}
 ### 依赖注入-字段注入
 
 字段注入（Field Injection）是指Spring容器直接对类中的字段进行赋值，无需通过构造器或setter方法。这种依赖注入方法通过反射机制实现，允许私有字段被注入，不需要暴露公共的setter方法。
@@ -879,8 +872,7 @@ public class ExampleService {
 **注意**：Spring不支持通过XML配置进行字段注入，而是使用Setter方法注入或构造器注入
 
 
-::: tip 为什么不再推荐使用字段注入
-
+{{< hintbox type="tips" title="为什么不再推荐使用字段注入" >}}
 尽管字段注入因其简便性在某些场景下很受欢迎，但它存在一些潜在问题，因此不再是推荐的做法：
 
 ### 1. 破坏封装性
@@ -900,8 +892,7 @@ public class ExampleService {
 - 所有依赖都隐含在类的内部，从外部很难看出类的依赖情况，尤其是必须的依赖不像构造器注入那样一目了然。这使得代码的理解和维护变得更加困难。
 
 鉴于以上问题，现在通常推荐使用构造器注入来替代字段注入。构造器注入强制依赖在对象构造时就必须提供，有利于依赖的明确性和对象的不变性，同时也提高了代码的可测试性。此外，构造器注入自然地避免了循环依赖的问题，因为它要求循环依赖在编译时就被解决。
-:::
-
+{{< /hintbox >}}
 ### 依赖注入-Setter注入
 
 Setter注入是一种通过调用Bean的setter方法来实现依赖注入的方式。在Spring中，使用Setter方法注入意味着容器调用无参构造器或无参静态工厂方法来实例化Bean，然后调用Bean的setter方法来注入依赖。
@@ -960,7 +951,7 @@ public class ExampleService {
 
 在这个XML配置中，`exampleService` bean将通过其`setExampleRepository()`方法接收一个引用`exampleRepository` bean的依赖注入。
 
-::: info 使用场景
+{{< hintbox type="info" title="使用场景" >}}
 Setter注入最适合的场景是下列其中之一：
 
 - **可选依赖**：当你有一些不是必须的依赖时，可以考虑使用setter注入。这样可以在无法提供这些依赖时实例化类（虽然在当前版本的Spring中，`@Autowired`注解可以通过将`required`属性设置为`false`来标注可选依赖）。
@@ -968,9 +959,7 @@ Setter注入最适合的场景是下列其中之一：
 - **变更需求**：当应用程序运行过程中需要更改某些依赖的时候，setter方法提供了重新注入依赖的可能性。
 
 - **循环依赖**：可能需要使用Setter注入来解决构造器注入时出现的循环依赖问题（尽管使用setter并不是解决循环依赖的最佳方式，而是应该重新设计代码）。
-::: 
-
-
+{{< /hintbox >}}
 ### 依赖注入-构造器注入
 
 构造器注入是通过类的构造函数来实现依赖注入的。当创建Bean实例时，Spring容器会通过匹配的构造器参数来注入所需的依赖。
@@ -1017,9 +1006,9 @@ public class ExampleService {
 - **不可变性**：构造器注入强化了对象不可变性的实践，只要被注入的依赖定义为`final`，保证了实例创建后其所依赖的对象不会改变。
 - **清晰性和有效性**：在Bean构造时所有依赖都必须提供，这提高了代码的清晰度和Bean的有效性。
 
-::: info 构造器注入对循环依赖的处理
+{{< hintbox type="info" title="构造器注入对循环依赖的处理" >}}
 构造器注入强制要求在创建Bean前所有的依赖项都必须已经准备好。在构造器注入的情况下，如果存在循环依赖，Spring容器会在启动时抛出异常，从而迫使开发者重构应用架构来解决依赖问题，而不是在运行时导致隐蔽的循环依赖错误。
-:::
+{{< /hintbox >}}
 总结来说，构造器注入通过为每一个依赖项提供一个清晰且一致的入口，而且在Bean实例化时就把所有的依赖项固定下来，既确保了Bean的初始化状态的一致性，也可以及时发现循环依赖。
 
 ### 获取容器中的Bean
@@ -1077,14 +1066,13 @@ AOP，全称为Aspect-Oriented Programming（面向切面编程），是一种�
 - **连接点（Joinpoint）**：在程序执行过程中可以插入切面操作的点，通常是方法调用。
 - **织入（Weaving）**：将切面代码插入到应用程序代码中的过程，Spring AOP支持编译期织入和运行时织入，主要采用后者，即在应用程序运行时动态创建代理对象来实现切面逻辑的插入。
 
-::: tip AOP的实现原理
+{{< hintbox type="tips" title="AOP的实现原理" >}}
 Spring AOP基于代理模式实现，具体有两种代理方式：
 
 - **JDK动态代理**：当目标对象实现了至少一个接口时，Spring使用JDK动态代理来创建代理对象。这种代理基于反射，为每个接口方法生成一个实现了该接口的代理类。
   
 - **CGLIB代理**：如果目标对象没有实现接口，Spring则使用CGLIB库生成目标对象的子类作为代理。这种方式适用于任何类，但因为是通过继承实现，所以不能代理final类。
-:::
-
+{{< /hintbox >}}
 **AOP的优势：**
 
 - **减少代码耦合**：通过将横切关注点与业务逻辑分离，减少了模块间的直接依赖，增强了系统的可维护性和可扩展性。
@@ -1128,7 +1116,7 @@ Spring AOP（面向切面编程）和AspectJ是两个在Java领域广泛使用�
 综上所述，Spring AOP和AspectJ虽然各有侧重，但Spring AOP通过集成AspectJ的注解和表达式，使得开发者能够在Spring框架内享受AspectJ的强大功能，同时保持了Spring应用的灵活性和轻便性。
 
 
-::: tip SpringAOP和AspectJ的依赖导入
+{{< hintbox type="tips" title="SpringAOP和AspectJ的依赖导入" >}}
 #### Spring AOP依赖
 - **基础Spring AOP**：如果你只是使用Spring自带的AOP功能，比如通过Spring的代理机制（JDK动态代理或CGLIB）来应用简单的切面逻辑，通常只需要Spring的核心库就足够了，因为Spring AOP是Spring框架的一部分。在Maven或Gradle项目中，这通常意味着添加Spring Context模块的依赖，因为它包含了Spring AOP的功能。
 
@@ -1167,9 +1155,7 @@ Spring AOP（面向切面编程）和AspectJ是两个在Java领域广泛使用�
 </dependencies>
 ```
 `aspectjweaver.jar` 包含了 `aspectjrt.jar` 中的功能。简单来说，如果你的项目中同时需要AspectJ的库支持，通常推荐直接引入 aspectjweaver，这样就不必单独再添加 aspectjrt 的依赖了。这样做可以简化依赖管理，并确保所有必要的AspectJ组件都已经包含在内。
-:::
-
-
+{{< /hintbox >}}
 ### 通过XML配置实现AOP
 实现步骤：
 1. 定义切面（Aspect）和相关的通知（Advice）。

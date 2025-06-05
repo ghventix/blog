@@ -77,7 +77,7 @@ JRE指的是Java运行环境，包含了 **JVM** 及 **核心类库** ，JDK可�
 
 `BigDecimal`是Java中用于进行高精度浮点数运算的工具类，适用于金融和科学计算等需要高精度的场景。
 
-::: warning BigDecimal
+{{< hintbox type="warning" title="BigDecimal" >}}
 BigDecimal是不可变类，所有的算术运算都会返回新的BigDecimal对象（安全但性能较差）
 ```java
 BigDecimal bd1 = new BigDecimal("123.456");  // 使用字符串初始化，推荐     
@@ -89,16 +89,13 @@ BigDecimal bd3 = new BigDecimal(123.456);    // 使用double初始化，可能�
 - 转换为字符串：
     - `toString()` --可能会是科学记数法
     - `toPlainString()` --始终提供完整的十进制字符串表示
-:::
-
-
-
+{{< /hintbox >}}
 ### Java字符串对象
 
 Java中处理字符串的主要类是String、StringBuilder和StringBuffer。 参考：[Java字符串](/java/base/数组和字符串.md#三-字符串-string)
 
 
-::: info String面试题
+{{< hintbox type="info" title="String面试题" >}}
 #### 使用 new String("abc") 语句在 Java 中会创建多少个对象？
 
 会创建1-2两个字符串，使用new关键字时，如果字符串常量池中不存在当前字符串，那就会在堆上创建两个字符串对象，其中一个会被保存到字符串常量池中。
@@ -111,8 +108,7 @@ Java中处理字符串的主要类是String、StringBuilder和StringBuffer。 �
 
 - JDK9之前String是基于char[] 实现的，内部采用UTF-16编码，每个字符占用两字节。
 - JDK9中String采用byte[]数组来实现，并使用coder变量标识编码方式(UTF-16/Latin-1)， 当字符仅需一个字符的空间时，就可以减少内存占用
-:::
-
+{{< /hintbox >}}
 Java 中 String、StringBuffer 和 StringBuilder 的区别是什么？
 
 - String: 不可变，适合少量字符串操作。  
@@ -121,15 +117,12 @@ Java 中 String、StringBuffer 和 StringBuilder 的区别是什么？
 - StringBuffer：可变，且线程安全，适合多线程环境中频繁修改字符串的场景
 
 
-::: info Java 中的序列化和反序列化
-
+{{< hintbox type="info" title="Java 中的序列化和反序列化" >}}
 - 序列化: 将对象的状态信息转换为可以存储或传输的形式，要使一个对象可以被序列化，该对象的类必须实现 `Serializable` 接口。
 - 反序列化: 将字节流恢复为对象的过程
 
 建议显式定义 `serialVersionUID`，以避免因类结构变化而导致的序列化失败。
-:::
-
-
+{{< /hintbox >}}
 为什么在 Java 中编写代码时会遇到乱码问题？
 
 乱码是因为**编解码时使用的字符集不一致**导致的。
@@ -146,8 +139,7 @@ Java 面向对象编程与面向过程编程的区别是什么？
 
 - **面向过程编程**：关注过程（函数）和数据，通过函数和数据结构来组织代码。数据和函数分离，数据暴露在外，容易被随意修改。
 
-::: info 封装继承多态
-
+{{< hintbox type="info" title="封装继承多态" >}}
 #### 什么是 Java 的封装特性？
 
 指将对象的 状态和行为（数据和方法）封装在内部，通过公开的接口与外部进行交互。封装的主要目的是隐藏内部的实现细节，只暴露必要的功能。且修改内部的具体实现外部也无法感知到 （数据保护，代码复用）
@@ -170,9 +162,7 @@ Java8有了默认方法，但是强制规定如果多个接口内有相同的默
 指同一个接口或者父类引用变量可以指向不同的对象实例，并根据实际指向的对象类型执行相应的方法。
 
 它允许同一方法在不同的对象上表现出不同的行为。通过多态，程序可以灵活的处理不同类型的对象，降低代码耦合度。
-::: 
-
-
+{{< /hintbox >}}
 Java 中的访问修饰符有哪些？
 
 | 访问修饰符 | 访问范围                             | 示例                           |
@@ -198,13 +188,12 @@ Java 中的访问修饰符有哪些？
 
 3. Java 中的参数传递是按值还是按引用？
 
-::: tip 值传递（pass by value）和引用传递（pass by reference）
+{{< hintbox type="tips" title="值传递（pass by value）和引用传递（pass by reference）" >}}
 在Java中，无论是基本类型还是引用类型的数据，参数传递都只有 **值传递（pass by value）**
 
   - 传递基本类型的参数时，传递的是值的副本。不会影响到原本的值。
   - 传递引用数据类型时，传递的是引用的副本，使得方法参数和原本的变量均指向同一对象，因此可以修改对象的属性，但是无法让原本的变量指向其他对象。
-:::
-
+{{< /hintbox >}}
 更详细的内容参照：[Java参数传递](/java/base/Java基础.md#参数传递)
 
 
@@ -218,7 +207,7 @@ Java 中的访问修饰符有哪些？
 
 接口和抽象类有什么区别？
 
-::: info 抽象类和接口
+{{< hintbox type="info" title="抽象类和接口" >}}
 #### 普通类和抽象类有什么区别？
 
 - **普通类**：可以直接实例化，提供具体的方法实现。
@@ -228,11 +217,7 @@ Java 中的访问修饰符有哪些？
 
 - **抽象类**： 可以包含抽象方法和具体方法。 只能单继承。可以包含成员变量。
 - **接口**： 只能包含抽象方法（Java 8 以后可以包含默认方法和静态方法）。 可以多实现。 成员变量默认是 `public static final`。
-:::
-
-
-
-
+{{< /hintbox >}}
 ### 深浅拷贝
 
 Java 中的深拷贝和浅拷贝有什么区别？
@@ -334,7 +319,7 @@ Java 中的 hashCode 和 equals 方法之间有什么关系？
 - **编译时处理**：使用注解处理器在编译时读取注解并生成代码或执行其他操作。
 - **运行时处理**：使用反射机制在运行时读取注解并执行相应的操作。
 
-::: info 元注解和自定义注解
+{{< hintbox type="info" title="元注解和自定义注解" >}}
 #### 元注解
    - **`@Retention`**：指定注解的保留策略（`SOURCE`、`CLASS`、`RUNTIME`）。
    - **`@Target`**：指定注解可以应用的目标（如 `TYPE`、`METHOD`、`FIELD`）。
@@ -344,8 +329,7 @@ Java 中的 hashCode 和 equals 方法之间有什么关系？
 #### 自定义注解
    - 使用 `@interface` 关键字定义。
    - 可以包含属性（方法），属性可以有默认值。
-:::
-
+{{< /hintbox >}}
  应用场景
 
 - **编译时检查**：如 `@Override`、`@Deprecated`。
@@ -358,7 +342,7 @@ Java 中的 hashCode 和 equals 方法之间有什么关系？
 
 你使用过 Java 的反射机制吗？如何应用反射？
 
-::: info Java反射
+{{< hintbox type="info" title="Java反射" >}}
 Java反射机制是Java语言提供的一种能够在运行时分析类和对象的能力。它允许程序在运行时动态地获取类的信息（如类名、属性、方法等），创建对象，调用方法，改变属性值等。 这对于开发一些需要高度灵活性和元编程功能的应用非常有用，比如开发框架、ORM工具、AOP（面向切面编程）等
 
 1. **获取 `Class` 对象**：
@@ -387,11 +371,7 @@ Java反射机制是Java语言提供的一种能够在运行时分析类和对象
 
 6. **设置访问权限**：
    - **`AccessibleObject.setAccessible(boolean flag)`**：设置是否允许访问私有成员。
-:::
-
-
-
-
+{{< /hintbox >}}
 ### Java泛型
 
 Java 泛型（generics）是 JDK 5 中引入的一个新特性, 泛型提供了编译时类型安全检测机制，该机制允许开发者在编译时检测到非法的类型。
@@ -400,21 +380,13 @@ Java 泛型（generics）是 JDK 5 中引入的一个新特性, 泛型提供了�
 
 - Java采用 ==类型擦除(Type erasure generics)== 的方式实现泛型，即这个泛型只存在源码中，经过编译之后全部泛型变成Object
 
-::: info 泛型通配/上下界定符
-
+{{< hintbox type="info" title="泛型通配/上下界定符" >}}
 - `？`：任意类型，如果没有明确，那么就是Object以及任意的Java类了
 
 - 上界通配符 `< ? extends E>`：限制泛型可用类型, 表示参数化的类型可能是所指定的类型，或者是此类型的子类。
 
 - 下界通配符 `< ? super E>`：表示参数化的类型可能是所指定的类型，或者是此类型的父类型，直至 Object
-
-:::
-
-
-
-
-
-
+{{< /hintbox >}}
 ### 异常和错误
 
 ![](https://image.ventix.top/java/image-20211009131219704.png)
@@ -446,8 +418,7 @@ Java 泛型（generics）是 JDK 5 中引入的一个新特性, 泛型提供了�
 
 JDK8 有哪些新特性？Java 的 Optional 类是什么？它有什么用？
 
-::: info JDK8 新特性
-
+{{< hintbox type="info" title="JDK8 新特性" >}}
 #### JDK8 新特性
 
 - **Lambda 表达式**：允许更简洁的代码来实现函数式编程。
@@ -459,9 +430,7 @@ JDK8 有哪些新特性？Java 的 Optional 类是什么？它有什么用？
 
 - `Optional<T>` 是一个容器类，代表一个值存在或不存在，而不是使用 null。
 - 用于避免 NullPointerException，使代码更清晰地表达可能缺失的值，并提供了多种方法来优雅地处理这种情况。
-:::
-
-
+{{< /hintbox >}}
 ### Lambda&Stream
 
 [Lambda表达式](/java/base/Lambda.html#lambda表达式) 和 [Stream API](/java/base/Stream.html#什么是stream)

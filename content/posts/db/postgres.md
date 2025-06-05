@@ -1373,8 +1373,7 @@ PostgreSQL 的一个强大特性是其高度的可扩展性。**扩展 (Extensio
 
 `pgvector` 是一个 PostgreSQL 扩展，用于存储和搜索**向量嵌入 (vector embeddings)**。向量嵌入是将文本、图像、音频或其他数据类型表示为高维空间中的数字向量的方法，常用于机器学习应用，特别是相似性搜索、推荐系统、语义搜索等。
 
-::: info 核心功能
-
+{{< hintbox type="info" title="核心功能" >}}
 * **`vector` 数据类型**：提供一种新的数据类型来存储向量。
 * **相似性度量**：支持多种计算向量之间相似度（或距离）的方法：
     * **L2 距离 (欧氏距离)**：`<->` 操作符
@@ -1385,8 +1384,7 @@ PostgreSQL 的一个强大特性是其高度的可扩展性。**扩展 (Extensio
         * 参数：`lists` (簇的数量)。
     * **HNSW (Hierarchical Navigable Small World graphs)**：一种基于图的索引方法，通过构建层次化的图结构来实现高效的近邻搜索。
         * 参数：`m` (每个节点的最大连接数), `ef_construction` (构建时动态候选列表的大小)。查询时也有 `ef_search` 参数。
-:::
-
+{{< /hintbox >}}
 **安装与启用：**
 
 [GitHub 仓库](https://github.com/pgvector/pgvector?tab=readme-ov-file#installation) 的文档提供了各种安装和启用方法，这里以 Docker 的方式为例：

@@ -17,10 +17,7 @@ weight: 90
 
 AnotherRedisDesktopManager：[Gitee下载地址](https://gitee.com/qishibo/AnotherRedisDesktopManager/releases) 
 
-::: tabs
-
-@tab 通过源码安装
-
+{{< tab titles="通过源码安装,Docker安装" active="1" >}}
 ```shell
 
 # 下载解压
@@ -168,8 +165,7 @@ sudo kill -9 pid                                   # 关闭
 
 ```
 
-
-@tab:active Docker安装
+---
 
 这里采用快捷的安装方式，更详细的安装方式参照：[redis的安装](/tool/cloud/Docker.md#redis安装与配置)
 ```bash
@@ -190,11 +186,7 @@ docker exec -it my-redis7 /bin/bash
 
 exit
 ```
-:::
-
-
-
-
+{{< /tab >}}
 ### Redis常用配置 
 
 redis.conf : 
@@ -316,10 +308,7 @@ Redis 4之后支持AOF+RDB混合持久化的方式，结合了两者的优点，
 <br/>
 
 
-::: tabs
-
-@tab RDB持久化
-
+{{< tab titles="RDB持久化,AOF持久化,混合持久化" active="2" >}}
 RDB（Redis DataBase）是将Redis内存中数据的快照写⼊到⼆进制⽂件中，是Redis的默认持久化方案。
 
 触发RDB持久化的方式分别为：正常关闭redis、根据配置文件设置的次数定时触发、save和bgsave命令
@@ -400,9 +389,7 @@ RDB全量备份总是非常耗时的，而且不能提供强一致性（Strict C
 
 适⽤于容灾备份 、全量复制
 
-
-
-@tab AOF持久化
+---
 
 AOF（Append Only File）以独立日志的方式记录每次的写命令，可以很好地解决了数据持久化的实时性。
 
@@ -457,8 +444,7 @@ AOF文件会以文本格式保存所有写操作命令，且未经压缩，因�
 
 ```
 
-
-@tab:active 混合持久化
+---
 
 RDB和AOF持久化的区别：使用RDB持久化会有数据丢失的风险，但是数据恢复的速度快；使用AOF持久化可以保证数据的完整性，但数据恢复的速度慢。
 
@@ -491,19 +477,14 @@ aof-use-rdb-preamble yes
 优点：结合 RDB 和 AOF 的优点, 更快的重写和恢复。
 
 缺点：AOF 文件里面的 RDB 部分不再是 AOF 格式，可读性差。
-:::
-
+{{< /tab >}}
 RDB、AOF、混合持久，我应该用哪一个？
 
-::: info 持久化策略的选择
-
+{{< hintbox type="info" title="持久化策略的选择" >}}
 一般来说， 如果想尽量保证数据安全性， 你应该同时使用 RDB 和 AOF 持久化功能，同时可以开启混合持久化。如果你非常关心你的数据， 但仍然可以承受数分钟以内的数据丢失， 那么你可以只使用 RDB 持久化。如果你的数据是可以丢失的，则可以关闭持久化功能，在这种情况下，Redis 的性能是最高的
 
 使用 Redis 通常都是为了提升性能，而如果为了不丢失数据而将 appendfsync  设置为 always 级别时，对 Redis 的性能影响是很大的，在这种不能接受数据丢失的场景，其实可以考虑直接选择 MySQL 等类似的数据库。
-:::
-
-
-
+{{< /hintbox >}}
 服务启动时如何加载持久化数据?
 
 

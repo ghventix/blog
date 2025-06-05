@@ -12,10 +12,9 @@ order: 10
 
 [Homebrew](https://brew.sh/) 是一款为 macOS 操作系统设计的开源软件包管理器，它极大地简化了在 macOS 上安装、更新、卸载软件包的过程。Homebrew 可以安装命令行工具、开发者工具、科学软件包等各种开源软件，同时也支持安装 macOS 应用程序（通过 Homebrew Cask）。
 
-::: info 发展史介绍
+{{< hintbox type="info" title="发展史介绍" >}}
 Homebrew 由 Max Howell 创建于2009年，初衷是为了解决在 macOS 上安装软件的不便，尤其是对于开发者常用的开源工具。它迅速获得了开发者的喜爱，因为它提供了统一的命令行接口来管理软件包，解决了依赖关系管理的问题，避免了手动编译和配置的繁琐。随着时间的发展，Homebrew 不断完善，支持的软件包数量激增，社区活跃度高，成为了 macOS 用户不可或缺的工具之一。2017年，Homebrew 宣布成为一个非营利组织，进一步保障了项目的长期发展。
-:::
-
+{{< /hintbox >}}
 - **Homebrew常见术语介绍**
 
 | 术语       | 定义                                                                                                                                       | 本意或词源                                                                                          |
@@ -48,13 +47,11 @@ s
 - 中科大镜像源参考： https://mirrors.ustc.edu.cn/help/brew.git.html
 
 
-::: tip 注意事项
+{{< hintbox type="tips" title="注意事项" >}}
 - **权限问题**：在安装或更新过程中，可能需要输入密码或遇到权限问题，确保使用管理员权限操作。
 - **Xcode Command Line Tools**：安装 Homebrew 之前，需要确保已安装 Xcode Command Line Tools。如果没有，Homebrew 安装脚本会提示安装。
 - **Cask 安装**：安装 GUI 应用通常需要使用 Homebrew Cask，通过 `brew install --cask [application]` 完成。
-:::
-
-
+{{< /hintbox >}}
 ### Homebrew常用命令
 
 - Homebrew路径相关命令
@@ -138,7 +135,7 @@ Homebrew 默认将软件安装到 `/usr/local/Cellar/` 目录下。这里存放�
 
 可以直接从 GitHub 上的 Formula 仓库找到对应的 `.rb` 文件，然后使用该文件的 URL 来安装特定版本。如上，但需要注意将 `branch` 替换为正确的分支名，`formula_name.rb` 替换成实际的 Formula 文件名和路径。
 
-::: tip 如何通过homebrw安装指定版本的软件
+{{< hintbox type="tips" title="如何通过homebrw安装指定版本的软件" >}}
 如果你想查找并安装某个软件通过 Homebrew 提供的较老版本，可以遵循以下步骤：
 
 1. **查看 Formula 信息**:
@@ -163,8 +160,7 @@ Homebrew 默认将软件安装到 `/usr/local/Cellar/` 目录下。这里存放�
     brew search mysql
     brew install mysql@5.7
     ```
-:::
-
+{{< /hintbox >}}
 - **卸载Homebrew**
 卸载 Homebrew 的过程相对直接，可以通过运行一个官方提供的卸载脚本来完成。以下是卸载 Homebrew 的步骤：
 
@@ -281,7 +277,7 @@ brew uninstall node
 which $SHELL
 ```
 
-::: info bash和zsh的异同
+{{< hintbox type="info" title="bash和zsh的异同" >}}
 ### 相同点
 
 1. **基本命令兼容性**：zsh与bash高度兼容，大部分bash命令和脚本在zsh中也能正常运行。
@@ -296,8 +292,7 @@ which $SHELL
 3. **语法差异**：虽然高度兼容，但zsh在某些语法上与bash有所不同，比如变量命名规则、数组处理、函数定义等。
 4. **性能**：在某些情况下，zsh可能因为更多的功能而稍微影响启动速度或资源消耗，但这通常对日常使用影响不大。
 5. **自动补全**：zsh的自动补全系统更为先进，支持更复杂的匹配逻辑和上下文感知补全。
-:::
-
+{{< /hintbox >}}
 #### 在macOS中切换bash和zsh
 
 - **切换到bash**：
@@ -476,7 +471,7 @@ source ~/.bashrc      # bash
 source ~/.zshrc       # zsh
 ```
 
-::: info `login shell` 与 `non-login shell`
+{{< hintbox type="info" title="`login shell` 与 `non-login shell`" >}}
 在Unix-like系统中，包括macOS，"login shell"和"non-login shell"这两个术语用来区分用户登录系统或启动交互式shell时的不同情境，它们主要影响shell启动时读取配置文件的行为。
 
 #### Login Shell
@@ -494,9 +489,7 @@ Login Shell 是指当用户首次登录或从休眠状态唤醒计算机, 或通
 在Mac中，当你打开一个新的终端窗口时，默认情况下它是一个非登录shell，所以它会读取 `~/.bashrc` 或 `~/.zshrc`（取决于你使用的shell）来配置shell运行时环境。
 
 在某些情况下，`.bash_profile` 会包含一行来源 `.bashrc` 文件，使得即使在登录shell中也会应用 `.bashrc` 中的设置。
-:::
-
-
+{{< /hintbox >}}
 ### curl和wget文件下载
 
 在macOS中，有几个常用的命令行工具可用于网络下载文件，主要包括`curl`、`wget`（如果已安装）以及通过SSH和SCP进行的文件传输。
@@ -523,8 +516,7 @@ Login Shell 是指当用户首次登录或从休眠状态唤醒计算机, 或通
   curl --progress-bar https://example.com/largefile.iso
   ```
 
-::: tip 通过代理使用curl
-
+{{< hintbox type="tips" title="通过代理使用curl" >}}
 macOS和Linux系统中，`curl`遵循环境变量`http_proxy`、`https_proxy`、`all_proxy`来决定其代理设置。
 
 先开启clashx等软件, 然后通过以下命令临时为`curl`设置代理：
@@ -556,9 +548,7 @@ curl -x http://127.0.0.1:7890  https://www.google.com
 这种方法仅对当前使用的`curl`命令生效，不需要更改环境设置。
 
 记得将上述的`端口号`替换成ClashX实际使用的端口号。设置完成后，`curl`命令应该就会通过指定的ClashX代理访问网络了。
-:::
-
-
+{{< /hintbox >}}
 #### 2. `wget`（如果已安装）
 
 `wget` 是另一个常用的下载工具，它在macOS上不是默认安装的，但可以通过Homebrew等包管理器安装。`wget` 提供了丰富的下载选项。
@@ -729,8 +719,7 @@ nvm alias <name> <version>  # 创建版本别名，如: nvm alias node-latest 16
 nvm unalias <name>          # 删除已创建的版本别名，如: nvm unalias node-latest
 ```
 
-::: info 使用Homebrew安装nvm
-
+{{< hintbox type="info" title="使用Homebrew安装nvm" >}}
 1. **直接安装nvm**
 
    ```sh
@@ -766,6 +755,4 @@ nvm unalias <name>          # 删除已创建的版本别名，如: nvm unalias 
    ```sh
    source ~/.zshrc
    ```
-:::
-
-
+{{< /hintbox >}}

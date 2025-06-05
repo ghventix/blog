@@ -106,7 +106,7 @@ weight: 10
 
 3. **使用clear属性**: 在紧跟浮动元素之后的元素上使用`clear`属性，例如`clear: both;`，用来防止该元素与之前的浮动元素在同一行显示（clear属性指定元素两侧不能出现浮动元素）
 
-::: info clearfix和overflow的异同
+{{< hintbox type="info" title="clearfix和overflow的异同" >}}
 **clearfix** 和 **overflow** 在处理浮动元素导致的布局问题时，虽然都可以达到一定的效果，但它们的作用原理和应用场景有所不同：
 
 #### Clearfix 的作用与特点：
@@ -122,8 +122,7 @@ Overflow 属性主要控制元素在内容溢出时的行为，包括是否剪�
 - **兼容性与灵活性**：clearfix 需要借助 CSS 伪元素和特定的 CSS 规则，旧版浏览器可能需要不同的clearfix实现；overflow 属性更为通用且历史悠久，兼容性较好，但解决浮动问题不是其设计初衷。
 
 综上所述，选择使用 clearfix 还是 overflow，应基于具体的设计需求和兼容性考虑。在现代Web开发中，clearfix通常被视为解决浮动问题的最佳实践，而 overflow 更多用于控制内容溢出的显示方式。
-:::
-
+{{< /hintbox >}}
 **clear属性示例代码**：
 
 ```html
@@ -187,12 +186,11 @@ CSS的`position`属性决定了元素在页面上的定位方式，主要有四�
 
 4. **不改变布局结构**：当需要改变元素的位置而不影响页面的流动布局时，使用相对定位可以避免因元素脱标导致的布局混乱。
 
-::: tip 注意事项和建议
+{{< hintbox type="tips" title="注意事项和建议" >}}
 - **谨慎使用偏移量**：虽然相对定位允许你使用`top`、`right`、`bottom`、`left`属性来移动元素，但过度使用可能会使CSS难以维护。尽量保持布局的简洁性和可读性。
 - **避免嵌套过深**：尽管相对定位不会改变文档流，但过度依赖它进行复杂布局可能导致HTML结构变得冗长和难以管理。考虑结合使用其他布局技术，如Flexbox或Grid，以获得更高效、清晰的布局。
 - **考虑性能和可访问性**：虽然相对定位对页面性能影响较小，但确保任何位置调整不会影响到页面的可访问性，如确保内容的阅读顺序仍然合理，不因微调而变得混乱。
-:::
-
+{{< /hintbox >}}
 **相对定位（Relative Positioning）实现代码示例**:
 
 ```html
@@ -239,12 +237,11 @@ CSS的`position`属性决定了元素在页面上的定位方式，主要有四�
 
 4. **层叠元素**：通过调整`z-index`值，绝对定位的元素可以轻松实现层叠效果，这对于创建具有深度感的用户界面非常有用。
 
-::: tip 注意事项和建议
+{{< hintbox type="tips" title="注意事项和建议" >}}
 - **明确定位上下文**：绝对定位的元素会相对于最近的已定位祖先元素（非`static`定位）定位，如果没有这样的祖先，则相对于`body`定位。因此，在使用绝对定位前，明确其定位上下文非常重要，必要时应给父元素设定`position: relative;`。
 
 - **避免布局混乱**：绝对定位的元素脱离了正常文档流，可能会导致周围的文本或其他元素布局出现问题。确保周围内容的布局不受影响，或者适当调整以适应绝对定位元素的存在。
-:::
-
+{{< /hintbox >}}
 **绝对定位（Absolute Positioning）实现代码示例**:
 
 ```html
@@ -351,12 +348,11 @@ CSS的`position`属性决定了元素在页面上的定位方式，主要有四�
 - **弹出框和模态窗口**：确保模态窗口或提示框总是出现在最顶层，不被其他内容遮挡。
 - **浮动元素和层叠内容**：在设计复杂布局时，精确控制哪些元素在视觉上应该覆盖其他元素。
 
-::: tip 注意事项
+{{< hintbox type="tips" title="注意事项" >}}
 - 只有当元素的定位模式不是`static`时（即为`relative`、`absolute`、`fixed`或`sticky`），`z-index`属性才生效。
 - 理解层叠上下文的创建规则对于正确使用`z-index`至关重要，因为这直接影响到`z-index`值的相对性。
 - 在设置`z-index`时，应当考虑元素之间的相对层级关系，以及可能需要调整的其他元素的`z-index`，以避免意料之外的层叠效果。
-:::
-
+{{< /hintbox >}}
 <br/>
 
 以下是一个体现相对层级关系和局部与全局的`z-index`使用的示例，假设我们有一个网页布局，其中包含一个带有导航栏和内容区的头部，以及一个弹出模态窗口。
@@ -434,16 +430,14 @@ HTML结构如下：
 - **对齐与分配**：使用`justify-content`, `align-items`, `align-content`等属性控制项目在主轴和侧轴上的对齐方式，以及多行弹性项目之间的间距。
 - **伸缩性**：允许项目在需要时自动缩小或填充额外空间，通过`flex-grow`, `flex-shrink`, `flex-basis`属性控制。
 
-::: tip 兼容性
+{{< hintbox type="tips" title="兼容性" >}}
 Flex布局的兼容性已经非常广泛，现代浏览器（包括Chrome、Firefox、Safari、Edge、Opera）的最新版本以及Internet Explorer 11都支持Flexbox。然而，早期版本的浏览器（特别是IE10及更早版本）对Flexbox的支持有限，可能需要使用特定的前缀（如`-webkit-`, `-ms-`）或采用较旧的语法。
 
 为了确保更广泛的兼容性，开发者应关注以下几点：
 - 使用 autoprefixer 工具或相应的编译器配置（如Webpack配合PostCSS）自动添加必要的浏览器前缀。
 - 查阅Can I Use等在线资源，了解特定Flex属性在不同浏览器中的支持情况，必要时采取回退策略或渐进增强方案。
 - 对于需要支持老旧浏览器的项目，可能需要编写额外的CSS代码或使用其他布局方法（如浮动、定位或CSS Grid）作为替代或补充。
-:::
-
-
+{{< /hintbox >}}
 ### 常用属性介绍
 
 - [`display`](./css.md#display属性): 指定 HTML 元素的显示类型（如块级、内联、行内块、flex或grid等）
@@ -554,13 +548,11 @@ Flex布局的兼容性已经非常广泛，现代浏览器（包括Chrome、Fire
    - **描述**: 类似于`space-around`，但项目之间的间隔和项目到容器边缘的间隔完全相等，提供了最均匀的分布。
    - **应用场景**: 对于需要绝对均匀分布每个项目，且每个间隔都相等的布局而言非常有用。
 
-::: tip 关于 `space-evenly` 的兼容性
+{{< hintbox type="tips" title="关于 `space-evenly` 的兼容性" >}}
 - **现代浏览器**: 大多数现代浏览器已经支持 `space-evenly`，包括 Chrome、Firefox、Safari、Edge 和 Opera 的最新版本。
   
 - **Internet Explorer**: Internet Explorer 不支持 `space-evenly`，因为 IE 对 Flexbox 的支持有限且不完整，特别是对于较老的版本（如 IE11 及以下）。
-:::
-
-
+{{< /hintbox >}}
 ```css
 .flex-container {
     display: -webkit-flex;
@@ -822,15 +814,12 @@ align-self: auto | flex-start | flex-end | center | baseline | stretch;
 - **baseline**：子项根据其基线对齐。这适用于包含文本的元素，使得文本的基线对齐。
 - **stretch**（默认值，当 `align-self` 设置为 `auto` 且父容器没定义高度时）：拉伸子项以填满整个交叉轴，即在纵轴上拉伸以充满父容器的高度。
 
-::: info 注意事项
+{{< hintbox type="info" title="注意事项" >}}
 - `align-self` 仅适用于弹性盒子模型中的子元素，并且对非弹性容器或非弹性子元素无效。
 - 该属性提供了灵活性，使得在需要的时候可以为特定的子项设置不同的对齐方式，而无需为每个子项创建单独的容器。
 - 尽管 `align-self` 能覆盖 `align-items` 的设置，但它不会影响其他兄弟元素的对齐，每个子项可以通过独立的 `align-self` 值来定制自己的对齐方式。
 - 不同于 `align-items` 属性应用于容器并影响所有子元素，`align-self` 是应用于单个 flex 子项的。
-:::
-
-
-
+{{< /hintbox >}}
 ### flex 属性
 
 Flex属性是`flex-grow`, `flex-shrink`, 和 `flex-basis`这三个属性的简写形式。通过设置或检索这些属性，可以控制弹性盒子模型对象的子元素如何分配空间
@@ -880,16 +869,11 @@ flex: initial; /* 等同于 flex: 0 1 auto; */
 }
 ```
 
-::: tip 注意事项
+{{< hintbox type="tips" title="注意事项" >}}
 - `flex`属性只对弹性容器的直接子元素（弹性项目）有效。
 - 弹性容器必须通过`display: flex`或`display: inline-flex`来定义。
 - 在实际应用中，合理搭配使用`justify-content`, `align-items`, `align-self`等属性可以进一步完善布局设计。
-:::
-
-
-
-
-
+{{< /hintbox >}}
 ## Grid布局(CSS Grid)
 
 CSS Grid布局是一种二维布局系统，它使开发者能更加灵活地创建和控制网页布局，特别是在处理复杂且结构化的网格布局时更为高效。Grid布局允许你在容器中创建行和列的网格结构，然后将子元素放入这些网格单元格中，实现精确的布局控制。

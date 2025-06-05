@@ -14,7 +14,7 @@ Java NIO (Non-blocking I/O) 是Java 1.4版本中引入的新I/O处理方式，�
 
 Java NIO通过Buffer、Channel和Selector提供了高效、灵活的I/O处理方式。Buffer作为数据容器，Channel作为数据传输的途径，而Selector则实现了对多个Channel的事件监听和管理。
 
-::: info NIO核心概念
+{{< hintbox type="info" title="NIO核心概念" >}}
 #### Buffer（缓冲区）
 在NIO中，数据是以缓冲区的形式处理的，数据总是从通道读取到缓冲区，或者从缓冲区写入到通道。缓冲区本质上是一个可以读写数据的数组。每个缓冲区都针对某种数据类型，比如 `ByteBuffer`、`CharBuffer` 等。
 
@@ -33,10 +33,7 @@ Java NIO通过Buffer、Channel和Selector提供了高效、灵活的I/O处理方
 选择器是NIO中用于监控多个通道的I/O事件的组件。它允许多个Channel被一个单独的线程管理，从而实现了I/O多路复用，提高了I/O效率和并发能力。
 
 SelectionKey: 是Selector和Channel之间的桥梁，表示一个Channel在Selector上的注册状态。它记录了Channel的注册信息和感兴趣的事件（如读、写、连接等）。
-
-:::
-
-
+{{< /hintbox >}}
 NIO的设计是为了更好地处理高并发和大数据量的情况，而传统的IO流更适合简单的、低并发的数据处理场景。NIO通过Buffer和Channel的组合使用，提供了更高效的数据传输机制，同时通过Selector增强了对I/O操作的管理和控制。
 
 
@@ -56,7 +53,7 @@ NIO中缓冲区（Buffers）实质上是一块可以读写的内存区域，用�
 每个缓冲区都有自己的特点和用途，但它们共享一组通用的方法和行为，能以一致的方式处理数据
 
 
-::: info 缓冲区的主要方法
+{{< hintbox type="info" title="缓冲区的主要方法" >}}
 #### 创建缓冲区
 - `allocate(int capacity)`：创建一个具有指定容量的缓冲区（Java堆内）。
 - `ByteBuffer.allocateDirect(capacity)`: 创建直接缓冲区(位于JVM堆外的直接内存中), 这种方式创建的缓冲区在读写数据时可以减少一次内存拷贝。
@@ -85,8 +82,7 @@ NIO中缓冲区（Buffers）实质上是一块可以读写的内存区域，用�
     - `clear()`或`flip()`方法会清除任何先前的标记，如果在这之后调用`reset()`也会抛出异常。
     - `mark()`方法并不会改变`position`，只是保存了当前的`position`值供后续的`reset()`使用。
     - `mark()`方法可以多次调用，但是`reset()`只会返回到最近一次`mark()`的位置。
-:::
-
+{{< /hintbox >}}
 缓冲区的操作模式：
 - **Write mode**（写模式）：此时position在写入数据后递增，直到达到limit。
 - **Read mode**（读模式）：此时position在读取数据后递增，直到达到limit。
@@ -129,24 +125,13 @@ public class BufferExample {
 
 
 
-::: info Buffer（缓冲区）与流的区别
+{{< hintbox type="info" title="Buffer（缓冲区）与流的区别" >}}
 1. **面向流 vs 面向块**：传统的Java IO流是面向流的，数据被连续地读写，每次读写操作通常涉及一个字节或字符。而NIO的Buffer是面向块的，数据以块的形式读写，可以一次性处理大量数据。
 2. **非阻塞 vs 阻塞**：在流中，读写操作通常是阻塞的，这意味着线程会在读写操作完成前被挂起。而在NIO中，线程可以继续执行其他任务，直到读写操作完成。
 3. **数据结构**：流通常只处理一种类型的数据，如字节流或字符流。而缓冲区可以处理多种类型的数据，且==数据在缓冲区中以数组的形式存储==，这使得数据的访问更加高效。
 
 由于NIO允许数据的批量处理，因此在大数据量的读写操作中，NIO通常比基于流的IO提供更好的性能。此外，NIO提供了更多的控制选项，如通过选择器管理多个通道的事件。
-:::
-
-
-
-
-
-
-
-
-
-
-
+{{< /hintbox >}}
 ### Channels通道
 
 **通道的创建方式**：
@@ -211,9 +196,7 @@ datagramChannel.bind(new InetSocketAddress(9999));
 
 通道的使用示例：
 
-::: code-tabs#shell
-
-@tab:active FileChannel
+{{< tab titles="FileChannel,SocketChannel, ServerSocketChannel, DatagramChannel" active="0" >}}
 
 ```java
 import java.io.*;
@@ -252,7 +235,7 @@ public class FileChannelExample {
 }
 ```
 
-@tab SocketChannel 
+---
 
 ```java
 import java.io.*;
@@ -282,7 +265,7 @@ public class SocketChannelExample {
 }
 ```
 
-@tab ServerSocketChannel 
+---
 
 ```java
 import java.io.*;
@@ -317,7 +300,7 @@ public class ServerSocketChannelExample {
 }
 ```
 
-@tab DatagramChannel 
+---
 
 ```java
 import java.io.*;
@@ -349,7 +332,7 @@ public class DatagramChannelExample {
     }
 }
 ```
-:::
+{{< /tab >}}
 
 
 
@@ -498,7 +481,7 @@ public class FileToNetworkExample {
    ```
    遍历选择键集，并检查每个键的兴趣集合来确定哪些事件已经发生。在处理完一个键后，将其从选择键集中移除，这是因为`Selector`会在下次调用`select()`时重新计算就绪通道。
 
-::: info Selector常用方法
+{{< hintbox type="info" title="Selector常用方法" >}}
 #### 1. `open()`
 - **方法签名**：`public static Selector open() throws IOException`
 - **描述**：此静态方法用于创建一个新的`Selector`实例。它会抛出`IOException`，如果无法创建`Selector`。
@@ -561,9 +544,7 @@ public class FileToNetworkExample {
   ```java
   key.cancel();
   ```
-:::
-
-
+{{< /hintbox >}}
 ### NIO应用示例
 
 服务端代码示例
@@ -719,7 +700,7 @@ public class WebClient {
 
 在传统的阻塞I/O（BIO）模型中，每一个客户端连接通常需要一个独立的线程来处理，这在并发连接数较少时问题不大，但当并发连接数激增时，创建大量的线程会消耗大量的系统资源（如内存），并且频繁的线程切换会导致CPU时间片的浪费，降低了系统整体的吞吐量和响应时间。
 
-::: info Selector与多线程
+{{< hintbox type="info" title="Selector与多线程" >}}
 #### Selector与多线程的区别
 
 - **多线程**：
@@ -744,9 +725,7 @@ public class WebClient {
 
 - **计算密集型应用**：如果应用的主要瓶颈在于计算而非I/O，则多线程或多进程可能更合适。
 - **固定数量的连接**：对于只有少量连接的应用，使用简单的阻塞I/O模型可能就已经足够高效。
-:::
-
-
+{{< /hintbox >}}
 I/O多路复用机制通过以下方式解决了这些问题：
 
 1. **资源节约**：在多路复用机制下，多个客户端连接可以共享同一个线程，大大减少了线程创建和切换的开销，节省了系统资源。
@@ -809,7 +788,7 @@ private native int implSelect(long timeout) throws IOException;
 - **poll**：解决了 `select` 的文件描述符数量限制问题，但仍需遍历整个列表。
 - **epoll**：使用事件驱动的方式，只关注发生了变化的文件描述符。但仅限于 Linux 系统。
 
-::: info select/poll/epoll
+{{< hintbox type="info" title="select/poll/epoll" >}}
 #### 1. select
 
 `select` 是最早的 I/O 多路复用机制之一，它允许一个进程等待多个文件描述符中的任一描述符变为可读或可写状态。
@@ -889,12 +868,7 @@ int epoll_wait(int epfd, struct epoll_event *events, int maxevents, int timeout)
 - **缺点**：
   - 仅在 Linux 系统可用。
   - 相对复杂，需要更多的代码来管理。
-:::
-
-
-
-
-
+{{< /hintbox >}}
 ## 高级特性与原理
 
 堆内内存与堆外内存介绍：
@@ -1016,8 +990,7 @@ class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer permits 
 :::
 
 
-::: info 堆外内存的分配及自动释放原理
-
+{{< hintbox type="info" title="堆外内存的分配及自动释放原理" >}}
 #### 堆外内存的分配原理
 - `DirectByteBuffer`通过调用`Unsafe.allocateMemory(size)`方法来分配堆外内存，该方法使用C语言的`malloc`函数在系统本地内存中分配空间。
 - 分配的内存地址存储在`Buffer`类的`address`属性中，这个地址用于后续的JNI调用，以直接访问和操作堆外内存。
@@ -1034,11 +1007,10 @@ class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer permits 
 - `Cleaner`机制确保了即使在GC过程中，堆外内存的释放也不会干扰到GC的正常运行。
 
 总之，堆外内存的释放主要依赖于JVM内部的`Cleaner`机制，通过确保DirectByteBuffer对象不再被引用，可以促进堆外内存的回收。
-:::
-
+{{< /hintbox >}}
 通过JNI和`Unsafe`接口，`DirectByteBuffer`能够直接访问和操作堆外内存，同时借助`PhantomReference`和`Cleaner`机制实现了堆外内存的自动回收。然而，使用堆外内存需要谨慎管理，以防止内存泄漏和其他资源管理问题。
 
-::: info 手动释放堆外内存
+{{< hintbox type="info" title="手动释放堆外内存" >}}
 如果希望更细粒度地控制堆外内存的释放，或者在某些情况下需要立即释放内存，可以尝试以下方法：
 
 1. **设置DirectByteBuffer引用为null**：确保没有对DirectByteBuffer的引用，这将使DirectByteBuffer对象变得不可达，从而触发`Cleaner`的清理操作。这是最常用的方法，但请注意，这并不保证堆外内存立即被释放，只是开启了释放的流程。还可以使用`System.gc()`，但是请注意：尽管`System.gc()`可以尝试触发垃圾回收，但它的效果并不确定，因为JVM可能忽略显式GC请求，特别是在现代JVM版本中，显式GC可能被禁用或效果有限。
@@ -1086,10 +1058,7 @@ public class CleanerDemo {
 ```
 
 4. **使用try-with-resources语句**：如果你的代码使用了`AutoCloseable`接口（如`FileChannel`），可以使用try-with-resources语句确保资源被正确关闭，这可能间接帮助释放关联的堆外内存。
-:::
-
-
-
+{{< /hintbox >}}
 直接内存回收流程总结：
 
 1. **业务代码将`DirectByteBuffer`置为`null`**：这一步骤表示业务代码不再需要使用`DirectByteBuffer`，并且它不再持有任何对该对象的强引用。这使得`DirectByteBuffer`对象成为垃圾回收的候选对象。
@@ -1190,7 +1159,7 @@ Java AIO（Asynchronous I/O）是一种更加高级的 I/O 模型，它允许进
 3. **Future**：可以使用`Future`对象来等待操作完成。
 4. **多线程友好**：适合处理大量并发连接，因为不需要为每个连接创建一个独立的线程。
 
-::: info AsynchronousFileChannel
+{{< hintbox type="info" title="AsynchronousFileChannel" >}}
 `AsynchronousFileChannel` 提供了对文件的异步读写操作。
 ```java
 // 打开一个文件并返回 `AsynchronousFileChannel` 实例。
@@ -1204,8 +1173,7 @@ read(ByteBuffer dst, long position, Attachment attachment,
 write(ByteBuffer src, long position, Attachment attachment, 
       CompletionHandler<Integer, ? super Attachment> handler)
 ```
-:::
-
+{{< /hintbox >}}
 - **打开文件**：
   ```java
   Path path = Paths.get("test.txt");
@@ -1257,7 +1225,7 @@ write(ByteBuffer src, long position, Attachment attachment,
   ```
 
 
-::: info AsynchronousSocketChannel
+{{< hintbox type="info" title="AsynchronousSocketChannel" >}}
 `AsynchronousSocketChannel` 用于建立和管理 TCP 连接的异步操作。
 ```java
 // 创建一个新的 `AsynchronousSocketChannel` 实例
@@ -1275,8 +1243,7 @@ CompletionHandler<Integer, ? super Attachment> handler)
 write(ByteBuffer src, Attachment attachment,
 CompletionHandler<Integer, ? super Attachment> handler)
 ```
-:::
-
+{{< /hintbox >}}
 - **创建通道**：
   ```java
   AsynchronousSocketChannel channel = AsynchronousSocketChannel.open();
@@ -1342,7 +1309,7 @@ CompletionHandler<Integer, ? super Attachment> handler)
   ```
 
 
-::: info AsynchronousServerSocketChannel
+{{< hintbox type="info" title="AsynchronousServerSocketChannel" >}}
 `AsynchronousServerSocketChannel` 用于接受新的连接。
 ```java
 // 创建一个新的 `AsynchronousServerSocketChannel` 实例
@@ -1356,9 +1323,7 @@ CompletionHandler<Void, ? super Attachment> handler)
 accept(Attachment attachment,
 CompletionHandler<AsynchronousSocketChannel, ? super Attachment> handler)
 ```
-:::
-
-
+{{< /hintbox >}}
 - **创建通道**：
   ```java
   AsynchronousServerSocketChannel serverChannel = AsynchronousServerSocketChannel.open();
@@ -1549,16 +1514,14 @@ public class AioServer {
 - **I/O操作期间**：线程进入阻塞状态，等待操作系统完成I/O操作。
 - **I/O操作完成**：线程恢复运行状态，并继续执行。
 
-::: info BIO和AIO的本质区别
+{{< hintbox type="info" title="BIO和AIO的本质区别" >}}
 ### BIO 与 AIO 的比较
 
 - **BIO**：线程在I/O操作期间被阻塞。
 - **AIO**：线程在发起I/O操作后可以继续执行其他任务，直到操作系统完成I/O操作并通知Java应用。
 
 ==无论是BIO还是AIO，I/O操作的实际执行都是由操作系统内核处理的==。不同之处在于，在BIO模型中，Java线程在I/O操作期间会被阻塞；而在AIO模型中，Java线程可以继续执行其他任务，直到操作系统完成I/O操作并通知Java应用。这种区别使得AIO在处理大量并发连接时更加高效和可扩展。
-:::
-
-
+{{< /hintbox >}}
 **NIO 与 AIO 的区别**：
 - **NIO**：线程在发起 I/O 操作后不会被阻塞，但它需要轮询 `Selector` 来检查是否有 I/O 事件发生。
 - **AIO**：线程在发起 I/O 操作后不会被阻塞，并且操作系统会在操作完成时通知 Java 应用。通过 `CompletionHandler` 或 `Future` 来处理操作完成的通知。

@@ -11,14 +11,10 @@ weight: 110
 Java注解（Annotation）是JDK 5引入的一个重要特性，它提供了一种安全的机制来将元数据（Metadata）添加到Java代码中。注解不会直接影响程序代码的执行，但可以被编译器、开发工具或运行时环境用于生成其他代码、进行验证或执行特定处理。
 
 
-::: tip 注解与注释的区别
-
+{{< hintbox type="tips" title="注解与注释的区别" >}}
 - **注解（Annotations）**：是程序的一部分，它们以机器可读的形式提供信息，可以被编译器、开发工具或运行时环境解析和使用。注解有严格的语法和语义规则，用于指定如何处理或解释被注解的代码。
 - **注释（Comments）**：是程序员写给其他阅读代码的人（或自己）看的文字说明，对编译器和程序的执行没有影响。注释可以是任意文本形式，帮助理解代码的目的和工作原理。
-:::
-
-
-
+{{< /hintbox >}}
 ### 元注解
 
 meta-annotation（元注解）是用于定义其他注解的注解，它们提供了一种控制注解行为的方式。Java提供了以下几种重要的元注解：
@@ -194,7 +190,7 @@ public class AnnotationProcessor {
 }
 ```
 
-::: info 反射相关类中与注解有关的方法
+{{< hintbox type="info" title="反射相关类中与注解有关的方法" >}}
 Class、Field、Method、Constructor中都有如下方法:
 ```java
 //获取所有的注解
@@ -215,11 +211,7 @@ public boolean isAnnotationPresent(Class<? extends Annotation> annotationClass);
 ```java
 public Annotation[][] getParameterAnnotations();
 ```
-
-:::
-
-
-
+{{< /hintbox >}}
 ## 注解的处理和应用
 
 **注解的处理**：
@@ -238,12 +230,11 @@ public Annotation[][] getParameterAnnotations();
 
 - **运行时注解的使用对性能的影响**：运行时注解（如通过反射访问）可能会对应用程序的启动时间和运行时性能产生影响，因为解析注解需要额外的计算资源。特别是当大量使用或深度遍历注解时，这种影响更为显著。
 
-::: tip 基于性能考虑的最佳实践
-  - **仅在必要时使用运行时注解**：如果注解仅用于编译时检查或代码生成，则应使用 **`@Retention(RetentionPolicy.CLASS)`** 或 **`@Retention(RetentionPolicy.SOURCE)`**，避免在运行时解析它们。
+{{< hintbox type="tips" title="基于性能考虑的最佳实践" >}}
+- **仅在必要时使用运行时注解**：如果注解仅用于编译时检查或代码生成，则应使用 **`@Retention(RetentionPolicy.CLASS)`** 或 **`@Retention(RetentionPolicy.SOURCE)`**，避免在运行时解析它们。
   - **缓存注解信息**：若确实需要在运行时访问注解，考虑缓存解析结果，避免重复解析。
   - **性能评估**：在高性能要求的应用中，应进行性能测试，以评估注解对系统性能的具体影响，并据此做出调整。
-:::
-
+{{< /hintbox >}}
 ### 注解设计原则
 
 - **何时使用注解**：

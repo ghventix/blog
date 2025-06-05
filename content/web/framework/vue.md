@@ -8,8 +8,7 @@ weight: 1
 Vue官方文档：https://cn.vuejs.org/guide/introduction.html
 
 
-::: info Vue发展历史
-
+{{< hintbox type="info" title="Vue发展历史" >}}
 1. **初期（2013年以前）**：
    Vue的前身名为"Seed"，由尤雨溪开发。2013年12月，Vue.js正式发布首个版本0.6.0，标志着Vue作为一个独立项目的开始。
 
@@ -29,9 +28,7 @@ Vue官方文档：https://cn.vuejs.org/guide/introduction.html
    - 随着Vue 3的成熟，生态系统中的库如Vue Router、Vuex等也相应升级，以更好地配合Vue 3的功能和理念。
 
 Vue的发展过程中，始终保持着渐进式框架的特点，即开发者可以根据需要选择框架的组成部分进行使用，这使得Vue在不同的项目规模和复杂度下都能发挥出高效率。
-
-:::
-
+{{< /hintbox >}}
 ## Vue使用方式
 
 ### 独立脚本方式
@@ -118,8 +115,7 @@ customElements.define('my-vue-component', defineCustomElement(MyComponent));
 
 - [**`@vue/cli`**](https://cli.vuejs.org/zh/guide/installation.html)是Vue.js官方提供的现代化的命令行工具（Vue CLI），用于快速搭建Vue项目的脚手架。它支持Vue 2和Vue 3的项目创建，并且集成了项目模板选择、配置管理、插件安装等功能。
 
-::: tabs#Linux
-@tab:active npm
+{{< tab titles="npm,npx" active="0">}}
 ```bash
 npm install -g @vue/cli
 # npm update -g @vue/cli
@@ -131,15 +127,16 @@ cd hello-world
 npm run serve
 ```
 
+---
 
-@tab npx
 ```bash
 npx @vue/cli create my-vue-app
 
 cd my-vue-app
 npm run serve
 ```
-:::
+{{< /tab >}}
+
 早期Vue CLI的包名为`vue-cli`（主要对应Vue CLI 2.x版本），后来改名为`@vue/cli`（Vue CLI 3.x及以上版本），引入了许多改进，包括更好的配置灵活性、Vue UI图形界面、更快的项目初始化速度等
 
 - [**`create-vue`**](https://github.com/vuejs/create-vue) 是针对Vue3的简化创建工具，专为Vue 3项目设计，使用Vite作为默认的构建工具，而非Webpack。
@@ -198,8 +195,7 @@ npm run dev
 - Vue 3 强烈推荐使用组合式API（Composition API），它允许你通过 `setup()` 函数集中管理组件的状态和逻辑，更易于复用和组织代码。
 
 
-::: code-tabs#shell
-@tab:active 选项式API
+{{< tab titles="选项式API,组合式API" active="0">}}
 
 ```javascript
 // 选项式API（Options API）逻辑分散在 `data`, `methods`, `computed`, `watch` 等属性中
@@ -227,7 +223,7 @@ export default {
 };
 ```
 
-@tab 组合式API
+---
 
 ```javascript
 import { ref, computed, watch } from 'vue';
@@ -256,7 +252,7 @@ export default {
   }
 };
 ```
-:::
+{{< /tab >}}
 
 
 ### 生命周期钩子
@@ -291,7 +287,7 @@ export default {
 [Vite](https://cn.vitejs.dev/) 是一个轻量级的、速度极快的构建工具，对 Vue SFC 提供第一优先级支持
 
 
-::: info Vite与Webpack的区别
+{{< hintbox type="info" title="Vite与Webpack的区别" >}}
 Vite与Webpack的一个显著区别在于，Vite的设计哲学倾向于零配置或极简配置。Vite默认情况下并不依赖于一个中心化的配置文件，如Webpack中的`webpack.config.js`，而是通过项目根目录下的`vite.config.js`（或`vite.config.ts`）来提供配置，但这个配置文件是可选的，且初始项目可能不需要任何配置即可直接运行。
 
 当你需要自定义Vite的行为时，可以创建`vite.config.js`文件。这个配置文件通常比Webpack的配置更为简洁，因为Vite利用了ES模块的按需加载能力和浏览器原生支持的功能，减少了配置的复杂度。
@@ -318,4 +314,4 @@ export default {
 在这个配置中，你可以指定项目的基础路径、打包输出目录、开发服务器配置、以及添加自定义插件等。相比Webpack，Vite的配置通常更为直观和简洁，尤其在处理现代前端开发需求时，比如热更新、ES模块开发服务器等方面，Vite提供了开箱即用的体验。
 
 需要注意的是，尽管Vite的配置较为简洁，但它依然提供了丰富的API和插件系统，以支持更复杂的构建需求，如别名配置、CSS预处理器集成、TypeScript配置等。
-:::
+{{< /hintbox >}}

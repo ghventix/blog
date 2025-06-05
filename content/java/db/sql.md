@@ -220,8 +220,7 @@ WHERE some_column = some_value;
 DELETE FROM Employees WHERE EmployeeID = 1;
 ```
 
-::: info DML进阶用法
-
+{{< hintbox type="info" title="DML进阶用法" >}}
 - **批量插入**：可以一次插入多条记录。
   ```sql
   INSERT INTO table_name (column1, column2, ...)
@@ -244,11 +243,7 @@ DELETE FROM Employees WHERE EmployeeID = 1;
   SET column = CASE WHEN some_condition THEN value1 ELSE value2 END
   WHERE some_other_condition;
   ```
-:::
-
-
-
-
+{{< /hintbox >}}
 ## DQL单表查询
 
 DQL（Data Query Language）,   数据查询语言，用来 **查询记录（数据）** 
@@ -383,14 +378,11 @@ WHERE Rank <= 3;
 
 在这个例子中，我们使用了窗口函数`RANK()`来对每个部门的员工按工资排序，并标记排名。然后在外层查询中过滤出排名前三的员工。
 
-::: tip 注意事项
-
+{{< hintbox type="tips" title="注意事项" >}}
 - 使用`GROUP BY`时，`SELECT`列表中出现的非聚合列必须也是`GROUP BY`的一部分。
 - `GROUP_CONCAT`函数返回的字符串长度受限于系统变量`group_concat_max_len`，可以通过设置该变量来改变长度限制。
 - `HAVING`子句可以在聚合之后过滤数据，因此可以包含聚合函数，而`WHERE`子句不能包含聚合函数。
-:::
-
-
+{{< /hintbox >}}
 ### 分页(LIMIT和OFFSET)
 
 `LIMIT`和`OFFSET`用于限制结果集的行数，并可以实现分页查询。
@@ -411,8 +403,7 @@ SELECT * FROM table_name LIMIT 0, 10;
 SELECT * FROM table_name LIMIT 10;
 ```
 
-::: info 分页计算公式
-
+{{< hintbox type="info" title="分页计算公式" >}}
 假设我们需要实现第 `page` 页的数据查询，每页显示 `pageSize` 条记录：
 
 - $\text{offset} = (\text{page} - 1) \times \text{pageSize}$
@@ -420,9 +411,7 @@ SELECT * FROM table_name LIMIT 10;
 - $\text{limit} = \text{pageSize}$
 
 例如，如果你想查询第 3 页的数据，每页显示 10 条记录，那么 `offset` 将是 `(3 - 1) * 10 = 20`，`limit` 将是 `10`。
-:::
-
-
+{{< /hintbox >}}
 大多数现代的关系型数据库管理系统都支持 `LIMIT` 和 `OFFSET` 关键字，包括但不限于：**MySQL**, **PostgreSQL**, **SQLite**, **MariaDB** 等。
 
 **Oracle**可以使用 `ROWNUM` 或者 `FETCH FIRST` 语句来实现分页查询。
@@ -467,11 +456,10 @@ SELECT * FROM table_name LIMIT 10;
 
 `LIKE`操作符用于模式匹配查询，常用于模糊搜索。
 
-::: info 通配符
+{{< hintbox type="info" title="通配符" >}}
 - `%`: 匹配任意数量的任意字符。
 - `_`: 匹配单个任意字符。
-:::
-
+{{< /hintbox >}}
 示例: 查找名字中包含字母`a`的员工：
 ```sql
 SELECT *
@@ -512,8 +500,7 @@ ON Employees.DepartmentID = Departments.DepartmentID;
 ```
 
 
-::: info 自连接(SELF JOIN)
-
+{{< hintbox type="info" title="自连接(SELF JOIN)" >}}
 自连接是指同一个表自身连接自身。这种连接通常用于检索表中的层级结构或者一对多关系。
 
 ```sql
@@ -531,9 +518,7 @@ FROM Employees e1
 INNER JOIN Employees e2
 ON e1.ManagerID = e2.EmployeeID;
 ```
-:::
-
-
+{{< /hintbox >}}
 ### 外连接(OUTER JOIN)
 
 左连接（`LEFT JOIN` 或 `LEFT OUTER JOIN`）返回左表（表1）中的所有行，即使右表（表2）中没有匹配的行。如果右表中不存在匹配行，则结果集中相应的位置为 `NULL`。
@@ -639,13 +624,12 @@ SELECT Name
 FROM Contractors;
 ```
 
-::: tip 注意事项：
+{{< hintbox type="tips" title="注意事项：" >}}
 - **去重**：`UNION` 会自动去除重复的行。如果不需要去重，可以使用 `UNION ALL`。
 - **顺序**：结果集中的列顺序取决于第一个 `SELECT` 语句中的列顺序。
 - **数据类型**：所有 `SELECT` 
 - 联合查询要求上下的两个SQL语句的结果的结构是一样的。联合查询通常情况下可以使用in查询来替代，但是也有自己独特的场景。（当in查询效率很慢的时候，我们可以考虑使用联合查询）。
-:::
-
+{{< /hintbox >}}
 如果不需要去重，可以使用 `UNION ALL`：
 
 ```sql
@@ -668,8 +652,7 @@ FROM Employees
 WHERE Salary > (SELECT AVG(Salary) FROM Employees);
 ```
 
-::: info 子查询的类型
-
+{{< hintbox type="info" title="子查询的类型" >}}
 1. **标量子查询**：返回单个值。
    ```sql
    SELECT Name
@@ -692,11 +675,7 @@ WHERE Salary > (SELECT AVG(Salary) FROM Employees);
    GROUP BY d.DepartmentName
    HAVING AVG(Salary) > (SELECT AVG(Salary) FROM Employees);
    ```
-:::
-
-
-
-
+{{< /hintbox >}}
 ## MySQL数据类型
 
 数据类型选择原则：
@@ -704,7 +683,7 @@ WHERE Salary > (SELECT AVG(Salary) FROM Employees);
 2. **简单就好**：简单的数据类型操作更快。
 3. **尽量避免NULL**：除非确实需要，否则应该指定列为NOT NULL。
 
-::: info MySQL常用数据类型
+{{< hintbox type="info" title="MySQL常用数据类型" >}}
 #### 数字类型
 - **整数类型**：
   - `TINYINT`：1字节，有符号范围为-128到127，无符号范围为0到255。
@@ -739,9 +718,7 @@ WHERE Salary > (SELECT AVG(Salary) FROM Employees);
 #### 枚举和集合类型
 - `ENUM`：枚举类型，列只能有一个枚举列表中的值。
 - `SET`：集合类型，列可以有零个或多个SET成员。当插入一组值时，这些值被转换为一个整数，并以二进制格式存储。
-:::
-
-
+{{< /hintbox >}}
 下面是一个使用枚举（`ENUM`）和集合（`SET`）示例：
 
 ```sql
@@ -771,7 +748,7 @@ SELECT username FROM users WHERE FIND_IN_SET('Reading', hobbies) > 0;
 ```
 `FIND_IN_SET` 是 MySQL 中的一个字符串函数，它用于在逗号分隔的字符串列表中查找特定的值。这个函数对于处理存储为集合（`SET`）类型的数据非常有用，因为它可以用来检查某个值是否存在于一个以逗号分隔的字符串列表中。
 
-::: info FIND_IN_SET()函数
+{{< hintbox type="info" title="FIND_IN_SET()函数" >}}
 `FIND_IN_SET(str, strlist)`
 
 - `str`：要查找的字符串。
@@ -781,13 +758,7 @@ SELECT username FROM users WHERE FIND_IN_SET('Reading', hobbies) > 0;
 - 如果 `str` 存在于 `strlist` 中，则返回 `str` 在 `strlist` 中的位置（从1开始计数）。
 - 如果 `str` 不在 `strlist` 中，则返回0。
 - 如果 `strlist` 或 `str` 为空字符串，或者 `strlist` 不是有效的逗号分隔列表，则返回0。
-:::
-
-
-
-
-
-
+{{< /hintbox >}}
 ## SQL常见运算符
 
 在标准SQL中，常见的运算符包括算术运算符、比较运算符、逻辑运算符和位运算符等。这些运算符用于执行各种数学计算、逻辑判断和位操作。下面详细介绍这些运算符及其用法：

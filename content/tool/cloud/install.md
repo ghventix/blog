@@ -21,10 +21,7 @@ weight: 10
 
 下面将演示使用 Docker 部署 MySQL 5.7 和 MySQL 8.4
 
-::: tabs 
-
-@tab mysql5.7 (mysql:5.7.32)
-
+{{< tab titles="mysql5.7 (mysql:5.7.32),MySQL 8.x (`mysql:8.4.2`)" active="1" >}}
 1. 准备工作：宿主机目录
 
 ```shell
@@ -71,9 +68,7 @@ sudo chmod -R 775 /docker_data
       -d mysql:5.7.32
     ```
 
-
-@tab:active MySQL 8.x (`mysql:8.4.2`)
-
+---
 
 1. 准备工作：宿主机目录
 
@@ -119,13 +114,10 @@ sudo chmod -R 775 /docker_data
       -e MYSQL_ROOT_PASSWORD=root \
       -d mysql:8.4.2
     ```
-:::
-
-
+{{< /tab >}}
 ---
 
-::: info Docker部署MySQL时如何自定义配置文件？
-
+{{< hintbox type="info" title="Docker部署MySQL时如何自定义配置文件？" >}}
 首先要先了解 **MySQL 的 Docker镜像的配置文件结构**：
 
 MySQL Docker 镜像的配置由 `/etc/mysql/my.cnf` 主文件引导，并自动加载 `/etc/mysql/mysql.conf.d/`（默认配置）和 `/etc/mysql/conf.d/`（用户自定义配置）目录下的 `.cnf` 文件。
@@ -174,17 +166,15 @@ sudo chmod 644 /docker_data/mysql/mysql8/conf.d/zz-custom.cnf
 # 如果已经部署了MySQL，修改后需要重启 MySQL 容器使配置生效：
 docker restart mysql8
 ```
-:::
-
-
+{{< /hintbox >}}
 ---
 
 **示例: 使用 Docker Compose 部署两个不同版本的MySQL**  （不推荐使用，一定要用的话最好部署MySQL8以上的版本）
 
 1.  **准备 `docker-compose.yml` 文件:**
     在你的项目根目录下 (例如 `~/mysql_project/`) 创建 `docker-compose.yml`。
-    ::: info 关于项目名
-    执行 `docker compose up` 时，Docker Compose 会根据当前 `docker-compose.yml` 文件所在的目录名（或者通过 `-p <project_name>` 参数指定的项目名）来创建一个项目上下文。默认情况下，这个项目名会用作创建的网络和卷（如果卷名没有在顶级 volumes 块中声明为 external: true）的前缀。
+    {{< hintbox type="info" title="关于项目名" >}}
+执行 `docker compose up` 时，Docker Compose 会根据当前 `docker-compose.yml` 文件所在的目录名（或者通过 `-p <project_name>` 参数指定的项目名）来创建一个项目上下文。默认情况下，这个项目名会用作创建的网络和卷（如果卷名没有在顶级 volumes 块中声明为 external: true）的前缀。
     :::
     ```bash
     cd ~/mysql
@@ -244,8 +234,8 @@ volumes:
 ```
 
 如果声明的命名卷在宿主机上已经存在，Docker Compose 会直接使用它们
-
-::: tip
+{{< /hintbox >}}
+ tip
 在实验中发现通过 docker compose 部署 mysql5.7 时，内存占用明显异常，如果加了内存资源限制，甚至会导致容器一直重启！ 解决方案是加 `ulimits` 限制。参照：[Mysql 5.7内存异常占用](https://juejin.cn/post/7381476230775849014), [docker compose启动mysql5.7内存占用异常](https://blog.chenwx.top/p/docker-mysql-event1.html)
 :::
 
@@ -277,8 +267,7 @@ volumes:
 
 ---
 
-::: tip MySQL 配置项的默认值和含义
-
+{{< hintbox type="tips" title="MySQL 配置项的默认值和含义" >}}
 获取 MySQL 配置项信息最权威的途径是 **MySQL 官方文档**。
 
 1.  访问 MySQL 官方文档网站: [https://dev.mysql.com/doc/](https://dev.mysql.com/doc/)
@@ -290,9 +279,7 @@ volumes:
     SHOW VARIABLES LIKE 'variable_name%';
     SHOW GLOBAL VARIABLES LIKE 'variable_name%';
     ```
-:::
-
-
+{{< /hintbox >}}
 ---
 
 
@@ -344,8 +331,7 @@ alter user postgres with password '123456';
 
 ---
 
-::: info PostgreSQL关键环境变量
-
+{{< hintbox type="info" title="PostgreSQL关键环境变量" >}}
 环境变量是在启动容器时传递给 PostgreSQL 实例的关键配置。官方镜像支持多个环境变量来初始化数据库 。   
 - ==`POSTGRES_PASSWORD`: 必需。设置超级用户 (默认为 `postgres`，或由 `POSTGRES_USER` 指定的用户) 的密码==。此密码在数据库首次初始化时设置 。   
 - `POSTGRES_USER`: 可选。指定一个自定义的超级用户名。如果设置此变量，将创建一个同名的数据库，除非同时指定了 `POSTGRES_DB` 。如果未指定，则默认为 `postgres` 用户。   
@@ -353,9 +339,7 @@ alter user postgres with password '123456';
 - `PGDATA`: 可选。此环境变量用于指定 PostgreSQL 存储其数据文件的目录路径。在 Docker 镜像内部，默认的 PGDATA 路径通常是 `/var/lib/postgresql/data` 。当挂载数据卷时，容器内的这个路径是目标挂载点。虽然可以设置 PGDATA 环境变量来更改容器内的数据目录，但在大多数情况下，用户会依赖默认的 `/var/lib/postgresql/data` 路径，并将宿主机卷或命名卷挂载到此标准位置。   
 
 这些环境变量仅在数据库目录为空（即首次初始化）时生效。如果容器启动时发现数据目录中已存在数据库，则这些变量将被忽略 。
-:::
-
-
+{{< /hintbox >}}
 ---
 
 ### Redis
@@ -390,7 +374,7 @@ redis-server /etc/redis/redis.conf
 - **配置文件挂载**：`-v /docker/redis/redis8/redis.conf:/etc/redis/redis.conf` 将宿主机上的 `redis.conf` 文件映射到容器内的 `/etc/redis/redis.conf`。
 - **指定配置文件**：`redis-server /etc/redis/redis.conf` 告诉 Redis 容器使用指定的配置文件启动。
 
-::: tip 远程连接注意事项
+{{< hintbox type="tips" title="远程连接注意事项" >}}
 远程连接主要关注如下配置：
 ```bash
 # bind 127.0.0.1 -::1
@@ -407,8 +391,7 @@ protected-mode yes
 并在启动redis时指定密码：`--requirepass yourpassword`
 
 生产环境中更加需要注意安全问题，可能还需要其他的措施
-:::
-
+{{< /hintbox >}}
 3. 测试持久化配置是否生效
 
 ```bash

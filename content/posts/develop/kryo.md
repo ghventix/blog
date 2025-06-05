@@ -157,14 +157,11 @@ private void saveConversation_BUG(String conversationId, List<Message> messages)
   * **二进制数据转换为字符串**：`toString()`方法会尝试将二进制数据按照JVM默认的字符集进行解码。
   * **潜在的数据损坏**：如果二进制数据中包含了无法被默认字符集解码的字符，这些字符可能会被替换（如`?`），或者直接被丢弃。
 
-::: info 错误的本质， 为何AI难以发现？
-
+{{< hintbox type="info" title="错误的本质， 为何AI难以发现？" >}}
 - Kryo序列化产生的是精确的二进制`byte[]`。`ByteArrayOutputStream.toString()`则会尝试使用JVM平台默认的字符集将这个`byte[]`**解码**成字符串。
 
 - **通过 Keyo 序列化的数据，并不能直接使用 `toString()` 方法进行反序列化**
-
-:::
-
+{{< /hintbox >}}
 **AI工具为何集体“迷失”？** 这里的本义是可以通过 Keyo 序列化不同实现类，但是由于常用的redis存储都是`String`类型，所以AI直接使用`toString()`方法进行了转换。
 
   * **关注表面现象**：多数AI模型在处理错误时，更倾向于从错误日志的直接信息（如`ClassNotFoundException`对应“类找不到”）出发，给出最常见的解决方案（如清理数据、检查类路径）。

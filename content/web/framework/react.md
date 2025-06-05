@@ -20,7 +20,7 @@ React是一个由Facebook（现Meta）开发的开源JavaScript库，主要用�
 - **React 17（2020年）**：主要改进了与DOM的交互方式，简化升级过程，没有太多直接影响开发者的重大新特性。
 - **React 18（2022年）**：引入了并发模式和Suspense for Data Fetching，进一步优化了性能和用户体验，同时也加强了服务器端渲染（Server-Side Rendering, SSR）和流式渲染的支持。
 
-::: info React与Vue3的对比
+{{< hintbox type="info" title="React与Vue3的对比" >}}
 尽管React和Vue 3都是现代前端框架，它们在设计理念、学习曲线、社区支持和生态系统方面存在一些差异：
 
 - **设计理念**：
@@ -38,9 +38,7 @@ React是一个由Facebook（现Meta）开发的开源JavaScript库，主要用�
 - **生态系统**：
   - React拥有庞大的生态系统，涵盖了大量的第三方库和工具，如Redux、React Router等。
   - Vue 3的生态系统虽然规模较小，但也足够丰富，且Vue 3自带的状态管理和 Composition API 减少了对外部状态管理库的依赖。
-:::
-
-
+{{< /hintbox >}}
 ## React使用方式
 
 ### 独立脚本方式

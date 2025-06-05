@@ -29,13 +29,11 @@ Servlet是运行在服务器里面的一个程序，可以对客户端的请求�
 
 tomcat10版本中，默认Servlet为5.0，官网对应信息：https://tomcat.apache.org/whichversion.html
 
-::: tip 
+{{< hintbox type="tips" title="Tips" >}}
 **Apache Tomcat 10.0.x** builds on Tomcat 9.0.x and implements the **Servlet 5.0**, **JSP 3.0**, **EL 4.0**, **WebSocket 2.0** and **Authentication 2.0** specifications (the versions required by Jakarta EE 9 platform).
 
 Servlet5.0起全类名不再是javax开头了，而是变成了Jakarta  ，在Tomcat10 + Servlet5.0 的环境下，一些依赖低版本servlet的库不能正常了，如Apache的 fileUpload
-:::
-
-
+{{< /hintbox >}}
 ### 创建Servlet项目
 
 下面将介绍如何使用Java和一个简单的IDE（如Eclipse或IntelliJ IDEA）来创建和开发一个Servlet项目：
@@ -486,7 +484,7 @@ Caused by: java.lang.IllegalArgumentException: Invalid <url-pattern> [servletTes
 
 
 任何一个请求，最终都只会交给一个servlet来处理，如果使用了通配符、有多个servlet都可以处理该请求，那么需要去选出一个优先级最高的来处理
-::: info 优先级问题
+{{< hintbox type="info" title="优先级问题" >}}
 ```java
 /*
 1. /xxxx  优先级要高于  .xxxx    但 /(DefaultServlet，下面会详细介绍) 例外
@@ -530,13 +528,10 @@ Caused by: java.lang.IllegalArgumentException: Invalid <url-pattern> [servletTes
 ```
 
 但是由于 `/*` 的优先级大于 `*.jsp`，显然这里两个以jsp结尾的请求只能由我们自定义的 myServlet 来处理
-:::
-
-
-
+{{< /hintbox >}}
 在上例的基础上，我们继续增加了一个 login.html 文件、和一个 MyDefaultServlet 
 
-::: info 缺省Servlet
+{{< hintbox type="info" title="缺省Servlet" >}}
 先看看这两个请求（毫无疑问，由于 /* 的优先级在这儿最高，结果跟上面一样）
 
 ![](https://image.ventix.top/java/image-20220408205735576.png)
@@ -593,15 +588,12 @@ DefaultServlet 会去寻找对应的静态资源，若存在则返回对应静�
 参照下图：
 
 ![](https://image.ventix.top/java/image-20220408212201594.png)
-:::
-
-
-
+{{< /hintbox >}}
 ### Servlet执行流程
 
 从浏览器发起请求到Servlet执行完成并返回响应的整个过程如下：
 
-::: tip Servlet执行流程
+{{< hintbox type="tips" title="Servlet执行流程" >}}
 #### 1. 浏览器发起请求
 - **域名解析**：浏览器首先解析域名到IP地址。
 - **TCP连接建立**：浏览器通过TCP三次握手建立到服务器的连接。
@@ -636,12 +628,11 @@ DefaultServlet 会去寻找对应的静态资源，若存在则返回对应静�
 - **浏览器接收响应**：浏览器接收到响应后，根据响应内容进行渲染或执行其他操作。
 
 整个流程从浏览器发起请求开始，经过DNS解析、TCP连接建立、HTTP请求发送，然后请求被服务器端的Connector接收，经过Engine、Host、Context等组件传递到具体的Servlet进行处理，最后由Connector组件生成HTTP响应报文并发送回客户端。
-:::
-
+{{< /hintbox >}}
 `Connector`是Tomcat中的一个组件，负责处理与客户端（例如浏览器）的网络通信。它接收来自客户端的HTTP请求，解析这些请求，并将它们转换成容器可以理解的对象形式（如`HttpServletRequest`和`HttpServletResponse`）。此外，它还负责将容器产生的响应转换为HTTP响应报文，再发送回客户端。
 - 在Tomcat中，Connector通常配置为监听特定的端口（如80或443），并且支持不同的协议（如HTTP/1.1, HTTPS）。
 
-::: info Container (容器)
+{{< hintbox type="info" title="Container (容器)" >}}
 Container是一个抽象的概念，在Tomcat中有多个级别的容器实现，如Engine、Host、Context等。这些容器负责处理请求，从最高层的Engine到最底层的Context。容器可以包含子容器，形成树状结构。层级如下：
   - **Engine**：代表整个Servlet容器，它包含多个虚拟主机（Hosts）。
   - **Host**：代表虚拟主机，它可以处理多个不同的域名。每个Host可以有多个Context。
@@ -654,8 +645,7 @@ Container是一个抽象的概念，在Tomcat中有多个级别的容器实现�
 #### Context (上下文)
 - **功能**：Context是最低级别的容器，它代表了一个Web应用程序。每个Context都包含了一组Servlet和其他Web资源，比如JSP文件、HTML文件等。Context负责管理Web应用程序的生命周期，并且处理针对该应用程序的具体请求。
 - **示例**：每个部署在Tomcat上的Web应用程序都会有一个对应的Context，例如一个名为`myapp`的应用程序会有其自身的Context。
-:::
-
+{{< /hintbox >}}
 这些组件共同协作，使得Tomcat能够处理HTTP请求并将其路由到正确的Servlet或资源。当一个HTTP请求到达Tomcat时，Connector接收请求，然后根据请求的路径信息将请求传递给相应的Container层级，最终到达Context，由Context决定具体哪个Servlet或资源来处理这个请求。
 
 
@@ -668,8 +658,7 @@ Container是一个抽象的概念，在Tomcat中有多个级别的容器实现�
 
 ServletConfig接口提供了Servlet的配置信息，它是在Servlet初始化时由Servlet容器传递给Servlet的。
 
-::: info ServletConfig
-
+{{< hintbox type="info" title="ServletConfig" >}}
 可以通过该对象来获取一些servlet的**初始化参数**。
 
 ```xml
@@ -722,11 +711,9 @@ public class ConfigServlet extends GenericServlet {
 ```
 
 关于ServletConfig：了解即可 (如果看到别人的代码这么写，知道什么意思即可)
-:::
-
-
+{{< /hintbox >}}
 ServletContext接口表示Servlet容器中的Web应用程序上下文。它是整个Web应用程序的全局信息存储点，可以在Web应用程序的所有Servlet之间共享数据。
-::: info ServletContext
+{{< hintbox type="info" title="ServletContext" >}}
 获取ServletContext对象的方法：
 - 通过ServletConfig对象的 `getServletContext()` 方法来得到ServletContext对象
 - 通过GenericServlet类的 `getServletContext()` 方法得到ServletContext对象
@@ -799,13 +786,10 @@ public class PathServlet extends HttpServlet {
 }
 
 ```
-:::
-
-
+{{< /hintbox >}}
 ServletRequest接口表示客户端发送给服务器的请求。它是Servlet容器传递给Servlet的请求对象，包含了关于HTTP请求的所有信息。
 
-::: info ServletRequest
-
+{{< hintbox type="info" title="ServletRequest" >}}
 | ServletRequest接口常用方法                                   | 说明                                                  |
 | ------------------------------------------------------------ | ----------------------------------------------------- |
 | `String getParameter(String name)`                           | 以字符串形式返回请求参数的值                          |
@@ -935,13 +919,10 @@ request对象中也有一个map（Request域）：哪些组件可以共享reques
 	注意在浏览器地址栏输入一个地址，刷新多次，那么服务器解析处理时生成的是多个request对象
 
 ```
-:::
-
-
+{{< /hintbox >}}
 ServletResponse接口表示服务器返回给客户端的响应。它是Servlet容器传递给Servlet的响应对象，用于构造HTTP响应。
 
-::: info ServletResponse
-
+{{< hintbox type="info" title="ServletResponse" >}}
 **ServletResponse**接口用于定义一个对象来帮助Servlet向客户端发送响应 
 
 | ServletResponse接口常用方法                        | 说明                                                    |
@@ -1012,11 +993,7 @@ public class MyDefaultServlet extends HttpServlet {
     }
 }
 ```
-:::
-
-
-
-
+{{< /hintbox >}}
 ### Servlet编码问题
 
 Request和Response的乱码问题： （ *在service中使用的编码解码方式默认为：ISO-8859-1编码* ）
@@ -1269,8 +1246,7 @@ HttpSession getSession(boolean create);
 </session-config>
 ```
 
-::: tip 常见问题：
-
+{{< hintbox type="tips" title="常见问题：" >}}
 1.关闭浏览器，session对象会销毁吗？还可以访问到数据吗？
 
 没有销毁(关闭浏览器没有进行任何请求，服务器甚至都不知道你关闭了浏览器)、
@@ -1288,8 +1264,7 @@ session域里面的数据也会恢复到新的session对象中
 
 注意： 不可以通过idea的tomcat重新部署、关闭重启来验证，idea的tomcat有混淆。
 这里应该利用tomcat的应用管理器来将应用卸载、重新部署来验证。
-:::
-
+{{< /hintbox >}}
 设置：
 1.保障本地tomcat的webapps目录下有manager应用
 2.设置本地tomcat的conf/tomcat-users.xml文件

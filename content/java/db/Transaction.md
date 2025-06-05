@@ -28,8 +28,7 @@ rollback;             -- 回滚：使得当前的修改被放弃
 
 事务具有四个重要特征：原子性（Atomicity），一致性（Consistency），隔离性（Isolation），持久性（Durability）。简称**ACID特性**
 
-::: info 事务的ACID特性
-
+{{< hintbox type="info" title="事务的ACID特性" >}}
 #### 原子性（Atomicity）
 事务是一个不可分割的最小工作单位，事务中的所有操作要么全部完成，要么全部不执行。事务执⾏过程中如果出错， 会回滚到事务开始前的状态，所有的操作就像没有发⽣一样。
 
@@ -61,17 +60,12 @@ rollback;             -- 回滚：使得当前的修改被放弃
 
 - 作用：确保事务的结果能够持久保存，不会因为系统崩溃或其他问题而丢失。
 - 实现方式：**Redo Log & [doublewrite buffer](https://dev.mysql.com/doc/refman/5.7/en/glossary.html#glos_doublewrite_buffer)**
-
-:::
-
-
-
+{{< /hintbox >}}
 ### 事务的并发问题
 
 在不同的隔离级别下，多个事务并发执行时可能会产生一些问题，如：脏读，不可重复读，幻读
 
-::: danger 事务的并发问题
-
+{{< hintbox type="danger" title="事务的并发问题" >}}
 #### 脏读（Dirty Read）
 
 - **一个事务读取到了另外一个事务还没提交的数据**。例：事务A读取了事务B更新但未提交的数据（脏数据） *脏数据*：是指事务对缓冲池中行记录的修改，还没有被提交（commit）
@@ -95,10 +89,8 @@ rollback;             -- 回滚：使得当前的修改被放弃
 > 例如：
 >  1. 事务 A ： `select * from student where age > 10`，假设查到了 10 行数据；
 >  2. 然后事务 B 往里面加入了一批数据 （或者删除了一些数据）
->  3. 事务 A 再查的用条件查询语句查询的时候，发现查到了15条 
-
-:::
-
+>  3. 事务 A 再查的用条件查询语句查询的时候，发现查到了15条
+{{< /hintbox >}}
 **脏写或更新丢失(Lost Update)** ： 当两个或多个事务更新同一行记录，会产生更新丢失现象:
 - 回滚覆盖：一个事务回滚操作，把其他事务已提交的数据给覆盖了。
 - 提交覆盖：一个事务提交操作，把其他事务已提交的数据给覆盖了。
@@ -110,7 +102,7 @@ rollback;             -- 回滚：使得当前的修改被放弃
 
 为了处理并发问题，SQL标准定义了四种隔离级别，每种级别提供了不同程度的隔离性：
 
-::: info 事务的隔离级别
+{{< hintbox type="info" title="事务的隔离级别" >}}
 #### ❑ Read Uncommitted（读未提交）
 最低/最不安全的隔离级别(唯一能读到脏数据的隔离级别) 有脏读、不可重复读、虚幻读的问题
 
@@ -122,8 +114,7 @@ rollback;             -- 回滚：使得当前的修改被放弃
 
 #### ❑ Serializable（顺序读 / 可串行化 / 序列化）
 最严格的事务隔离级别、事务只能一个接一个地处理，不能并发(有效率问题)
-:::
-
+{{< /hintbox >}}
 不同事务隔离级别下的不同的问题总结：
 
 | 事务隔离级别 \ 并发问题 | 脏读(Dirty Read) | 不可重复读 |      （虚）幻读      |
@@ -136,26 +127,12 @@ rollback;             -- 回滚：使得当前的修改被放弃
 
 MySQL中InnoDB存储引擎默认支持的隔离级别是 `REPEATABLE READ`，但是与标准SQL不同的是，InnoDB存储引擎在`REPEATABLE READ`事务隔离级别下，通过**Next-Key Lock** 有效地防止了幻读问题
 
-::: tip 关于MySQL默认隔离级别的介绍
+{{< hintbox type="tips" title="关于MySQL默认隔离级别的介绍" >}}
 - `InnoDB` offers all four transaction isolation levels described by the SQL:1992 standard: 
 [`READ UNCOMMITTED`](https://dev.mysql.com/doc/refman/5.7/en/innodb-transaction-isolation-levels.html#isolevel_read-uncommitted), [`READ COMMITTED`](https://dev.mysql.com/doc/refman/5.7/en/innodb-transaction-isolation-levels.html#isolevel_read-committed), [`REPEATABLE READ`](https://dev.mysql.com/doc/refman/5.7/en/innodb-transaction-isolation-levels.html#isolevel_repeatable-read), and [`SERIALIZABLE`](https://dev.mysql.com/doc/refman/5.7/en/innodb-transaction-isolation-levels.html#isolevel_serializable). 
 
 - The default isolation level for `InnoDB` is [`REPEATABLE READ`](https://dev.mysql.com/doc/refman/5.7/en/innodb-transaction-isolation-levels.html#isolevel_repeatable-read).
-:::
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+{{< /hintbox >}}
 ## MVCC机制详解
 
 多版本并发控制（Multi-Version Concurrency Control，简称 MVCC，`Copy on Write`的思想）通过维护数据的不同版本来实现**对同一数据的无锁并发访问**，大大提高了数据库的吞吐量及读写性能。
@@ -163,12 +140,11 @@ MySQL中InnoDB存储引擎默认支持的隔离级别是 `REPEATABLE READ`，但
 MVCC最大的好处是读不加锁，读写不冲突。在读多写少的系统应用中，读写不冲突是非常重要的，极大的提升系统的并发性能，这也是为什么现阶段几乎所有的关系型数据库都支持 MVCC 的原因，MVCC是 `Read Commited` 和 `Repeatable Read` 两种隔离级的实现基础。
 
 
-::: important MVCC核心基础
+{{< hintbox type="important" title="MVCC核心基础" >}}
 - 数据行的隐藏字段：包含用于`指向历史版本的指针`，每行数据可凭此找到它的历史版本
 - undo log：存储数据行的多个版本信息
 - read view：提供了数据版本确定的依据，用于确定应该获取哪个版本的数据
-:::
-
+{{< /hintbox >}}
 MySQL官网关于MVCC的介绍参照：[innodb-multi-versioning](https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html), [Consistent Nonlocking Reads](https://dev.mysql.com/doc/refman/8.0/en/innodb-consistent-read.html)
 
 
@@ -197,11 +173,9 @@ InnoDB 存储引擎在每个数据行中添加了几个隐藏字段，用于支�
 - `update undo log`: 事务进行delete和update操作时产生的undo log
   不仅事务回滚需要，快照读也需要，只有当数据库所使用的快照中不涉及 对应的undo log才会被`purge`线程删除
 
-::: warning 版本链
+{{< hintbox type="warning" title="版本链" >}}
 每次更新操作，旧值会被保存到一条undo日志中，随着更新次数的增加，所有的版本都会通过`DB_ROLL_PTR`连接成一个链表，称之为**版本链**。
-:::
-
-
+{{< /hintbox >}}
 ### Read View
 
 readview视图存在如下4个字段
@@ -215,17 +189,13 @@ readview视图存在如下4个字段
 
 
 
-::: important Read View 与事务隔离级别
+{{< hintbox type="important" title="Read View 与事务隔离级别" >}}
 不同的事务隔离级别会影响 Read View 的行为：
 
 - **READ COMMITTED**：每次SELECT都会创建一个新的`ReadView`，能看到已提交的数据版本
 
 - **REPEATABLE READ**（默认）：在整个事务期间保持同一个`ReadView`，多次查询结果一致
-:::
-
-
-
-
+{{< /hintbox >}}
 `读已提交`（Read Committed，RC）和`可重复读`（Repeatable Read，RR）的本质区别：
 
 - **读已提交（RC）**：==每次查询创建新的读视图==，事务内的多次查询可能会看到不同的数据版本。
@@ -245,7 +215,7 @@ readview视图存在如下4个字段
 
 MVCC机制通过下面的算法，分析版本链中访问版本的 `DB_TRX_ID` 属性值与`Read view`数据，确定版本的可见性(能否被当前事务访问)：
 
-::: info 版本可见性分析算法
+{{< hintbox type="info" title="版本可见性分析算法" >}}
 - 如果被访问版本的 `DB_TRX_ID` 属性值与 Read View 中的 `m_creator_trx_id` 值相同，表示当前事务正在访问自己所修改的记录，因此该版本**可以被当前事务访问**。
 
 - 如果被访问版本的 `DB_TRX_ID` 属性值小于 Read View 中的 `m_up_limit_id` 值，说明生成该版本的事务在当前事务生成 Read View 之前已经提交，因此该版本**可以被当前事务访问**。
@@ -255,8 +225,7 @@ MVCC机制通过下面的算法，分析版本链中访问版本的 `DB_TRX_ID` 
 - 如果被访问版本的 `DB_TRX_ID` 属性值位于 Read View 的 `m_up_limit_id` 和 `m_low_limit_id` 之间（包括边界），则需要进一步检查 `DB_TRX_ID` 是否在`m_ids` 列表中。
   - 如果在列表中（创建ReadView时生成该版本的事务仍处于活跃状态）该版本**不能被访问**
   - 如果不在列表中（创建 Read View 时生成该版本的事务已经提交）该版本**可以被访问**
-:::
-
+{{< /hintbox >}}
 如果经过上面的判断目标版本不能被访问，则继续沿着版本链判断下一条 Undo Log
 
 
@@ -377,13 +346,11 @@ SELECT ... FOR SHARE;             -- MySQL8
 
 意向锁是一个**表级锁**，==事务在请求S锁/X锁前，需要先获得对应的IS，IX锁==
 
-::: tip 为什么有了共享锁和排他锁，还要引入意向锁？
-
+{{< hintbox type="tips" title="为什么有了共享锁和排他锁，还要引入意向锁？" >}}
 在没有表级意向锁的情形下，判断是否能对某个表加表级锁需要检查所有的记录看是否有行级锁，费时费力，而有了之前加的表级意向锁，在获取表级锁时可以迅速知道该表中有锁未释放，直接等待即可
 
 例：事务A需要对表中的某个数据进行修改，先获取了一个表级的IX锁，再去获取对应的行级锁（Xlock），如果事务A未完成的情况下，事务B现在需要加表锁`LOCK TABLES ... WRITE`，就可以通过之前的事务A加的表级意向独占锁（IX）知道该等待
-:::
-
+{{< /hintbox >}}
 MySQL官方文档有明确的描述：Intention locks do not block ==anything except full table requests (for example, `LOCK TABLES ... WRITE`)==. The main purpose of intention locks is **to show that someone is locking a row, or going to lock a row in the table**.
 
 Table-level lock type compatibility （Conflict：❌，Compatible：✔）：
@@ -436,7 +403,7 @@ Table-level lock type compatibility （Conflict：❌，Compatible：✔）：
 则存在以下索引间隙：  $( -\infty , 2) ,  (2, 4),   (4, 7),   (7,  \infty)$ ，一个间隙可能覆盖单个索引值、多个索引值，甚至可能是空的。
   
 
-::: important  间隙锁与事务隔离级别
+{{< hintbox type="important" title="间隙锁与事务隔离级别" >}}
 间隙锁只在 RR 及以上隔离级别有效，设置事务隔离为 RC(READ COMMITTED，读已提交) 相当于禁用间隙锁
 
 在 `可重复读`（Repeatable Read, RR）隔离级别下，InnoDB 可使用间隙锁来防止幻读。 
@@ -444,9 +411,7 @@ Table-level lock type compatibility （Conflict：❌，Compatible：✔）：
 SELECT ... FOR UPDATE;
 ```
 通过锁定间隙，防止其他事务在这些间隙中插入新的数据，从而避免幻读问题。
-
-:::
-
+{{< /hintbox >}}
 间隙锁是性能和并发性之间的一种权衡，InnoDB 中的间隙锁是“purely inhibitive(纯粹抑制性的)”，它们唯一的目的是**防止其他事务向间隙中插入新记录**，==间隙锁可以共存==。一个事务获取的间隙锁不会阻止另一个事务在同一间隙上获取间隙锁。共享间隙锁和排他间隙锁之间没有区别。它们彼此不冲突
 
 
@@ -483,12 +448,11 @@ INSERT INTO employees (id, first_name, last_name) VALUES (12, 'Charlie', 'Davis'
 因此，当事务 B 尝试插入 `id = 12` 的记录时，会被阻塞，直到事务 A 提交或回滚。这有效地防止了幻读现象的发生。
 
 
-::: tip 临键锁（Next-Key Locks）和索引
+{{< hintbox type="tips" title="临键锁（Next-Key Locks）和索引" >}}
 - **唯一索引**：对于唯一索引，如果查询条件能够唯一确定一条记录，则不需要加间隙锁，因为唯一性约束已经保证不会有重复值插入。
   
 - **非唯一索引**：对于非唯一索引，临键锁会覆盖整个查询范围，包括所有相关记录及其之间的间隙。
-:::
-
+{{< /hintbox >}}
 **临键锁的优势**:
 
 - **防止幻读**：通过锁定索引记录及其之前的间隙，临键锁有效防止了其他事务在同一范围内插入新记录，从而避免幻读问题。
@@ -504,12 +468,11 @@ INSERT INTO employees (id, first_name, last_name) VALUES (12, 'Charlie', 'Davis'
 
 插入意向锁（[Insert Intention Locks](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html#innodb-insert-intention-locks)）是 InnoDB 存储引擎中的一种特殊类型的**间隙锁（Gap Lock）**，用于优化并发插入操作。它表明一个事务打算在某个特定的间隙内插入一条新记录，但并不锁定整个间隙。
 
-::: info 插入意向锁的工作机制
+{{< hintbox type="info" title="插入意向锁的工作机制" >}}
 - 当事务尝试在某个索引间隙内插入记录时，会先尝试在该间隙上加一个插入意向锁。如果没有其他事务对该间隙持有不兼容的锁，则插入意向锁成功加锁。
 - 插入意向锁之间是兼容的，因此多个事务可以同时在同一个间隙上持有插入意向锁。
 - 只有当其他事务对该间隙加了 **排他锁（Exclusive Lock, X锁）** 或 **共享锁（Shared Lock, S锁）** 时，插入意向锁才会等待。
-:::
-
+{{< /hintbox >}}
 **示例场景**：假设有一个表 `employees`，其中 `id` 是主键（已有的 `id` 值为 2 和 5）
 
 ```sql
@@ -544,13 +507,11 @@ INSERT INTO employees (id, first_name, last_name) VALUES (4, 'Eve', 'Smith');
 - **传统模式（Traditional Mode）**：每个插入操作都会获取一个表级的自增锁，这可能会导致较高的争用和较低的并发性。
 - **批量模式（Batch Mode）**：从 MySQL 5.7 开始，默认使用批量模式。在这种模式下，InnoDB 会预先分配一批自增值，并允许多个事务并发地使用这些值，从而提高了并发性能。
 
-::: info 工作机制
-
+{{< hintbox type="info" title="工作机制" >}}
 - **预分配自增值**：InnoDB 会根据需要预先分配一批自增值，并将这些值存储在一个缓存中。
 - **并发插入**：多个事务可以从缓存中获取自增值，而不必每次都等待其他事务完成插入。
 - **持久化**：即使服务器重启，InnoDB 也会记住最后分配的自增值，以确保唯一性。
-:::
-
+{{< /hintbox >}}
 **示例场景**：假设有一个表 `orders`，其中 `order_id` 是 `AUTO_INCREMENT` 列。多个客户端同时向该表插入新订单时，InnoDB 会确保每个订单获得唯一的 `order_id`，而不会因为争用自增锁而导致性能瓶颈。
 
 
@@ -597,7 +558,7 @@ INSERT INTO locations (geom) VALUES (ST_GeomFromText('Point(...)'));
 
 MySQL的并发控制机制主要就是 MVCC 和 锁 ， 这两者又都是解决幻读问题的关键
 
-::: important 不同情形的幻读解决原理--快照读和当前读
+{{< hintbox type="important" title="不同情形的幻读解决原理--快照读和当前读" >}}
 #### **1. 普通 `SELECT` 查询 (快照读 - Snapshot Read)**
 
 当使用普通的 `SELECT` 查询时，**MVCC（多版本并发控制）** 的快照机制会生效：
@@ -653,9 +614,7 @@ SELECT * FROM table_name WHERE id > 100 FOR UPDATE; -- 查询结果一致，且�
 
 - **普通 `SELECT`**：通过 MVCC 保证一致性，防止幻读，性能更优。
 - **`SELECT ... FOR UPDATE`**：通过锁机制阻止其他事务的插入或修改，确保数据一致性，适合需要修改数据的场景。
-:::
-
-
+{{< /hintbox >}}
 <br/>
 
 

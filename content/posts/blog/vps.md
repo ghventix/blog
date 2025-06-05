@@ -99,14 +99,13 @@ https://www.duyaoss.com/archives/57/
 Github跑路机场项目：https://github.com/limbopro/Paolujichang
 
 
-::: info 免费节点
+{{< hintbox type="info" title="免费节点" >}}
 clash免费节点：https://github.com/aiboboxx/clashfree
 
 免费节点来源：https://clashbk.github.io/
 
 https://github.com/aiboboxx/v2rayfree
-:::
-
+{{< /hintbox >}}
 客户端（v2rayn）详细教程：https://v2rayn100.com/
 
 

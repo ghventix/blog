@@ -75,8 +75,7 @@ Socket提供了读写数据的方法，如`InputStream`和`OutputStream`，用�
 - **不可靠**：没有确认机制，数据可能丢失、重复或乱序。
 - **广播和多播**：可以利用UDP进行广播和多播通信。
 
-::: info UDP Socket编程主要类及方法
-
+{{< hintbox type="info" title="UDP Socket编程主要类及方法" >}}
 #### 1. `DatagramSocket`
 `DatagramSocket`类表示一个UDP Socket，它负责接收和发送数据报。
 
@@ -96,9 +95,7 @@ Socket提供了读写数据的方法，如`InputStream`和`OutputStream`，用�
 - **构造方法**:
   - `DatagramPacket(byte[] buf, int length)`：创建一个新的数据报，用于接收数据。
   - `DatagramPacket(byte[] buf, int length, InetAddress address, int port)`：创建一个新的数据报，用于发送数据。
-:::
-
-
+{{< /hintbox >}}
 下面是一个简单的Java UDP客户端和服务器示例：
 
 UDP服务器端: 服务器监听端口1234，接收来自客户端的消息，并将收到的消息原样发回
@@ -175,20 +172,18 @@ public class UDPClient {
 - **可靠传输**：提供错误检测和自动重传，保证数据的顺序性和完整性。
 - **全双工**：通信双方都可以同时发送和接收数据。
 
-::: info TCP协议简介
+{{< hintbox type="info" title="TCP协议简介" >}}
 TCP协议是面向连接的通信协议，即传输数据之前，在发送端和接收端建立逻辑连接，然后再传输数 据，它提供了两台计算机之间可靠无差错的数据传输。
 
 - 在TCP连接中必须要明确客户端与服务器端，由客户端向服务端发出连接请求，每次连接的创建都需要经过“三次握手” 
 - 三次握手：TCP协议中，在发送数据的准备阶段，客户端与服务器之间的三次交互，以保证连接的可靠 
   - 第一次握手，客户端向服务器端发出连接请求，等待服务器确认 
   - 第二次握手，服务器端向客户端回送一个响应，通知客户端收到了连接请求 
-  - 第三次握手，客户端再次向服务器端发送确认信息，确认连接 
-:::
-
+  - 第三次握手，客户端再次向服务器端发送确认信息，确认连接
+{{< /hintbox >}}
 完成三次握手，连接建立后，客户端和服务器就可以开始进行数据传输了。由于这种面向连接的特性， TCP协议可以保证传输数据的安全，所以应用十分广泛。例如上传文件、下载文件、浏览网页等
 
-::: info 基于TCP/IP协议的Socket编程主要类及方法
-
+{{< hintbox type="info" title="基于TCP/IP协议的Socket编程主要类及方法" >}}
 #### 1. `ServerSocket`
 `ServerSocket`类用于创建服务器端的Socket，它监听特定端口上的连接请求。
 
@@ -209,9 +204,7 @@ TCP协议是面向连接的通信协议，即传输数据之前，在发送端�
   - `OutputStream getOutputStream()`：获取Socket的输出流，用于发送数据。
   - `InputStream getInputStream()`：获取Socket的输入流，用于接收数据。
   - `void close()`：关闭Socket，释放与之关联的所有资源。
-:::
-
-
+{{< /hintbox >}}
 下面是一个简单的Java TCP服务器和客户端的示例代码：
 
 TCP服务器端：服务器监听端口1234，并为每个连接的客户端创建一个新的线程（在实际代码中通常使用线程池）。当任一端发送“bye”时，连接将被关闭。
@@ -402,7 +395,7 @@ AIO（Asynchronous I/O）是NIO的扩展，提供了真正的异步I/O操作。�
 
 除了基本的错误与异常处理、多线程及线程池的使用外，还应该关注以下事项：
 
-::: info 网络编程注意事项及优化思路
+{{< hintbox type="info" title="网络编程注意事项及优化思路" >}}
 #### 安全与加密
 - **SSL/TLS**：使用安全套接字层或传输层安全协议来加密数据传输。
 - **SSLSocketFactory/SSLSocket**：用于创建安全的Socket连接。
@@ -415,4 +408,4 @@ AIO（Asynchronous I/O）是NIO的扩展，提供了真正的异步I/O操作。�
 - **资源管理**：确保关闭所有打开的Socket和Stream。
 - **编码标准**：选择合适的字符集，如UTF-8。
 - **协议设计**：定义清晰的数据格式和协议规则。
-:::
+{{< /hintbox >}}

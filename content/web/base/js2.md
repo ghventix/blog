@@ -372,7 +372,7 @@ JavaScript中定义数组有多种方式：
    let emptyArray = new Array(3); // 创建一个长度为3的空数组
    ```
 
-::: tip 空数组元素的默认值是什么
+{{< hintbox type="tips" title="空数组元素的默认值是什么" >}}
 在JavaScript中，通过`let arr = new Array(3);`创建的数组，其元素并不会被初始化为`null`或`undefined`。实际上，这个数组的元素会被创建为"空位"（empty slots）。这些空位是特殊的，因为它们实际上并不是数组中的真实元素。
 
 当你尝试访问一个包含空位的数组元素时，JavaScript会将其视为未定义（`undefined`），但这并不完全等同于数组元素直接被设置为`undefined`。
@@ -395,9 +395,7 @@ console.log(mappedArr); // 输出: [ <3 empty items> ]
 如果明确将三个元素设置为`undefined`，如：`let arr = [undefined, undefined, undefined];`, 那么输出结果将是`[ 1, 1, 1 ]`
 
 因此，虽然通过访问获取的结果是`undefined`，但要清楚`new Array(3)`创建的数组元素是空位，这与数组元素被直接设置为`undefined`是有区别的。
-:::
-
-
+{{< /hintbox >}}
 #### **数组常用方法**： 
 
 1. **访问和修改元素**：
@@ -553,15 +551,13 @@ console.log(f(1, 2, 3)); // 输出: [1, 2, 3]
 console.log(Array.from('foo')); // 输出: ['f', 'o', 'o']
 ```
 
-::: tip 注意
+{{< hintbox type="tips" title="注意" >}}
 `arguments`是JavaScript中的一个预定义的局部变量，它在函数内部自动可用。即使你没有在参数列表中定义它，它也存在于每个函数的作用域中。`arguments`是一个类数组对象，它包含了调用函数时传递给函数的所有参数。
 
 这就是为什么在函数`f`中即使没有定义参数，也能够通过`arguments`访问到传递进来的参数，并且能够使用`Array.from(arguments)`将其转换成一个真正的数组。
 
 `arguments`对象有类似数组的特性，比如`length`属性，和能通过索引来访问各个元素，但它并不是一个真正的数组，所以它没有数组的方法，比如`map`、`filter`或者`reduce`。因此，如果你想要使用这些数组方法，你首先需要将`arguments`对象转换为一个真正的数组，这正是`Array.from()`方法的用武之地。这也是为什么上述`f`函数能够正常工作并返回一个数组的原因。
-:::
-
-
+{{< /hintbox >}}
 #### 2. `Array.of()`
 这个方法创建一个具有可变数量参数的新数组实例，而不考虑参数的数量或类型。
 
@@ -572,7 +568,7 @@ console.log(Array.of(7));       // 输出: [7]
 console.log(Array.of(1, 2, 3)); // 输出: [1, 2, 3]
 ```
 
-::: tip new Array()创建数组的不一致行为
+{{< hintbox type="tips" title="new Array()创建数组的不一致行为" >}}
 使用`new Array()`构造函数创建数组时，主要的陷阱在于`new Array()`对待传入参数的方式不同，具体取决于参数的数量和类型。
 
 #### 1. 单个数值参数
@@ -602,9 +598,7 @@ let arr = Array.of(3);
 console.log(arr); // 输出: [3]
 ```
 在这个例子中，使用`Array.of(3)`清晰且明确地创建了一个包含单个元素3的数组。这就避免了使用`new Array()`时可能出现的混乱。`Array.of()`提供了一种更直观、更一致的方式来创建数组，无论你希望数组包含什么类型的元素，或者是多少个元素。
-:::
-
-
+{{< /hintbox >}}
 #### 3. `find()` 和 `findIndex()`
 - `find()`方法返回数组中满足提供函数的第一个元素的值，否则返回`undefined`。
 - `findIndex()`方法返回数组中满足提供测试函数的第一个元素的索引。不存在，则返回-1。
@@ -806,8 +800,8 @@ JavaScript中的正则表达式（Regular Expressions，简称regex）是一个�
      ```javascript
      const regex = new RegExp('pattern', 'flags');
      ```
-::: info 正则表达式的组成
-   - **模式**：包含了各种字符和元字符（有特殊含义的字符），用于设定匹配规则。
+{{< hintbox type="info" title="正则表达式的组成" >}}
+- **模式**：包含了各种字符和元字符（有特殊含义的字符），用于设定匹配规则。
    - **标志**：
      - `g` (全局搜索)
      - `i` (不区分大小写)
@@ -815,9 +809,7 @@ JavaScript中的正则表达式（Regular Expressions，简称regex）是一个�
      - `u` (Unicode模式)
      - `y` (粘性搜索)
      - `s` (dotAll模式，使`.`匹配包括换行符在内的所有字符)
-:::
-
-
+{{< /hintbox >}}
 2. **JS中正则表达式的常用方法**:
 
    JavaScript的`String`对象提供了几个可以使用正则表达式的方法，例如：

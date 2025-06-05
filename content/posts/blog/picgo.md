@@ -16,7 +16,7 @@ PicGo: [Github](https://github.com/Molunerfinn/PicGo)， [Download](https://gith
 
 注意：Github单个仓库有容量限制 [Repository size limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github#repository-size-limits)
 
-::: info Github图床搭建步骤
+{{< hintbox type="info" title="Github图床搭建步骤" >}}
 #### 1. 创建 GitHub 图床仓库
 
 注册登录Github --> 创建一个新仓库
@@ -37,10 +37,7 @@ PicGo: [Github](https://github.com/Molunerfinn/PicGo)， [Download](https://gith
 ![](https://image.ventix.top/img02/20220111112303274.png)
 
 保存生成的tokens, 注意页面关闭后就无法查看!
-
-:::
-
-
+{{< /hintbox >}}
 ## Cloudflare加速
 
 1. 登录 Cloudflare，新建并部署 Workers

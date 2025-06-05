@@ -83,7 +83,7 @@ Windows下可以直接通过搜索环境变量在图形界面进行设置，也�
 3. (可选) 新建 `CLASSPATH`，值为 `.;%JAVA_HOME%\lib\tools.jar;%JAVA_HOME%\lib\dt.jar`
 
 
-::: info 通过PowerShell命令/脚本设置Windows环境变量
+{{< hintbox type="info" title="通过PowerShell命令/脚本设置Windows环境变量" >}}
 将以下内容复制粘贴到编辑器中，保存文件为：`set_env.ps1`, 打开PowerShell，切换到目标目录，然后运行脚本`.\set_env.ps1`
 ```bash
 # 设置 JAVA_HOME 系统环境变量
@@ -103,9 +103,7 @@ $newPath = "$currentPath;%JAVA_HOME%\bin;%JAVA_HOME%\jre\bin;%MAVEN_HOME%\bin"
 [System.Environment]::SetEnvironmentVariable("CLASSPATH", ".;%JAVA_HOME%\lib\tools.jar;%JAVA_HOME%\lib\dt.jar", "Machine")
 ```
 设置环境变量后，需要关闭当前的命令提示符窗口，重新打开一个新的命令提示符窗口，才能使新的环境变量生效。
-:::
-
-
+{{< /hintbox >}}
 配置完可以通过下列CMD命令查看结果：
 ```bash
 java -version

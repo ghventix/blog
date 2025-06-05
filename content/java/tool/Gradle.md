@@ -28,16 +28,13 @@ Gradle 是一款Google 推出的基于 JVM、通用灵活的项目构建工具�
 
 ### 2. Gradle的安装
 
-::: info 提示
-
+{{< hintbox type="info" title="提示" >}}
 Gradle官网：[https://gradle.org/ ](https://gradle.org/) 
 
 Gradle官方下载安装教程页面：https://gradle.org/install/ 
 
 Gradle官方用户手册：https://docs.gradle.org/current/userguide/userguide.html
-
-:::
-
+{{< /hintbox >}}
 1. 下载 ==binary-only== ，准备好JDK环境（要求Jdk 为 1.8 或者 1.8 版本以上）
 
 2. 解压到指定目录，配置环境变量
@@ -59,14 +56,11 @@ Groovy 是基于Java 语言的，所以完全兼容Java 语法,所以对于java 
 
 详细了解请参考：[The Apache Groovy programming language - Documentation](http://www.groovy-lang.org/documentation.html)
 
-::: info 配置Groovy开发环境
-
+{{< hintbox type="info" title="配置Groovy开发环境" >}}
 1 下载并解压，下载地址: https://groovy.apache.org/download.html
 
 2  配置path环境变量: D:\Develop\env\groovy\groovy-4.0.4\bin
-
-:::
-
+{{< /hintbox >}}
 ### 1. Groovy基本语法
 
 Groovy是基于Java语言的，完全兼容Java语法（注释也与Java相同），但也可以作为脚本类型的语言。

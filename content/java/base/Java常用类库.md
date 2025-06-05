@@ -231,8 +231,7 @@ BigDecimal multiply(BigDecimal multiplieand)                          // 乘法�
 BigDecimal divide(BigDecimal divisor,int scale,int roundingMode )     // 除法操作
 ```
 
-::: info divide方法参数详解
-
+{{< hintbox type="info" title="divide方法参数详解" >}}
 1. **divisor（被除数）**:
    - 类型：`BigDecimal`
    - 含义：这个参数表示除法中的除数。即你要将当前`BigDecimal`实例（作为被除数）除以的值。
@@ -264,9 +263,7 @@ BigDecimal divide(BigDecimal divisor,int scale,int roundingMode )     // 除法�
   - 如果前一位是奇数，则将5进位，这样结果仍然是偶数。
 
 简而言之，`ROUND_HALF_EVEN`旨在减少因连续舍入导致的累积误差，同时确保舍入后的结果尽可能为最近的偶数。这一规则广泛应用于金融和统计领域，因为它在长期内可以减少因四舍五入产生的整体偏差。
-:::
-
-
+{{< /hintbox >}}
 **限制精度**：
 
 1. **精确控制小数位数**：当进行算术运算或处理外部输入数据时，直接使用`double`或`float`等浮点类型可能会引入精度损失，造成==无限循环小数==的问题，尤其是在**除法**运算中。而`BigDecimal`的`setScale`方法允许我们明确指定小数点后保留的位数，从而确保计算结果的精度和可预测性。
@@ -361,17 +358,12 @@ public class BigDecimalDemo {
 请注意，具体的输出结果（尤其是`toString()`的输出）==可能(仅仅是可能，不是一定)== 会根据JVM的具体实现和运行时环境略有不同，但上述注释中概述的原则保持不变：`toString()`可能会采用科学记数法表示极大或极小的数值，而`toPlainString()`则始终提供完整的十进制字符串表示。
 
 
-::: tip 注意事项
+{{< hintbox type="tips" title="注意事项" >}}
 1. **避免使用double初始化**：直接使用double值初始化`BigDecimal`可能导致精度丢失，优先使用字符串形式。
 2. **精确计算**：进行加减乘除等运算时，确保每个操作数都是`BigDecimal`类型，以保证计算的精确性。
 3. **性能考虑**：虽然`BigDecimal`提供了高度精确的计算能力，但其性能比基本数据类型低，因此在不需要高精度时应考虑使用基本类型。
 4. **线程安全**：`BigDecimal`是不可变的，因此在多线程环境下是线程安全的，可以放心使用。
-:::
-
-
-
-
-
+{{< /hintbox >}}
 ## 三 日期日历
 
 ### 1. Date

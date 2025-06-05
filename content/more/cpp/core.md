@@ -9,10 +9,9 @@ weight: 10
 
 在C语言中，数组是一种用于存储相同类型数据的集合的数据结构。数组是程序设计中非常重要的工具，因为它可以高效地组织和操作大量数据。
 
-::: info 数组的定义
+{{< hintbox type="info" title="数组的定义" >}}
 数组是一种用于存储相同类型数据项（elements）的集合的数据结构。每个数据项可以通过索引（index）来访问，索引从0开始。
-:::
-
+{{< /hintbox >}}
 ### 声明与初始化
 - 一维数组（One-dimensional Arrays）的声明语法如下：
     ```c
@@ -49,14 +48,13 @@ weight: 10
   printf("%d\n", arr[2]); // 输出：30
   ```
 
-::: tip 数组越界（Array Bounds Exceeded）
+{{< hintbox type="tips" title="数组越界（Array Bounds Exceeded）" >}}
 C语言不会检查数组索引是否越界，访问超出范围的索引会导致未定义行为（Undefined Behavior）。
 ```c
 int arr[5] = {1, 2, 3, 4, 5};
 printf("%d\n", arr[10]); // 越界访问
 ```
-:::
-
+{{< /hintbox >}}
 ---
 
 **数组长度（Array Length）**：C语言不直接提供获取数组长度的方法，但可以通过 `sizeof` 运算符计算数组的大小（以字节为单位），然后除以单个元素的大小来得到数组长度。
@@ -66,7 +64,7 @@ printf("%d\n", arr[10]); // 越界访问
   printf("Array length: %d\n", length);         // 输出：5
   ```
 
-::: important 数组作为函数参数（Arrays as Function Arguments）：
+{{< hintbox type="important" title="数组作为函数参数（Arrays as Function Arguments）：" >}}
 数组作为函数参数时，实际上传递的是指向数组首元素的指针（Pointer to the First Element）。
 ```c
 void printArray(int arr[], int size) {
@@ -76,8 +74,7 @@ void printArray(int arr[], int size) {
 }
 ```
 **注意（Note）**：当数组作为函数参数传递时，它会退化为指针（pointer），因此无法通过 `sizeof` 计算数组长度。
-:::
-
+{{< /hintbox >}}
 ---
 
 ### 多维数组
@@ -143,10 +140,9 @@ char str2[] = "Hello";   // 自动添加空字符（等价于上面的写法）
   - `strcmp()`：比较两个字符串（String Comparison）。
   - `strchr()` 和 `strstr()`：查找字符或子字符串（Character or Substring Search）。
 
-::: tip 字符数组与字符串的区别
+{{< hintbox type="tips" title="字符数组与字符串的区别" >}}
 **字符数组与字符串的区别（Difference between Character Arrays and Strings）**：字符数组不一定以 `\0` 结尾，而字符串必须以 `\0` 结尾。
-:::
-
+{{< /hintbox >}}
 ```c
 #include <stdio.h>
 #include <string.h>
@@ -286,7 +282,7 @@ int main() {
 ```
 
 
-::: tip 函数声明与定义的区别
+{{< hintbox type="tips" title="函数声明与定义的区别" >}}
 - **函数声明**（Function Declaration）：也称为函数原型（Function Prototype），告诉编译器函数的名称、返回类型和参数列表。
 - **函数定义**（Function Definition）：包含函数的具体实现。
 ```c
@@ -309,10 +305,7 @@ int add(int a, int b) {
 - 当一个函数在其定义之前被调用时，编译器需要知道这个函数的签名（如返回类型、参数列表等），以确保调用方式正确。如果没有事先声明，编译器将无法识别这些信息，从而导致错误。
 - **跨文件使用**：如果函数定义位于一个源文件中，而你在另一个源文件中调用此函数，则必须在调用它的文件中对该函数进行声明。这通常通过头文件（.h 文件）来实现，使得多个源文件可以共享同一个函数声明。
 - **增强模块化**：通过分离声明和定义，可以提高代码的模块化程度。开发人员可以在不关心具体实现的情况下先了解函数的功能和如何使用它，这有助于团队协作和代码维护
-
-:::
-
-
+{{< /hintbox >}}
 ---
 
 ### 作用域（Scope）
@@ -504,7 +497,7 @@ int main() {
 ## 指针（Pointer）
 
 指针（Pointer）是C语言的核心特性之一。通过指针，程序员可以直接操作内存地址，从而实现高效的数据处理和灵活的程序设计。
-::: tip 什么是指针？
+{{< hintbox type="tips" title="什么是指针？" >}}
 - 指针是一个变量，其值为另一个变量的内存地址。
 - 指针允许我们直接访问和修改内存中的数据。
 
@@ -519,8 +512,7 @@ type *pointer_name;
 int x = 10; // 定义一个整型变量
 int *p = &x; // 定义一个指向整型的指针，并将其初始化为 x 的地址
 ```
-:::
-
+{{< /hintbox >}}
 ---
 
 
@@ -560,7 +552,7 @@ printf("指针地址: %p\n", ptr);  // 正确用法
 printf("指针地址: %p\n", (void*)&num);  // 其他类型指针应先转为void*
 ```
 
-::: tip 使用通用指针 `void*` 的注意事项
+{{< hintbox type="tips" title="使用通用指针 `void*` 的注意事项" >}}
 1. 必须显式类型转换后才能解引用
 ```c
 void* ptr = &num;
@@ -575,9 +567,7 @@ void* ptr = ...;
 char* cptr = (char*)ptr;   // 转为char*后可运算
 cptr++;
 ```
-:::
-
-
+{{< /hintbox >}}
 ---
 
 ### 常见指针运算
@@ -777,8 +767,7 @@ void insertNode(struct Node **head, int data) {
 }
 ```
 
-::: tip 注意事项
-
+{{< hintbox type="tips" title="注意事项" >}}
 #### 1. **内存管理**
 - 使用多级指针时，必须小心管理内存，确保所有分配的内存都被正确释放，以避免内存泄漏。
 - 对于每级指针分配的内存，都需要调用相应的 `free` 函数进行释放。
@@ -788,9 +777,7 @@ void insertNode(struct Node **head, int data) {
 
 #### 3. **解引用错误**
 - 解引用多级指针时要特别小心，确保每一层指针都指向有效的内存地址，否则会导致段错误（Segmentation Fault）。
-
-:::
-
+{{< /hintbox >}}
 多级指针提供了强大的功能，使得我们可以处理更加复杂的数据结构和内存管理需求。通过掌握多级指针的概念及其应用，如动态二维数组、函数参数传递、字符串操作以及链表节点等，能够编写出更加高效和灵活的C语言程序。然而，使用多级指针也需要谨慎对待，特别是在内存管理和指针初始化方面，以避免常见的错误和问题。
 
 ---
@@ -1013,8 +1000,7 @@ int main() {
   }
   ```
 
-::: info 指针数组与数组指针 (Pointer Array vs Array Pointer)
-
+{{< hintbox type="info" title="指针数组与数组指针 (Pointer Array vs Array Pointer)" >}}
 - 指针数组是一个**数组**，其中的每个元素都是一个**指针**。英文术语为 "Array of Pointers"。
 - 数组指针是一个**指针**，它指向一个**数组**。英文术语为 "Pointer to an Array"。
 
@@ -1151,8 +1137,7 @@ int main() {
     return 0;
 }
 ```
-:::
-
+{{< /hintbox >}}
 ---
 
 ### 指针与函数
@@ -1173,8 +1158,7 @@ int main() {
   }
   ```
 
-::: info 函数指针与指针函数 (Function Pointer vs Pointer Function)
-
+{{< hintbox type="info" title="函数指针与指针函数 (Function Pointer vs Pointer Function)" >}}
 - 函数指针是一个**指针**，它指向一个**函数**。英文术语为 "Pointer to Function"。
 
 - 指针函数是一个**函数**，它的返回值是一个**指针**。英文术语为 "Function Returning Pointer"。
@@ -1354,10 +1338,7 @@ int main() {
     return 0;
 }
 ```
-
-:::
-
-
+{{< /hintbox >}}
 ---
 
 
@@ -1365,11 +1346,10 @@ int main() {
 
 动态内存管理 (Dynamic Memory Management)允许程序在运行时根据需要分配和释放内存。这对于处理大小未知或可变的数据结构（如动态数组、链表等）至关重要。
 
-::: info 什么是动态内存？
+{{< hintbox type="info" title="什么是动态内存？" >}}
 - **栈内存（Stack Memory）**：用于存储函数局部变量和函数调用信息。由编译器自动管理，分配和释放速度快，但大小有限。
 - **堆内存（Heap Memory）**：用于存储动态分配的内存。由程序员手动管理（分配和释放），大小通常比栈大得多，但分配/释放速度较慢。
-:::
-
+{{< /hintbox >}}
 动态内存管理主要通过 `<stdlib.h>` 头文件中的一组函数来实现。
 
 ---
@@ -1412,11 +1392,10 @@ int main() {
     return 0;
 }
 ```
-::: important 类型转换与 `sizeof`
+{{< hintbox type="important" title="类型转换与 `sizeof`" >}}
 - `malloc` 返回 `void*`，通常需要强制类型转换为所需类型的指针（如 `(int *)`）。
 - 使用 `sizeof` 运算符确保分配足够存储指定类型数据的字节数，提高代码的可移植性和可读性。
-:::
-
+{{< /hintbox >}}
 #### 2. `calloc()` - 清零分配 (Cleared Allocation)
 - `calloc(size_t num, size_t size)` 函数分配 `num` 个大小为 `size` 字节的连续内存块。
 - 与 `malloc` 不同，`calloc` 会将分配的内存块**初始化为零**。
@@ -1506,11 +1485,10 @@ int main() {
     return 0;
 }
 ```
-::: important `realloc` 的安全使用
+{{< hintbox type="important" title="`realloc` 的安全使用" >}}
 - **检查返回值**：务必检查 `realloc` 的返回值是否为 `NULL`。
 - **使用临时指针**：将 `realloc` 的返回值赋给一个临时指针。如果分配失败，原指针 `arr` 仍然有效，可以用于后续操作或释放。如果直接 `arr = realloc(arr, ...)` 且失败，将丢失原内存块的地址，导致内存泄漏。
-:::
-
+{{< /hintbox >}}
 #### 4. `free()` - 释放内存 (Free Memory)
 - `free(void *ptr)` 函数用于释放先前通过 `malloc`, `calloc`, 或 `realloc` 分配的内存块。
 - `ptr`：必须是指向动态分配内存块起始地址的指针。
@@ -1526,12 +1504,11 @@ if (p != NULL) {
 }
 ```
 
-::: tip `free()` 注意事项
+{{< hintbox type="tips" title="`free()` 注意事项" >}}
 - **只能释放动态分配的内存**：不能 `free` 栈内存、全局/静态内存或指向它们的指针。
 - **不能重复释放**：对同一内存块调用两次 `free` 会导致未定义行为（通常是程序崩溃）。
 - **释放后设为 NULL**：释放指针后，最好将其设置为 `NULL`，以避免**悬空指针**（Dangling Pointer）问题。
-:::
-
+{{< /hintbox >}}
 ---
 
 ### 常见内存问题

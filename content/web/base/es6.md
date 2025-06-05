@@ -135,16 +135,14 @@ function sumAll(...numbers) {
 console.log(sumAll(1, 2, 3, 4, 5)); // 输出 15
 ```
 
-::: info 剩余参数和解构配合使用
+{{< hintbox type="info" title="剩余参数和解构配合使用" >}}
 ```javascript
 let students = ['wangwu', 'zhangsan', 'lisi'];
 let [s1, ...s2] = students; 
 console.log(s1);  // 'wangwu' 
 console.log(s2);  // ['zhangsan', 'lisi']
 ```
-:::
-
-
+{{< /hintbox >}}
 ### 3 箭头函数及this
 在ES6中引入的箭头函数（Arrow Function）提供了一种更简洁的函数表达方式，并且改进了函数内`this`值的行为。
 
@@ -506,7 +504,7 @@ console.log(PI); // 输出: 3.14
 console.log(add(2, 3)); // 输出: 5
 ```
 
-::: info 默认导出和命名导出
+{{< hintbox type="info" title="默认导出和命名导出" >}}
 在ES6模块系统中，`默认导入导出`和`命名导入导出`是两种不同的模块间交互方式，它们在用途和语法上有明显的区别：
 
 #### 默认导出（default export）
@@ -560,8 +558,7 @@ console.log(add(2, 3)); // 输出: 5
 - **默认导出**适用于模块只需要分享一个核心功能或对象的情况，且导入时可以自由命名。
 - **命名导出**适用于模块需要分享多个独立功能或变量，提供了更灵活的选择性和重命名的能力。
 - 根据模块的具体需求，可以选择使用默认导出、命名导出，或者两者结合使用。
-:::
-
+{{< /hintbox >}}
 #### **CommonJS模块导入导出示例（对比）**：
 
 **导出模块** (`myModule.js`)：
@@ -729,7 +726,7 @@ console.log(it.next().value); // 2
 console.log(it.next().value); // 3
 ```
 
-::: info Symbol.iterator方法
+{{< hintbox type="info" title="Symbol.iterator方法" >}}
 让我们逐步解释代码 `let it = myArray[Symbol.iterator]();` 
 
 1. **`myArray`**：这是一个数组实例，数组在ES6中默认就是一个可迭代对象（iterable）。
@@ -744,9 +741,7 @@ console.log(it.next().value); // 3
 5. **`let it = ...;`**：最后，我们把这个迭代器对象赋值给变量`it`。这个迭代器对象具有一个`next`方法，可以用来遍历数组。每次调用`it.next()`都会返回一个对象，这个对象有两个属性：`value`表示当前遍历的数组元素，`done`表示迭代是否结束（布尔值，`true`表示迭代已结束）。
 
 这个过程可以使得迭代的消费代码（如`for...of`循环）与数组的内部表示分离，使得数组可以通过自定义迭代器来改变迭代行为，同时维持和提供一致的迭代接口。
-:::
-
-
+{{< /hintbox >}}
 #### **使用for...of遍历可迭代对象**：
 
 `for...of`循环是基于迭代器协议的高级语法，让遍历操作变得更为简洁：
@@ -1069,7 +1064,7 @@ run(generatorExample);
 
 在这个示例中，`fetchSomething`模拟了一个返回Promise的异步操作。`generatorExample`Generator函数等待这个异步操作。使用一个名为`run`的辅助函数自动处理Generator的执行和异步操作的结果。
 
-::: info yield关键字和next()方法
+{{< hintbox type="info" title="yield关键字和next()方法" >}}
 `yield`关键字用于Generator函数内部，它有两个基本用途：
 
 1. **暂停执行**：当Generator函数执行到`yield`表达式时，函数会暂停执行，并将`yield`后面的表达式的值作为结果返回给调用者。这使得函数能够在不同阶段产出多个值，而不是一次性执行完毕。
@@ -1104,8 +1099,7 @@ console.log(gen.next('Another message')); // 输出：Received again: Another me
 - 最后，第三次调用`gen.next()`完成后续代码的执行，函数结束。
 
 通过这种方式，`yield`和`next()`机制使得编写复杂的异步控制流变得更加灵活和直观。
-:::
-
+{{< /hintbox >}}
 Generator为异步编程提供了强大而灵活的工具，但在实际应用中，你会发现`async/await`更加常用，因为它提供了更简洁和直观的语法。
 
 
@@ -1119,7 +1113,7 @@ Generator为异步编程提供了强大而灵活的工具，但在实际应用�
 - **async**：将一个函数声明为异步函数，它会自动将返回值包装成Promise对象。
 - **await**：用于等待一个Promise对象的解决或拒绝，只能在`async`函数内部使用。
 
-::: info 与Promise和Generator的比较
+{{< hintbox type="info" title="与Promise和Generator的比较" >}}
 #### 相对于Promise：
 
 - **更简洁的语法**：`async/await`让异步代码的书写和读取更加简洁明了，无需通过`.then`或`.catch`链式调用。
@@ -1129,9 +1123,7 @@ Generator为异步编程提供了强大而灵活的工具，但在实际应用�
 
 - **更简单的控制流**：`async/await`不需要像Generator一样配合外部的迭代器控制函数的执行，提供了更自然的异步操作流控制。
 - **无需特殊库辅助**：相对于Generator可能需要如`co`之类的库来控制异步流，`async/await`自身就能够良好地处理异步操作。
-:::
-
-
+{{< /hintbox >}}
 下面是一个使用`async/await`实现的异步文件读取操作的例子：
 
 ```javascript
@@ -1241,7 +1233,7 @@ console.log(person.age); // 30
 在使用这些方法时，需要注意默认情况下，除非显式指定，否则所有配置选项（`writable`、`configurable`、`enumerable`）都默认为`false`。这使得属性成为不可枚举、不可写和不可配置的，这是使用这些方法的一个重要考虑点。
 
 
-::: info 描述符（Descriptor）
+{{< hintbox type="info" title="描述符（Descriptor）" >}}
 在JavaScript中，描述符（Descriptor）是与对象属性相关联的一组元数据，控制着属性的行为，如是否可写、可配置或可枚举等。描述符主要分为两种类型：数据描述符（用于普通值属性）和存取描述符（用于getter/setter属性）。描述符属于JavaScript的原型和继承机制的知识领域，特别是与`Object.defineProperty()`方法紧密相关，这是ECMAScript 5引入的一个重要特性，用于精确控制对象属性的各个方面。
 
 #### 描述符的组成部分
@@ -1304,10 +1296,7 @@ console.log(counterObj.count); // 输出: 5
 counterObj.count = -1; // 输出: Count cannot be negative.
 console.log(counterObj.count); // 仍然是: 5
 ```
-:::
-
-
-
+{{< /hintbox >}}
 ### 2 eval和function
 
 `eval` 和 `Function` 构造函数都允许在JavaScript中动态执行字符串形式的代码。尽管它们在某些场景下非常有用，但由于安全和性能的考虑，它们的使用应该非常谨慎。
@@ -1338,14 +1327,14 @@ console.log(result); // 输出：30
 const sum = new Function('a', 'b', 'return a + b');
 console.log(sum(10, 20)); // 输出：30
 ```
-::: info Function的定义
+{{< hintbox type="info" title="Function的定义" >}}
 语法定义及各个参数解释如下：  
 ```javascript
 new Function ([arg1[, arg2[, ...argN]],] functionBody)
 ```
 - `arg1, arg2, ... argN`：表示新建函数的参数名称,可以有任意多个。每个参数必须为字符串类型。如果函数无参数，此处可以忽略。
 - `functionBody`：一个字符串，包含了函数体的 JavaScript 语句，这些语句组成了新 Function 对象的函数体。
-:::
+{{< /hintbox >}}
 - **优点**：与`eval`相比，`Function`构造函数提供了一定程度的作用域隔离，因此比`eval`更安全。
 
 #### **两者的区别**
@@ -1503,7 +1492,7 @@ person.age = 25;  // 有效
 // person.age = 'invalid'; // 抛出异常
 ```
 
-::: info handler对象及其方法
+{{< hintbox type="info" title="handler对象及其方法" >}}
 代理(`Proxy`)的`handler`对象是一个包含“陷阱”（trap）方法的对象，这些方法定义了操作代理时的自定义行为。当执行一个操作时，如果`handler`对象有相应的“陷阱”方法，就会拦截原始操作，执行“陷阱”方法。下面是一些常用的“陷阱”方法及其说明：
 
 ### get(target, propKey, receiver)
@@ -1574,8 +1563,7 @@ person.age = 25;  // 有效
 - `newTarget`：被`new`调用的构造函数。
 
 `handler`对象可以根据需要包含上面提到的任意多个陷阱方法，以实现对目标对象的各种操作的拦截和自定义处理。这使得`Proxy`成为强大的元编程工具，允许开发人员对JavaScript的基本操作进行控制和扩展。
-:::
-
+{{< /hintbox >}}
 **常用的包含“陷阱”（trap）方法：**：
 虽然handler对象中含“陷阱”（trap）方法的很多，但常用的只有下面几个：
 - `get`：拦截对象属性的读取。

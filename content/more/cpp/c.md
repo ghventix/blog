@@ -14,16 +14,14 @@ weight: 1
 
 变量必须先声明，后使用。可以先声明变量再赋值，也可以在声明变量的同时进行赋值。
 
-::: tip 标识符
+{{< hintbox type="tips" title="标识符" >}}
 C语言中变量、函数、数组名、结构体等要素命名时使用的字符序列，称为标识符
 
 - 标识符由字母、数字和下划线组成，且第一个字符必须是字母或下划线。
 - 标识符**区分大小写**，长度限制取决于编译器和目标平台的具体实现
 - 标识符不能是C语言的关键字。
 - 标识符命名应具有描述性，便于理解和维护。
-
-:::
-
+{{< /hintbox >}}
 void，表示"无类型"， 主要用途：
   - 函数不返回任何值：`void func()`
   - 函数无参数：`int func(void)`
@@ -131,8 +129,7 @@ C99标准引入的布尔类型(`_Bool`或`bool`)本质上仍然是一种整数�
 ```
 布尔变量在内存中仍占用至少1字节空间，但逻辑上只应包含0或1。
 
-::: info C99前的真假表示方法
-
+{{< hintbox type="info" title="C99前的真假表示方法" >}}
 在C99标准引入`<stdbool.h>`之前，开发者使用多种方式表示布尔值：
 
 #### 1. 直接使用整数
@@ -163,9 +160,7 @@ struct {
 } status;
 status.is_active = 1;
 ```
-:::
-
-
+{{< /hintbox >}}
 布尔类型标准头文件及基本用法：
 ```c
 #include <stdbool.h>
@@ -285,7 +280,7 @@ int main() {
 
 ---
 
-::: tip 常量的高级用法
+{{< hintbox type="tips" title="常量的高级用法" >}}
 #### `#define` 的高级用法
 ```c
 // 带参数的宏
@@ -315,8 +310,7 @@ const struct Point {
 // 常量数组
 const int days[] = {31, 28, 31, 30, 31};
 ```
-:::
-
+{{< /hintbox >}}
 ---
 
 注意事项
@@ -686,7 +680,7 @@ C语言中的程序控制语句用于控制程序的执行流程，包括条件�
 
 C语言的标准输入输出功能由`stdio.h`头文件提供的一系列函数支持。这些函数提供了与用户进行交互的能力，允许程序读取用户的输入或将信息输出给用户
 
-::: important 流(stream)
+{{< hintbox type="important" title="流(stream)" >}}
 C语言的I/O设计基于流(stream)的概念，为各种设备提供了统一的接口.
 
 流(Stream): 抽象数据源/目的地：流是对输入输出设备的抽象。主要有两种基本类型：
@@ -694,9 +688,7 @@ C语言的I/O设计基于流(stream)的概念，为各种设备提供了统一�
 - 二进制流：由原始字节组成的序列
 
 常见预定义流：`stdin：标准输入流(键盘)`, `stdout：标准输出流(屏幕)`, `stderr：标准错误流(屏幕)`
-:::
-
-
+{{< /hintbox >}}
 ---
 
 ### printf() 函数
@@ -727,7 +719,7 @@ printf() 函数 用于格式化输出数据到终端或指定的输出流, `int 
 
 printf()函数向标准输出（stdout）写入数据，默认情况下就是终端屏幕。它本质上是对标准输出流的操作。在底层，printf() 使用了 stdout 这个预定义的 FILE* 流指针。
 
-::: info fprintf()
+{{< hintbox type="info" title="fprintf()" >}}
 fprintf()：类似于 printf()，但允许指定不同的流
 ```c
 FILE *file = fopen("example.txt", "w");
@@ -736,8 +728,7 @@ if (file != NULL) {
     fclose(file);
 }
 ```
-:::
-
+{{< /hintbox >}}
 ---
 
 
@@ -763,7 +754,7 @@ scanf() 函数用于从标准输入（通常是键盘）读取数据并根据指
 
 scanf()函数从标准输入（stdin）读取数据，默认情况下是从键盘读取。同样地，它也是对标准输入流的操作，使用了 stdin 这个预定义的 FILE* 流指针。
 
-::: info fscanf()
+{{< hintbox type="info" title="fscanf()" >}}
 fscanf()：类似于 scanf()，但可以从指定的流中读取数据
 ```c
 FILE *file = fopen("example.txt", "r");
@@ -774,8 +765,7 @@ if (file != NULL) {
     fclose(file);
 }
 ```
-:::
-
+{{< /hintbox >}}
 ---
 
 ### 行 I/O 函数
@@ -809,12 +799,11 @@ if (file != NULL) {
    - **`ssize_t getdelim(char **lineptr, size_t *n, int delimiter, FILE *stream);`**: 类似于`getline()`，但是可以指定分隔符而不是默认的换行符。
 ---
 
-::: tip 安全注意事项
+{{< hintbox type="tips" title="安全注意事项" >}}
 - **避免使用`gets()`**：由于缺乏对缓冲区大小的检查，可能导致缓冲区溢出，这是严重的安全隐患。应始终使用`fgets()`作为替代。
 - **注意缓冲区大小**：当使用`fgets()`时，确保传递正确的缓冲区大小参数以防止溢出。例如，如果缓冲区大小为100，则应该调用`fgets(buffer, 100, stdin)`。
 - **错误处理**：无论是使用`fgets()`还是其他I/O函数，都应该检查返回值，以便正确处理可能发生的错误情况。例如，`fgets()`在到达文件末尾或发生错误时会返回`NULL`。
-:::
-
+{{< /hintbox >}}
 ---
 
 ### 字符 I/O 函数

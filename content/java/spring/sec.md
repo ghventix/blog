@@ -37,7 +37,7 @@ public class HelloController {
 ```
 直接启动项目，访问`http://localhost:8080/hello`，页面会弹出一个HTTP Basic认证框
 
-::: warning SpringBoot1.x中开启Spring Security的配置
+{{< hintbox type="warning" title="SpringBoot1.x中开启Spring Security的配置" >}}
 在Spring Boot 1.x版本中，可以通过在application.properties或application.yml中设置`security.basic.enabled`属性来启动或禁用Spring Security的基本认证. 
 当Spring项目中引入了Spring Security依赖的时候，项目会默认开启如下配置：
 ```properties
@@ -46,9 +46,7 @@ security:
     enabled: true
 ```
 ==注意== ：Spring Boot 2.0引入了Spring Security 5，并随之移除了`security.basic.enabled`这个配置属性。在Spring Security 5中，默认情况下，如果你引入了Spring Security的依赖项，基础的安全特性会自动启用。
-::: 
-
-
+{{< /hintbox >}}
 ### Spring Security基本原理
 
 Spring Security的核心设计基于一系列过滤器（Filter）组成的过滤器链（Filter Chain），这些过滤器共同协作处理HTTP请求，确保每个请求在访问受保护资源前都经过适当的安全检查。
@@ -104,10 +102,9 @@ graph TD
 
 - **SecurityFilterChain**：从Spring Security 5.4.0开始，建议使用`SecurityFilterChain`的Bean来进行配置。这种方式更加灵活，更易于组合和重用。
 
-::: tip Spring Security 6.1新特性
+{{< hintbox type="tips" title="Spring Security 6.1新特性" >}}
 在SpringSecurity6版本中`@EnableGlobalMethodSecurity`被弃用，使用了新的注解 `@EnableMethodSecurity`。
-:::
-
+{{< /hintbox >}}
 #### 核心配置元素
 
 - **身份验证**：通过`.authenticationManager()`配置全局的身份验证策略。可以使用内存中的用户、JDBC或LDAP来存储用户信息。
@@ -436,8 +433,7 @@ public boolean login(String username, String rawPassword) {
 通过这些方式，`PasswordEncoder` 提供了一种灵活且安全的机制来处理用户密码的存储与验证，是构建安全应用的重要基石。
 
 
-::: info BCryptPasswordEncoder工作原理
-
+{{< hintbox type="info" title="BCryptPasswordEncoder工作原理" >}}
 `BCryptPasswordEncoder` 使用的是散列技术，它将密码转换成一个固定长度的串（称为散列或哈希），这个过程是不可逆的
 
 ### 盐（Salt）的角色
@@ -466,10 +462,7 @@ $2a$strength$salt$encryptedpassword
 由于加密字符串内含有生成它的盐，所以 `matches` 方法可以在不知道原始盐的情况下验证密码。
 
 这种设计巧妙地解决了需要保留盐值以供以后密码验证的问题。盐值无需单独存储，因为它已经是加密密码字符串的一部分，这也就简化了系统的设计和实现。
-:::
-
-
-
+{{< /hintbox >}}
 ## Spring Security权限管理
 
 ### @EnableMethodSecurity
@@ -530,11 +523,11 @@ public void someMethod() {
 }
 ```
 
-::: tip 实际项目中的使用建议与注意事项
+{{< hintbox type="tips" title="实际项目中的使用建议与注意事项" >}}
 1. **最小权限原则**：为每个角色或用户分配刚好足够的权限来完成其工作，避免过度授权。
 2. **使用具体权限而非泛用角色**：尽量使用`hasAuthority`指定具体权限，这样可以实现更细粒度的权限控制。
 3. **安全性与性能考量**：虽然方法级别的安全控制提供了灵活性，但也可能影响性能，特别是在复杂表达式或大量数据过滤的情况下。
 4. **测试**：确保充分测试所有安全相关的逻辑，包括边缘情况和异常处理，以防止安全漏洞。
 5. **文档化权限设计**：清晰记录每个角色和权限的定义，便于维护和审计。
 6. **自定义需求**：Spring Security高度可配置，如果标准注解不满足需求，可以通过自定义访问决策管理器等扩展点来实现更复杂的安全策略。
-:::
+{{< /hintbox >}}

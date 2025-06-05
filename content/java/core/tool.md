@@ -15,14 +15,12 @@ AQS（AbstractQueuedSynchronizer，抽象队列同步器）是Java并发包（`j
 3. **公平与非公平策略**：支持公平锁和非公平锁的实现，公平策略按照线程等待的顺序分配锁，而非公平策略允许插队，提高吞吐量。
 4. **灵活的同步模式**：既支持独占式（如ReentrantLock）也支持共享式（如Semaphore、CountDownLatch）的同步。
 
-::: tip AQS内部原理解析
+{{< hintbox type="tips" title="AQS内部原理解析" >}}
 - **同步状态管理**：使用`volatile`关键字保证状态可见性，通过CAS（Compare and Swap）操作实现状态的无锁原子更新。
 - **队列管理**：内部维护一个双向链表（Node），每个Node代表一个等待的线程。Node包含前驱和后继指针，以及线程状态等信息。
 - **等待与唤醒机制**：基于LockSupport工具类，通过park()和unpark()方法实现线程的阻塞与唤醒。
 - **模板方法设计模式**：AQS定义了一系列protected方法，子类通过重写这些方法来实现特定的同步逻辑。
-:::
-
-
+{{< /hintbox >}}
 使用AQS通常意味着你需要创建一个它的子类，并重写一些关键方法。以下是一个简化的AQS子类示例，实现一个简单的自旋锁：
 
 ```java
@@ -68,7 +66,7 @@ public class MySpinLock extends AbstractQueuedSynchronizer {
 
 在Java中，`Semaphore`提供了两种主要的构造方式，用于初始化信号量的许可数量以及（在某些情况下）是否公平策略：
 
-::: info Semaphore的创建方式
+{{< hintbox type="info" title="Semaphore的创建方式" >}}
 #### 1. 无公平性参数的构造函数
 - **非公平模式**（默认）：在这种模式下，线程获取许可的操作相对更快，因为不保证按照线程等待的顺序分配许可。这可能导致某些线程频繁获取许可，而其他线程长时间等待。适用于对吞吐量有较高要求，且对线程调度公平性要求不高的场景。
 ```java
@@ -94,8 +92,7 @@ Semaphore nonFairSemaphore = new Semaphore(3);
 // 创建一个公平的Semaphore，初始许可数为3，等待线程按照FIFO顺序获取许可
 Semaphore fairSemaphore = new Semaphore(3, true);
 ```
-:::
-
+{{< /hintbox >}}
 ### 常用方法
 
 在Java中，信号量由`java.util.concurrent.Semaphore`类表示，主要方法包括：
@@ -108,12 +105,11 @@ Semaphore fairSemaphore = new Semaphore(3, true);
 
 ### 使用场景及示例
 
-::: tip 使用场景
+{{< hintbox type="tips" title="使用场景" >}}
 - **资源计数**：控制同时访问数据库连接数、文件句柄数等有限资源。
 - **池化技术**：管理线程池、连接池等，限制同时运行的任务数。
 - **同步屏障**：可以作为一种灵活的同步机制，实现类似于CyclicBarrier的功能。
-:::
-
+{{< /hintbox >}}
 **使用流程**:
 1. **初始化信号量**：创建一个`Semaphore`对象，指定初始的许可数量。
 2. **获取许可**：在需要访问资源的线程中调用`acquire()`方法获取许可，如果没有许可可获取则阻塞。
@@ -199,16 +195,14 @@ CyclicBarrier有几种构造方法，主要的构造方法如下：
 - `CyclicBarrier(int parties)`：创建一个新的 CyclicBarrier，它将在给定数量的参与线程到达屏障时启动，不带额外的Runnable操作。
 - `CyclicBarrier(int parties, Runnable barrierAction)`：创建一个新的 CyclicBarrier，它将在给定数量的参与线程到达屏障时启动，并在每次屏障动作完成后执行给定的Runnable操作。这个Runnable会在所有线程到达屏障之后，但在释放它们之前执行，可以用于初始化下一个阶段的工作。
 
-::: tip 构造函数参数
+{{< hintbox type="tips" title="构造函数参数" >}}
 - `parties`：表示需要同步的线程数量，即屏障需要等待的线程总数。
 - `count`：初始化时等于`parties`，每当一个线程调用`await()`方法时，`count`减1，当`count`减至0时，所有等待的线程被释放。
-:::
-
-
+{{< /hintbox >}}
 ### 常用方法
 - `await()`：线程调用此方法告诉CyclicBarrier它已经到达屏障。
-    ::: info await()方法详解
-    - 当线程调用`await()`时，它首先会获取`lock`，然后将`count`减1。
+    {{< hintbox type="info" title="await()方法详解" >}}
+- 当线程调用`await()`时，它首先会获取`lock`，然后将`count`减1。
     - 如果`count`减至0，表示所有线程已到达屏障，这时：
         - 如果设置了`barrierAction`（构造函数中的Runnable），则先执行这个动作。
         - 唤醒所有等待在`condition`上的线程，然后重置`count`为`parties`，准备下一轮等待。
@@ -277,9 +271,8 @@ public class FileProcessor {
 }
 ```
 在这个例子中，我们创建了一个CyclicBarrier，参数为4，意味着我们需要等待4个线程（对应文件的4个分区）全部完成处理。当所有线程都调用了`barrier.await()`后，屏障打开，执行我们定义的Runnable，这里是合并处理结果的逻辑。每个线程代表处理文件的一个分区，处理完自己的分区后调用`await()`等待，直到所有线程都完成，然后合并结果的操作被执行。这样就确保了文件的所有分区被并行高效处理，并且只有当所有分区都处理完毕后才会进行结果的合并。
-
-
-::: tip 注意事项
+{{< /hintbox >}}
+ tip 注意事项
 - 当线程在等待过程中被中断，或者屏障被`reset()`方法重置，`count`不会归零，`generation`会递增，同时抛出`BrokenBarrierException`异常，告知等待线程屏障已损坏。
 - 如果某个线程在等待时超时（尽管CyclicBarrier本身不直接支持超时），那么它也会导致屏障被破坏。
 - 使用CyclicBarrier时，要考虑异常处理，特别是在Runnable中，确保异常不会导致整个协作进程失败。
@@ -364,28 +357,22 @@ public class CountDownLatchExample {
 }
 ```
 
-::: tip CountDownLatch底层实现原理
+{{< hintbox type="tips" title="CountDownLatch底层实现原理" >}}
 `CountDownLatch`的底层实现同样基于`AbstractQueuedSynchronizer`（AQS）。它通过维护一个内部状态（state）来记录剩余的计数。`countDown()`方法调用会减少这个状态值，而`await()`方法会让调用它的线程阻塞，直到状态值变为0。当状态值为0时，所有在`await()`上阻塞的线程会被唤醒。
 
 与`Semaphore`和`CyclicBarrier`不同，`CountDownLatch`是一次性的，一旦计数到达零，就不能再重置，也无法再次使用。这是它与`CyclicBarrier`的主要区别之一，后者是可重置的同步屏障。
-:::
-
-
-
+{{< /hintbox >}}
 ## CompletableFuture
 
 `CompletableFuture` 是 Java 8 引入的一个非常强大的异步编程工具，它是 `Future` 接口的一个扩展，不仅支持异步执行任务，还提供了丰富的组合能力，如链式调用、转换、组合多个异步操作等，使得异步编程更加灵活和高效。
 
-::: tip 为什么需要CompletableFuture
+{{< hintbox type="tips" title="为什么需要CompletableFuture" >}}
 CompletableFuture是对Future的改进
 - get()方法在Future计算完成之前会一直处在阻塞状态下，阻塞的方式和异步编程的设计理念相违背。
 - isDone()方法容易耗费cpu资源（cpu空转）
 
 对于真正的异步处理我们希望是可以通过传入回调函数，在Future结束时自动调用该回调函数，这样，我们就不用等待结果
-:::
-
-
-
+{{< /hintbox >}}
 ### 特性及原理
 1. **观察者模式**：`CompletableFuture` 内部使用了观察者模式，通过一个链表结构（`Completion` 链表）来存储一系列待执行的任务（即观察者）。当一个任务完成时，它会触发链表中的下一个任务开始执行。
 
@@ -395,11 +382,11 @@ CompletableFuture是对Future的改进
 
 4. **状态管理**：它内部维护了任务的状态，包括 `NEW`（新建）、`COMPLETING`（完成中）、`NORMAL`（正常完成）、`EXCEPTIONAL`（异常完成）等，使用 CAS（Compare and Swap）操作保证状态变更的原子性。
 
-::: tip 底层原理浅析
+{{< hintbox type="tips" title="底层原理浅析" >}}
 - **栈结构**：内部维护了一个栈结构来存储待执行的函数，这些函数会在前序任务完成后按顺序执行。
 - **线程池**：默认情况下，`CompletableFuture` 使用 `ForkJoinPool.commonPool()` 作为执行器，用户也可以指定自定义的线程池。
 - **非阻塞同步**：利用了 `LockSupport.park/unpark` 和 CAS 操作实现高效的线程同步，减少不必要的阻塞等待。
-:::
+{{< /hintbox >}}
 `CompletableFuture` 提供了一种灵活、高效的异步编程模型，非常适合构建响应式、高性能的应用程序。
 
 
@@ -415,8 +402,8 @@ CompletableFuture是对Future的改进
    - `CompletableFuture<U> supplyAsync(Supplier<U> supplier)`：异步执行Supplier提供的任务并返回一个结果。
    - `CompletableFuture<U> supplyAsync(Supplier<U> supplier, Executor executor)`
 
-   ::: tip
-    异步任务在 `CompletableFuture.supplyAsync` 等方法被调用后立即启动执行
+   {{< hintbox type="tips" title="Tips" >}}
+异步任务在 `CompletableFuture.supplyAsync` 等方法被调用后立即启动执行
    :::
 
 2. **直接创建实例**
@@ -424,8 +411,8 @@ CompletableFuture是对Future的改进
    ```java
    CompletableFuture<Void> future = new CompletableFuture<>();
    ```
-
-::: info   CompletableFuture和线程池说明
+{{< /hintbox >}}
+ info   CompletableFuture和线程池说明
 1. **默认线程池**：
    - 如果在创建`CompletableFuture`时不提供特定的`Executor`(线程池)，那么对于大多数`async`方法（如`supplyAsync(Supplier<U> supplier)`或`runAsync(Runnable runnable)`），`CompletableFuture`会默认使用`ForkJoinPool.commonPool()`作为执行异步任务的线程池。这个线程池是Java Fork/Join框架的一部分，适用于那些可以被分解为更小任务的并行计算场景。
 
@@ -523,14 +510,13 @@ CompletableFuture.supplyAsync(someSupplier, customExecutor)
 - **`isDone()`** 和 **`isCancelled()`**
    - 判断 CompletableFuture 是否已完成或已被取消。
 
-::: info 与其他并发工具的比较
-
+{{< hintbox type="info" title="与其他并发工具的比较" >}}
 - **与Future的关系**：`CompletableFuture` 是 `Future` 的扩展，增加了链式调用、组合操作等功能，而 `Future` 主要用于获取异步计算的结果，功能较为单一。
   
 - **与CountDownLatch相似之处**：两者都可以用来等待一个或多个任务的完成，但 `CompletableFuture` 更加灵活，提供了更多的控制流操作，而 `CountDownLatch` 主要用于简单地等待计数归零，以触发后续操作。
 
 - **与Promise类似**：在JavaScript中，`Promise` 是一种处理异步操作的模式，它与 `CompletableFuture` 在设计理念上非常相似，都支持链式调用、错误处理等机制，但它们分别属于Java和JavaScript的生态。
-:::
+{{< /hintbox >}}
 `CompletableFuture` 结合了多种并发工具的优点，提供了高度灵活的异步编程模型，适合构建复杂的数据流处理和异步任务链。
 
 
@@ -662,13 +648,12 @@ class NetMall {
 
 ThreadLocal，顾名思义，为线程本地变量。其核心在于为每个线程创建一个单独的变量副本，即使多个线程访问的是同一个ThreadLocal实例，它们看到的也是各自线程内部的独立副本，从而实现了线程间数据的隔离。
 
-::: info 使用场景
+{{< hintbox type="info" title="使用场景" >}}
 1. **数据库连接或Session管理**：在Web应用中，为每个请求线程绑定一个数据库连接或用户Session，确保事务处理的隔离性。
 2. **线程上下文信息传递**：如在日志记录中，每个线程记录自己的日志信息，避免了日志信息交错。
 3. **避免参数传递的复杂性**：在方法调用链路长的情况下，避免通过参数传递某些不变的上下文信息。
 4. **缓存线程相关的对象**：例如`SimpleDateFormat`等非线程安全类的实例，每个线程分配一个，避免同步开销。
-:::
-
+{{< /hintbox >}}
 **使用代码示例**:
 
 ```java
@@ -693,27 +678,22 @@ public void cleanup() {
 }
 ```
 
-::: tip 注意事项
+{{< hintbox type="tips" title="注意事项" >}}
 - **内存泄漏**：如果线程长时间存活且未调用`remove()`方法，可能导致ThreadLocalMap中的Entry引用不被垃圾回收，引发内存泄漏。
 - **非线程安全**：虽然ThreadLocal可以避免多线程间的直接数据竞争，但其内部存储的对象本身仍需考虑线程安全问题。
 - **使用范围**：适用于线程间不需要共享数据，且数据生命周期与线程相同的场景。
 
 ThreadLocal是一种强大且灵活的工具，用于解决多线程环境下数据隔离和共享的问题。但使用时需谨慎管理资源，以防止潜在的内存泄露问题。
-:::
-
-
-
+{{< /hintbox >}}
 ### 底层实现原理
 
 ThreadLocal的工作原理主要依赖于其内部类`ThreadLocalMap`，这是一个定制化的哈希映射，键是ThreadLocal实例本身，值则是线程本地存储的变量副本。
 
-::: tip threadLocals和ThreadLocalMap
+{{< hintbox type="tips" title="threadLocals和ThreadLocalMap" >}}
 每个线程的`Thread`类中都有一个名为`threadLocals`的成员变量，类型为`ThreadLocal.ThreadLocalMap`，用来存储该线程对应的ThreadLocal变量副本。
 
 当线程首次调用ThreadLocal的`set()`方法设置值时，如果该线程的`ThreadLocalMap`尚未初始化，则会创建一个新的`ThreadLocalMap`实例，并将值设置进去。之后，每次调用`get()`方法时，都会从当前线程的`ThreadLocalMap`中取出对应的值。
-:::
-
-
+{{< /hintbox >}}
 **ThreadLocal的工作原理**：
 
 1. **ThreadLocal实例化**：
@@ -732,7 +712,7 @@ ThreadLocal的工作原理主要依赖于其内部类`ThreadLocalMap`，这是�
    这是一个受保护的方法，用户可以通过覆盖它来指定线程本地变量的初始值。默认实现返回null。
 
 
-::: info ThreadLocalMap实现细节
+{{< hintbox type="info" title="ThreadLocalMap实现细节" >}}
 ==ThreadLocalMap实际上是一个简化版的哈希映射，它并没有实现Map接口，而是直接在内部实现了一套类似Map的功能==，主要用于存储ThreadLocal对象作为键（Key），以及对应的线程局部变量值作为值（Value）。
 
 **数据结构与成员变量**
@@ -771,9 +751,7 @@ static class Entry extends WeakReference<ThreadLocal<?>> {
 4. **清理**：为了防止内存泄漏，ThreadLocalMap提供了若干清理机制。例如，在get、set、replace等方法中，如果发现键为null的Entry（表示ThreadLocal对象已被GC回收），会将其移除并进行必要的整理操作。
 
 ThreadLocalMap通过在每个线程内部维护一个独立的映射表，实现了线程局部变量的隔离，有效地解决了多线程环境下变量共享的问题。其内部的哈希表结构和特殊的清理机制确保了高效且安全的访问与存储。
-:::
-
-
+{{< /hintbox >}}
 下面将通过代码和UML图解释ThreadLocal的底层原理：
 
 ```java
@@ -865,10 +843,9 @@ ThreadLocal内存泄露问题的核心在于其内部使用的ThreadLocalMap（T
 
 1. **弱引用问题**：当外部不再引用某个ThreadLocal实例时，即使它在ThreadLocalMap中仍然作为键存在，也会被垃圾回收器标记为可回收。即当外部没有强引用指向ThreadLocal对象时，垃圾回收器会回收ThreadLocal对象，但ThreadLocalMap中的Entry仍然保留，因为Entry的键是弱引用，其不会阻止垃圾回收，但Entry的值（即实际存储的数据）仍然是强引用，因此不会被垃圾回收。
 
-::: tip 导致内存泄漏的原因
+{{< hintbox type="tips" title="导致内存泄漏的原因" >}}
 当一个ThreadLocal键对象没有强引用而被垃圾回收时，对应的Entry的键变为null。此时，虽然键已经被回收，但是value仍然被Entry强引用着，无法被垃圾回收，导致内存泄漏。
-:::
-
+{{< /hintbox >}}
 2. **哈希冲突**：在哈希冲突的情况下，ThreadLocalMap会通过线性探测法寻找下一个空位或匹配的键。如果某个ThreadLocal实例被回收，但其对应的Entry仍留在Map中，那么这个Entry的位置可能会被当作是“已占用”，导致新的Entry无法插入，即使原来的Entry的键已经为null。
 
 
@@ -878,11 +855,9 @@ ThreadLocal内存泄露问题的核心在于其内部使用的ThreadLocalMap（T
   
 - **JDK 9及以后**：为了解决这个问题，JDK 9开始，ThreadLocalMap不再使用弱引用，而是直接持有一个强引用指向ThreadLocal实例。同时，它引入了一个新的机制来处理null键的问题，当检测到Entry的键为null时，会主动清理这些Entry，从而减少了内存泄露的风险。此外，JDK 9引入了`cleanSomeSlots`和`expungeStaleEntry`等方法，用于主动清理废弃的Entry。
 
-::: info 如何解决内存泄露问题
+{{< hintbox type="info" title="如何解决内存泄露问题" >}}
 **及时清理**：调用ThreadLocal的`remove`方法来显式地从当前线程的ThreadLocalMap中移除Entry，这是最直接的解决办法。通常在使用完ThreadLocal变量后，尤其是在线程结束或长时间不使用时执行。
-
-:::
-
+{{< /hintbox >}}
 最佳实践是主动管理和清理ThreadLocal，确保在不再需要时及时释放资源。因此，应当在不再使用ThreadLocal时调用`remove`方法清理。
 
 

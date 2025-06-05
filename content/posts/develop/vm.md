@@ -18,15 +18,13 @@ Virtual Machines | Linux安装  | 终端工具
 ### 虚拟交换机和网卡
 
 在VMware`虚拟网络编辑器`中，也有三个 **虚拟交换机** 分别对应不同的网络模式：
-::: info VMware相关网络虚拟设备
+{{< hintbox type="info" title="VMware相关网络虚拟设备" >}}
 VMnet0：这是VMware用于虚拟 `桥接网络` 下的虚拟交换机;
 
 VMnet1：这是VMware用于虚拟 `Host-Only` （仅主机）网络下的虚拟交换机;
 
 VMnet8：这是VMware用于虚拟 `NAT网络` 下的虚拟交换机;
-:::
-
-
+{{< /hintbox >}}
 ![](https://image.ventix.top/img02/20220122173703373.png)
 
 
@@ -46,7 +44,7 @@ vmware为我们提供了三种网络工作模式，它们分别是：Bridged(桥
 
 桥接模式下所有虚拟机都和主机在同一网段，可以把它们看成是"平等"的关系
 
-::: tip Bridged(桥接模式)配置静态IP
+{{< hintbox type="tips" title="Bridged(桥接模式)配置静态IP" >}}
 1. 在VM的虚拟机 `设置` --> `网络适配器` 将网络连接模式选择为桥接模式
     并确保 `编辑` --> `虚拟网络编辑器` 中将桥接 `VMnet0` 桥接至主机中的正确网卡
     ![](https://image.ventix.top/img02/20220122211601570.png)
@@ -71,17 +69,14 @@ GATEWAY=192.168.243.158           # 和 主机 的网关IP一致
 DNS1=192.168.243.158              # 和 主机 的网关IP一致 
 ```
 修改完成后重启网络：`service network restart `
-
-:::
-
+{{< /hintbox >}}
 验证联网情况【可以和本机互通、也可以访问互联网】
 
-::: info 主机防火墙及入站规则配置
+{{< hintbox type="info" title="主机防火墙及入站规则配置" >}}
 注意在虚拟机内能 ping 通外网，如`www.baidu.com`，但是 ping 主机 IP 没有任何反应，这种情况大概率是主机防火墙阻止了 ICMP，可以添加一条入站规则来解决：
 
 打开“Windows Defender 防火墙” -> “高级设置” -> “入站规则”，创建一条允许 ICMPv4 或 ICMPv6 的规则
-:::
-
+{{< /hintbox >}}
 桥接模式IP地址资源有限，存在IP冲突的可能，主机所在网络环境不稳定或者设备多时不建议使用
 
 
@@ -92,14 +87,13 @@ DNS1=192.168.243.158              # 和 主机 的网关IP一致
 
 
 
-::: important NAT(网络地址转换模式)设置
+{{< hintbox type="important" title="NAT(网络地址转换模式)设置" >}}
 1. 在系统的虚拟机设置中将网络连接模式设置为NAT模式：
 
 2. 通过 VMware的【虚拟网络编辑器】，查看并记住VMnet8 对应的 网关地址、子网掩码等信息
 
 3. 进入虚拟机修改配置文件， 具体操作参照：[虚拟机静态网络IP设置](#虚拟机静态网络ip)
-:::
-
+{{< /hintbox >}}
 注意：`VMware Network Adapter VMnet8 虚拟网卡` 仅仅是用于主机和VMnet8网段通信使用，它并不为VMnet8网段提供路由功能，处于虚拟NAT网络下的Guest是使用虚拟的NAT服务器连接的Internet的。
 
 VMware Network Adapter VMnet8虚拟网卡它仅仅是为Host和NAT虚拟网络下的Guest通信提供一个接口，所以，即便禁用掉这块虚拟网卡，虚拟机仍然是可以上网的，只是物理机将无法再访问虚拟机了。
@@ -126,16 +120,14 @@ VMware 点击 编辑 ——> 虚拟网络编辑器 (如图：)
 
 注意图中的 NETMASH 有误，应该是 `NETMASK`，该选项也可以配置为：`PREFIX=24`
 
-::: code-tabs#shell
-
-@tab Ubuntu
+{{< tab titles="Ubuntu,Centos7, Rocky" active="2">}}
 
 ```bash
 sudo vim /etc/netplan/00-installer-config.yaml   # 文件名可能会不同
 sudo netplan apply                               # 应用更改
 ```
 
-@tab Centos7
+---
 
 ```bash
 ip addr
@@ -144,7 +136,7 @@ service network restart  # 刷新网络服务 centos8使用: ifup  ens33
 ```
 
 
-@tab:active Rocky
+---
 
 ```bash
 ifconfig
@@ -156,7 +148,8 @@ sudo nmcli connection reload && sudo nmcli connection up ens160
 # 也可以使用 systemctl 重启 NetworkManager 服务
 systemctl restart NetworkManager
 ```
-:::
+{{< /tab >}}
+
 
 ::: details CentOS —— ifcfg-ens33
 
@@ -219,7 +212,7 @@ network:
 ---
 
 2. 给VMware下的Linux扩展磁盘空间（以CentOS7为例）
-::: info 扩容步骤
+{{< hintbox type="info" title="扩容步骤" >}}
 一 关闭虚拟机，删除快照，按如下步骤扩容 ：
 
 `VM -> Settings... -> Hardware -> Hard Disk -> Utilities -> Expand`
@@ -264,21 +257,19 @@ lvm> lvextend -L +29.9G /dev/centos/root　　#扩展已有卷的容量（实际
 lvm> pvdisplay　　　　　　　　　　　　　　    #查看卷容量，这时你会看到一个很大的卷了
 lvm> quit　　　　　　　　　　　　　　　　　    #退出
 ```
-:::
+{{< /hintbox >}}
 以上只是卷扩容了，下面是文件系统的真正扩容，输入以下命令：
-::: tabs
-@tab Centos6
+{{< tab titles="Centos6,Centos7+" active="0" >}}
 ```bash
 resize2fs /dev/centos/root
 ```
 
-@tab Centos7+
+---
+
 ```bash
 xfs_growfs /dev/centos/root
 ```
-:::
-
-
+{{< /tab >}}
 <br/>
 
 ### 虚拟机自启动设置
@@ -362,7 +353,7 @@ vagrant up
 ```
 首次执行会先安装再启动，之后就是启动的功能（注意要在Vagrantfile所在的目录执行）
 
-::: info Vagrant常用命令
+{{< hintbox type="info" title="Vagrant常用命令" >}}
 ```shell
 vagrant status         #查看虚拟机状态
 vagrant ssh            #以 vagrant 用户直接登入虚拟机中，使用 exit; 退出
@@ -373,9 +364,7 @@ vagrant resume         #恢复虚拟机
 vagrant reload         #重载虚拟机(可能会重启失败，需要重启宿主机才能开机虚拟机)
 vagrant destroy        #删除虚拟机
 ```
-:::
-
-
+{{< /hintbox >}}
 配置私有网络：
 
 上述创建的虚拟机网络默认使用的是 `网络地址转换（NAT）+ 端口转发` 的方式，
@@ -443,7 +432,7 @@ end
 - 配置静态IP：IPv4选项中选择 `munual` 而不是 `dhcp` , 并添加自定义IP
 
 
-::: tip Windows Terminal 连接 VM 中的虚拟机
+{{< hintbox type="tips" title="Windows Terminal 连接 VM 中的虚拟机" >}}
 前置条件：VM中的Linux虚拟机需要运行 sshd 服务，且防火墙开放22端口
 
 ```bash
@@ -464,8 +453,7 @@ ssh root@192.168.243.222
     "icon": "xxx.png"
 }
 ```
-:::
-
+{{< /hintbox >}}
 在重新安装系统，但是使用了与之前相同的IP，在终端中可能会出现：
 
 ```bash
@@ -641,21 +629,19 @@ cat /etc/shells
 ```
 正常情况下，应该是没有/bin/zsh的, 解决方法很简单，使用apt-get或者yum安装即可
 
-::: code-tabs#shell
 
-@tab Centos
+{{< tab titles="Centos,Ubuntu" active="0">}}
 
 ```bash
 yum install zsh
 ```
 
-@tab Ubuntu
+---
 
 ```bash
 apt-get install zsh
 ```
-:::
-
+{{< /tab >}}
 
 安装后，重新使用`cat /etc/shells`命令查看，最后，设置为默认shell并重启终端：
 

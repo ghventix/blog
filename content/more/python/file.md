@@ -26,7 +26,7 @@ print(content)
 file.close()
 ```
 
-::: info open()函数
+{{< hintbox type="info" title="open()函数" >}}
 - 作用：用于打开文件，并返回一个文件对象，以便后续对文件进行读取或写入操作。
 - 语法：`open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)`
 - 常用参数：
@@ -39,8 +39,7 @@ file.close()
     - 'b'：二进制模式，用于处理二进制文件。
     - 't'：文本模式，用于处理文本文件。
 - 其他参数：包括 buffering、encoding、errors、newline、closefd 和 opener 等，用于指定文件的缓冲设置、编码方式和错误处理等。
-:::
-
+{{< /hintbox >}}
 ### 文件的读写
 
 在 Python 中，文件操作提供了多种读写函数来处理文件的读取和写入。下面是对一些常见的文件读写函数及其参数的详细介绍：
@@ -164,13 +163,12 @@ with open('output.txt', 'w', encoding='utf-8') as file:
     file.write(content)
 ```
 
-::: danger 编码和解码
+{{< hintbox type="danger" title="编码和解码" >}}
 - 在读取文件时，要确保使用正确的编码格式，否则可能会出现乱码问题。
 - 在写入文件时，要使用与读取时相同的编码格式，以确保数据的一致性。
 - 如果文件的编码格式不明确，可以尝试不同的编码格式进行读取，找到正确的编码格式。
 - 在处理非文本文件时（例如图片、视频等），不需要进行编码和解码操作，直接读写二进制数据即可。
-:::
-
+{{< /hintbox >}}
 ### 文件路径问题
 
 在 Python 的文件操作中，路径问题是一个重要的考虑因素。正确处理路径可以确保程序能够准确找到目标文件或目录，并进行相应的操作。下面是对文件路径问题的详细介绍，以及相关的代码示例和注意事项：
@@ -213,13 +211,11 @@ file_path = Path(current_dir) / 'example.txt'
 print('文件路径:', file_path)
 ```
 
-::: danger 文件路径注意事项
+{{< hintbox type="danger" title="文件路径注意事项" >}}
 - 在构建文件路径时，要注意使用正确的路径分隔符，Unix-like 系统使用斜杠（/），Windows 系统使用反斜杠（\）。
 - 可以使用 `os.sep` 或 `Path` 对象的 `Path.sep` 属性获取当前操作系统的路径分隔符。
 - 在跨平台开发时，建议使用 `os.path.join()` 或 `Path` 对象来构建文件路径，以保证跨平台的兼容性。
-:::
-
-
+{{< /hintbox >}}
 ### 当前文件所在目录
 
 有很多文章和教程都使用`os.path.join(os.getcwd(), 'example.txt')`来获取文件所在目录并用来拼接当前目录中其他文件的绝对路径，有时候或许没问题，但当python文件处于项目中较深层次的目录时，这样做就会出错，
@@ -324,12 +320,11 @@ import os
 current_dir = os.getcwd()
 print(f'当前工作目录：{current_dir}')
 ```
-::: danger 关于os.getcwd()的高度注意事项
+{{< hintbox type="danger" title="关于os.getcwd()的高度注意事项" >}}
 `os.getcwd()`获取到的是当前工作目录，==不一定是文件所在的实际目录！！！==
 
 若需要准确获取当前文件所在目录请参照：[获取当前文件所在目录章节](/AI/zh/python/base/file.html#当前文件所在目录)
-:::
-
+{{< /hintbox >}}
 ### os.listdir
 返回指定目录中的文件和目录列表。
 参数 path 是要列出的目录路径。

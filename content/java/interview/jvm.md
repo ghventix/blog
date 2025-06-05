@@ -16,7 +16,7 @@ weight: 30
 3. **Application 类加载器**： 负责加载应用程序类路径（`CLASSPATH`）下的类。
 4. **自定义类加载器**： 用户自定义的类加载器，扩展类加载机制。 继承 `java.lang.ClassLoader` 类并重写 `findClass` 和 `loadClass` 方法。
 
-::: tip JVM类加载过程
+{{< hintbox type="tips" title="JVM类加载过程" >}}
 1. **加载（Loading）**： 读取字节码文件。 创建 `Class` 对象。 将 `Class` 对象与类加载器关联。
 2. **链接（Linking）**：
    - **验证（Verification）**：确保字节码文件符合 JVM 规范。
@@ -24,9 +24,7 @@ weight: 30
    - **解析（Resolution）**：将符号引用解析为直接引用。
 3. **初始化（Initialization）**： 执行静态初始化块和静态变量的赋值操作。 
 使用，卸载
-:::
-
-
+{{< /hintbox >}}
 ### 双亲委派机制
 
 当一个类加载器收到类加载请求时，首先委托给父类加载器去加载。递归向上，直到最顶层的 Bootstrap 类加载器。如果父类加载器无法加载（即在其加载路径中找不到指定的类），子类加载器才会尝试自己加载。 **双亲委派模型的好处**：
@@ -41,7 +39,7 @@ weight: 30
 
 
 ### 运行时数据区
-::: info JVM内存划分
+{{< hintbox type="info" title="JVM内存划分" >}}
 - 程序计数器：线程私有，用于记录当前线程所执行的字节码指令的位置。
 - Java虚拟机栈：线程私有，用于存储局部变量、操作数栈、动态链接和方法出口等信息，每个方法被调用时都会创建一个新的栈帧。
 - 本地方法栈：线程私有，与Java虚拟机栈类似，但用于支持Native方法的调用。
@@ -50,19 +48,16 @@ weight: 30
 - 方法区：线程共享，存储已加载的类信息、常量、静态变量、即时编译后的代码等数据。
 
 - 直接内存：可以通过`java.nio.ByteBuffer`的`allocateDirect()`方法来分配和使用
-:::
-
+{{< /hintbox >}}
 方法区只是一个规范，其实现方式在jdk1.7及之前为永久代，jdk1.8则为元空间（MetaSpace），且元空间存在于本地内存（Native Memory）
 
 - 永久代中的 interned Strings(字符串常量池）和 class static variables(类静态变量) 转移到了Java heap （JDK1.7）
 
-::: tip Java8为什么要将永久代替换成Metaspace ?
+{{< hintbox type="tips" title="Java8为什么要将永久代替换成Metaspace ?" >}}
 - 字符串存在永久代中，容易出现性能问题和内存溢出
 - 类及方法的信息等比较难确定其大小，因此对于永久代的大小指定比较困难，太小容易出现永久代溢出，太大则容易导致老年代溢出
 - 永久代会为GC带来不必要的复杂度，并且回收效率偏低。
-:::
-
-
+{{< /hintbox >}}
 ### 内存溢出
 
 **JVM 方法区是否会出现内存溢出?**
@@ -161,7 +156,7 @@ Parallel Scavenge 使用标记-复制算法，Parallel Old 使用标记-整理�
 ![堆内存划分](https://image.ventix.top/java/image-20220216221349177.png)
 
 
-::: info Heap
+{{< hintbox type="info" title="Heap" >}}
 #### **年轻代（Young Generation）**：
 年轻代主要存放新创建的对象，内存大小相对会比较小，垃圾回收会比较频繁。年轻代分 成1个 **Eden Space** 和2个 **Suvivor Space**（from 和to）
    - **Eden Space**：这是年轻代中最大的部分，新创建的对象首先在这里分配。
@@ -172,16 +167,7 @@ Parallel Scavenge 使用标记-复制算法，Parallel Old 使用标记-整理�
 
 #### **永久代（Permanent Generation）/ 元空间（Metaspace）**：
 用于存储类的元数据、静态变量、常量池等信息。在JDK 1.8中，永久代被元空间（Metaspace）取代。
-:::
-
-
-
-
-
-
-
-
-
+{{< /hintbox >}}
 **为什么 Java 新生代被划分为 S0、S1 和 Eden 区？**
 新生代被划分为 Eden 区和两个 Survivor 区（S0 和 S1），这样可以在 Minor GC 时使用复制算法，将存活对象从 Eden 区复制到一个 Survivor 区，另一个 Survivor 区作为备用，这样可以高效地回收短生命周期的对象。
 
@@ -192,7 +178,7 @@ Parallel Scavenge 使用标记-复制算法，Parallel Old 使用标记-整理�
 ### 垃圾回收方式
 
 
-::: info 常见垃圾回收方式
+{{< hintbox type="info" title="常见垃圾回收方式" >}}
 #### 部分收集器（Partial GC）
 - **Minor GC / Young GC**：这是年轻代（Young Generation）的垃圾回收过程，主要发生在Eden区。当Eden区满时，Minor GC会被触发，将存活的对象移动到Survivor区或晋升到老年代。Minor GC通常频率较高，停顿时间较短。
 
@@ -209,10 +195,7 @@ Parallel Scavenge 使用标记-复制算法，Parallel Old 使用标记-整理�
 #### Mixed GC
 
 Mixed GC是一个比较新的概念，主要出现在现代的垃圾回收器如G1（Garbage First）中。它是一种混合了年轻代和老年代回收的策略，在清理年轻代的同时，也会清理一部分老年代区域，这种策略有助于减少Full GC的发生，降低停顿时间。
-:::
-
-
-
+{{< /hintbox >}}
 **JVM 新生代垃圾回收如何避免全堆扫描？**
 新生代垃圾回收通过使用卡表（Card Table）和记忆集（Remembered Set）来跟踪跨代引用，从而避免全堆扫描。卡表记录了老年代对象对新生代对象的引用，记忆集记录了跨代引用的变化。
 
@@ -274,7 +257,7 @@ JVM 垃圾回收调优的主要目标是减少停顿时间、提高吞吐量和�
 
 ### 内存泄漏分析
 进行内存泄漏分析的方法包括：
-::: info 内存泄漏分析过程
+{{< hintbox type="info" title="内存泄漏分析过程" >}}
 1. 生成堆转储文件（Heap Dump）
 ```bash
 ps -ef | grep java  # 或者使用jps, 找到 Java 进程的 PID
@@ -301,9 +284,7 @@ java -XX:+HeapDumpOnOutOfMemoryError -XX:OnError="sh /path/to/your/script.sh" -j
   - 确保对象在不再需要时被及时释放。避免不必要的全局变量和静态变量，防止对象长时间持有。
   - 根据应用的特点调整垃圾回收器和堆内存大小。
   - 进行压力测试，模拟高负载场景，验证内存使用情况。
-:::
-
-
+{{< /hintbox >}}
 ### 频繁FullGC
 
 首先要先明白什么情况下会触发Full GC:
@@ -314,8 +295,7 @@ java -XX:+HeapDumpOnOutOfMemoryError -XX:OnError="sh /path/to/your/script.sh" -j
 - 永久代（Metaspace）空间不足
 - 系统显式请求: 调用 System.gc() 方法可能会触发 Full GC
 
-::: tip 问题排查示例
-
+{{< hintbox type="tips" title="问题排查示例" >}}
 1. 通过 JVM 提供的工具（如 `jstat, jmap, jvisualvm`）或第三方监控工具（如 `Prometheus + Grafana, GCeasy` 等）来收集和分析垃圾回收的日志。
 重点关注 Full GC 的频率、持续时间和堆内存使用情况。观察是否有明显的 Full GC 频率增加的趋势，以及每次 Full GC 后老年代（Old Generation）的内存占用是否显著下降。
 
@@ -328,8 +308,7 @@ java -XX:+HeapDumpOnOutOfMemoryError -XX:OnError="sh /path/to/your/script.sh" -j
   - 及时释放不再使用的资源，如关闭流、断开数据库连接等。
 
 4. 重复测试，持续监控
-:::
-
+{{< /hintbox >}}
 代码中可能会出现的问题及解决方案：
 - ==HashMap缓存未及时清理== : 实现缓存淘汰策略，如 LRU（最近最少使用）、TTL（生存时间），并通过定时任务定期清理过期数据。
 - ==循环内连续创建了多个大对象== : 尽量减少大对象的创建频率，考虑使用对象池模式来重用已存在的对象，或者将大对象拆分为更小的部分逐步处理。
@@ -351,9 +330,7 @@ java -XX:+HeapDumpOnOutOfMemoryError -XX:OnError="sh /path/to/your/script.sh" -j
 
 JVM 配置参数种类繁多，涵盖了内存管理、垃圾回收、性能优化等多个方面。以下是一些常用的 JVM 配置参数：
 
-::: tabs
-
-@tab:active 堆内存
+{{< tab titles="堆内存,永久代/元空间,垃圾回收,性能优化,日志和调试,其他配置" active="0" >}}
 - **-Xms**：初始堆内存大小。
   ```sh
   -Xms512m
@@ -385,7 +362,8 @@ JVM 配置参数种类繁多，涵盖了内存管理、垃圾回收、性能优�
   -XX:MaxDirectMemorySize=256m
   ```
 
-@tab 永久代/元空间
+---
+
 - **-XX:PermSize**（JDK 7 及之前）：初始永久代大小。
   ```sh
   -XX:PermSize=64m
@@ -403,7 +381,7 @@ JVM 配置参数种类繁多，涵盖了内存管理、垃圾回收、性能优�
   -XX:MetaspaceSize=64m
   ```
 
-@tab 垃圾回收
+---
 
 #### 选择垃圾回收器
 - **-XX:+UseSerialGC**：使用 Serial 垃圾回收器。
@@ -457,7 +435,7 @@ JVM 配置参数种类繁多，涵盖了内存管理、垃圾回收、性能优�
   -XX:+UseCMSCompactAtFullCollection
   ```
 
-@tab 性能优化
+---
 
 #### JIT 编译器
 - **-XX:+TieredCompilation**：启用分层编译。
@@ -493,7 +471,7 @@ JVM 配置参数种类繁多，涵盖了内存管理、垃圾回收、性能优�
   -XX:+UseStringDeduplication
   ```
 
-@tab 日志和调试
+---
 
 #### GC 日志
 - **-Xlog:gc**:file=gc.log:time,uptime,pid,tid,level:filecount=10,filesize=10M**：启用详细的 GC 日志。
@@ -521,7 +499,8 @@ JVM 配置参数种类繁多，涵盖了内存管理、垃圾回收、性能优�
   -XX:+PrintGCDateStamps
   ```
 
-@tab 其他配置
+---
+
 #### 并发线程数
 - **-XX:ParallelGCThreads**：并行垃圾回收线程数。
   ```sh
@@ -545,21 +524,7 @@ JVM 配置参数种类繁多，涵盖了内存管理、垃圾回收、性能优�
   ```sh
   -XX:G1MaxNewSizePercent=60
   ```
-:::
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+{{< /tab >}}
 **Q16: 什么是 Java 中的 JIT（Just-In-Time）?**
 - **答案**：JIT 编译器是 JVM 的一部分，用于在运行时将字节码编译成本地机器码，提高执行效率。JIT 编译器会选择热点代码进行编译，减少解释执行的开销。
 

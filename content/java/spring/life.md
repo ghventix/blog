@@ -112,7 +112,7 @@ public class MyBean implements ApplicationContextAware {
 通过实现这些`Aware`接口，开发者可以利用Spring容器的强大功能，让Bean更加灵活和强大。然而，需要注意的是，直接使用这些接口会增加代码与Spring框架的耦合度，因此在不需要特定功能时，应尽量避免使用。
 
 
-::: tip Aware相关接口的执行顺序
+{{< hintbox type="tips" title="Aware相关接口的执行顺序" >}}
 如果一个Bean同时实现了`BeanNameAware`、`BeanFactoryAware`和`ApplicationContextAware`这三个接口，Spring在实例化和初始化该Bean时，调用这些接口方法的顺序是固定的：
 
 1. **BeanNameAware.setBeanName(String beanName)**：首先，Spring会调用`setBeanName`方法，传递给Bean它的名称（ID）。这意味着Bean可以在这个阶段了解到它在配置中的逻辑名称。
@@ -122,9 +122,7 @@ public class MyBean implements ApplicationContextAware {
 3. **ApplicationContextAware.setApplicationContext(ApplicationContext applicationContext)**：最后，如果Bean也实现了`ApplicationContextAware`，Spring会调用`setApplicationContext`方法，传递ApplicationContext的引用。ApplicationContext是BeanFactory的高级形式，提供了更多如消息资源、事件发布等服务。
 
 总结起来，调用顺序是：**BeanNameAware → BeanFactoryAware → ApplicationContextAware**。这样的顺序保证了Bean可以逐步获得越来越多的上下文信息，从最基础的Bean名称开始，直到拥有整个应用上下文的访问权限。在实际开发中，根据具体需求选择实现相应的Aware接口，以获取必要的环境信息和支持。
-:::
-
-
+{{< /hintbox >}}
 ### BeanPostProcessor
 在Spring框架中，`BeanPostProcessor`接口是一个非常重要的扩展点，它允许开发者干预Bean的初始化过程，通过自定义逻辑在Bean的初始化前后添加额外的操作。这使得开发者能够对Bean进行额外的处理，如属性修改、代理生成等，而无需修改Bean本身的代码
 
@@ -192,7 +190,7 @@ public class AppConfig {
 - 高级的Bean实例化控制，如基于类型或条件的实例化替换。
 - 控制某些Bean是否需要属性填充。
 
-::: tip 使用BeanPostProcessor接口的注意事项
+{{< hintbox type="tips" title="使用BeanPostProcessor接口的注意事项" >}}
 `BeanPostProcessor`接口在Spring框架中扮演着极其关键的角色，允许开发者在Bean的初始化前后插入自定义的处理逻辑。然而，在使用这个接口时，有几个重要的注意事项需要遵循，以确保其正确且高效地工作：
 
 1. **全局影响**：与一些仅针对特定Bean的配置不同，一旦将`BeanPostProcessor`实现类注册到Spring容器中，它将会影响容器中几乎所有Bean的实例化过程。这意味着你需要小心设计你的逻辑，避免对不期望的Bean产生副作用。
@@ -206,10 +204,7 @@ public class AppConfig {
 5. **资源消耗**：由于`BeanPostProcessor`应用于每个Bean，因此它可能会增加应用的启动时间和资源消耗。特别是当处理逻辑复杂或涉及到大量Bean时，这一点尤为重要。
 
 6. **谨慎修改Bean**：在`BeanPostProcessor`中修改Bean的状态时要格外小心，确保不会破坏Bean的预期行为或导致不可预料的后果。特别是对于第三方库的Bean，直接修改可能违反其内部假设，导致运行时错误。
-:::
-
-
-
+{{< /hintbox >}}
 ### 初始化Bean
 初始化Bean主要包括实现接口和声明`init-method`两种方式。这些机制允许开发者在Bean被Spring容器完全初始化后执行自定义的初始化逻辑。
 
@@ -294,17 +289,14 @@ public class MyBean {
 }
 ```
 
-::: tip 初始化顺序
+{{< hintbox type="tips" title="初始化顺序" >}}
 - 当一个Bean同时实现了`InitializingBean`接口、声明了`init-method`，以及使用了`@PostConstruct`注解时，Spring会按照以下顺序调用这些初始化方法：
   1. `@PostConstruct`注解的方法（如果存在）。
   2. `InitializingBean`的`afterPropertiesSet()`方法。
   3. `init-method`指定的方法。
 
 - 开发者应根据实际需求选择合适的初始化机制，避免不必要的复杂性，保持代码的清晰和可维护性。
-:::
-
-
-
+{{< /hintbox >}}
 ### 销毁Bean
 
 在Spring框架中，销毁Bean也有几种不同的机制，包括实现特定接口和声明`destroy-method`，以便在Bean不再需要时执行清理或资源释放操作。
@@ -387,7 +379,7 @@ public class MyBean {
 }
 ```
 
-::: tip 注意事项和执行顺序
+{{< hintbox type="tips" title="注意事项和执行顺序" >}}
 - 对于单例（singleton）的Bean，Spring容器管理其完整的生命周期，包括销毁过程，因此`destroy-method`、`DisposableBean`的`destroy()`方法以及`@PreDestroy`注解的方法会被调用。但对于原型（prototype）scope的Bean，Spring容器在创建后即交给客户端管理，不负责销毁，因此不会调用销毁方法。
 - 当一个Bean同时实现了`DisposableBean`接口、声明了`destroy-method`，以及使用了`@PreDestroy`注解时，Spring会按照以下顺序调用这些销毁方法：
   1. `@PreDestroy`注解的方法（如果存在）。
@@ -395,9 +387,7 @@ public class MyBean {
   3. `destroy-method`指定的方法。
 
 开发者应根据Bean的实际需求选择合适的销毁机制，确保资源得到恰当的管理和释放，避免内存泄漏和资源占用问题。
-:::
-
-
+{{< /hintbox >}}
 ### 完整的生命周期
 
 Spring Bean的生命周期从Bean的定义开始，经过实例化、属性填充、初始化、使用，直到最终的销毁，是一个完整的过程。在此过程中，SpringAOP主要在Bean实例化后但在初始化前后介入，通过代理模式来增强Bean的功能。以下是Spring Bean生命周期的详细步骤，以及Spring AOP的作用位置，最后附上一个简化的Mermaid流程图表示。

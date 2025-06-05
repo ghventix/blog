@@ -35,11 +35,10 @@ rd 目录名（文件夹）
 # 强制删除文件文件夹和文件夹内所有文件
 rd /s /q 盘符:\某个文件夹
 ```
-::: info rd 或 rmdir 命令参数
+{{< hintbox type="info" title="rd 或 rmdir 命令参数" >}}
 - `/S`：删除指定目录及其所有子目录。
 - `/Q`：安静模式，与`/S`一起使用时不会提示确认信息。
-:::
-
+{{< /hintbox >}}
 3. 文件操作（复制，移动，删除）
 
 ```bash
@@ -54,16 +53,13 @@ del 文件名
 # 强制删除文件，文件名必须加文件后缀名
 del /f /s /q 盘符:\文件名 
 ```
-::: info del命令参数
+{{< hintbox type="info" title="del命令参数" >}}
 - `/F`：强制删除只读文件。
 - `/Q`：安静模式，在删除文件时不提示用户确认。
 - `/P`：删除每个文件之前提示用户确认。
 - `/S`：删除指定目录及其子目录下的匹配文件。
 - `/A`：根据属性选择要删除的文件。例如：`/A:S` 表示删除隐藏文件。
-:::
-
-
-
+{{< /hintbox >}}
 <br/>
 
 ### 进程和服务
@@ -74,7 +70,7 @@ netstat -ano | findstr 8102  # 查找指定端口号的进程信息（进程ID�
 taskkill /pid 45768 /f       # 强杀 指定id（45768）的进程
 ```
 
-::: info taskkill命令参宿解释
+{{< hintbox type="info" title="taskkill命令参宿解释" >}}
 `/P` [password] 为提供的用户上下文指定密码。如果忽略，提示输入。
 `/F` 指定要强行终止的进程。
 `/FI` filter 指定筛选进或筛选出查询的的任务。
@@ -82,9 +78,7 @@ taskkill /pid 45768 /f       # 强杀 指定id（45768）的进程
 `/IM` image name 指定要终止的进程的映像名称。通配符 '*'可用来指定所有映像名。
 `/T` Tree kill: 终止指定的进程和任何由此启动的子进程。
 `/?` 显示帮助/用法。
-:::
-
-
+{{< /hintbox >}}
 ### 网络相关命令
 
 ```bash
@@ -222,7 +216,7 @@ generateHosts=false
 
 `:wq`保存退出
 
-::: tip 修改hosts
+{{< hintbox type="tips" title="修改hosts" >}}
 ```bash
 sudo vim /etc/hosts
 ```
@@ -230,8 +224,7 @@ sudo vim /etc/hosts
 ```bash
 127.0.0.1       Ubuntu22
 ```
-:::
-
+{{< /hintbox >}}
 修改后需要重启子系统才生效，在Windows终端中使用下列命令：
 
 ```bash
@@ -636,11 +629,10 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 
 Office下载工具：https://www.officetool.plus/zh-cn/
 
-::: tip Activator
+{{< hintbox type="tips" title="Activator" >}}
 GitHub：https://github.com/zbezj/HEU_KMS_Activator/releases
 
 夸克网盘：https://pan.quark.cn/s/1e265d309856
 
 百度网盘: https://pan.baidu.com/s/1xv4Y9WN2JHyJ5RdupC44mw 提取码: yqrn
-:::
-
+{{< /hintbox >}}

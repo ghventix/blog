@@ -94,7 +94,7 @@ JDK 8的第一个正式版本原定于2013年9月发布，最终还是跳票到�
 
 2019年2月，在JDK12发布前夕，Oracle果然如之前宣布那样在六个月之后就放弃了对上一个版本OpenJDK的维护，RedHat同时从Oracle手上接过OpenJDK 8和OpenJDK 11的管理权利和维护职责。Oracle不愿意在旧版本上继续耗费资源，而RedHat或者说它背后的IBM又乐意扩大自己在Java社区的影响力，这是一笔双赢的交易。RedHat代替Oracle成为JDK历史版本的维护者，应该有利于Java的持续稳定，但从技术发展角度来看，这并不能为Oracle领导Java社区的局面带来根本性的改变，毕竟要添加新的或实验性的功能，仅会针对Java的最新版本，而不会在旧版本上动手。
 
-::: tip javax与jakarta
+{{< hintbox type="tips" title="javax与jakarta" >}}
 从JDK 11开始，Java社区还有一个重要的变迁，那就是Java EE（Java Platform, Enterprise Edition）相关技术的转让和重命名。原本属于Java EE技术栈下的API，比如Servlet、JPA、EJB等，它们的包名都是以`javax.*`开头。随着Java EE的管理权从Oracle转移到Eclipse基金会，并且为了与Oracle保持品牌区分，这些API被重命名为Jakarta EE，并且包名前缀从`javax.*`变更为`jakarta.*`。
 
 以下是JDK 11版本以后`javax`与`jakarta`之间关系的几个关键点：
@@ -110,8 +110,7 @@ JDK 8的第一个正式版本原定于2013年9月发布，最终还是跳票到�
 5. **长期影响**：这次变更不仅影响了API的命名，还可能影响到开发者的日常开发、构建工具的配置、以及应用程序的部署和运行环境。长远看，它促进了企业级Java生态系统的现代化和开源化发展。
 
 因此，对于使用JDK 11及以上版本进行开发的项目，应当考虑逐步过渡到`jakarta.*`包下的API，确保与未来的Java生态系统保持一致并充分利用最新的功能和安全更新。
-:::
-
+{{< /hintbox >}}
 ### 6 JDK12
 2019年3月20日，JDK 12发布，只包含8个JEP，其中主要有Switch表达式、Java微测试套件（JMH）等新功能，最引人注目的特性无疑是加入了由RedHat领导开发的Shen-andoah垃圾收集器。Shenandoah作为首个由非Oracle开发的垃圾收集器，其目标又与Oracle在JDK 11中发布的ZGC几乎完全一致，两者天生就存在竞争。Oracle马上用实际行动抵制了这个新收集器，在JDK 11发布时才说应尽可能保证OracleJDK和OpenJDK的兼容一致，转眼就在OracleJDK 12里把Shenandoah的代码通过条件编译强行剔除掉，使其成为历史上唯一进入了OpenJDK发布清单，但在OracleJDK中无法使用的功能。
     

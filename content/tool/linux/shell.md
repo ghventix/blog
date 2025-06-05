@@ -15,14 +15,12 @@ echo $SHELL          # /bin/bash
 cat /etc/shells      # 查看系统已有的shell
 ```
 
-::: info Shell环境类型
-
+{{< hintbox type="info" title="Shell环境类型" >}}
 - **Bash（Bourne Again Shell）**：最常用的 Shell，兼容 Bourne Shell。
 - **Zsh**：功能丰富的 Shell，支持插件和主题，用户体验更好。
 - **Ksh（Korn Shell）**：结合了 C Shell 和 Bourne Shell 的特点，适合脚本编写。
 - **Tcsh/Csh**：C Shell 及其改进版本，语法更接近 C 语言。
-:::
-
+{{< /hintbox >}}
 ### 脚本执行方式
 
 Shell 脚本通常以 `.sh` 为扩展名，第一行应包含解释器路径，如 `#!/bin/bash`。
@@ -66,14 +64,11 @@ readonly CONSTANT=42     # 定义常量
 ```
 注意：==变量赋值时等号两边不能有空格== ，还有`$VARIABLE`紧邻 `.` 或 `-` 时几乎都是正常的，但是紧邻其他字母时会将整体作为一个变量名，如`echo $VARIABLENAME`会显示为空
 
-::: tip 变量命名规则
-
+{{< hintbox type="tips" title="变量命名规则" >}}
 1. 名称格式：变量名只能包含字母（a-z, A-Z）、数字（0-9）和下划线（_）。不能以数字开头。
 
 2. 大小写：Shell 变量是区分大小写的。通常情况下，环境变量和导出的变量都使用大写字母，而局部变量使用小写字母或混合大小写。
-
-:::
-
+{{< /hintbox >}}
 使用`$`直接引用变量，如`$VARIABLE`，如果变量名后面紧跟其他字符，可能会导致解析错误。
 
 在脚本中，尤其是在处理字符串拼接或者当变量名紧邻其他字符时，建议使用花括号 `{}` 来明确变量边界
@@ -146,40 +141,7 @@ $(ls | wc -l) 等同于 `ls | wc -l`
 3. **数组（Array）**：一组有序的值，可以通过索引来访问其中的元素。
 
 
-::: tabs
-
-@tab: active 字符串（String）
-
-```bash
-# 定义字符串
-greeting='Hello, $USER!'
-echo $greeting  # 输出: Hello, $USER!
-
-greeting="Hello, $USER!"
-echo $greeting  # 输出: Hello, root! (假设当前用户是root)
-
-# 字符串拼接
-first_name="John"
-last_name="Doe"
-full_name="$first_name $last_name"
-echo $full_name  # 输出: John Doe
-
-# 字符串截取
-text="Hello, World!"
-echo ${text:0:5}  # 输出: Hello
-echo ${text:7}    # 输出: World!
-```
-
-1. **单引号与双引号的区别**
-    - **单引号 `'...'`**： 在单引号内的所有字符都被视为普通字符，不会进行变量替换或转义处理。
-    - **双引号 `"..."`**： 双引号内的内容允许变量替换和转义字符（如 `\n`, `\t` 等）。
-
-2. **字符串拼接**:  直接将两个字符串放在一起即可实现拼接
-
-3. **字符串截取**: 使用 `${string:start:length}` 语法来截取子串。
-
-@tab 数组（Array）
-
+{{< tab titles="数组（Array）" active="0" >}}
 ```bash
 # 定义数组
 fruits=("apple" "banana" "cherry")
@@ -215,12 +177,7 @@ unset fruits
 3. 数组拼接：可以通过直接赋值的方式将一个数组的元素添加到另一个数组中。
 
 4. 删除数组元素：使用 `unset` 命令删除数组中的特定元素。
-
-:::
-
-
-
-
+{{< /tab >}}
 ### 环境变量
 
 在 Linux 系统中，环境变量（Environment Variables）是操作系统或用户定义的动态值
@@ -311,8 +268,7 @@ sudo systemctl daemon-reexec && sudo systemctl restart myapp
 
 
 
-::: tip 全局 Bash 配置文件
-
+{{< hintbox type="tips" title="全局 Bash 配置文件" >}}
 在不同的 Linux 发行版中，全局 Bash 配置文件的命名可能会有所不同：  
 
 1. **Debian / Ubuntu 系列（包括 Debian、Ubuntu、Linux Mint 等）**  
@@ -320,17 +276,8 @@ sudo systemctl daemon-reexec && sudo systemctl restart myapp
    
 2. **Red Hat / CentOS / Rocky Linux / AlmaLinux / Fedora 系列**  
    - 采用 `/etc/bashrc`，而不是 `/etc/bash.bashrc`。  
-   - `/etc/profile` 中通常会调用 `/etc/bashrc` 以确保其被加载。  
-
-:::
-
-
-
-
-
-
-
-
+   - `/etc/profile` 中通常会调用 `/etc/bashrc` 以确保其被加载。
+{{< /hintbox >}}
 ### shell特殊变量
 
 
@@ -652,8 +599,7 @@ FILE="/path/to/newfile"
 ```
 
 
-::: tip 注意事项
-
+{{< hintbox type="tips" title="注意事项" >}}
 1. **空格的重要性**：在 `[ ]` 中，方括号与条件表达式之间必须有空格分隔，否则会导致语法错误。
    ```bash
    if [ "$STR1" = "$STR2" ]; then  # 正确
@@ -670,22 +616,7 @@ FILE="/path/to/newfile"
    [ "abc" = "abc" ];echo $?     # 0
    [ "abc" = "abce" ];echo $?    # 1
     ```
-:::
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+{{< /hintbox >}}
 ## Shell流程控制语句
 
 ### if else

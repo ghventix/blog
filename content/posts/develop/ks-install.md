@@ -439,7 +439,7 @@ Local image registry created successfully. Address: dockerhub.kubekey.local
 00:14:20 EST Pipeline[InitRegistryPipeline] execute successfully
 ```
 
-::: important pull自建仓库镜像的注意事项
+{{< hintbox type="important" title="pull自建仓库镜像的注意事项" >}}
 在创建镜像仓库的同时，已经在配置文件中的主机会在`dockerhub.kubekey.local`目录下多出一个凭证目录：
 ```bash
 [root@ks-master ~]$ ls /etc/docker/certs.d/dockerhub.kubekey.local/
@@ -448,10 +448,7 @@ ca.crt  dockerhub.kubekey.local.cert  dockerhub.kubekey.local.key
 后续加入集群的节点或者想要拉取自建仓库镜像的其他主机需要将`dockerhub.kubekey.local`拷贝过去。
 
 并且`/etc/hosts` 文件中有  `192.168.16.60  dockerhub.kubekey.local` 这个配置（`192.168.16.60` 为自建镜像仓库主机的IP地址）
-:::
-
-
-
+{{< /hintbox >}}
 ### 推送镜像到仓库 
 
 推送离线镜像到刚才创建的镜像仓库：

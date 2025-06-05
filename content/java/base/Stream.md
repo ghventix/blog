@@ -19,12 +19,11 @@ Stream是**对集合对象进行操作**的高级抽象，代表了==数据的�
 
 在传统的集合操作中，我们通常需要显式地迭代（例如使用for-each循环）来遍历和处理数据。Stream API引入了==内部迭代==的概念，即遍历逻辑封装在Stream内部。当我们调用诸如 `forEach`或`reduce`这样的终端操作时，Stream负责管理并执行实际的遍历过程，无需我们直接操控迭代器或编写循环结构。
 
-::: info Stream与集合的区别
+{{< hintbox type="info" title="Stream与集合的区别" >}}
 - **数据存储**: 集合（如List、Set、Map等）是用于存储和检索数据的数据结构，它们直接持有数据项。而Stream不直接存储数据，它更像是一个查询或计算的描述，用于对数据源进行操作。
 - **操作性质**: 集合的操作大多直接作用于数据本身，修改或返回新的集合。Stream则是关于数据的计算流程描述，直到执行终端操作时才真正进行计算。
 - **延迟执行**: Stream的操作是懒惰的，即中间操作不会立即执行，只有当遇到终端操作时，整个流程才会被触发执行。这使得Stream能够高效地构建和优化计算流程。
-:::
-
+{{< /hintbox >}}
 Stream本身并不直接存储数据，而是一个计算模型，它负责将源数据转换为一系列计算步骤，这些步骤可以在需要时按需执行。
 
 
@@ -84,13 +83,11 @@ Stream通过链式调用各种中间操作（例如过滤、映射）和最终�
   
 - **终端操作(Terminal Operations)**：这类操作会消费Stream并产生一个结果或副作用，执行后Stream管道关闭，不可再被操作。终端操作会触发实际的计算，如`forEach()`, `collect()`, `reduce()`, `toArray()`等。终端操作执行后，任何后续的中间操作都不会生效，因为Stream已经关闭。
 
-::: tip
+{{< hintbox type="tips" title="Tips" >}}
 - 调用多个中间操作并不会导致数据被多次遍历，即使你在同一个Stream上连续调用了多个中间操作，数据也只会被遍历一次。
 
 - Stream的设计原则之一就是优化处理流程，确保效率。中间操作本质上是构建一个操作链，它们不会立即执行计算，而是将操作累积起来形成一个操作计划。这些操作只有在遇到一个终端操作时才会被实际执行，并且是在尽可能优化的情况下执行一次遍历。
-:::
-
-
+{{< /hintbox >}}
 ## 常用中间操作
 - **映射（Map）**：转换Stream中的每个元素，如`map()`和`flatMap()`。
 - **过滤（Filter）**：基于条件移除Stream中的某些元素，如`filter()`。
@@ -199,12 +196,11 @@ System.out.println(evenNumbers); // 输出 [2, 4, 6]
 
 排序操作允许你对流中的元素进行排序，支持自然排序和自定义比较器排序，是处理有序数据的重要手段。排序操作会产生一个新的Stream，其中的元素按照指定规则排序。
 
-::: tip `sorted()`方法的两种使用形式
+{{< hintbox type="tips" title="`sorted()`方法的两种使用形式" >}}
 - 无参形式默认使用元素的自然排序（需实现`Comparable`接口）
 
 - 有参形式接受一个`Comparator`比较器来自定义排序规则。
-:::
-
+{{< /hintbox >}}
 排序操作的应用场景广泛多样：
 - 数据预处理：在进行数据分析或展示前，对数据进行排序。
 - 自定义排序需求：根据业务逻辑对集合进行非自然排序。
@@ -245,12 +241,11 @@ List<Student> list = students.stream().filter( t -> t.getScore() > 90 )
 
 去重操作允许你在流处理过程中移除重复的元素，确保结果中每个元素只出现一次。适用于需要基于元素自身特性的唯一性校验场景。
 
-::: tip
+{{< hintbox type="tips" title="Tips" >}}
 `distinct()`是一个==有状态==的操作，它需要记住已经遇到过的元素以判断后续元素是否重复。
 
 为了高效地检查元素是否重复，`distinct()`的内部实现通常会使用`HashSet`这样的数据结构来存储已经遍历过的唯一元素。这是因为`HashSet`提供了快速的插入和查询时间复杂度（接近O(1)），非常适合用来检测重复。对于有序流（即需要维持元素原有顺序的流），为了既去重又保持顺序，Java的实现可能会选择使用`LinkedHashSet`, `LinkedHashSet`不仅提供了元素的唯一性保证，还保持了元素的插入顺序，这样在去除重复的同时，也能确保输出流中的元素顺序与输入流中元素首次出现的顺序一致。
-:::
-
+{{< /hintbox >}}
 **应用场景**：
 - 数据清洗：在处理数据集时，去除不必要的重复记录。
 - 集合操作：确保集合内容的唯一性，如统计网站访问的唯一用户数。
@@ -418,12 +413,9 @@ public class ForEachExample {
 4. **中断控制**：在`forEach`执行过程中，很难中断操作序列，对于需要及时响应中断的场景不太友好。
 
 
-::: tip 
+{{< hintbox type="tips" title="Tips" >}}
 在并行流中，forEach不保证处理的顺序，而forEachOrdered会保证按照流中元素的出现顺序进行处理。
-:::
-
-
-
+{{< /hintbox >}}
 ### 收集(Collect)
 
 收集操作是一个强大的终端操作，它允许你将流中的元素累积到一个可变容器中，如List、Set、Map等，或者通过聚合操作生成一个单一的结果，如求和、平均值等。主要通过`collect()`方法配合Collectors工具类实现。
@@ -477,12 +469,11 @@ public class CollectExample {
 
 归约操作允许你将流中的元素通过某个操作累积成一个单一的结果。这个过程通常涉及一个初始值以及一个BinaryOperator（二元操作符），它将两个元素结合生成一个新的结果。`reduce()`方法是执行归约操作的核心方法，适用于诸如求和、求积、查找最大值/最小值等场景。
 
-::: info 基本概念
+{{< hintbox type="info" title="基本概念" >}}
 - **累积函数（BinaryOperator）**：一个接受两个同类型参数并返回同一类型结果的函数。
 
 - **身份值（Identity）**：归约操作的起始值，对于某些操作如求和，0是自然的身份值。
-:::
-
+{{< /hintbox >}}
 **应用场景**：
 - **数值运算**：如计算流中所有元素的总和、乘积、最大值、最小值等。
 - **聚合计算**：如统计投票结果、分析数据集中的特定指标等。
@@ -682,8 +673,7 @@ public interface Collector<T, A, R> {
     - `UNORDERED`：表明收集操作的输出与输入元素的顺序无关，因此有时能提升并行处理的性能
     - `IDENTITY_FINISH`：表明收集过程产生的中间结果可以直接作为最终结果返回，无需调用`finisher()`方法进行转换。
 
-::: info collect方法与Collector接口方法的交互流程
-
+{{< hintbox type="info" title="collect方法与Collector接口方法的交互流程" >}}
 1. **初始化**：`collect()`方法首先调用`Collector`的`supplier()`方法来创建一个初始的空结果容器。例如，如果是收集到列表，则初始化一个空列表。
 
 2. **累积**：接下来，对于流中的每个元素，`collect()`会调用`accumulator()`方法。这个方法接收两个参数：当前的中间结果容器和下一个流元素。它负责将元素累积到结果容器中。这个步骤会重复进行，直到流中的所有元素都被处理。
@@ -691,15 +681,12 @@ public interface Collector<T, A, R> {
 3. **合并（可选）**：在并行流处理中，流被分成多个子流分别处理，每个子流有自己的结果容器。处理完各自的子流后，`collect()`会通过调用`combiner()`方法来合并这些子结果。`combiner()`接收两个中间结果容器作为输入，并返回合并后的结果容器。
 
 4. **完成**：当累积和合并（如果有的话）完成后，如果定义了`finisher()`方法，`collect()`会调用它来转换中间结果到最终结果。例如，如果收集操作产生了一个`HashMap`作为中间结果，而最终想要的是不可变的`Map`，可以在`finisher()`中将`HashMap`转换为不可变的`Map`。
-:::
-
+{{< /hintbox >}}
 
 
 Collectors工具类的常用方法源码浅析：
 
-::: code-tabs#shell
-
-@tab:active `toList()`
+{{< tab titles="`toList()`,`toSet()`, `toCollection()`, `toMap()`,  `joining()`, `reducing()`" active="0" >}}
 
 ```java
 public static <T> Collector<T, ? , List<T>> toList() {
@@ -718,7 +705,8 @@ public static <T> Collector<T, ? , List<T>> toList() {
 }
 ```
 
-@tab `toSet()`
+---
+
 ```java
 public static <T> Collector<T, ? , Set<T>> toSet() {
     return new CollectorImpl<>(
@@ -735,7 +723,8 @@ public static <T> Collector<T, ? , Set<T>> toSet() {
 }
 ```
 
-@tab `toCollection()`
+---
+
 ```java
 // toCollection是一个通用的容器收集器，可以用于任何Collection接口的实现类
 public static <T, C extends Collection<T>> 
@@ -757,8 +746,8 @@ Collector<T, ? , C> toCollection(Supplier<C> collectionFactory) {
 Collectors.toCollection(LinkedHashSet::new)
 ```
 
+---
 
-@tab `toMap()`
 ```java
 /**
  * toMap 有多个形式，这里以两个函数参数的形式为例
@@ -786,7 +775,8 @@ Collectors.toMap(Student::getId, t -> t)
 Collectors.toMap(Student::getId, Function.identity())
 ```
 
-@tab `joining()`
+---
+
 ```java
 /**
  * 创建一个Collector，它将CharSequence类型的输入元素连接成一个字符串。
@@ -822,7 +812,8 @@ Collectors.joining(", ", "[", "]")  // 支持分隔符,前缀及后缀, 格式�
 ```
 
 
-@tab `reducing()`
+---
+
 ```java
 public static <T, U>
     Collector<T, ?, U> reducing(
@@ -857,8 +848,7 @@ int totalAge = persons.stream().collect(Collectors.reducing(
                                                    person -> person.getAge(),
                                                    Integer::sum));
 ```
-
-:::
+{{< /tab >}}
 
 
 
@@ -879,11 +869,11 @@ Map<Integer, List<Person>> groupedByAge = people.stream()
 
 除了上述的基础用法，还可以结合下游收集器处理更复杂的任务
 
-::: tip 下游收集器
+{{< hintbox type="tips" title="下游收集器" >}}
 下游收集器（Downstream Collector）是在Java Stream API的收集过程中，当使用复合收集器（如`Collectors.groupingBy`、`Collectors.partitioningBy`）时，用于进一步处理分组或分区后元素的一种收集器。
 
 简单来说，当你对一个流进行分组操作时，`groupingBy` 首先会根据提供的分类函数将流中的元素分配到不同的组。但是，分组之后，每个组内的元素还需要进一步处理以形成最终的收集结果，这时就需要指定一个“下游收集器”。这个下游收集器决定了每个组如何被具体收集和呈现，比如是否收集为列表、计数、求最大值等。
-:::
+{{< /hintbox >}}
 
 常见的下游收集器：
 - counting：用于统计每个组内的元素数量。
@@ -892,17 +882,16 @@ Map<Integer, List<Person>> groupedByAge = people.stream()
 - mapping：在分组之前对元素进行转换。
 
 
+{{< tab titles="counting(),maxBy(), collectingAndThen(), mapping(), " active="0" >}}
 
-::: code-tabs#shell
-
-@tab:active `counting()`
 ```java
 // 计算每个年龄段的人数
 Map<Integer, Long> countByAge = people.stream()
     .collect(Collectors.groupingBy(Person::getAge, Collectors.counting()));
 ```
 
-@tab `maxBy()`
+---
+
 ```java
 // 根据姓名首字母分组，然后再找每个组里年龄最大的人
 Map<Character, Optional<Person>> oldestByNameFirstChar = people.stream()
@@ -910,7 +899,8 @@ Map<Character, Optional<Person>> oldestByNameFirstChar = people.stream()
                 Collectors.maxBy(Comparator.comparing(Person::getAge))));
 ```
 
-@tab `collectingAndThen()`
+---
+
 ```java
 // 将每个年龄段的人数转为String：
 Map<Integer, String> countByAgeStr = people.stream()
@@ -919,7 +909,8 @@ Map<Integer, String> countByAgeStr = people.stream()
     );
 ```
 
-@tab `mapping()`
+---
+
 ```java
 // 分组时只取人名：
 Map<Integer, List<String>> namesGroupedByAge = people.stream()
@@ -927,8 +918,7 @@ Map<Integer, List<String>> namesGroupedByAge = people.stream()
                     Collectors.mapping(Person::getName, Collectors.toList()))
     );
 ```
-
-:::
+{{< /tab >}}
 
 <br/>
 
@@ -1015,7 +1005,7 @@ public class ParallelStreamExample {
 }
 ```
 
-::: tip 注意事项
+{{< hintbox type="tips" title="注意事项" >}}
 1. **数据分解与合并成本**：对于小数据集，由于并行处理的开销（如线程创建和上下文切换），并行Stream可能比顺序Stream慢。只有当处理大量数据时，其优势才明显。
 
 2. **线程安全**：并行Stream中使用的操作必须是无副作用的，并且要确保线程安全。例如，上面示例中直接修改`AtomicLong`是线程安全的，但如果直接累加到普通`long`变量就会有问题。
@@ -1027,11 +1017,7 @@ public class ParallelStreamExample {
 5. **调试难度**：并行执行的代码更难调试，因为线程交错执行可能导致非确定性的行为。
 
 6. **使用`collect()`时的并行收集器**：默认的收集器在并行Stream中可能不是最优的，考虑使用特定的并行收集器（如`Collectors.toConcurrentMap`）来优化性能。
-:::
-
-
-
-
+{{< /hintbox >}}
 ### 实际开发示例
 
 在Java后端开发中，尽管关系型数据库查询主要通过SQL完成，但Java的Stream API在处理内存中的数据集合、尤其是在后端服务的数据处理层依然有着广泛的应用。当数据从数据库取出并转换为Java对象集合后，Stream API可以在以下场景中发挥作用：
@@ -1105,12 +1091,11 @@ HAVING totalAmount > 1000;
 
 ### 函数式思维
 
-::: tip 函数式编程的核心原则
+{{< hintbox type="tips" title="函数式编程的核心原则" >}}
 - **不变性**：数据一旦创建后就不应被修改，所有的操作都应该返回新的数据结构，这有助于减少程序中的错误并提高代码的可预测性。
 - **高阶函数**：函数可以作为参数传递给其他函数，也可以作为其他函数的返回值。这是函数式编程实现复用和抽象的关键机制。
 - **纯函数**：函数的输出仅依赖于其输入参数，且不会产生副作用（如修改全局状态或I/O操作），这使得函数的行为更容易理解和测试。
-:::
-
+{{< /hintbox >}}
 **函数式数据处理思维深入**
 
 - **延迟执行与惰性求值**：Stream API在不真正需要结果时不会执行计算，直到调用诸如`collect`, `toArray`, 或 `forEach`这样的终结操作。这有助于优化资源使用和提高效率。
@@ -1138,13 +1123,11 @@ HAVING totalAmount > 1000;
 
 `Optional` 是 Java 8 引入的一个容器类，它用于表示可能存在也可能不存在的值。这个概念在函数式编程中非常常见，旨在避免 `null` 带来的空指针异常问题，提高代码的健壮性和可读性。通过使用 `Optional`，我们可以更优雅、明确地处理可能缺失的数据。
 
-::: info 使用场景
+{{< hintbox type="info" title="使用场景" >}}
 1. **方法返回可能为 null 的值时**：比如从数据库查询数据，如果记录不存在，传统方式可能会返回 `null`，现在可以改为返回 `Optional`。
 2. **链式调用**：当一系列操作中，每个步骤都可能因为条件不满足而没有结果时，`Optional` 提供了很好的链式调用能力。
 3. **避免空指针异常**：通过在编译期检查是否正确处理了可能缺失的值，减少运行时的 `NullPointerException`。
-:::
-
-
+{{< /hintbox >}}
 **Optional常用方法**:
 
 1. **创建 Optional 实例的方法**

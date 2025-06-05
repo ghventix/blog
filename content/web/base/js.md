@@ -16,7 +16,7 @@ JavaScript最初由Brendan Eich在1995年创造，当时他受雇于网景通讯
 
 JavaScript起初被称为“LiveScript”，但为了借助Java的知名度，很快改名为JavaScript。
 
-::: info JavaSript运行环境
+{{< hintbox type="info" title="JavaSript运行环境" >}}
 **浏览器环境**： 
 
 在浏览器环境中，JavaScript主要负责实现客户端的动态功能，包括但不限于表单验证、页面元素操作、异步数据加载（Ajax）、动画效果、以及复杂的Web应用程序（如单页应用SPA）。浏览器中的JavaScript引擎负责解释和执行JavaScript代码，并通过Document Object Model (DOM) API与网页的内容进行交互，通过Browser Object Model (BOM) API与浏览器窗口进行交互。
@@ -28,8 +28,7 @@ JavaScript起初被称为“LiveScript”，但为了借助Java的知名度，�
 Node.js是由Ryan Dahl在2009年基于Chrome V8 JavaScript引擎开发的一个开放源代码、跨平台的JavaScript运行环境。它让开发者能够在服务器端使用JavaScript编写高性能的网络应用。Node.js引入了事件驱动和非阻塞I/O模型，特别适合构建高并发、实时应用，如API服务器、聊天应用、实时通知系统等。
 
 Node.js的出现打破了JavaScript只能运行在浏览器中的限制，它不仅内置了大量的模块来处理文件系统、网络请求等后端任务，还支持CommonJS模块规范和npm（Node Package Manager）作为包管理器，极大丰富了JavaScript的生态系统。
-:::
-
+{{< /hintbox >}}
 总结来说，JavaScript从一个简单的网页脚本语言发展成为一个全面的、跨平台的编程语言，广泛应用于浏览器端、服务器端、移动应用、甚至物联网（IoT）等多个领域。浏览器环境和Node.js环境分别代表了JavaScript在前端和后端的应用场景，它们共同推动了JavaScript的广泛应用和发展。
 
 ### 2 JS变量和作用域
@@ -333,7 +332,7 @@ typeof y // 返回 Object
 因此，考虑到性能和潜在的副作用，在日常开发中，我们更倾向于使用字符串字面量而不是`String`对象。这种做法简洁明了，更容易避免出现预期之外的问题，同时还能提升代码的执行效率。
 
 
-::: info 字符串常用方法
+{{< hintbox type="info" title="字符串常用方法" >}}
 **获取及比较字符**
 
 ```javascript
@@ -422,8 +421,7 @@ console.log(strObj.valueOf()); // 输出: "hello world"
 // split() - 把字符串分割为子字符串数组
 console.log(str.split(' ')); // 输出: ["HELLO", "WORLD"]
 ```
-::: 
-
+{{< /hintbox >}}
 - 在搜索和替换等方法中，JavaScript支持使用 [正则表达式](./js2.md#regex-id)
 - ES6中JavaScript还引入了 [模板字符串](./es6.md#template-string-id) ，进一步增强了字符串的能力
 
@@ -444,7 +442,7 @@ console.log(str.split(' ')); // 输出: ["HELLO", "WORLD"]
    let x;
    console.log(x); // 输出: undefined
    ```
-::: info Null和Undefined的区别
+{{< hintbox type="info" title="Null和Undefined的区别" >}}
 `null`和`undefined`在JavaScript中都是表示“空值”或“无值”的特殊类型，但它们之间存在一些关键差异，以及在不同场景下的使用方式：
 
 1. **数据类型与语义**:
@@ -472,9 +470,7 @@ console.log(str.split(' ')); // 输出: ["HELLO", "WORLD"]
 - **原型链的终点**: 在对象原型链的末端，`__proto__`属性指向`null`，表示原型链的结束。
 
 总结来说，尽管`null`和`undefined`在某些逻辑判断中可能被视作等价（例如，它们在相等性比较中使用`==`时相等），但它们在概念上和使用目的上是不同的。开发者应该根据具体情况选择合适的一个来明确表达代码的意图。
-:::
-
-
+{{< /hintbox >}}
 ### 5 JavaScript对象类型
 
 对象类型是可变的，可以包含数据和方法。
@@ -670,7 +666,7 @@ greet("Charlie");
 
 JavaScript中的闭包（Closure）是一个非常核心且强大的概念，它使得函数可以访问并记住其自身作用域、外部函数作用域乃至全局作用域中的变量，即使在其外部函数已经执行完毕。闭包的关键在于函数与其词法环境（作用域链）的组合保持活跃，形成了一个“封闭”的状态。
 
-::: info 闭包的形成条件和作用
+{{< hintbox type="info" title="闭包的形成条件和作用" >}}
 ### 闭包的形成条件
 1. **内部函数**：闭包通常是通过在一个函数内部定义另一个函数来创建的。
 2. **访问外部作用域变量**：内部函数需要引用其外部函数的变量或参数。
@@ -680,8 +676,7 @@ JavaScript中的闭包（Closure）是一个非常核心且强大的概念，它
 1. **数据封装**：通过闭包，可以创建私有变量，防止外部直接访问和修改内部状态。
 2. **状态记忆**：使得函数可以“记住”并累积执行过程中的状态，实现计数器等功能。
 3. **模块化**：通过闭包实现模块模式，减少全局变量的污染，增强代码的组织和可维护性。
-:::
-
+{{< /hintbox >}}
 <br/>
 
 **使用场景及代码示例**： 
@@ -787,7 +782,7 @@ let alice = new Person("Alice", 30);
 alice.sayHello(); // 输出: Hello, my name is Alice
 ```
 
-::: info JavaScript原型链
+{{< hintbox type="info" title="JavaScript原型链" >}}
 **原型（Prototype）**
 
 在JavaScript中，每个函数都有一个`prototype`属性，这个属性是一个对象，被称为原型对象。当一个函数被用作构造函数创建新对象时，新创建的对象会自动链接到该构造函数的原型对象上，这意味着新对象可以从原型对象继承属性和方法。
@@ -799,9 +794,7 @@ alice.sayHello(); // 输出: Hello, my name is Alice
 ```javascript
 console.log(alice.toString()); // 调用了Object.prototype.toString
 ```
-::: 
-
-
+{{< /hintbox >}}
 ### 3 `this`关键字
 
 `this`的值在函数调用时确定，主要遵循以下规则：
@@ -861,11 +854,10 @@ functionName.call(thisArg, arg1, arg2, ...);
 - `thisArg`: 在函数执行期间希望作为`this`的值。如果`thisArg`为`null`或`undefined`，则`this`指向全局对象（在浏览器中通常是`window`，Node.js中是`global`）。
 - `arg1, arg2, ...`: 传递给函数的参数列表，可以在`thisArg`之后列出。
 
-::: tip 注意
+{{< hintbox type="tips" title="注意" >}}
 - `call()`方法执行后会立即调用函数，与之相似的是`apply()`方法，它们的主要区别在于传递参数的方式不同：`call()`接受的是参数列表，而`apply()`接受的是一个参数数组。
 - 使用`call()`可以实现非常灵活的函数调用模式，但过度使用可能会导致代码难以理解和维护，因此应当适度并清晰地使用。
-:::
-
+{{< /hintbox >}}
 <br/>
 
 **应用场景与示例**：
@@ -928,7 +920,7 @@ myDog.speak(); // 输出: Some generic sound
 console.log(myDog.name, myDog.breed); // 输出: Rex German Shepherd
 ```
 
-::: info ES6中对于继承等特性的优化
+{{< hintbox type="info" title="ES6中对于继承等特性的优化" >}}
 ES6中的`class`和`extends`关键字提供了一种更简洁、更易于理解的方式来实现继承，相对于传统的原型链继承方式，它在语法上进行了封装和优化，使得继承过程更加直观，并且自动处理了一些常见的问题，比如原型链的设置和构造函数的引用修复。
 
 1. **自动设置原型链**: 当你使用`class Child extends Parent`时，JavaScript引擎会自动为`Child`的原型设置一个指向`Parent`原型的链接，这就是原型链的自动建立。这意味着`Child`的实例可以访问到`Parent`原型上的方法和属性，实现了继承。
@@ -940,5 +932,4 @@ ES6中的`class`和`extends`关键字提供了一种更简洁、更易于理解�
 4. **枚举性**: 类中的方法默认是不可枚举的，这意味着它们不会出现在`for...in`循环或`Object.keys()`等操作中，这有助于区分实例属性和原型方法。
 
 综上所述，ES6的继承机制在原型链的自动化处理和构造函数引用修复上做了优化，使得开发者可以更专注于逻辑实现而非底层机制，提高了代码的可读性和易维护性。
-:::
-
+{{< /hintbox >}}

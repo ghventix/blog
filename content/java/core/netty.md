@@ -15,13 +15,12 @@ Netty 的官方文档地址如下：https://netty.io/
 
 Netty的设计是基于Reactor模式的，它利用NIO（非阻塞I/O）技术来处理大量并发连接。Netty支持多种传输层协议，包括TCP、UDP、文件传输等，并提供了对HTTP、WebSocket、Mqtt等协议的支持。
 
-::: info Netty主要特性
+{{< hintbox type="info" title="Netty主要特性" >}}
 - **高性能**：Netty使用零拷贝技术减少数据复制，使用高效的线程模型和内存管理策略。
 - **易用性**：提供了丰富的API，方便开发者实现各种网络通信功能。
 - **灵活性**：允许用户定制各种组件，如编码器、解码器、处理器等。
 - **跨平台**：基于Java NIO，可以在任何支持Java的平台上运行。
-:::
-
+{{< /hintbox >}}
 **Netty架构设计**:
 - **Channel**：代表一个Socket连接，是Netty中最重要的概念之一。
 - **EventLoop**：负责处理特定Channel上的I/O事件。
@@ -63,7 +62,7 @@ EventLoopGroup workerGroup = new NioEventLoopGroup();  // 多个线程用于处�
 ```
 当创建一个`EventLoopGroup`时，Netty会根据配置自动创建一定数量的`EventLoop`实例。这些实例通常是通过一个线程池来管理的，每个`EventLoop`绑定到一个独立的线程。
 
-::: info EventLoop的工作原理和职责
+{{< hintbox type="info" title="EventLoop的工作原理和职责" >}}
 `EventLoop`是Netty中处理I/O事件的核心组件。每个`EventLoop`都有一个与之关联的线程，用于处理所有注册到该`EventLoop`的`Channel`的事件。
 
 #### EventLoop的职责
@@ -81,11 +80,7 @@ EventLoopGroup workerGroup = new NioEventLoopGroup();  // 多个线程用于处�
 2. **轮询事件**：`EventLoop`通过`Selector`轮询注册在其上的`Channel`，检查是否有I/O事件发生。
 3. **事件分发**：一旦检测到有事件发生，`EventLoop`会调用相应的`ChannelHandler`来处理这些事件。
 4. **任务执行**：除了处理I/O事件外，`EventLoop`还会执行提交到它的任务队列中的任务。
-:::
-
-
-
-
+{{< /hintbox >}}
 ### Bootstrap
 
 在 Netty 中，`Bootstrap` 和 `ServerBootstrap` 是两个重要的类，它们分别用于客户端和服务端的初始化设置。
@@ -107,7 +102,7 @@ EventLoopGroup workerGroup = new NioEventLoopGroup();  // 多个线程用于处�
 7. **关闭服务器**：调用 `close` 方法关闭服务器，并通过 `shutdownGracefully` 方法关闭 `EventLoopGroup`。
 
 
-::: info Bootstrap/ServerBootstrap 的常用方法
+{{< hintbox type="info" title="Bootstrap/ServerBootstrap 的常用方法" >}}
 1. **`group(EventLoopGroup bossGroup, EventLoopGroup workerGroup)`**：
 
    为 `ServerBootstrap` 指定 `EventLoopGroup`，`bossGroup` 用于处理新的连接请求，而 `workerGroup` 用于处理 I/O 事件。
@@ -137,15 +132,14 @@ EventLoopGroup workerGroup = new NioEventLoopGroup();  // 多个线程用于处�
    返回一个 `ChannelFuture`，用于等待服务器关闭。
 
 `Bootstrap.connect()` 方法主要用于客户端发起连接请求。这是一个异步方法，它会返回一个 `ChannelFuture` 实例
-:::
-
+{{< /hintbox >}}
 通过使用 `ServerBootstrap`，你可以轻松地设置服务器的各种属性，并且通过配置 `ChannelInitializer` 来初始化每个新连接的 `Channel`。
 
 
 下面是一个简单的服务端和客户端示例，展示了如何使用 `Bootstrap` 和 `ServerBootstrap`：
-::: code-tabs#shell
 
-@tab:active ServerBootstrap
+{{< tab titles="ServerBootstrap,Bootstrap" active="0" >}}
+
 ```java
 public class MyServer {
     public static void main(String[] args) throws Exception {
@@ -167,7 +161,8 @@ public class MyServer {
 }
 ```
 
-@tab Bootstrap
+---
+
 ```java
 public class MyClient {
     public static void main(String[] args) throws Exception {
@@ -186,7 +181,7 @@ public class MyClient {
     }
 }
 ```
-:::
+{{< /tab >}}
 
 
 
@@ -210,8 +205,7 @@ public class MyClient {
 
 在Netty中，`Channel`的生命周期是由Netty框架自动管理的，通常不需要直接编写代码来控制这个生命周期。Netty通过事件通知和回调机制让你能够监听和响应`Channel`的状态变化。
 
-::: info Channel 的生命周期
-
+{{< hintbox type="info" title="Channel 的生命周期" >}}
 1. **创建** (`ChannelCreated` 事件)：当一个 `Channel` 被创建时，会触发 `ChannelCreated` 事件。这个事件通常在 `Channel` 初始化期间发生。
 
 2. **注册** (`ChannelRegistered` 事件)：当一个 `Channel` 被注册到 `EventLoop` 上时，会触发 `ChannelRegistered` 事件。这是 `Channel` 开始准备接收 I/O 事件的第一个步骤。
@@ -225,14 +219,13 @@ public class MyClient {
 6. **关闭** (`ChannelClosed` 事件)：当 `Channel` 被关闭时，会触发 `ChannelClosed` 事件。关闭之后，`Channel` 就不能再用于任何 I/O 操作。
 
 7. **销毁** (`ChannelDestroyed` 事件)：当 `Channel` 被完全销毁时，会触发 `ChannelDestroyed` 事件。这意味着 `Channel` 对象已经被垃圾回收。
-:::
-
+{{< /hintbox >}}
 Netty 中的 `Channel` 与 Java NIO 中的 `Channel` 之间存在一定的联系，但也有很多重要的区别。
 
 - **Java NIO** 提供了基本的 I/O 操作，但需要程序员自己管理线程、事件循环和错误处理。
 - **Netty** 建立在 Java NIO 的基础上，提供了一套更高级的 API，自动处理了许多底层细节，使得编写高性能的网络应用变得更加简单和高效。
 
-::: info Netty 中的 `Channel` 与 Java NIO 中的 `Channel` 之间的异同 
+{{< hintbox type="info" title="Netty 中的 `Channel` 与 Java NIO 中的 `Channel` 之间的异同" >}}
 ### 联系
 1. **概念相似**：在 Netty 和 Java NIO 中，`Channel` 都表示网络连接的抽象，用于执行 I/O 操作，如读取和写入数据。
 
@@ -268,10 +261,7 @@ Netty 中的 `Channel` 与 Java NIO 中的 `Channel` 之间存在一定的联系
 7. **可扩展性**：
    - **Java NIO** 的 `Channel` 提供了基础的 I/O 功能，但扩展性较差。
    - **Netty** 的 `Channel` 提供了一个高度可扩展的架构，可以通过添加不同的处理器（`ChannelHandler`）来实现复杂的功能。
-:::
-
-
-
+{{< /hintbox >}}
 尽管 `Channel` 的生命周期是由Netty框架自动管理的，但可以通过向 `ChannelPipeline` 添加处理器来监听这些事件。
 
 ::: details 监听 Channel 的生命周期事件
@@ -444,7 +434,7 @@ class NettyServerHandler extends io.netty.channel.SimpleChannelInboundHandler<St
 ==`ChannelPipeline` 是一系列 `ChannelHandler` 的有序集合==。当一个 `Channel` 接收或发送数据时，数据会经过 `ChannelPipeline` 中的一系列处理器。`ChannelPipeline` 提供了一种插件式的架构，使得开发者可以轻松地添加、移除或修改处理器，从而实现不同的功能。
 
 
-::: info ChannelPipeline
+{{< hintbox type="info" title="ChannelPipeline" >}}
 #### ChannelPipeline 的结构
 `ChannelPipeline` 是一个双向链表，其中包含了一系列 `ChannelHandler`。数据流经过 `ChannelPipeline` 时，会按照以下顺序：
 
@@ -475,12 +465,7 @@ class NettyServerHandler extends io.netty.channel.SimpleChannelInboundHandler<St
 
 6. **`writeAndFlush(Object msg)`**：
    - 向 `ChannelPipeline` 中的出站处理器写入数据并刷新。
-:::
-
-
-
-
-
+{{< /hintbox >}}
 ### ByteBuf
 `ByteBuf` 是 Netty 中用于存储和操作二进制数据的主要抽象类。与 Java NIO 的 `ByteBuffer` 相比，`ByteBuf` 提供了更多的功能和更好的性能。`ByteBuf` 是线程安全的，可以用于跨线程的数据传输。下面是几种常用的创建 `ByteBuf` 的方法:
 - **使用内存池**：`PooledByteBufAllocator.DEFAULT` 明确使用了内存池机制来优化性能。
@@ -590,7 +575,7 @@ public class ByteBufExampleHandler extends ChannelInboundHandlerAdapter {
 
 尽管 `StringDecoder` 和 `StringEncoder` 可以简化字符串数据的处理，但 `ByteBuf` 在 Netty 中仍然非常重要，原因如下：
 
-::: info 使用ByteBuf的原因
+{{< hintbox type="info" title="使用ByteBuf的原因" >}}
 1. **灵活性**： `ByteBuf` 提供了更高的灵活性，允许您直接操作二进制数据。这对于处理非字符串类型的数据非常有用，例如处理自定义协议、二进制格式的数据（如图片、音频、视频等）。
 
 2. **性能**： `ByteBuf` 的设计考虑了性能优化，尤其是内存管理和缓存使用方面。它提供了内存池机制，可以减少垃圾回收的压力，提高应用程序的整体性能。
@@ -602,8 +587,7 @@ public class ByteBufExampleHandler extends ChannelInboundHandlerAdapter {
 5. **扩展性**：`ByteBuf` 可以轻松扩展以支持不同的数据类型和编码方式，这使得它非常适合处理复杂的协议。
 
 6. **错误处理**：使用 `ByteBuf` 可以更细粒度地控制错误处理，例如验证数据完整性、处理不完整数据包等情况。
-:::
-
+{{< /hintbox >}}
 以下是一些可能需要直接使用 `ByteBuf` 的场景：
 
 1. **自定义协议处理**：如果您正在开发一个使用自定义协议的应用程序，您可能需要直接操作二进制数据来处理这些协议。
@@ -625,7 +609,7 @@ public class ByteBufExampleHandler extends ChannelInboundHandlerAdapter {
 
 **异步操作**：在 Netty 中，许多 I/O 操作是异步的，这意味着操作被发起后立即返回一个 `ChannelFuture`，而不是等待操作完成。如：`Channel.write()`、`Channel.close()`、`Channel.bind()` 等方法都是异步的。
 
-::: info ChannelFuture 的使用
+{{< hintbox type="info" title="ChannelFuture 的使用" >}}
 - **创建**：当发起一个异步操作时(即调用异步方法, 如`Channel.bind()`等方法)，Netty 会返回一个 `ChannelFuture` 实例。
 - **检查状态**：
   - `isDone()`：检查操作是否已完成。
@@ -665,8 +649,7 @@ public class ByteBufExampleHandler extends ChannelInboundHandlerAdapter {
             System.err.println("Server binding failed: " + future.cause());
         }
     });
-:::   
-
+{{< /hintbox >}}
 总结:
 - **ChannelFuture**：在 Netty 中代表异步操作的未来结果。
 - **异步操作**：发起后立即返回一个 `ChannelFuture`，而不是等待操作完成。
@@ -841,13 +824,11 @@ b.group(bossGroup, workerGroup)
    ```
 
 
-::: info `ChannelGroup` 主要用于以下几种场景：
+{{< hintbox type="info" title="`ChannelGroup` 主要用于以下几种场景：" >}}
 1. **管理多个客户端连接**：在服务端，您可以使用 `ChannelGroup` 来管理所有客户端的连接。
 2. **广播消息**：当您需要向所有连接的客户端发送消息时，`ChannelGroup` 可以很方便地实现这一功能。
 3. **批量关闭**：当服务需要关闭时，您可以使用 `ChannelGroup` 来关闭所有 `Channel`。
-:::
-
-
+{{< /hintbox >}}
 在实际开发中，尤其是像聊天室这样的应用场景中，通常会创建多个 `ChannelGroup` 来管理不同的群组或频道。这样可以更加灵活地管理各个群组中的成员，并针对不同的群组执行特定的操作，如广播消息等。这种方式的优点包括：
 1. **分组管理**：可以轻松地将用户分组到不同的聊天室或频道。
 2. **广播消息**：可以向特定的群组广播消息，而不影响其他群组。
@@ -1029,7 +1010,7 @@ public class CustomDecoder extends ByteToMessageDecoder {
 
 使用Netty框架进行开发时，其性能优化主要考虑三个方向：线程模型，零拷贝和内存管理
 
-::: info Netty性能优化及内存管理
+{{< hintbox type="info" title="Netty性能优化及内存管理" >}}
 #### 主从 Reactor 模型
 **主从 Reactor 模型**：Netty 可以采用主从 Reactor 多线程模型:
 - **Boss Group**：负责接受新的连接请求。
@@ -1070,9 +1051,7 @@ buffer.writeBytes("Hello, World!".getBytes()); // 写入数据
 System.out.println(buffer.toString());
 buffer.release(); // 释放资源
 ```
-
-:::
-
+{{< /hintbox >}}
 注：内存泄漏检测级别为 `PARANOID`(最严格的检测级别)，将会记录详细的调用栈信息并在检测到潜在泄漏时打印警告信息。
 
 实际开发中，使用 `PooledByteBufAllocator.DEFAULT.directBuffer` 是一个很好的选择，特别是在需要处理大量数据和高并发请求的应用中。

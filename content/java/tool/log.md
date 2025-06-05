@@ -28,12 +28,11 @@ weight: 30
 
 2. 类名和方法规范
 
-::: tip 单元测试注意事项
+{{< hintbox type="tips" title="单元测试注意事项" >}}
 - **类名规范**：测试类的类名以 `Test` 结尾，例如 `UserTest`、`EmployeeTest`。
 - **方法名规范**：测试方法名以 `test` 开头，例如 `testSelectUserById`。
 - **方法签名**：测试方法不能有参数，返回值必须是 `void`，并且必须是 `public` 修饰的。
-:::
-
+{{< /hintbox >}}
 3. JUnit 常用注解
 
 - **@Test**：标记一个方法为测试方法。
@@ -72,8 +71,7 @@ weight: 30
 
 2. 参数化测试允许你使用不同的输入数据多次运行同一个测试方法。这对于验证多种情况下的行为非常有用，可以显著减少重复代码。在 JUnit 4 中，可以使用 `@RunWith(Parameterized.class)` 和 `@Parameters` 注解来实现参数化测试。
 
-::: info 参数化测试
-
+{{< hintbox type="info" title="参数化测试" >}}
 参数化测试示例：假设我们有一个简单的数学方法 `MathUtils.add`，我们想用不同的输入数据来测试这个方法。
 
 
@@ -139,16 +137,13 @@ public class MathUtilsTest {
 4. **测试方法**：使用传入的参数进行测试，并使用 `assertEquals` 断言结果是否符合预期。
 
 当运行这个测试类时，JUnit 会为每组数据运行一次 `testAdd` 方法。输出结果会显示每组数据的测试结果。
-:::
-
-
-
+{{< /hintbox >}}
 ### Spring单元测试
 
 Spring 单元测试通过集成 JUnit 提供了强大的测试支持，特别适用于需要依赖注入和 Spring 容器管理的测试场景。
 
 
-::: info Spring 单元测试示例
+{{< hintbox type="info" title="Spring 单元测试示例" >}}
 为了在测试类中使用注解注入组件，需要引入 `spring-test` 依赖。这个依赖提供了 Spring 测试框架的支持，包括 `SpringJUnit4ClassRunner` 和其他测试相关的注解。
 
 ```xml
@@ -194,8 +189,7 @@ public class OrderServiceTest {
 ```
 - **@RunWith(SpringJUnit4ClassRunner.class)**：指定使用 Spring 的测试运行器 `SpringJUnit4ClassRunner`，而不是默认的 JUnit 运行器。
 - **@ContextConfiguration("classpath:application.xml")**：指定 Spring 配置文件的位置，这里是 `application.xml` 文件。
-:::
-
+{{< /hintbox >}}
 Spring 单元测试通过 JUnit 进行，利用 Spring 的依赖注入和配置管理功能，使测试更加便捷和强大，而纯 JUnit 测试则不依赖于任何框架，主要用于测试单一类或方法的功能。
 
 
@@ -205,7 +199,7 @@ Spring 单元测试通过 JUnit 进行，利用 Spring 的依赖注入和配置�
 在 Spring Boot 中进行单元测试非常方便，Spring Boot 提供了 `spring-boot-starter-test` 依赖，集成了 JUnit、Mockito 和其他测试工具，简化了测试配置和执行。
 
 
-::: info SpringBoot环境下的单元测试示例
+{{< hintbox type="info" title="SpringBoot环境下的单元测试示例" >}}
 #### 1. 引入依赖
 
 在 `pom.xml` 文件中添加 `spring-boot-starter-test` 依赖：
@@ -258,8 +252,7 @@ public class OrderServiceTest {
 - **@MockBean**：用于创建和注入 Mock 对象。
 - **@WebMvcTest**：用于测试 Spring MVC 控制器，不启动完整的应用程序上下文。
 - **@DataJpaTest**：用于测试 JPA 存储库，不启动完整的应用程序上下文。
-:::
-
+{{< /hintbox >}}
 假设你想测试 `OrderService` 的某个方法，但不想真正调用数据库操作，可以使用 `@MockBean` 注解来创建 Mock 对象。
 
 ```java
@@ -314,7 +307,7 @@ Java Util Logging (JUL) 是 Java SE 自带的日志框架，提供了基本的�
 - **Logback**：高性能的日志框架，配置灵活，功能丰富，是 SLF4J 的原生实现，适合大型项目和高性能需求。
 - **SLF4J**：日志框架的抽象层，提供了一套统一的 API，便于日志框架的切换，适合需要灵活选择日志框架的项目。
 
-::: info Log4j/Logback与SLF4J
+{{< hintbox type="info" title="Log4j/Logback与SLF4J" >}}
 #### 1. Log4j
 
    - **历史**：Log4j 是最早的 Java 日志框架之一，由 Apache 组织开发。
@@ -335,8 +328,7 @@ Java Util Logging (JUL) 是 Java SE 自带的日志框架，提供了基本的�
    - **抽象层**：SLF4J 是一个日志框架的抽象层，提供了一套统一的 API，使得日志框架的切换变得容易。
    - **桥接**：通过桥接库（如 `slf4j-log4j12.jar`、`logback-classic.jar`）将 SLF4J 的 API 转换为具体日志框架的实现。
    - **依赖**：使用 SLF4J 时，需要额外引入具体的日志框架实现（如 Logback 或 Log4j）。
-:::
-
+{{< /hintbox >}}
 结合 SLF4J 和 Logback 是目前推荐使用的项目日志解决方案：
 
 - **SLF4J**：提供统一的 API，便于日志框架的切换。
@@ -495,7 +487,7 @@ public class MyApp {
 
 ### Logback配置文件
 
-::: tip Logback配置文件详解
+{{< hintbox type="tips" title="Logback配置文件详解" >}}
 #### 1. 根节点 `<configuration>`
 
 - **作用**：配置文件的根节点，包含所有的配置信息。
@@ -573,9 +565,7 @@ public class MyApp {
     <appender-ref ref="FILE" />
 </logger>
 ```
-:::
-
-
+{{< /hintbox >}}
 Logback 支持以下日志级别，从低到高依次为：
 
 - **TRACE**：最详细的日志信息，通常用于开发和调试阶段。
@@ -675,8 +665,7 @@ public class MyController {
 }
 ```
 
-::: info Lombok 对日志的影响和作用
-
+{{< hintbox type="info" title="Lombok 对日志的影响和作用" >}}
 Lombok 提供了 `@Slf4j` 注解，可以自动生成日志记录器字段，使得日志记录更加简洁。
 
 
@@ -703,4 +692,4 @@ public class MyController {
     }
 }
 ```
-:::
+{{< /hintbox >}}

@@ -144,7 +144,7 @@ window.onload = function() {
 </html>
 ```
 
-::: info document.write()
+{{< hintbox type="info" title="document.write()" >}}
 实际上，`document.write()`方法不推荐用于创建或修改现有的DOM元素，因为它主要用于在页面加载过程中直接向文档流中写入HTML内容。一旦文档加载完成（即`document.readyState`变为`interactive`或`complete`），再调用`document.write()`会清空当前文档并重新开始写入新的HTML，导致丢失原有的DOM结构和事件绑定。
 
 以下是使用`document.write()`直接在页面输出HTML内容的一个简单示例，但请注意这不是推荐的做法来创建或管理DOM元素：
@@ -177,10 +177,7 @@ document.body.appendChild(newElement);
 ```
 
 这样不仅能够安全地添加新元素，还能够更好地控制和维护DOM结构。
-:::
-
-
-
+{{< /hintbox >}}
 ### DOM事件
 
 DOM事件是用户与网页交互（如点击、鼠标移动、键盘输入等）或某些页面状态变化（如加载完成）时触发的响应机制。事件处理是Web开发中的核心概念之一。
@@ -196,7 +193,7 @@ DOM事件是用户与网页交互（如点击、鼠标移动、键盘输入等�
 
 通过DOM API，可以为页面上的元素添加、移除事件监听器，以及阻止事件的默认行为或传播。
 
-::: info DOM事件操作
+{{< hintbox type="info" title="DOM事件操作" >}}
 #### 注册和删除事件
 - **内联方式**：在HTML元素中直接使用 `onclick`、`onmouseover` 等属性。通过元素的事件属性直接赋值一个函数。
     删除事件方式：直接将事件属性设置为 `null`。
@@ -214,10 +211,7 @@ DOM事件是用户与网页交互（如点击、鼠标移动、键盘输入等�
 事件对象（如 `event`）在事件处理函数中自动传递，包含了与事件相关的信息，如 `event.type`（事件类型）、`event.target`（事件源）等。
 
 事件委托是一种高效的事件处理方式，通过在父元素上监听事件，利用事件冒泡机制处理子元素的事件。这对于动态生成的元素特别有效。
-:::
-
-
-
+{{< /hintbox >}}
 下面是一个演示了事件委托、自定义属性和事件对象使用的简单示例：
 
 ```html
@@ -435,7 +429,7 @@ BOM（浏览器对象模型）提供了一系列事件，允许开发者监听�
 
 移动端触屏事件（Touch Events）是专为触摸屏设备设计的一组事件，允许开发者捕获和响应用户的触摸交互，如轻触、滑动、长按等。
 
-::: info 实现拖动
+{{< hintbox type="info" title="实现拖动" >}}
 在实现拖动功能时，主要涉及到三个核心的触屏事件：`touchstart`、`touchmove`、`touchend`，有时还会用到`touchcancel`。
 
 1. **touchstart**: 当用户的手指首次触摸屏幕时触发。这通常是拖动操作开始的信号。
@@ -453,9 +447,7 @@ BOM（浏览器对象模型）提供了一系列事件，允许开发者监听�
 2. **跟踪移动**: 在`touchmove`事件中计算手指移动的距离，并根据这个距离更新元素的位置，实现视觉上的拖动效果。
 
 3. **结束**: 在`touchend`事件中清除拖动标志，可以做一些收尾工作，比如限制元素移动范围、保持一定的动画效果等。
-:::
-
-
+{{< /hintbox >}}
 以下是一个简单的HTML页面，使用JavaScript实现一个可拖动的`<div>`元素：
 
 ```html
@@ -756,7 +748,7 @@ jQuery的官网地址： https://jquery.com/
 
 由于其易用性和强大功能，jQuery在很长一段时间内是Web开发的标配，虽然随着现代浏览器对原生JavaScript API的支持增强，以及新的库和框架（如React、Vue.js等）的兴起，jQuery的使用有所减少，但它仍然在很多现有项目和特定场景下发挥着作用。
 
-::: info DOM对象和jQuery对象的相互转换
+{{< hintbox type="info" title="DOM对象和jQuery对象的相互转换" >}}
 ```javascript
 // 1.DOM对象转换成jQuery对象，方法只有一种
 var box = document.getElementById('box');  // 获取DOM对象
@@ -767,11 +759,7 @@ var domObject1 = $('div')[0];             // 2.1 jQuery对象[索引值]
 var domObject2 = $('div').get(0)          // 2.2 jQuery对象.get(索引值)
 ```
 实际开发比较常用的是把DOM对象转换为jQuery对象，这样能够调用功能更加强大的jQuery中的方法
-:::
-
-
-
-
+{{< /hintbox >}}
 ### 常用选择器
 
 jQuery 选择器支持已经存在的 CSS 选择器，除此之外它还有一些自定义的选择器、 jQuery 中所有选择器都以美元符号开头：`$()` 

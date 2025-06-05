@@ -16,7 +16,7 @@ weight: 30
 - **RealSubject（真实主题）**：实现了Subject接口的==代理对象所代表的真实对象==。
 - **Proxy（代理）**：即==代理类，提供了额外的代理服务==，包含对真实主题的引用，在其方法中调用真实主题的方法，可能在调用前后添加额外的操作。
 
-::: tip 代理模式的分类
+{{< hintbox type="tips" title="代理模式的分类" >}}
 #### 静态代理
 静态代理是在编译期间就确定的代理类，程序员需要为每个真实主题手动创建对应的代理类。这种代理方式的扩展性较差，因为一旦接口发生变化，代理类也需要相应修改。
 
@@ -24,9 +24,7 @@ weight: 30
 动态代理则是在运行时通过反射机制动态生成代理类，无需为每一个真实主题手动编写代理类。Java中实现动态代理主要有两种方式：
 1. **JDK动态代理**：基于`java.lang.reflect.Proxy`类和`java.lang.reflect.InvocationHandler`接口。它只能为实现了至少一个接口的目标类生成代理对象。
 2. **CGLIB动态代理**：CGLIB（Code Generation Library）是一个高性能的代码生成库，可以在运行时动态地创建类的子类，适用于没有实现接口的目标类。
-:::
-
-
+{{< /hintbox >}}
 **动态代理的应用**:
 
 - AOP（面向切面编程）
@@ -85,9 +83,7 @@ public Object invoke(Object proxy, Method method, Object[] args)
 
 代码示例：假设我们正在开发一个日志系统，需要在每个数据库操作前后自动记录日志，而不改变现有数据库访问层的代码
 
-::: code-tabs#shell
-
-@tab:active 使用代码示例
+{{< tab titles="使用代码示例,Proxy(日志处理代理),Subject(数据库操作接口), RealSubject" active="0" >}}
 
 ```java
 public class Application {
@@ -109,7 +105,7 @@ public class Application {
 }
 ```
 
-@tab Proxy(日志处理代理)
+---
 
 ```java
 import java.lang.reflect.InvocationHandler;
@@ -140,9 +136,7 @@ public class LoggingInvocationHandler implements InvocationHandler {
 }
 ```
 
-
-
-@tab Subject(数据库操作接口)
+---
 
 ```java
 // `DatabaseOperation`是 Subject，定义了数据库操作的接口
@@ -152,7 +146,7 @@ public interface DatabaseOperation {
 }
 ```
 
-@tab RealSubject
+---
 
 ```java
 // `RealDatabaseOperation`是 RealSubject，实现了具体的数据库操作
@@ -168,7 +162,7 @@ public class RealDatabaseOperation implements DatabaseOperation {
     }
 }
 ```
-:::
+{{< /tab >}}
 
 
 **注意事项**：
@@ -179,8 +173,7 @@ public class RealDatabaseOperation implements DatabaseOperation {
 5. **资源管理**：确保在`InvocationHandler`中正确处理资源，避免内存泄漏，尤其是在处理资源密集型操作时。
 
 
-::: info `InvocationHandler.invoke()` 和 `Method.invoke()`
-
+{{< hintbox type="info" title="`InvocationHandler.invoke()` 和 `Method.invoke()`" >}}
 #### `InvocationHandler.invoke()`
 
 - **所属**：此方法属于 `java.lang.reflect.InvocationHandler` 接口。
@@ -197,9 +190,7 @@ public class RealDatabaseOperation implements DatabaseOperation {
 - **功能**：它执行了实际的方法调用，允许你在不知道具体方法实现的情况下，通过名称和参数来调用对象的方法。这在运行时动态地处理对象行为时非常有用。
 
 在使用JDK动态代理时，`InvocationHandler.invoke()` 内部通常会调用 `Method.invoke()` 来实现对真实对象方法的调用。换句话说，`Method.invoke()` 是实际执行目标方法的机制，而 `InvocationHandler.invoke()` 提供了一个围绕该调用的包装，允许在调用前后插入自定义逻辑。因此，`InvocationHandler.invoke()` 是更高层次的抽象，它利用了 `Method.invoke()` 来达到代理方法调用的目的。
-:::
-
-
+{{< /hintbox >}}
 通过JDK动态代理，可以在不修改目标类代码的情况下，为对象的方法调用添加额外功能，是实现AOP（面向切面编程）的重要技术之一。
 
 
@@ -210,10 +201,9 @@ public class RealDatabaseOperation implements DatabaseOperation {
 
 CGLIB（Code Generation Library）是一个强大的高性能的代码生成库，它可以在运行期扩展Java类与实现Java接口。与JDK动态代理只服务于实现了接口的类不同，CGLIB能够为没有实现接口的类创建代理对象，通过字节码技术为一个类创建子类，并在子类中加入拦截器来拦截父类方法的调用，以此实现方法的增强。
 
-::: tip 基本原理
+{{< hintbox type="tips" title="基本原理" >}}
 CGLIB主要运用了ASM字节码操纵框架，能够动态生成新的类。在创建代理时，CGLIB动态生成一个子类来继承目标类，然后重写目标类的方法，插入代理逻辑。这种方式使得即使目标对象没有实现任何接口，也能进行代理操作。
-:::
-
+{{< /hintbox >}}
 **CGLIB核心类**：
 
 - **Enhancer**: CGLIB的核心类，用来创建动态代理类。它相当于JDK动态代理中的`Proxy`类，可以为一个类创建动态的子类，并在子类中采用方法拦截的方式进行增强。
@@ -295,7 +285,7 @@ public class CglibProxyExample implements MethodInterceptor {
 
 在CGLIB中，除了上述的使用方式外，还提供了`Enhancer.create`方法，它可以接受多种类型的回调接口作为参数，包括`MethodInterceptor`和`InvocationHandler`。这是因为CGLIB为了兼容性以及提供更灵活的使用方式，设计了对这两种接口的支持。
 
-::: info CGLIB的两种使用方式对比
+{{< hintbox type="info" title="CGLIB的两种使用方式对比" >}}
 #### 1. 直接使用`Enhancer.create`传入`InvocationHandler`或`MethodInterceptor`
 
 直接通过`Enhancer.create`方法传入一个匿名内部类实现的`InvocationHandler`或`MethodInterceptor`。这种方式实际上是CGLIB为了兼容JDK的动态代理接口而提供的便利。CGLIB内部会将这个`InvocationHandler`转换为自己的`MethodInterceptor`，以便在代理类的方法调用时触发正确的拦截逻辑。这样做可以让熟悉JDK动态代理的开发者更容易地过渡到使用CGLIB，同时也允许复用已有的`InvocationHandler`逻辑。
@@ -311,13 +301,13 @@ public class CglibProxyExample implements MethodInterceptor {
 - 如果项目已经使用了JDK动态代理的`InvocationHandler`，或者希望保持代码的简洁性，直接使用`Enhancer.create(class, InvocationHandler)`的方式会更加方便。这种方式让你能够快速地将现有逻辑迁移到CGLIB，特别是当你需要为非接口类创建代理时。
 
 - 如果需要更细致地控制代理类的生成过程，比如设置多个拦截器、处理父类构造函数等，那么采用更详细的步骤来配置`Enhancer`实例会更有优势。这种情况下，你可能会直接使用`MethodInterceptor`接口，以充分利用CGLIB的特性。
-:::
+{{< /hintbox >}}
 
 
 `InvocationHandler`和`MethodInterceptor`的使用示例：
-::: code-tabs#shell
 
-@tab:active MethodInterceptor
+{{< tab titles="MethodInterceptor,InvocationHandler" active="0">}}
+
 ```java
 public static <T> T getProxyObject(T target) {
     // 确保传入的target不是null
@@ -351,7 +341,8 @@ public static <T> T getProxyObject(T target) {
 }
 ```
 
-@tab InvocationHandler
+---
+
 ```java
 public static <T> T getProxyObject(Class<T> clazz) throws Exception {
     final T target = clazz.getDeclaredConstructor().newInstance(); 
@@ -371,7 +362,7 @@ public static <T> T getProxyObject(Class<T> clazz) throws Exception {
     return proxy;
 }
 ```
-:::
+{{< /tab >}}
 
 `methodProxy.invokeSuper(proxy, args)`与`method.invoke(target, args)`的区别：
 
@@ -407,15 +398,12 @@ public static <T> T getProxyObject(Class<T> clazz) throws Exception {
 - **MethodInterceptor**：与JDK动态代理的`InvocationHandler`类似，CGLIB使用`MethodInterceptor`接口来定义拦截逻辑。当代理类的方法被调用时，会触发`intercept()`方法，开发者在此方法中定义增强逻辑。
 - **类增强**：CGLIB通过生成目标类的子类来实现代理，因此它可以代理没有实现接口的类，提供了比JDK动态代理更广泛的适用范围。但这也意味着如果目标类是final的，或者其方法是final的，CGLIB将无法生成代理。
 
-::: info 总结
+{{< hintbox type="info" title="总结" >}}
 - **接口限制**：JDK动态代理要求目标对象实现接口，而CGLIB则没有这个限制，可以代理任何类。
 - **代理方式**：JDK通过实现接口创建代理，CGLIB通过继承目标类创建代理。
 - **字节码操作**：两者都涉及字节码操作，但JDK是基于接口生成代理类，CGLIB是生成目标类的子类。
 - **应用场景**：如果目标对象有接口且代理逻辑较为简单，JDK动态代理是轻量级的选择；如果需要代理没有接口的类或需要更复杂的继承结构，CGLIB是更合适的选择。
-:::
-
-
-
+{{< /hintbox >}}
 ### Spring中的动态代理
 
 Spring框架中使用了两种动态代理技术，具体使用哪种取决于目标类是否实现了接口。

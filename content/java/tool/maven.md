@@ -133,15 +133,14 @@ IDEA中的maven配置：
 - Maven管理的普通Java项目：选择Java -> Build System选择Maven -> 选择JDK版本 -> 填写GroupID等信息
 - SpringBoot项目：Spring Initializr 创建即可
 
-::: tip 在IDEA中导入Maven项目
+{{< hintbox type="tips" title="在IDEA中导入Maven项目" >}}
 - 方式一: File ->Proiect Structure -> Modules -> Import Module -> 选择maven项目的pom.xml
 - 方式二：Maven面板 -> +(Add Maven Projects) -> 选择maven项目的pom.xmI
-:::
-
+{{< /hintbox >}}
 IDEA可以便捷的创建一个maven项目，但一个普通的java项目也可以升级为maven项目
 
 
-::: info 普通的java项目也可以升级为maven项目
+{{< hintbox type="info" title="普通的java项目也可以升级为maven项目" >}}
 操作步骤：先创建一个java普通项目、再创建maven项目所需的目录结构和 pom.xml 文件
 
 ![](https://image.ventix.top/img01/202101101702610.png)
@@ -174,9 +173,7 @@ IDEA可以便捷的创建一个maven项目，但一个普通的java项目也可�
 但此时IDEA还不能识别为maven项目，需要标记以下：
 
 ![](https://image.ventix.top/img01/202101101704539.png)
-:::
-
-
+{{< /hintbox >}}
 ### 5. Maven常见问题
 
 添加依赖下载后报红，reload也无效: 可能是网络或其他原因导致依赖没有下载完整，在Maven仓库中生成了 `xxx.lastUpdated` 文件。检查是否存在该种类文件的命令：
@@ -186,14 +183,13 @@ dir *lastUpdated /S
 ```
 若不删除该文件，对应的依赖不会重新下载。
 
-::: warning 删除 lastUpdated 文件
+{{< hintbox type="warning" title="删除 lastUpdated 文件" >}}
 可以通过如下命令批量递归删除仓库目录下的指定文件：
  ```bash
  del /s *.lastUpdated
  ``` 
  然后尝试重新reload(可能需要重启IDEA)
-:::
-
+{{< /hintbox >}}
 <br/>
 
 IDEA中无法查看源码及文档，尝试再对应Pom.xml文件所在目录执行：
@@ -241,7 +237,7 @@ Spring项目的版本发布遵循严格的**里程碑机制**，通常经历以�
 
 ---
 
-::: info 多仓库配置策略与最佳实践
+{{< hintbox type="info" title="多仓库配置策略与最佳实践" >}}
 **1. 完整配置示例**
 ```xml
 <repositories>
@@ -277,8 +273,7 @@ Spring项目的版本发布遵循严格的**里程碑机制**，通常经历以�
     <mirrorOf>*,!spring-snapshots,!spring-milestones</mirrorOf>
 </mirror>
 ```
-:::
-
+{{< /hintbox >}}
 版本升级建议路径: `SNAPSHOT → M1 → M2 → RC1 → RC2 → GA`
 
 

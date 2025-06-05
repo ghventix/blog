@@ -187,7 +187,7 @@ Hashtable是数组+链表   (没有红黑树;  jdk1.8之前的HashMap一样)
 
 Java 中 for 循环与 foreach 循环的区别是什么？
 
-::: info for循环和foreach的区别
+{{< hintbox type="info" title="for循环和foreach的区别" >}}
 #### foreach
 foreach是 java5 引入的一种简化的循环结构，常用于遍历 **数组** 或 **实现了Iterable接口的集合**
 ```java
@@ -206,12 +206,10 @@ for (int i = 0; i < numbers.length; i++) {
     System.out.println(numbers[i]);
 }
 ```
-:::
-
-
+{{< /hintbox >}}
 什么是 Java 中的迭代器（Iterator）？
 
-::: warning Iterator迭代器
+{{< hintbox type="warning" title="Iterator迭代器" >}}
 Iterator是Java集合框架中用于遍历集合元素的接口，迭代器是的遍历不同类型的集合更加简洁，统一，提升了代码的可读性。在遍历过程中还可以添加或删除元素。比如：`iterator.remove()`
 
 - Iterator 迭代器采用的是 快速失败（fail-fast）机制，一旦使用非Iterator的方法或其他线程修改了集合，就会导致集合的`modCount`和 Iterator的`expectedModCount`不相等，将引发`ConcurrentModificationException`异常
@@ -219,7 +217,6 @@ Iterator是Java集合框架中用于遍历集合元素的接口，迭代器是�
 - 对集合使用foreach循环，本质上也是Iterator，同样不能随意修改。对数组使用foreach则会被编译成为传统的for循环
 
 List专门提供了ListIterator方法，其返回值是一个Iterator的子接口，最明显的特点就是支持双向遍历(`hasPrevious`和`previous`)
-:::
-
+{{< /hintbox >}}
 关于集合 迭代器，及其与Foreach的关系参照：[Iterator](/java/base/collection.md#_1-iterator)
 

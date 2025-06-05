@@ -246,14 +246,9 @@ print("分数:", score)
 print("等级:", grade)
 ```
 
-::: warning if语句的缩进
-
+{{< hintbox type="warning" title="if语句的缩进" >}}
 需要注意的是，在条件语句中，`if`、`elif`和`else`语句后面的代码块必须缩进，以表示它们属于条件语句的一部分。通常使用四个空格作为标准的缩进风格。
-
-:::
-
-
-
+{{< /hintbox >}}
 ### Python循环语句
 
 在Python中，循环语句用于重复执行一段代码，直到满足特定条件或循环次数达到预定值。Python提供了两种类型的循环语句：`for`循环和`while`循环。
@@ -340,10 +335,9 @@ print("等级:", grade)
    - `raise` 后面可以跟一个异常类型或异常对象，用于指定要引发的异常。
    - 引发异常后，程序会中断当前代码块的执行，并开始执行异常处理逻辑。
 
-::: info 官方文档
+{{< hintbox type="info" title="官方文档" >}}
 - Python 3 的官方文档中关于异常处理的章节：https://docs.python.org/3/tutorial/errors.html
-:::
-
+{{< /hintbox >}}
 下面是一个异常处理的示例代码：
 
 ```python
@@ -382,10 +376,9 @@ print(divide(10, "2"))  # 输出: 类型错误！
    - 当满足特定条件时，可以使用 `raise` 关键字手动触发自定义异常。
    - 在触发异常时，可以传递一些必要的信息作为异常的参数，以便在异常处理中使用。
 
-::: info 官方文档地址
+{{< hintbox type="info" title="官方文档地址" >}}
 - Python3的官方文档中关于自定义异常的章节：https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions
-:::
-
+{{< /hintbox >}}
 下面是一个自定义异常的示例代码：
 
 ```python
@@ -429,10 +422,9 @@ except MyCustomException as e:
    - 导入模块后，可以使用模块中定义的变量、函数和类等。
    - 可以使用模块名加点操作符来访问模块中的成员。
 
-::: info 官方文档地址
+{{< hintbox type="info" title="官方文档地址" >}}
 - Python3的官方文档中关于模块的章节：https://docs.python.org/3/tutorial/modules.html
-:::
-
+{{< /hintbox >}}
 下面是一个使用模块的示例代码：
 
 ```python

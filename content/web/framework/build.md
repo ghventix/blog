@@ -19,8 +19,7 @@ weight: 10
 5. [**Grunt**](https://gruntjs.com) - 另一款成熟的任务自动化工具，通过配置文件定义各种任务。
 
 
-::: info 使用建议
-
+{{< hintbox type="info" title="使用建议" >}}
 - **小型项目或快速原型**：**Parcel** 是一个很好的选择，它的零配置特性和快速启动能力可以让你迅速搭建并运行项目，无需花费大量时间在配置构建工具上。
 
 - **中型项目**：**Webpack** 或 **Rollup** 可能更适合。如果你的项目依赖关系复杂，需要代码拆分和优化，Webpack 提供了丰富的配置选项和强大的生态支持。而对于库的开发或者对最终包体积有严格要求的项目，**Rollup** 的“树摇”能力将非常有用。
@@ -28,23 +27,18 @@ weight: 10
 - **大型项目**：**Webpack** 通常是首选，尤其是在需要高度定制化的构建流程、优化资源加载策略或实现复杂的代码拆分时。它的灵活性和扩展性能够满足大型应用的复杂需求。
 
 - **特定需求或习惯**：**Gulp** 和 **Grunt** 仍然有其应用场景，特别是对于那些已经习惯了这些工具的团队，或是项目中特定任务需要高度定制化处理时。Gulp 的流式处理特别适合处理大量文件转换任务。
-:::
-
-
-
+{{< /hintbox >}}
 ## Webpack
 
 [**Webpack**](https://webpack.docschina.org/concepts/)：起初作为一个模块打包器，Webpack 专为解决JavaScript模块化问题而生，特别是在需要处理大量依赖和模块的复杂应用中。
 
 随着时间发展，Webpack 成为了现代前端项目标配，支持代码拆分、加载器和插件系统，极大地增强了前端构建的灵活性和性能。虽然学习曲线较陡峭，但它提供的功能和优化策略对于构建大型SPA（单页应用）至关重要。
 
-::: info 出现时期及流行时期
+{{< hintbox type="info" title="出现时期及流行时期" >}}
 Webpack 最初于2012年首次发布, 2014年开始在前端社区普遍使用，当时的主要亮点是其独特的代码分割和懒加载功能。
 
 随着React, Angular, Vue等现代前端框架的兴起，Webpack也被广泛采用作为模块打包器。到现在，Webpack依然是主流的前端构建工具之一。
-:::
-
-
+{{< /hintbox >}}
 Webpack配置文件通常是项目的根目录下一个名为 `webpack.config.js` 的文件，该文件是一个Node.js模块，返回一个配置对象，Webpack根据这个对象进行打包构建：
 
 ```js
@@ -103,48 +97,38 @@ module.exports = {
 
 Rollup强调代码的“树摇”（tree shaking），即只打包实际用到的代码，从而生成更小的输出文件。Rollup 适合那些不需要复杂的运行时加载逻辑，追求极致体积优化的项目。
 
-::: info 出现时期及流行时期
+{{< hintbox type="info" title="出现时期及流行时期" >}}
 Webpack 最初于2012年首次发布, 2014年开始在前端社区普遍使用，当时的主要亮点是其独特的代码分割和懒加载功能。
 
 随着React, Angular, Vue等现代前端框架的兴起，Webpack也被广泛采用作为模块打包器。到现在，Webpack依然是主流的前端构建工具之一。
-:::
-
-
-
+{{< /hintbox >}}
 ## Parcel
 
 [**Parcel**](https://parceljs.org/docs/)：作为新一代的打包工具，Parcel 强调零配置，即开即用。它自动处理各种资源，包括代码转换、优化和热更新，极大地简化了开发者的工作。
 
 Parcel 内置了对热门技术的支持，如React、Vue等，且具有较快的打包速度，非常适合快速原型开发或小型到中型项目。
 
-::: info 出现时期及流行时期
+{{< hintbox type="info" title="出现时期及流行时期" >}}
 Rollup 最初于2015年左右推出, 2016年开始热度渐盛。其专注于ES模块打包，产出结果更加精简，尤其对库和组件的打包十分友好。未来几年，随着ES模块的广泛应用，Rollup的使用会更加理想。
-:::
-
-
+{{< /hintbox >}}
 ## Gulp
 
 [**Gulp**](http://gulpjs.com)：Gulp 几乎与Grunt同期出现，它主打的是基于流的处理方式，提高了构建速度和效率。
 
 Gulp 利用Node.js的流技术，使得文件在处理过程中无需频繁地写入磁盘，这对于大型项目而言是一个显著的性能提升。Gulp 的配置更加简洁，鼓励代码重用，受到许多开发者的喜爱。
 
-::: info 出现时期及流行时期
+{{< hintbox type="info" title="出现时期及流行时期" >}}
 Gulp 最初于2013年发布，2014年开始广泛被使用，提供了一种新颖的基于流的代码处理方式，用户可以通过编写简洁的代码定义任务并处理文件。但随着 webpack 等工具的流行，Gulp 的使用频率有所下降。
-:::
-
-
+{{< /hintbox >}}
 ## Grunt
 
 [**Grunt**](https://gruntjs.com)：作为早期的自动化构建工具，Grunt 凭借其强大的插件生态和易用性，在前端社区迅速流行起来。
 
 Grunt采用配置优先的方式，通过定义任务和加载插件来自动化各种构建任务。但随着时间的推移，其基于文件的操作方式和相对较低的执行效率成为了一些大型项目中的瓶颈。
 
-::: info 出现时期及流行时期
+{{< hintbox type="info" title="出现时期及流行时期" >}}
 Grunt 最初于2012年发布，并在2013-2015年期间被大量使用，是最早的一批前端自动化构建工具。然而，由于配置较为繁琐，随着新一代构建工具（如webpack）的出现，Grunt 的使用率大大降低。
-:::
-
-
-
+{{< /hintbox >}}
 ## Babel编译器
 
 Babel的官方网站是：[https://babeljs.io](https://babeljs.io)
@@ -190,8 +174,7 @@ npx babel input.js --out-file output.js
 ```
 
 
-::: info 在Webpack中集成Babel
-
+{{< hintbox type="info" title="在Webpack中集成Babel" >}}
 首先，你需要安装Babel相关的依赖包，这通常包括`@babel/core`（Babel的核心）、`babel-loader`（让Babel与webpack协同工作的加载器）以及至少一个预设（preset），比如`@babel/preset-env`，用于转换你的ES6+代码到兼容的ES5版本。在你的项目根目录下，运行以下命令：
 
 ```bash
@@ -228,8 +211,8 @@ module.exports = {
 ```
 
 有时你可能需要在`.babelrc`文件或项目根目录下的`babel.config.js`中进一步配置Babel，尤其是当你需要使用额外的插件或自定义预设时。例如：
-
-::: tabs#babel
+{{< /hintbox >}}
+ tabs#babel
 
 @tab:active .babelrc
 ```json

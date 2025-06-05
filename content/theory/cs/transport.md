@@ -13,16 +13,13 @@ weight: 20
 
 运输层通过端口号标识进程，使数据能够准确交付给目标应用（如HTTP默认端口80）
 
-::: info 端口号分类
-
+{{< hintbox type="info" title="端口号分类" >}}
 1. **知名端口（Well-Known Ports）**：`0-1023`， 这些端口通常被分配给系统级的服务和应用程序，如HTTP (80), HTTPS (443), FTP (21), SSH (22)等。
    
 2. **注册端口（Registered Ports）**：`1024-49151`，可以由用户进程或应用程序动态选择，但通常用于特定的应用程序或服务，这些应用需要向IANA（互联网号码分配机构）注册以避免冲突
    
 3. **动态/私有端口（Dynamic/Private Ports）**：`49152-65535`，通常用于临时连接，当客户端发起请求时，操作系统会自动为该连接分配一个未使用的端口号。
-
-:::
-
+{{< /hintbox >}}
 若要检查某个端口是否已被占用，可以根据所用的操作系统选择合适的命令进行查询
 
 ```bash
@@ -117,17 +114,14 @@ TCP数据报（TCP段）由首部和数据两部分组成。首部长度为20字
 
 <span style="color:purple">建立连接之前 服务端持续监听特定端口（`LISTEN`状态），等待客户端发起连接请求</span>
 
-::: tip TCP连接状态
+{{< hintbox type="tips" title="TCP连接状态" >}}
 TCP连接的状态包括： `CLOSED`（关闭）、`LISTEN`（监听）、`SYN_SENT`（等待对方的确认）、`SYN_RCVD`（收到SYN后的状态）、`ESTABLISHED`（已建立连接）、`FIN_WAIT_1/2`、`TIME_WAIT`等
-:::
-
-
+{{< /hintbox >}}
 注：在下面建立连接的描述过程中，SYN、ACK指的是标志位（Flag bits），而序列号（Sequence Number）和确认号（Acknowledgment Number）则是具体的32位数值字段，为了简洁常记作：序列号`seq` 和 确认号 `ack`
 
 ![](https://image.ventix.top/img02/20230210190206103.png)
 
-::: important TCP建立连接的过程（三次握手）
-
+{{< hintbox type="important" title="TCP建立连接的过程（三次握手）" >}}
 1. **第一次握手（SYN）**：客户端主动发送一个SYN报文段到服务端（状态变化：`CLOSED` --> `SYN_SENT`）
 
 - ==设置SYN标志位为1==
@@ -145,9 +139,7 @@ TCP连接的状态包括： `CLOSED`（关闭）、`LISTEN`（监听）、`SYN_S
 - 确认号（Acknowledgment Number）字段设为`y+1`
 
 可以带上第一个数据包，但通常不包含应用层数据
-
-:::
-
+{{< /hintbox >}}
 最终双方都进入`ESTABLISHED`状态，表明连接已经成功建立，可以开始数据传输。
 
 
@@ -174,8 +166,7 @@ TCP连接的状态包括： `CLOSED`（关闭）、`LISTEN`（监听）、`SYN_S
 ![](https://image.ventix.top/img02/20230210232822520.png)
 
 
-::: info 四次挥手（Four-Way Handshake）
-
+{{< hintbox type="info" title="四次挥手（Four-Way Handshake）" >}}
 <span style="color:#1E90FF">**第一次挥手（FIN from Client）**</span>
 
 - 客户端：发送一个FIN报文段给服务器。状态从`ESTABLISHED`变为`FIN_WAIT_1`
@@ -209,9 +200,7 @@ TCP连接的状态包括： `CLOSED`（关闭）、`LISTEN`（监听）、`SYN_S
   - **状态**：从`FIN_WAIT_2`变为`TIME_WAIT`，等待一段时间（通常是最大分段寿命的两倍，以确保网络上的所有报文都被清除）后进入`CLOSED`状态
   
 - 服务器： 收到ACK报文后，确认客户端已经收到了关闭请求。状态从`LAST_ACK`变为`CLOSED`
-
-:::
-
+{{< /hintbox >}}
 实际场景下会断开连接的情况
 
 1. **正常关闭**：当应用程序逻辑决定不再需要维持连接时，例如用户关闭浏览器标签页或退出应用程序。
@@ -237,8 +226,7 @@ TCP连接的状态包括： `CLOSED`（关闭）、`LISTEN`（监听）、`SYN_S
 
 <span style="color:#1E90FF">**MSS，即最大段大小（Maximum Segment Size）** </span>，是指在TCP连接中，一个TCP报文段（不包括TCP和IP头部）所能承载的最大数据量。TCP通过MSS确保每个段封装成IP数据报时不超MTU，避免IP分片，因为IP分片会增加网络复杂性和潜在的数据丢失风险
 
-::: info MSS 和 选项字段
-
+{{< hintbox type="info" title="MSS 和 选项字段" >}}
 MSS是在TCP三次握手期间通过SYN和SYN/ACK报文中的选项字段（Options Field）进行协商的
 ```bash
 MSS Option: Kind=2, Length=4, MSS Value=1460
@@ -248,9 +236,7 @@ MSS Option: Kind=2, Length=4, MSS Value=1460
 - MSS Value (2字节)：表示建议的最大段大小，单位是字节
 
 客户端和服务端都可以提出自己的MSS值，最终双方会选择较小的那个值作为通信的基础
-
-:::
-
+{{< /hintbox >}}
 MSS值通常为 `MTU - IP头（20字节） - TCP头（20字节）` 例如 MTU为1500字节，则MSS为1460字节
 
 ---
@@ -274,8 +260,7 @@ TCP重传机制用于确保丢失或损坏的数据包能够被重新发送并�
 
 <span style="color:#1E90FF">**超时重传（Timeout Retransmission）** </span>：当发送方发送一个数据段后，会启动一个定时器（称为重传定时器）。如果在定时器到期之前没有收到该数据段的确认（ACK），则认为该数据段可能丢失，并触发重传
 
-::: info 超时重传（Timeout Retransmission）示例
-
+{{< hintbox type="info" title="超时重传（Timeout Retransmission）示例" >}}
 假设发送方发送了一个序列号为seq=1000的数据段，并设置了超时时间为1秒。如果在1秒内没有收到对应的ACK，发送方将重传该数据段
 
 ```bash
@@ -283,16 +268,14 @@ TCP重传机制用于确保丢失或损坏的数据包能够被重新发送并�
 (1秒后无响应)
 发送方 -> [seq=1000] -> 网络
 ```
-:::
-
+{{< /hintbox >}}
 Retransmission Timeout (RTO)：重传超时时间，由TCP根据网络状况动态调整
 
 ---
 
 <span style="color:#1E90FF">**快速重传（Fast Retransmit）** </span>：快速重传是一种优化机制，允许发送方在不等待定时器超时的情况下更快地检测到数据段丢失。具体来说，如果发送方连续收到三个重复的ACK（即接收方已经收到了后续的数据段但未收到某个中间的数据段），则立即重传这个丢失的数据段
 
-::: info 快速重传（Fast Retransmit）示例
-
+{{< hintbox type="info" title="快速重传（Fast Retransmit）示例" >}}
 假设发送方发送了序列号分别为`seq=1000`、`seq=1050`、`seq=1100`的数据段。接收方收到`seq=1050`和`seq=1100`，但未收到`seq=1000`，因此发送重复的ACK：
 ```bash
 接收方 -> [ack=1000] -> 发送方
@@ -300,10 +283,7 @@ Retransmission Timeout (RTO)：重传超时时间，由TCP根据网络状况动�
 接收方 -> [ack=1000] -> 发送方
 ```
 当发送方收到第三个重复的ACK时，立即重传`seq=1000`的数据段
-
-:::
-
-
+{{< /hintbox >}}
 ---
 
 
@@ -335,7 +315,7 @@ Retransmission Timeout (RTO)：重传超时时间，由TCP根据网络状况动�
 
 滑动窗口协议通过动态调整发送方和接收方之间的窗口大小（window size）来实现高效的通信，并允许接收方根据其处理能力或网络状况灵活地调整流量
 
-::: tip 窗口缩放选项（Window Scale Option）
+{{< hintbox type="tips" title="窗口缩放选项（Window Scale Option）" >}}
 传统的TCP头部只有16位用于表示接收窗口大小，这意味着最大的窗口大小为65535字节。为了支持更高速率的传输，TCP引入了窗口缩放选项（Window Scale Option），允许窗口大小扩展到更大的值。窗口缩放因子（Window Scale）是通过TCP `选项` 字段进行协商的。窗口缩放因子的选项格式为：
 
 - Kind (1字节)：值为3。
@@ -343,9 +323,7 @@ Retransmission Timeout (RTO)：重传超时时间，由TCP根据网络状况动�
 - Shift Count (1字节)：表示窗口大小左移的位数（即缩放因子），范围通常是0到14之间
 
 假设缩放因子为6，这意味着实际窗口大小将是TCP报文中窗口字段值乘以 $2^6$ （即64倍）
- 
-:::
-
+{{< /hintbox >}}
 Window Scale 和 Window Size 的值是基于接收方当前可用的缓冲区空间动态确定的
 
 ---
@@ -377,8 +355,7 @@ Window Scale 和 Window Size 的值是基于接收方当前可用的缓冲区空
 
 ---
 
-::: info 主要的拥塞控制算法
-
+{{< hintbox type="info" title="主要的拥塞控制算法" >}}
 1. **慢启动（Slow Start）**
    - 在连接建立或超时后开始，初始拥塞窗口（cwnd, Congestion Window）设为较小值（通常是一个最大段大小MSS）。
    - 发送方每收到一个ACK确认，就将cwnd增加一个MSS的大小，即指数增长。
@@ -395,7 +372,7 @@ Window Scale 和 Window Size 的值是基于接收方当前可用的缓冲区空
 4. **快速恢复（Fast Recovery）**
    - 在快速重传之后，不执行慢启动而是直接进入拥塞避免阶段，避免了效率低下的重新开始慢启动过程。
    - 快速恢复通过维持较高的cwnd值，同时基于接收到的重复ACK进行适当调整，帮助快速恢复至正常状态。
-:::
+{{< /hintbox >}}
 ---
 
 其他改进和技术
@@ -475,8 +452,7 @@ UDP（User Datagram Protocol，用户数据报协议）是一种无连接的、�
 
 ---
 
-::: info 伪首部和校验和的工作流程
-
+{{< hintbox type="info" title="伪首部和校验和的工作流程" >}}
 <span style="color:#1E90FF">**发送端流程**</span>：
 
 1. 构造伪首部：操作系统根据IP层提供的源IP地址、目标IP地址等信息构造伪首部。
@@ -496,8 +472,7 @@ UDP（User Datagram Protocol，用户数据报协议）是一种无连接的、�
    - 将伪首部、UDP首部和数据拼接成一个临时数据块
    - 对临时数据块按16位为单位进行反码求和
    - 如果计算结果为全1（即`0xFFFF`），则校验和正确；否则，数据报被丢弃
-:::
-
+{{< /hintbox >}}
 伪首部中的源IP地址和目标IP地址从IP数据报的IP首部中提取。协议类型和UDP长度由操作系统根据具体情况确定。伪首部不是IP数据报的一部分，网络层只处理实际的IP数据报传输
 
 ---

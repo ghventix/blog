@@ -49,7 +49,7 @@ mysql> show binlog events;
 mysqlbinlog相关文档：[mysqlbinlog](https://dev.mysql.com/doc/refman/8.4/en/mysqlbinlog.html) ，[mysqlbinlog Row Event Display](https://dev.mysql.com/doc/refman/8.4/en/mysqlbinlog-row-events.html)
 
 
-::: important 使用 mysqlbinlog 查看binlog日志内容示例及参数解释
+{{< hintbox type="important" title="使用 mysqlbinlog 查看binlog日志内容示例及参数解释" >}}
 ```bash
 mysqlbinlog --no-defaults -v --base64-output=decode-rows /docker/mysql/mysql5.7/data/mysql-binlog.000001
 ```
@@ -66,8 +66,7 @@ start-datetime="2021-01-22 00:00:00" stop-datetime="2021-02-01 00:00:00"
 
 start-position="100" stop-position="1230"
 ```
-:::
-
+{{< /hintbox >}}
 以下是执行 `update employees set email='dee.email@example.com' where  customer_id = 1;` 这句SQL相关的部分部分Binlog内容：
 
 ```log

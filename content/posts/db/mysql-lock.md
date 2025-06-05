@@ -164,13 +164,12 @@ select OBJECT_NAME, INDEX_NAME, LOCK_STATUS, LOCK_TYPE, LOCK_MODE, LOCK_DATA
 from performance_schema.data_locks;
 ```
 
-::: info performance_schema.data_locks.LOCK_MODE
+{{< hintbox type="info" title="performance_schema.data_locks.LOCK_MODE" >}}
 MySQL的`data_locks`表中的`LOCK_MODE`的三种形式描述：  
 - `X` ： Next-key Locks，临键锁 ，同时锁定 **记录本身** 和 **记录与前一条记录之间的间隙**
 - `X,REC_NOT_GAP`:  记录所，仅对记录加锁
 - `X,GAP `： 间隙锁（Gap Locks），仅对间隙加锁，防止其他事务在间隙中插入数据
-:::
-
+{{< /hintbox >}}
 先创建示例表：（环境为MySQL8.0，RR隔离级别）
 ```sql
 -- 创建 users 表
@@ -276,7 +275,7 @@ select * from users where name = 'Bob' for update;
 
 - `PRIMARY | X,REC_NOT_GAP | 4`: 主键 `id=4` 上的记录锁（`REC_NOT_GAP`，不锁间隙）
 
-::: important 唯一索引和普通索引的加锁区别
+{{< hintbox type="important" title="唯一索引和普通索引的加锁区别" >}}
 唯一索引和普通索引加锁都需要对非聚集索引加锁，再对主键索引加锁
 
 |     **特性**     |             **唯一索引**             |       **普通索引**       |
@@ -288,10 +287,7 @@ select * from users where name = 'Bob' for update;
 
 - 唯一索引由于天然的唯一性约束，只需要锁定目标记录，具备更高的并发性能。
 - 普通索引需要额外的间隙锁，来防止重复值插入或“幻读”，因此加锁范围更广，并发性能相对较低。
-:::
-
-
-
+{{< /hintbox >}}
 ### 非索引字段
 
 开启事务，在users表上做一个锁定读，查询条件不在索引上：
@@ -373,7 +369,7 @@ mysql> select * from users;
 +----+---------+------+------------+
 ```
 
-::: info 不同情形下的范围条件加锁示例
+{{< hintbox type="info" title="不同情形下的范围条件加锁示例" >}}
 #### 1. 主键索引上的范围条件
 
 ```sql
@@ -453,17 +449,7 @@ select * from users where age >= 22 and age <= 28 for update;
 +-------------+------------+-------------+-----------+-----------+------------------------+
 ```
 全锁了~
-
-:::
-
-
-
-
-
-
-
-
-
+{{< /hintbox >}}
 ## MySQL阻塞与死锁
 
 在 MySQL 中，**锁阻塞**（Lock Blocking）是指一个事务（或会话）因为另一个事务持有的锁而无法获取所需的锁，导致该事务必须等待的情况。具体来说，当一个事务试图获取某个资源上的锁，但该资源已经被另一个事务锁定时，前者就会进入等待状态，直到后者释放锁。

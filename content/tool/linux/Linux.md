@@ -268,13 +268,12 @@ tar -xjvf archive.tar.bz2
 # 解压 xz 压缩的 tar 归档文件
 tar -xJvf archive.tar.xz  
 ```
-::: tip 常见参数解释
-  - `-c`: 创建一个新的归档文件, `tar -c` 用于指定创建归档文件
+{{< hintbox type="tips" title="常见参数解释" >}}
+- `-c`: 创建一个新的归档文件, `tar -c` 用于指定创建归档文件
   - `-v`:  显示详细信息，即在执行过程中显示处理的文件名。
   - `-f`: 指定归档文件的名称, `tar -f archive.tar` 用于指定归档文件的名称为 `archive.tar`
   - `-x`:  从归档文件中提取文件。`tar -x` 用于从归档文件中提取文件
-:::
-
+{{< /hintbox >}}
 `gzip`、`bzip2` 和 `xz` 可用于单独压缩文件（单个文件）:
 ```bash
 # 使用 gzip 单独压缩文件
@@ -310,7 +309,7 @@ Linux里面，任何一个文件都具有『`User`, `Group`及`Others`』三种�
 |  w   |   可写(write)   | w (modify contents of directory) |    2     |
 |  x   | 可执行(execute) |       x (access directory)       |    1     |
 
-::: important umask
+{{< hintbox type="important" title="umask" >}}
 umask 是一个掩码（mask），用于屏蔽文件和目录的默认权限。它通过“减法”的方式，从默认权限中去掉某些权限位，从而得到最终的权限。默认情况下：
 
 - 文件: 初始权限是 `666`（即 `rw-rw-rw-`）, `默认权限 = 666 - umask`
@@ -323,10 +322,7 @@ unmask            # 查看当前 umask
 umask 002         # 临时设置（仅在当前会话中有效）
 ```
 永久设置（修改用户配置文件）: 编辑 `~/.bashrc` 或 `~/.bash_profile` 文件，添加：`umask 002`
-
-:::
-
-
+{{< /hintbox >}}
 **修改文件/目录的权限**:  `chmod`
 
 ```shell
@@ -340,7 +336,7 @@ sudo chmod 764 fileName
 例2：如果有些文件你不希望被其他人看到，那么应该将文件的权限设定为： `-rwxr-----` ， 即 `chmod 740 filename` 
 
 
-::: info 权限参数 rwx 在文件目录中的区别
+{{< hintbox type="info" title="权限参数 rwx 在文件目录中的区别" >}}
 #### 在文件中的含义
 - r (read)：     可读取此文件的实际内容，如读取文本文件的文字内容等；
 - w (write)：    可以编辑、新增或者是修改该文件的内容(但不含删除该文件)；
@@ -356,13 +352,7 @@ sudo chmod 764 fileName
     - 移动该目录内的文件、目录位置。
 
 - **x (access directory)**：目录不可以被执行，目录的x代表的是==用户能否进入该目录使其成为工作目录==！ 所谓的工作目录(work directory)就是你目前所在的目录！举例来说，当你登入Linux时， 你所在的家目录就是你当下的工作目录。而变换目录的指令是『cd』(change directory)
-:::
-
-
-
-
-
-
+{{< /hintbox >}}
 ### 用户和用户组
 
 用户管理：用户管理涉及创建、修改、删除用户账户，以及管理用户的密码和权限
@@ -380,7 +370,7 @@ id john        # 查看用户 john 的 UID、GID 和所属组等信息
 su username    # 切换到指定用户
 ```
 
-::: info 用户管理
+{{< hintbox type="info" title="用户管理" >}}
 1. 创建用户命令：`useradd`
 
 ```bash
@@ -408,9 +398,7 @@ passwd john                 # 设置用户 john 的密码
 userdel john          # 删除用户 john
 userdel -r john       # 删除用户 john 并删除其主目录
 ```
-:::
-
-
+{{< /hintbox >}}
 组管理：用户组管理涉及创建、修改、删除用户组，以及管理用户组的成员
 
 ```shell

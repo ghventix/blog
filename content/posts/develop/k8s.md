@@ -87,10 +87,7 @@ sudo firewall-cmd --state   # not running
 
 CentOS 7 开始默认使用 Chrony，不再默认安装 NTP（ntpd），推荐使用基于chrony配置服务器时间跟网络时间同步
 
-::: tabs
-
-@tab NTP（ntpd）
-
+{{< tab titles="NTP（ntpd）,Chrony" active="1" >}}
 ```bash
 # 硬件时钟设置为UTC
 timedatectl set-local-rtc 0
@@ -102,7 +99,7 @@ timedatectl set-timezone Asia/Shanghai
 hwclock --systohc
 ```
 
-@tab:active Chrony
+---
 
 确保安装了chronyd 并设置了开机自启
 
@@ -127,9 +124,7 @@ server time2.ntsc.ac.cn iburst
 在修改完配置文件之后，需要重启 `chronyd`: `systemctl restart chronyd`
 
 检查 `chronyd` 是否正确地连接到了新的NTP服务器：`chronyc sources` （重启后可能需要等一段时间才正常）
-
-:::
-
+{{< /tab >}}
 使用 `timedatectl` 验证是否启用了时间同步（主要看最后三个字段）：
 ```bash
 System clock synchronized: yes
@@ -442,7 +437,7 @@ node2    Ready    worker          43m   v1.28.0
 ```
 
 
-::: info 测试网络连接 — 创建nginx pod
+{{< hintbox type="info" title="测试网络连接 — 创建nginx pod" >}}
 在默认命名空间default中创建一个名称为mynignx的deployment
 ```bash
 kubectl create deployment mynginx --image=nginx
@@ -456,11 +451,7 @@ kubectl expose deployment mynginx --port=80 --type=NodePort
 检查 Pod 和Service ： `kubectl get pod,svc` ，并获取供访问的端口号
 
 访问nginx：浏览器输入`http://192.168.16.101:32116`，任意节点IP都可以访问nginx首页表示测试成功。
-:::
-
-
-
-
+{{< /hintbox >}}
 ### 初始化kubectl配置
 
 使用 kubeadm 安装的 Kubernetes 集群，需要使用以下命令来初始化 kubectl 配置（否则后续使用`kubectl get xxx`会报错）：
@@ -529,8 +520,7 @@ kubectl get svc -n kubernetes-dashboard
 在浏览器输入机器的ip+端口，进入登录页面 （注意使用`https://`访问）浏览器可能会提示不安全，此时在浏览器界面输入：`thisisunsafe`即可 （没有输入框的，盲打即可）
 
 
-::: tip 创建Kubernetes Dashboard管理员并生成登录token
-
+{{< hintbox type="tips" title="创建Kubernetes Dashboard管理员并生成登录token" >}}
 为了安全地访问 Dashboard，建议创建一个具有适当权限的服务账户和绑定角色
 ```bash
 vim dashboard-admin.yaml
@@ -568,9 +558,7 @@ kubectl -n kubernetes-dashboard create token admin-user
 ```
 
 复制生成的 Token，用于登录 Dashboard。需要注意的是这种方式1小时就会过期。
-:::
-
-
+{{< /hintbox >}}
 ### Metrics Server
 
 Metrics Server 是 Kubernetes 集群中的一个组件，负责提供节点和 Pod 的资源使用指标（如 CPU、内存）。这些指标被 Dashboard 和 kubectl top 等工具使用，用于显示集群运行状态。

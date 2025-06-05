@@ -20,7 +20,7 @@ weight: 20
 4. **EditorConfig** - 跨编辑器的配置文件标准，帮助开发者在不同的编辑器中保持一致的代码风格。
 
 
-::: tip 推荐方案
+{{< hintbox type="tips" title="推荐方案" >}}
 在开发中，最常用的代码质量和格式化工具方案可能是ESLint与Prettier的结合。
 
 - ESLint：用于检查代码质量，即确保代码没有错误或潜在的问题。ESLint非常灵活，可以通过配置文件自定义规则，或者使用一些现有的配置集（如 Airbnb、Google、Standard 等）。ESLint主要关注的是代码的质量问题，比如未使用的变量，丢失的分号等。
@@ -30,10 +30,7 @@ weight: 20
 这两个工具可以并行使用，在许多项目中你会看到这两个工具同时存在。ESLint 检查你的代码质量，Prettier 负责代码的格式。
 
 ESLint与Prettier可以很好地集成在VSCode等常用的开发环境中，可以在你保存文件时自动修复和格式化你的代码，大大提高开发效率。
-:::
-
-
-
+{{< /hintbox >}}
 ## EsLint+Prettier
 
 ### EsLint
@@ -84,30 +81,32 @@ npm run lint
 
 在项目中通常同时使用Prettier和ESLint, 此时可以使用 [`eslint-config-prettier`](https://github.com/prettier/eslint-config-prettier#installation)
 
-::: info eslint-config-prettier
- `eslint-config-prettier`是一个 ESLint 配置，它会禁用所有和 Prettier 冲突的 ESLint 规则。当同时使用 ESLint 和 Prettier 时，有些 ESLint 的规则可能会与 Prettier 的格式化设置产生冲突，这时候就可以使用 `eslint-config-prettier` , 它会自动关闭那些与Prettier冲突的ESLint规则，让你的代码更容易管理。
+{{< hintbox type="info" title="eslint-config-prettier" >}}
+`eslint-config-prettier`是一个 ESLint 配置，它会禁用所有和 Prettier 冲突的 ESLint 规则。当同时使用 ESLint 和 Prettier 时，有些 ESLint 的规则可能会与 Prettier 的格式化设置产生冲突，这时候就可以使用 `eslint-config-prettier` , 它会自动关闭那些与Prettier冲突的ESLint规则，让你的代码更容易管理。
 
 Prettier 的目标是自动化代码格式化，而 ESLint 旨在帮助你发现代码中的问题。虽然一些 ESLint 规则也涵盖了代码格式，但 Prettier 可以提供更多的格式定制，并且与 ESLint 结合使用可以让你同时享受到自动化代码格式化和发现代码问题的好处。
-:::
-
-
+{{< /hintbox >}}
 以下是一个配置ESLint以使用`eslint-config-prettier`的基本步骤示例：
 
 1. **安装所需依赖**：
 首先需要安装`eslint`、`prettier`、`eslint-plugin-prettier`以及`eslint-config-prettier`。可以通过npm或yarn进行安装：
 
-   ::: code-tabs#shell
-   @tab:active npm
+  {{< codetab languages="npm,yarn,pnpm" active="2" >}}
    ```bash
    npm install eslint prettier eslint-plugin-prettier eslint-config-prettier --save-dev
    ```
-   @tab yarn
+   ---
    ```bash
    yarn add eslint prettier eslint-plugin-prettier eslint-config-prettier --dev
    ```
-   :::
+   ---
+   ```bash
+   pnpm add eslint prettier eslint-plugin-prettier eslint-config-prettier --save-dev
+   ```
+   {{< /codetab >}}
 
-2. **创建或修改ESLint配置文件**：
+
+1. **创建或修改ESLint配置文件**：
    通常需要在项目根目录下创建或编辑`.eslintrc.*`文件（可能是`.eslintrc.js`、`.eslintrc.yml`或`.eslintrc.json`）。下面以`.eslintrc.js`为例：
 
    ```javascript
@@ -135,7 +134,7 @@ Prettier 的目标是自动化代码格式化，而 ESLint 旨在帮助你发现
    };
    ```
 
-3. **配置Prettier**：
+2. **配置Prettier**：
    除了在ESLint中配置外，还需要一个`.prettierrc`文件来指定Prettier的格式化规则。例如：
 
    ```json
@@ -153,8 +152,7 @@ Prettier 的目标是自动化代码格式化，而 ESLint 旨在帮助你发现
 
 ### VSCode插件
 
-::: info 在VSCode中结合使用Prettier和ESLint插件
-
+{{< hintbox type="info" title="在VSCode中结合使用Prettier和ESLint插件" >}}
 #### 安装必要的VSCode插件
 
 首先，确保安装了以下VSCode插件：
@@ -187,4 +185,4 @@ Prettier 的目标是自动化代码格式化，而 ESLint 旨在帮助你发现
 如果遇到ESLint和Prettier的规则冲突，优先考虑按照Prettier的规则调整ESLint配置，避免在`.eslintrc.*`中直接规定与Prettier相矛盾的格式规则。
 
 完成上述步骤后，每次保存文件时，VSCode会自动运用ESLint检查代码质量并使用Prettier格式化代码，确保代码既符合编码规范又风格统一。
-:::
+{{< /hintbox >}}

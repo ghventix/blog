@@ -21,9 +21,9 @@ Spring AI 是一个 Spring Framework 的子项目，旨在简化将人工智能 
 * 一个 Spring Boot 3.x 项目。
 * 一个 OpenAI 账户对应的 API 密钥 (API Key)。
 
-::: tip  GPT_API_free
+{{< hintbox type="tips" title="GPT_API_free" >}}
 API-KEY: 可通过Github项目 - [GPT_API_free](https://github.com/chatanywhere/GPT_API_free) 获取 （在文档中点击 `领取内测免费API Key` 即可）
-:::
+{{< /hintbox >}}
 
 ---
 
@@ -41,7 +41,7 @@ API-KEY: 可通过Github项目 - [GPT_API_free](https://github.com/chatanywhere/
 </dependency>
 ```
 
-::: info `spring-ai-bom`: Bill of Materials (BOM)
+{{< hintbox type="info" title="`spring-ai-bom`: Bill of Materials (BOM)" >}}
 用于统一管理 Spring AI 相关模块的版本，推荐使用。例如：
 
 ```xml
@@ -86,8 +86,7 @@ API-KEY: 可通过Github项目 - [GPT_API_free](https://github.com/chatanywhere/
     </repositories>
 ```
 存在父工程的项目中，可以将版本号相关的配置放在父工程的 `pom.xml` 中，子工程只需继承父工程即可。
-:::
-
+{{< /hintbox >}}
 导入Spring AI 的依赖时，maven 的 下载源最好设置为默认地址（删除/注释掉 `settings.xml` 中的其他镜像配置 ）
 
 ---
@@ -399,12 +398,11 @@ Spring AI 的 [**Advisors API**](https://docs.spring.io/spring-ai/reference/1.0/
 
 ---
 
-::: tip 什么是 Advisors
+{{< hintbox type="tips" title="什么是 Advisors" >}}
 Advisors 本质上是一系列可插拔的拦截器，可以在调用 AI 模型之前或之后执行额外的逻辑，常用于：
 1. **请求前处理**：在将请求发送给 AI 模型之前修改提示词（如重新措辞或校验安全性）。
 2. **响应后处理**：对 AI 模型的响应进行处理（如记录日志或提取关键信息）。
-:::
-
+{{< /hintbox >}}
 **执行顺序**：Advisors 按照 `getOrder()` 方法的返回值确定执行顺序：值越小，优先级越高。
 
 
@@ -429,7 +427,7 @@ Advisors 可以在以下两个阶段创建：
          .content();
      ```
 
-::: important 自定义 Advisor 
+{{< hintbox type="important" title="自定义 Advisor" >}}
 1. **实现以下接口之一或同时实现两者（更建议同时实现）**：
 - CallAroundAdvisor：用于处理同步请求和响应（非流式）
 - StreamAroundAdvisor：用于处理流式请求和响应
@@ -445,9 +443,7 @@ public class MyCustomAdvisor implements CallAroundAdvisor, StreamAroundAdvisor {
 3. **设置执行顺序和唯一名称（标识符）**
 - 通过实现getOrder()方法指定 Advisor 在链中的执行顺序。值越小优先级越高，越先执行
 - 通过getName()方法为每个 Advisor 提供一个唯一标识符
-:::
-
-
+{{< /hintbox >}}
 Spring AI 内置了一些Advisor，如： 
 - SimpleLoggerAdvisor 日志拦截器（以 Debug 级别输出日志）
 - Re-Reading Advisor（重读）：通过让模型重新阅读问题来提高推理能力
@@ -539,15 +535,14 @@ public class LoggerAdvisor implements CallAroundAdvisor, StreamAroundAdvisor {
 
 Spring AI 的对话记忆实现非常巧妙，解耦了“存储” 和 “记忆算法”，使得我们可以单独修改 ChatMemory 存储来改变对话记忆的保存位置，而无需修改保存对话记忆的流程。
 
-::: info ChatMemoryAdvisor
+{{< hintbox type="info" title="ChatMemoryAdvisor" >}}
 想要实现对话记忆功能，可以使用 Spring AI 的 ChatMemoryAdvisor，它主要有几种内置的实现方式：
 - MessageChatMemoryAdvisor：将对话历史作为一系列独立的消息添加到提示中，保留原始对话的完整结构
 - PromptChatMemoryAdvisor：将对话历史添加到提示词的系统文本部分，因此可能会失去原始的消息边界
 - VectorStoreChatMemoryAdvisor：可以用向量数据库来存储检索历史对话
 
 一般情况下，更建议使用 MessageChatMemoryAdvisor。更符合大多数现代 LLM 的对话模型设计，能更好地保持上下文连贯性
-:::
-
+{{< /hintbox >}}
  ChatMemoryAdvisor 都依赖 Chat Memory 进行构造，Chat Memory 负责历史对话的存储，定义了保存消息、查询消息、清空消息历史的方法
 
 Spring AI 内置了几种 Chat Memory，可以将对话保存到不同的数据源中，比如：
@@ -647,7 +642,7 @@ public class RedisConfig {
 
 结构化输出转换器（[Structured Output Converter](https://docs.spring.io/spring-ai/reference/api/structured-output-converter.html)）是 Spring AI 提供的一种实用机制，用于将大语言模型返回的文本输出转换为结构化数据格式，如 JSON、XML 或 Java 类
 
-::: info 结构化输出转换器 工作流程
+{{< hintbox type="info" title="结构化输出转换器 工作流程" >}}
 - 调用前：转换器会在提示词后面附加格式指令，明确告诉模型应该生成何种结构的输出，引导模型生成符合指定格式的响应。
 
 - 调用后：转换器将模型的文本输出转换为结构化类型的实例，比如将原始文本映射为 JSON、XML 或特定的数据结构。
@@ -660,8 +655,7 @@ public interface StructuredOutputConverter<T> extends Converter<String, T>,
 ```
 - `FormatProvider` 接口：提供特定的格式指令给 AI 模型
 - Spring 的 `Converter<String, T>` 接口：负责将模型的文本输出转换为指定的目标类型 T
-:::
-
+{{< /hintbox >}}
 注意，结构化输出转换器只是 尽最大努力 将模型输出转换为结构化数据，AI 模型不保证一定按照要求返回结构化输出。
 
 有些模型可能无法理解提示词或无法按要求生成结构化输出。建议在程序中实现验证机制或者异常处理机制来确保模型输出符合预期。
@@ -701,8 +695,7 @@ public class JsonController {
 
 对于复杂数据结构，考虑使用 `ParameterizedTypeReference` ，例如：[MapOutputConverter](https://docs.spring.io/spring-ai/reference/api/structured-output-converter.html#_map_output_converter)
 
-::: important 结构化输出的实现原理
-
+{{< hintbox type="important" title="结构化输出的实现原理" >}}
 1. 在调用大模型之前，`FormatProvider` 为 AI 模型提供特定的格式指令，使其能够生成可以通过 Converter 转换为指定目标类型的文本输出
 ```java
     StructuredOutputConverter outputConverter = ...
@@ -719,7 +712,7 @@ public class JsonController {
 通常使用 `PromptTemplate` 将格式指令附加到用户输入的末尾
 
 2. `Converter` 负责将模型的输出文本转换为指定类型的实例
-:::
+{{< /hintbox >}}
 
 ---
 
@@ -767,16 +760,14 @@ ollama run qwen2:7b
 
 ---
 
-::: tip 常用 Ollama 命令
-
+{{< hintbox type="tips" title="常用 Ollama 命令" >}}
 * `ollama pull <model_name>:<tag>`: 提前下载指定的模型。例如: `ollama pull llama3` (默认下载 latest tag)。
 * `ollama list`: 列出你本地已经下载的所有模型。
 * `ollama rm <model_name>`: 删除本地的一个模型。
 * `ollama run <model_name>`: 运行一个模型（如果未下载则先下载）。
 
 **注意:** 运行 `ollama run` 命令时，如果 Ollama 服务尚未在后台运行，它会自动启动该服务。该服务默认监听在 `http://localhost:11434`，提供 REST API 接口供其他程序调用。
-:::
-
+{{< /hintbox >}}
 
 ---
 
@@ -900,13 +891,13 @@ Spring AI Alibaba 是基于 Spring AI 构建的扩展框架。
 
 Spring AI Alibaba 文档参照：[Spring AI Alibaba](https://java2ai.com/docs/dev/overview), [DashScope](https://java2ai.com/docs/dev/models/dashScope)
 
-::: tip 阿里云 DashScope 平台
+{{< hintbox type="tips" title="阿里云 DashScope 平台" >}}
 阿里云 DashScope 平台提供了多种 AI 模型的 API 服务，各个大模型的接入方式参考：
 - DeepSeek: https://java2ai.com/docs/dev/models/deepseek/
 - Ollama: https://java2ai.com/docs/dev/models/ollama
 
 注意：模型服务灵积(DashScope)已升级至大模型服务平台百炼(sfm)
-:::
+{{< /hintbox >}}
 
 ---
 

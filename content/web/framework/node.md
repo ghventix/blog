@@ -106,8 +106,8 @@ Node环境准备：一般而言直接下载安装Node.js即可
 
 1.  **管理不同版本的 Node.js :**
     *   **`nvm` (Node Version Manager):** 这是最流行和广泛使用的 Node.js 版本管理工具。它允许你在同一台机器上安装和切换多个 Node.js 版本。它是基于 shell 的。
-      ::: tip NVM 
-      nvm-windows的下载地址：https://github.com/coreybutler/nvm-windows/releases
+      {{< hintbox type="tips" title="NVM" >}}
+nvm-windows的下载地址：https://github.com/coreybutler/nvm-windows/releases
 
       在 nvm 的安装路径下(使用`nvm root`查看)，找到 `settings.txt`，在后面加上这两行，设置国内淘宝镜像源：
       ```bash
@@ -131,9 +131,8 @@ Node环境准备：一般而言直接下载安装Node.js即可
     *   **`yarn` (Berry - v2+):** Yarn 的现代版本 (v2 及更高版本) 引入了 Plug'n'Play (PnP) 技术，它完全改变了 `node_modules` 的工作方式，通过 `.pnp.cjs` 文件直接映射依赖，可以实现极快的安装和启动速度，并且也避免了传统 `node_modules` 的许多问题。它的缓存机制也得到了优化。
 
 **`pnpm`** 由于其架构设计，在安装、更新依赖方面通常比 `npm` 和 `yarn` (classic) 更快。
-
-
-::: info 总结
+{{< /hintbox >}}
+ info 总结
 *   **对于 Node.js 版本管理：** 考虑 `Volta` (因其项目固定特性) 或 `fnm` (推荐，因其速度和简洁性)。
 *   **对于统一依赖缓存和高效包管理：** 强烈推荐 `pnpm`。
 :::
@@ -176,7 +175,7 @@ npm install -g npm
      即便使用nvm安装了多个版本的node，所有的版本都适用于此配置文件
 
 
-::: info 安装和使用 npm 包
+{{< hintbox type="info" title="安装和使用 npm 包" >}}
 1. **初始化项目**：在项目根目录下运行 `npm init`，按照提示填写信息，生成 `package.json` 文件。
 2. **安装包**：例如安装 Express，运行：
    ```bash
@@ -190,8 +189,7 @@ npm install -g npm
    app.listen(3000, () => console.log('Example app listening on port 3000!'));
    ```
 4. **运行服务器**：再次通过 `node app.js` 启动服务器，然后在浏览器访问 `http://localhost:3000`，可以看到 "Hello World!"。
-:::
-
+{{< /hintbox >}}
 <br/>
 
 
@@ -265,8 +263,7 @@ npm rm -g pnpm         # npm uninstall 和 npm rm 作用相同
 - `npm search <keyword>`: 搜索 npm 仓库中的包。
 
 
-::: info npm create
-
+{{< hintbox type="info" title="npm create" >}}
 `npm create` 是一个便捷的命令，它允许用户快速初始化一个新的项目，基于已存在的模板或包。这个命令是在npm的一个较新版本中引入的，旨在简化项目创建流程，特别是对于那些频繁使用特定模板或框架的开发者。
 
 
@@ -295,9 +292,7 @@ npm create [package-name] [project-name]
 npm create react-app my-react-app
 ```
 `npm create react-app my-app` 会寻找 `create-react-app` 包 并使用它来创建一个新的 React 应用
-
-:::
-
+{{< /hintbox >}}
 ---
 
 ### npx
@@ -326,8 +321,7 @@ pnpm 是一种快速且高效的 Node.js 包管理器，它通过一个全局的
 pnpm 的核心机制是 内容可寻址存储 (content-addressable store) 和 符号链接 (symlinks)（以及硬链接）
 
 
-::: info pnpm的安装方式
-
+{{< hintbox type="info" title="pnpm的安装方式" >}}
 参照文档：https://pnpm.io/zh/installation
 
 #### 1. 通过独立脚本或系统包管理器安装
@@ -369,9 +363,7 @@ pnpm 使用 npm 配置文件（`.npmrc`）来指定下载源，格式与 npm 相
 ```bash
 pnpm config list
 ```
-:::
-
-
+{{< /hintbox >}}
 - 所有通过 nvm 管理的 Node.js 版本共享一个全局的 `.npmrc` 文件，因此在此文件中设置的下载源适用于所有版本的 pnpm。每个项目可以有自己独立的 `.npmrc` 文件，覆盖全局设置，这种配置是隔离的，不随 Node.js 版本变化。
 - 通过环境变量（如 `NPM_CONFIG_REGISTRY`）设置的下载源也会影响所有 Node.js 版本下的 pnpm。
 
@@ -382,8 +374,7 @@ pnpm 除了使用 `.npmrc` 外，还可以使用 `.pnpmfile.cjs` 进行更高级
 
 ---
 
-::: info pnpm常见命令的使用
-
+{{< hintbox type="info" title="pnpm常见命令的使用" >}}
 - **清理缓存**：`pnpm cache clean` 或 `pnpm cache clear`
 - **查看版本**：`pnpm -v` 或 `pnpm --version`
 
@@ -462,15 +453,14 @@ pnpm run <script-name>
 # 或者对于大部分脚本，可以直接省略 `run`
 pnpm <script-name>
 ```
-:::
-
+{{< /hintbox >}}
 pnpm 使用 `pnpm-lock.yaml` 文件来锁定依赖版本和描述依赖关系图，这与 npm 使用的 `package-lock.json` 类似，但格式和机制有所不同。
 
 ---
 
 pnpm 与 npm 的异同和注意事项：
 
-::: info npm与pnpm
+{{< hintbox type="info" title="npm与pnpm" >}}
 **npm与pnpm 的共同点**
 - **包管理目的相同**：两者都用于管理 Node.js 项目的依赖，支持安装、更新、卸载包等操作。
 - **使用 .npmrc 配置文件**：都使用 `.npmrc` 文件来配置包源和其他设置。
@@ -490,8 +480,7 @@ pnpm 与 npm 的异同和注意事项：
 3. **脚本和配置差异**：尽管很多 `npm` 的命令在 `pnpm` 中有类似的实现，但两个工具的配置文件和一些高级特性可能有所不同。混合使用可能导致某些配置或脚本行为不符合预期。
 
 4. **社区和维护问题**：当遇到问题时，混用两种包管理器可能使问题定位更加困难，因为社区和文档通常都是围绕单一工具的最佳实践来构建的。
-:::
-
+{{< /hintbox >}}
 最佳实践是为一个项目选择一个包管理工具并坚持使用它，以避免上述潜在问题。如果决定从 `npm` 迁移到 `pnpm`，应该彻底地进行迁移，并且团队成员应统一使用 `pnpm` 来进行依赖管理。如果项目中已经存在 `pnpm-lock.yaml`，那么应完全使用 `pnpm` 进行依赖安装和管理，避免同时使用 `npm` 安装或更新依赖。如果需要回退到 `npm`，则应清理 `pnpm` 特有的文件（如删除 `pnpm-lock.yaml` 和 `node_modules`），然后使用 `npm` 重新安装依赖。
 
 ---
@@ -546,7 +535,7 @@ Yarn 是 Facebook 推出的一个快速、可靠、安全的依赖管理工具�
 
 - Yarn 使用 `yarn.lock` 文件来锁定依赖版本，确保每次安装时获得相同的依赖树。
 
-::: info Yarn 与 npm 和 pnpm 的异同
+{{< hintbox type="info" title="Yarn 与 npm 和 pnpm 的异同" >}}
 **相同点**:
 - 都是 Node.js 的包管理工具，用于解决项目依赖管理问题。
 - 支持 `package.json` 文件来管理依赖信息。
@@ -569,8 +558,7 @@ Yarn 是 Facebook 推出的一个快速、可靠、安全的依赖管理工具�
 - **配置与兼容性**:
   - Yarn 和 npm 都支持 `.npmrc` 配置文件，具有较高的兼容性。
   - pnpm 除了支持 `.npmrc`，还提供了额外的 `.pnpmfile.cjs` 自定义配置。
-:::
-
+{{< /hintbox >}}
 总的来说，Yarn、npm 和 pnpm 都是强大的包管理工具，各有侧重。Yarn 强调速度和一致性，npm 是 Node.js 官方默认工具，生态丰富，而 pnpm 在空间效率和一致性方面表现出色。选择哪一个取决于个人或团队的具体需求和偏好。
 
 
@@ -671,7 +659,7 @@ Yarn 是 Facebook 推出的一个快速、可靠、安全的依赖管理工具�
 
 在npm中，版本号遵循语义化版本控制（Semantic Versioning，简称semver）
 格式为：`主版本号.次版本号.补丁版本号（MAJOR.MINOR.PATCH)`。
-::: info 控制版本范围
+{{< hintbox type="info" title="控制版本范围" >}}
 1. **精确版本**：直接指定版本号，如`1.2.3`，表示安装特定版本。
 2. **插入符（^）**：兼容/允许==次要版本==升级，如`^1.2.3`会安装`1.x.x`系列的最新版本，但不会跨过`1.x`升级到`2.x`。在希望获得新功能和改进时使用
 3. **波浪线（~）**：兼容/允许==补丁版本==升级，如`~1.2.3`会安装`1.2.x`系列的最新版本，但不会跨过`1.2.x`升级到`1.3.x`。在追求稳定性时使用
@@ -680,8 +668,7 @@ Yarn 是 Facebook 推出的一个快速、可靠、安全的依赖管理工具�
 6. **双连字符（-）**：指定版本范围，如`1.2.0 - 2.0.0`，与上面的`>=1.2.0 <2.0.0`效果相同。
 
 使用这些符号时，npm会根据提供的条件选择符合条件的最新版本进行安装
-:::
-
+{{< /hintbox >}}
 <br/>
 
 **`dependencies`和`devDependencies`**
@@ -705,15 +692,13 @@ Yarn 是 Facebook 推出的一个快速、可靠、安全的依赖管理工具�
   # 或者
   yarn add <package-name> --dev
   ```
-::: info 关于 `--save`
+{{< hintbox type="info" title="关于 `--save`" >}}
 `--save`是一个npm（Node.js包管理器）命令行选项，它告诉npm在安装一个包时，不仅要将其添加到项目的`node_modules`目录中，还要将其名称和版本号记录到项目的`package.json`文件的`dependencies`部分。这样做的好处是，当其他人克隆你的项目或者在新环境中设置项目时，他们只需要运行`npm install`就能自动安装所有生产环境中必需的依赖。
 
 随着时间的发展，==从npm 5开始（发布于2017年），`--save`选项的行为成为了默认行为==。这意味着当你直接运行`npm install <package>`而没有指定`--save`或`--save-dev`时，npm会自动将包添加到`dependencies`或`devDependencies`中，具体取决于上下文。这一改变是为了简化开发者的工作流，减少命令行中的输入。
 
 所以，`--save`可以省略的原因是因为npm版本5及以上默认就具备了保存依赖到`package.json`的功能。不过，为了明确意图和兼容旧版npm或某些特定场景，你仍然可以选择显式使用`--save`。对于开发依赖（devDependencies），则依然需要使用`--save-dev`（或简写为`-D`）来指定。
-:::
-
-
+{{< /hintbox >}}
 ### npm执行脚本
 
 在npm中，可以通过`scripts`字段在`package.json`文件中定义自定义脚本，这些脚本极大地便利了前端开发过程中的自动化任务，比如启动开发服务器、编译代码、运行测试等。
@@ -746,8 +731,7 @@ Yarn 是 Facebook 推出的一个快速、可靠、安全的依赖管理工具�
 - **省略run**：pnpm和yarn均可以不添加 run , npm则建议使用 `npm run xx`命令（虽然部分情况下，如脚本名是start等时也可以省略run）
 
 
-::: info 常用脚本命令及其解释
-
+{{< hintbox type="info" title="常用脚本命令及其解释" >}}
 - **start**: 通常用于启动开发服务器，监听文件更改并自动刷新浏览器，适合开发环境。例如，使用Create React App时，它会启动一个内置的WebPack开发服务器。
 
 - **build**: 用于编译项目代码，进行压缩、优化等操作，生成准备部署到生产环境的静态文件。
@@ -759,7 +743,7 @@ Yarn 是 Facebook 推出的一个快速、可靠、安全的依赖管理工具�
 - **precommit/prepush**: Git钩子脚本，可以在提交或推送代码前自动执行某些任务，如代码检查或运行测试，保证代码库的质量。
 
 - **deploy**: 自动部署脚本，可以配置为将构建好的应用部署到特定平台，如GitHub Pages、Heroku或其他云服务。
-::: 
+{{< /hintbox >}}
 自定义脚本极大地提高了开发效率，减少了重复劳动，让开发者能更专注于编写业务逻辑。通过组合不同的命令和工具，你可以根据项目需求灵活定制适合的脚本。
 
 
@@ -772,7 +756,7 @@ Yarn 是 Facebook 推出的一个快速、可靠、安全的依赖管理工具�
 
 Node.js的模块系统是其强大功能之一，它允许开发者将代码组织成独立的、可重用的单元。Node.js支持两种主要的模块规范：[CommonJS 和 ES模块（ESM）](../../base/js/es6.md#module-id)。
 
-::: tip Node.js中模块的导入导出注意事项
+{{< hintbox type="tips" title="Node.js中模块的导入导出注意事项" >}}
 Node.js开始实验性支持ESM（ECMAScript Modules）是从Node.js 8.x版本开始的，但那时需要特定的标志来启用这一特性。到了Node.js 12.x版本，ESM的支持变得更加稳定，并且开始鼓励开发者使用，但仍需通过配置（如使用`.mjs`扩展名或`--experimental-modules`命令行标志）来启用, Node.js13及以上版本支持通过`package.json`配置开启ESM
 
 **package.json设置**：在你的`package.json`文件中添加`"type": "module"`，这样Node.js就知道使用ES6 模块语法。
@@ -788,9 +772,7 @@ Node.js开始实验性支持ESM（ECMAScript Modules）是从Node.js 8.x版本�
 最终，==在Node.js 16及以后的长期支持（LTS）版本中，ESM已经成为默认支持且稳定的功能，不再需要标志来启用==，并且在Node.js 22版本中，对ESM的支持进一步增强，包括增加了对JavaScript模块图同步require的支持等特性，表明Node.js对ESM的支持已经非常全面和成熟。
 
 注意，当你在Node.js中使用ES6模块时，你需要注意依赖包的兼容性。并非所有NPM包都支持ES6模块，你可能需要查看特定包的文档来了解如何正确地导入它们。
-:::
-
-
+{{< /hintbox >}}
 #### CommonJS模块规范
 
 **定义**：CommonJS是一种用于服务器端JavaScript的模块规范，它在Node.js中被广泛采用。在CommonJS中，每个`.js`文件都被视为一个独立的模块，有自己的作用域。

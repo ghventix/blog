@@ -74,7 +74,7 @@ OpenCV库的默认通道顺序为BGR（蓝色、绿色、红色），与经常�
 
 对于一些常见的图像处理任务，如显示图像、保存图像等，可能需要注意默认通道顺序的差异，并在使用OpenCV时正确处理通道顺序以获得正确的结果。
 
-::: tip 查看OpenCV（cv2）图像对象的通道类型和顺序
+{{< hintbox type="tips" title="查看OpenCV（cv2）图像对象的通道类型和顺序" >}}
 要查看OpenCV（cv2）图像对象的通道类型和顺序，可以使用`cv2.imshow()`函数显示图像，通过观察颜色来判断：
 
 ```python
@@ -88,9 +88,7 @@ cv2.imshow('Image', image)
 cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
-:::
-
-
+{{< /hintbox >}}
 ### 基本图像数据信息
 
 在OpenCV中，`shape`是用于获取图像数据的维度和通道数的属性。它返回一个包含图像高度、宽度和通道数的元组。以下是对`shape`属性以及类似的常用属性和方法的详细解释：
@@ -239,7 +237,7 @@ cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
 
-::: tip Color Conversion Codes
+{{< hintbox type="tips" title="Color Conversion Codes" >}}
 在OpenCV的`cv2.cvtColor()`方法中，常用的颜色空间转换类型（Color Conversion Codes）包括：
 
 - BGR ↔ Gray：
@@ -267,8 +265,7 @@ cv2.destroyAllWindows()
    - `cv2.COLOR_YUV2BGR`：将YUV图像转换为BGR图像。
 
 这些是一些常用的颜色空间转换类型，您可以根据需要选择适当的转换类型。如果您需要其他转换类型，可以查阅OpenCV官方文档中的完整转换类型列表。
-:::
-
+{{< /hintbox >}}
 对于更详细的文档和 ColorConversionCodes，请参考OpenCV的官方文档：[cv::cvtColor()](https://docs.opencv.org/5.x/d8/d01/group__imgproc__color__conversions.html#ga397ae87e1288a81d2363b61574eb8cab)
 
 
@@ -318,7 +315,7 @@ cv2.destroyAllWindows()
 
 使用OpenCV的`resize()`方法时，请确保了解不同插值方法的特性，并根据具体需求选择适当的插值方法来调整图像大小。
 
-::: tip OpenCV常用插值方式对比
+{{< hintbox type="tips" title="OpenCV常用插值方式对比" >}}
 在OpenCV中，`resize()`方法的默认插值方式是`cv2.INTER_LINEAR`，即双线性插值。
 
 以下是对几种常见插值方法的特点对比，包括计算速度、内存占用、最终图像质量、PSNR（峰值信噪比）和 SSIM（结构相似性指数）等指标：
@@ -331,8 +328,7 @@ cv2.destroyAllWindows()
 | Lanczos插值   | 慢       | 高       | 最好        | 较高           | 较高           |
 
 需要注意的是，不同的插值方法在不同的情况下可能会产生不同的结果。因此，最佳的插值方法选择应该基于具体的需求和实际情况进行评估和决策。
-:::
-
+{{< /hintbox >}}
 对于更详细的文档和更多插值方法，请参考OpenCV的官方文档：[cv::resize()](https://docs.opencv.org/5.x/da/d54/group__imgproc__transform.html#ga47a974309e9102f5f08231edc7e7529d) 
 
 
@@ -380,14 +376,13 @@ cv2.matchTemplate(image, templ, method[, result[, mask]])
 | TM_CCOEFF           | 中等             | 较高           | 灰度图像或彩色图像 | 最大值 |
 | TM_CCOEFF_NORMED    | 低               | 较高           | 灰度图像或彩色图像 | 最大值 | 
 
-::: tip 注意事项
+{{< hintbox type="tips" title="注意事项" >}}
 - 执行效率：不同算法的执行效率可能因具体实现和图像尺寸而有所差异，一般而言，`TM_SQDIFF`和`TM_CCORR`的执行效率较高，`TM_SQDIFF_NORMED`和`TM_CCORR_NORMED`的执行效率较低，`TM_CCOEFF`和`TM_CCOEFF_NORMED`的执行效率居中。
 - 内存占用：不同算法的内存占用可能会有所差异，但一般而言，使用彩色图像进行匹配的算法（如`TM_CCORR`、`TM_CCORR_NORMED`、`TM_CCOEFF`和`TM_CCOEFF_NORMED`）可能需要更多的内存。
 - 推荐颜色空间：对于灰度图像，可以使用任何算法进行匹配。对于彩色图像，可以使用`TM_CCORR`、`TM_CCORR_NORMED`、`TM_CCOEFF`和`TM_CCOEFF_NORMED`进行匹配。
 - 最佳匹配：对于`TM_SQDIFF`和`TM_SQDIFF_NORMED`，最小值表示最佳匹配；对于`TM_CCORR`、`TM_CCORR_NORMED`、`TM_CCOEFF`和`TM_CCOEFF_NORMED`，最大值表示最佳匹配。
 - 使用场景：不同算法适用于不同的使用场景，`TM_SQDIFF`和`TM_SQDIFF_NORMED`适用于目标定位和模板识别，`TM_CCORR`、`TM_CCORR_NORMED`、`TM_CCOEFF`和`TM_CCOEFF_NORMED`适用于模板匹配和目标跟踪。
-:::
-
+{{< /hintbox >}}
 使用`matchTemplate`方法时，根据实际情况选择合适的匹配方法，并根据具体需求调整阈值和后处理操作，以获得最佳的匹配结果。
 
 

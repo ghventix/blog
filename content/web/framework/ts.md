@@ -116,7 +116,7 @@ TypeScript 的优势主要包括：
    ```
    执行以上命令后，TypeScript 编译器将会根据 `tsconfig.json` 中定义的规则将 `.ts` 文件编译成 `.js` 文件。
 
-::: info npx tsc和tsc命令的区别
+{{< hintbox type="info" title="npx tsc和tsc命令的区别" >}}
 `npx tsc`和`tsc`命令在功能上相同，它们都用于执行TypeScript编译器。主要的区别在于它们如何查找和执行TypeScript编译器：
 
 1. **`tsc`命令：**
@@ -130,10 +130,7 @@ TypeScript 的优势主要包括：
    - `npx`确保使用的是项目中具体依赖的版本，从而避免了可能因全局安装的版本和项目依赖的版本不一致而导致的问题。
 
 总结来说，`npx tsc`命令更倾向于使用项目内部安装的TypeScript版本（如果有的话），并且能够在没有安装TypeScript的情况下临时安装并使用最新版本，这在确保编译环境的一致性和版本控制方面非常有用。而直接使用`tsc`命令则依赖于系统路径中可用的TypeScript版本，可能是全局安装的版本或项目内部依赖的版本。
-:::
-
-
-
+{{< /hintbox >}}
 2. **运行JavaScript代码：**
    一旦TypeScript文件被编译成JavaScript，你就可以用Node.js或浏览器的方式来运行这些`.js`文件了。
 

@@ -12,10 +12,7 @@ weight: 1
 
 不同的Linux发行版中Docker的安装方式略有不同：
 
-::: tabs 
-
-@tab:active CentOS7/Rocky8
-
+{{< tab titles="CentOS7/Rocky8,Ubuntu" active="0" >}}
 安装docker之前需要确保已配置可用的yum镜像源，参照：[CentOS的YUM源配置](/tool/Linux/setting.md#centos7yum源)
 
 **Uninstall old versions**：
@@ -64,8 +61,8 @@ yum install docker-ce-3:20.10.5-3.el7.x86_64 docker-ce-cli-3:20.10.5-3.el7.x86_6
 ```
 注意加上 `.x86_64` 大版本号
 
+---
 
-@tab Ubuntu
 参照 docker 官网安装教程：https://docs.docker.com/engine/install/ubuntu/ 
 
 Ubuntu通常不使用root用户，所以很多命令都需要加sudo来执行，为了方便使用docker命令，建议将当前用户加入docker用户组：
@@ -73,9 +70,7 @@ Ubuntu通常不使用root用户，所以很多命令都需要加sudo来执行，
 sudo usermod -aG docker $USER
 ```
 执行命令后需要重启Ubuntu才能生效
-:::
-
-
+{{< /tab >}}
 ---
 
 

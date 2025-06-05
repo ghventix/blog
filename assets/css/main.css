@@ -2874,7 +2874,10 @@ code {
 
 /* 代码块样式 */
 div.highlight pre code {
-    font-size: 0.9em; /* 确保代码块的字体大小 */
+    font-family: Menlo, Consolas, monospace, "Courier New";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 1rem; /* 确保代码块的字体大小 */
 }
 
 /* ===== 表格样式 ===== */

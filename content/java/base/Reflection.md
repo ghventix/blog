@@ -48,11 +48,9 @@ Java反射机制是Java语言提供的一种能够在运行时分析类和对象
 
 在Java中，`Class`类是所有类的类型信息的描述。每个加载到Java虚拟机中的类或接口都会有一个对应的`Class`实例，这个实例包含了该类的所有信息，如类名、包名、父类、实现的接口、构造函数、方法、字段等。通过这个`Class`对象，开发者可以在运行时获取和操作这些信息，这是实现Java反射机制的基础。
 
-::: tip 
-在java中，一个普通事物、如人类可以用一个Person类来表示，那么众多的java类用什么来表示呢？其实所有的java类同样属于一类事物，而描述这类事物的java类就是 Class 
-:::
-
-
+{{< hintbox type="tips" title="Tips" >}}
+在java中，一个普通事物、如人类可以用一个Person类来表示，那么众多的java类用什么来表示呢？其实所有的java类同样属于一类事物，而描述这类事物的java类就是 Class
+{{< /hintbox >}}
 ### 获取Class对象
 
 在一个普通类中，如Person代表一个类，我们通过new获得该类的对象，那Class类又如何获得其对象呢？ 想要获得一个类的 Class类型 （即Class实例对象、或者说内存中代表该类的字节码文件），通常有以下三种方式：
@@ -88,8 +86,7 @@ Class<String[]> stringArrayClass = String[].class;
 ```
 
 
-::: info 基本数据类型的Class对象
-
+{{< hintbox type="info" title="基本数据类型的Class对象" >}}
 #### 基本数据类型
 
 - **Class对象获取**：基本数据类型没有类名的概念，不能直接使用`Class.forName()`获取，但Java为每种基本类型都预定义了一个相应的`Class`对象。例如，`int`的基本类型对应的`Class`对象可以通过`Integer.TYPE`或者`int.class`获取。
@@ -101,10 +98,7 @@ System.out.println(Integer.TYPE);  // int
 
 System.out.println(Integer.class); // class java.lang.Integer
 ```
-:::
-
-
-
+{{< /hintbox >}}
 ### Class类常用方法
 
 #### 1. `getName()`、`getSimpleName()`
@@ -183,18 +177,17 @@ Java反射中的构造函数操作允许我们在运行时动态地访问和使�
 - **使用场景**：进行类的元数据分析，需要全面了解类的构造情况，不限于访问权限。例如作为代码分析工具，用于分析类的结构和设计，或是进行深度反射操作时，需要考虑所有可能的构造方式。
 
 
-::: info 创建对象实例
+{{< hintbox type="info" title="创建对象实例" >}}
 - 通过构造函数创建对象实例需要以下步骤：
   1. 获取构造函数。
   2. 使用构造函数的`newInstance(Object... initargs)`方法创建对象实例，传入构造函数所需的参数。
-:::
-
-
+{{< /hintbox >}}
 
 代码示例：
-::: code-tabs#shell
 
-@tab:active 公共构造函数
+
+{{< tab titles="公共构造函数,所有的构造函数, `Person`类" active="0" >}}
+
 ```java
 import java.lang.reflect.Constructor;
 
@@ -215,7 +208,8 @@ public class ReflectConstructorExample {
 }
 ```
 
-@tab 所有的构造函数
+---
+
 ```java
 import java.lang.reflect.Constructor;
 
@@ -236,7 +230,8 @@ public class ReflectConstructorExample {
 }
 ```
 
-@tab `Person`类
+---
+
 ```java
 // 假设有一个简单的`Person`类，包含一个公共构造函数和一个私有构造函数：
 public class Person {
@@ -254,7 +249,7 @@ public class Person {
 }
 
 ```
-:::
+{{< /tab >}}
 
 **注意事项**:
 - 由于私有构造函数在外部不可见，需要调用`setAccessible(true)`来允许访问。
@@ -286,15 +281,16 @@ Java反射中的成员变量操作使我们能在运行时动态地访问和修�
 - **功能**：获取类的所有声明字段，包括私有、受保护、默认和公共的。
 - **使用场景**：进行深入的类分析，需要查看所有字段，不限于访问权限。适用于高级反射操作或框架中动态处理对象的内部状态。
 
-::: info 读取和设置字段值
+{{< hintbox type="info" title="读取和设置字段值" >}}
 - **读取**：使用`Field`对象的`get(Object obj)`方法获取指定对象的字段值。
 - **设置**：使用`Field`对象的`set(Object obj, Object value)`方法设置指定对象的字段值。如果字段是私有的，需要先调用`setAccessible(true)`来允许访问。
-:::
+{{< /hintbox >}}
+
 
 代码示例：
-::: code-tabs#shell
 
-@tab:active 公共字段操作
+{{< tab titles="公共字段操作,私有字段操作, `Person`类" active="0" >}}
+
 ```java
 import java.lang.reflect.Field;
 
@@ -317,7 +313,8 @@ public class ReflectFieldExample {
 }
 ```
 
-@tab 私有字段操作
+---
+
 ```java
 import java.lang.reflect.Field;
 
@@ -337,7 +334,8 @@ public class ReflectFieldExample {
 }
 ```
 
-@tab `Person`类
+---
+
 ```java
 public class Person {
     private String name;
@@ -353,7 +351,8 @@ public class Person {
     // 省略getter和setter
 }
 ```
-:::
+{{< /tab >}}
+
 **注意事项**:
 - 访问私有字段时同样需要调用`setAccessible(true)`来禁用Java的访问控制检查。
 - 修改对象的私有状态可能会绕过类设计者的初衷，影响程序的稳定性和安全性。
@@ -385,17 +384,17 @@ Java反射中的方法操作允许我们在运行时动态地访问和使用类�
 - **功能**：获取类的所有**声明方法**，包括公共、私有、受保护和默认访问级别的方法。
 - **使用场景**：进行类的元数据分析，需要全面了解类的方法实现，不受访问权限限制。常见于代码分析工具、框架扩展等场景。
 
-::: info 执行方法调用
+{{< hintbox type="info" title="执行方法调用" >}}
 - 使用`Method`对象的`invoke(Object obj, Object... args)`方法执行方法调用，其中`obj`是方法所属的对象实例，`args`是方法调用时的参数列表。
 
 - 当调用静态方法时，`obj`参数应传入`null`，之后按照正常参数顺序传入方法的参数值。
-:::
+{{< /hintbox >}}
 
 
 代码示例：
-::: code-tabs#shell
 
-@tab:active 公共方法调用
+{{< tab titles="公共方法调用,私有方法调用, `Person`类示例" active="0" >}}
+
 ```java
 import java.lang.reflect.Method;
 
@@ -414,7 +413,8 @@ public class ReflectMethodExample {
 }
 ```
 
-@tab 私有方法调用
+---
+
 ```java
 import java.lang.reflect.Method;
 
@@ -434,7 +434,8 @@ public class ReflectMethodExample {
 }
 ```
 
-@tab `Person`类示例
+---
+
 ```java
 public class Person {
     private String name;
@@ -453,7 +454,7 @@ public class Person {
     }
 }
 ```
-:::
+{{< /tab >}}
 
 **注意事项**:
 - 访问私有方法或修改私有状态时，需要调用`setAccessible(true)`来允许访问。
@@ -524,7 +525,7 @@ Constructor ..> AccessibleObject : inherits
   - **安全权限**：在安全性敏感的环境中，如Applet或沙盒环境中，未经许可访问私有成员可能会违反安全策略，导致安全漏洞。
   - **代码审计和维护**：反射使得代码行为难以预测，增加了调试和维护的难度，也可能引入安全审计的盲点。
 
-::: info 风险和性能问题
+{{< hintbox type="info" title="风险和性能问题" >}}
 #### 反射可能导致的安全风险
 
 - **信息泄露**：通过反射可以访问到原本不可见的内部实现细节，包括敏感数据或系统资源，从而可能造成信息泄露。
@@ -537,19 +538,14 @@ Constructor ..> AccessibleObject : inherits
   - 类型检查和解析：反射调用涉及到的类型检查和方法查找是在运行时完成的，比编译时确定的直接调用要慢得多。
   - 缓存优化：尽管JVM会对反射调用进行一定程度的缓存优化，但首次调用或不频繁调用的反射操作依然效率较低。
 - **资源消耗**：频繁的反射操作会增加内存消耗，因为反射操作会产生额外的元数据和对象实例，特别是在大量使用时，可能引起内存泄漏或垃圾回收压力。
-:::
-
+{{< /hintbox >}}
 虽然反射提供了强大的动态性，但应审慎使用，特别是在考虑程序的安全性和性能时。在使用`setAccessible(true)`时，应确保有足够的理由，并充分评估潜在的安全风险。对于性能敏感的应用，应尽量减少反射的使用，考虑设计模式或其他替代方案来提高效率。在开发过程中，应加强对反射代码的审查和测试，确保其符合安全规范和性能要求。
 
-::: tip 带declared跟不带的API有什么区别?
+{{< hintbox type="tips" title="带declared跟不带的API有什么区别?" >}}
 以Field为例：
 - 带declared能无视访问权限获取自身类的全部属性（包括private、static修饰的属性），但只能获取本类的成员
 - 不带的只能获取自身public所修饰的属性（但还能获取继承自父类的public所修饰的属性、同样包括静态属性）
-:::
-
-
-
-
+{{< /hintbox >}}
 ### 反射中的注解处理
 
 Java反射中的注解处理能力，允许我们在运行时动态地访问和分析类、方法、字段等元素上的注解信息，为程序提供了高度的灵活性和元数据操作能力。
@@ -629,8 +625,7 @@ public class ReflectAnnotationExample {
 Java反射中的数组操作功能强大，允许我们在运行时动态地创建数组，访问和修改数组元素，以及操作数组类型信息，为编程提供了极高的灵活性。
 
 
-::: info 数组的Class对象
-
+{{< hintbox type="info" title="数组的Class对象" >}}
 - **Class对象获取**：数组也有自己的`Class`对象，可以直接使用`.class`语法，如`String[].class`，也可以通过`Class.forName()`传入数组的全限定名（包含维度信息）来获取，如`"[Ljava.lang.String;"`。
 - **类型判断**：使用`isArray()`方法会返回`true`，同时可以通过`getComponentType()`获取数组元素的类型。
 - **多维数组**：多维数组也被视为数组类型，每一维度增加一层包装，例如，二维数组`String[][]`的`Class`对象可以通过多次调用`getComponentType()`来遍历各维度的类型。
@@ -648,10 +643,7 @@ System.out.println(String[][].class.getComponentType().getComponentType());
 - **`[`符号**：这个符号代表“数组”。在Java的内部表示中，每一个维度的数组都由一个前置的`[`来表示。因此，一个一维数组的类型标识以`[`开始，二维数组则以`[` `[` 开始，依此类推。
 
 - **`L`符号**：紧随在`[`之后的`L`代表“对象引用”（Letter 'L' stands for reference type）。这意味着该数组存储的是对象引用而不是基本类型。如果数组存储的是基本类型，那么这个`L`就不会出现，例如，一个`int[]`数组的类型标识就是`[I`（`I`代表`int`类型）。
-
-:::
-
-
+{{< /hintbox >}}
 **动态创建数组**
 
 1. **`newInstance(Class<?> componentType, int length)`**

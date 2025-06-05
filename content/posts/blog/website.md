@@ -16,10 +16,7 @@ title: Setup a website
 
 
 
-::: info 其他常见低价域名
-
-
-
+{{< hintbox type="info" title="其他常见低价域名" >}}
 - NameCheap
 
 - Domain.com
@@ -29,9 +26,7 @@ title: Setup a website
 - https://dash.domain.digitalplat.org
 
 - https://www.cloudns.net
-
-:::
-
+{{< /hintbox >}}
 身份信息生成：https://www.shenfendaquan.com/
 
 ---
