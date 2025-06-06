@@ -1,19 +1,22 @@
+/* ===== 全局基础样式 ===== */
+
+/* 基础重置和布局 */
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
     line-height: 1.6;
-    margin: 0; /* 移除默认的 body margin */
+    margin: 0;
     color: #333;
     background-color: #fdfdfd;
-    display: flex; /* 用于粘性页脚 */
-    flex-direction: column; /* 用于粘性页脚 */
-    min-height: 100vh; /* 用于粘性页脚 */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-.page-wrapper { /* 用于粘性页脚 */
+.page-wrapper {
     flex-grow: 1;
 }
 
-
+/* 基础排版 */
 h1, h2, h3 {
     color: #111;
 }
@@ -22,23 +25,27 @@ a {
     color: #007bff;
     text-decoration: none;
 }
+
 a:hover {
     text-decoration: underline;
 }
 
+/* 文章摘要 */
 .article-summary {
     margin-bottom: 1.5em;
     padding-bottom: 1em;
     border-bottom: 1px solid #eee;
 }
+
 .article-summary:last-child {
     border-bottom: none;
 }
 
+/* 首页特殊样式 */
 .home-intro {
     padding-left: 15px!important;
     padding-top: 10px!important;
-} 
+}
 
 .home-title {
     color: #230632!important;
@@ -48,6 +55,7 @@ a:hover {
     text-decoration: none;
 }
 
+/* 导航容器链接样式 */
 .nav-container a:hover {
     text-decoration: none;
     color: #202ab6;
@@ -57,17 +65,17 @@ a:hover {
     outline: none;
 }
 
-/* 阶段二新增：全局容器 */
+/* 全局容器 */
 .container {
     width: 90%;
-    max-width: 960px; /* 或者你喜欢的宽度 */
+    max-width: 960px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 15px; /* 左右留白 */
+    padding-left: 15px;
     padding-right: 15px;
 }
 
-/* 阶段二新增：页眉样式 */
+/* ===== 页眉和导航样式 ===== */
 .site-header {
     /* background: linear-gradient(135deg, #4da8cb 0%, #446585 30%, #667eea 70%, #764ba2 100%); */
     background-color: #333E46;
@@ -423,7 +431,7 @@ a:hover {
 }
 
 
-/* 阶段二新增：页脚样式 */
+/* ===== 页脚样式 ===== */
 .site-footer {
     /* background: linear-gradient(135deg, #764ba2 0%, #667eea 30%, #758a9f 70%, #86a7d1 100%); */
     background-color: #000e18cc;
@@ -449,7 +457,7 @@ a:hover {
     padding-bottom: 1.5rem;
 }
 
-/* 阶段三新增：列表页和文章卡片 */
+/* ===== 文章列表和卡片样式 ===== */
 .section-posts-list .list-header,
 .term-posts-list .list-header { /* (term-posts-list 用于阶段五) */
     margin-bottom: 2rem;
@@ -536,7 +544,7 @@ a:hover {
 
 
 
-/* 阶段三新增：单篇文章页 */
+/* ===== 单篇文章页样式 ===== */
 .single-post .single-post-header {
     /* margin-bottom: 1.5rem; */
     padding-bottom: 0.5rem;
@@ -547,11 +555,17 @@ a:hover {
     margin-top: 0.5rem;
     margin-bottom: 0.2rem;
 }
-.single-post .post-meta {
+/* 文章元信息样式 */
+.post-meta {
     font-size: 0.9em;
     color: #666;
     padding-bottom: 0.2rem;
-    margin-bottom: 0.;
+    margin-bottom: 0;
+}
+
+.single-post .post-meta {
+    border-top: 1px solid #eee;
+    padding-top: 5px;
 }
 
 .single-post .single-post-content {
@@ -701,34 +715,7 @@ a:hover {
     border-radius: 4px;
 }
 
-/* 响应式设计 */
-@media (max-width: 768px) {
-    .codeblock-header {
-        padding: 0.5rem 0.75rem;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
 
-    .copy-code-button {
-        padding: 0.375rem 0.5rem;
-        font-size: 0.7rem;
-        gap: 0.25rem;
-    }
-
-    .copy-icon {
-        width: 14px;
-        height: 14px;
-    }
-
-    .codeblock-content pre {
-        padding: 1rem !important;
-        font-size: 0.8rem;
-    }
-
-    .codeblock-language {
-        font-size: 0.7rem;
-    }
-}
 
 /* 深色主题支持（可选） */
 @media (prefers-color-scheme: dark) {
@@ -766,7 +753,7 @@ a:hover {
 .single-post .single-post-content img { max-width: 100%; height: auto; border-radius: 4px; display: block; margin: 0.5em auto; }
 
 
-/* 阶段三新增：分页样式 */
+/* ===== 分页样式 ===== */
 .pagination {
     margin-top: 2.5rem;
     margin-bottom: 1rem;
@@ -1058,21 +1045,14 @@ a:hover {
     }
 }
 
-@media (max-width: 768px) {
-    .article-layout {
-        padding: 0 15px;
-        gap: 20px;
-    }
 
-    .sidebar-left,
-    .sidebar-right {
-        padding: 15px;
-    }
-}
 
-/* 自定义滚动条样式 - 更细，平时隐藏 */
+/* ===== 滚动条样式 ===== */
+
+/* 侧边栏滚动条样式 - 更细，平时隐藏 */
 .home-sidebar-left,
 .home-sidebar-right,
+.home-sidebar,
 .sidebar-left,
 .sidebar-right {
     scrollbar-width: thin;
@@ -1082,13 +1062,16 @@ a:hover {
 
 .home-sidebar-left:hover,
 .home-sidebar-right:hover,
+.home-sidebar:hover,
 .sidebar-left:hover,
 .sidebar-right:hover {
     scrollbar-color: rgba(102, 126, 234, 0.6) transparent;
 }
 
+/* Webkit滚动条样式 */
 .home-sidebar-left::-webkit-scrollbar,
 .home-sidebar-right::-webkit-scrollbar,
+.home-sidebar::-webkit-scrollbar,
 .sidebar-left::-webkit-scrollbar,
 .sidebar-right::-webkit-scrollbar {
     width: 4px;
@@ -1096,6 +1079,7 @@ a:hover {
 
 .home-sidebar-left::-webkit-scrollbar-track,
 .home-sidebar-right::-webkit-scrollbar-track,
+.home-sidebar::-webkit-scrollbar-track,
 .sidebar-left::-webkit-scrollbar-track,
 .sidebar-right::-webkit-scrollbar-track {
     background: transparent;
@@ -1103,6 +1087,7 @@ a:hover {
 
 .home-sidebar-left::-webkit-scrollbar-thumb,
 .home-sidebar-right::-webkit-scrollbar-thumb,
+.home-sidebar::-webkit-scrollbar-thumb,
 .sidebar-left::-webkit-scrollbar-thumb,
 .sidebar-right::-webkit-scrollbar-thumb {
     background: transparent;
@@ -1112,6 +1097,7 @@ a:hover {
 
 .home-sidebar-left:hover::-webkit-scrollbar-thumb,
 .home-sidebar-right:hover::-webkit-scrollbar-thumb,
+.home-sidebar:hover::-webkit-scrollbar-thumb,
 .sidebar-left:hover::-webkit-scrollbar-thumb,
 .sidebar-right:hover::-webkit-scrollbar-thumb {
     background: rgba(102, 126, 234, 0.6);
@@ -1119,12 +1105,25 @@ a:hover {
 
 .home-sidebar-left::-webkit-scrollbar-thumb:hover,
 .home-sidebar-right::-webkit-scrollbar-thumb:hover,
+.home-sidebar::-webkit-scrollbar-thumb:hover,
 .sidebar-left::-webkit-scrollbar-thumb:hover,
 .sidebar-right::-webkit-scrollbar-thumb:hover {
     background: rgba(102, 126, 234, 0.8);
 }
 
-/* 新的首页布局样式 */
+/* 隐藏滚动条样式 */
+.tab-header,
+.codetab-header {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.tab-header::-webkit-scrollbar,
+.codetab-header::-webkit-scrollbar {
+    display: none;
+}
+
+/* ===== 首页布局样式 ===== */
 .home-layout {
     padding: 2px 0;
 }
@@ -1169,36 +1168,6 @@ a:hover {
     top: 100px;
     max-height: calc(100vh - 120px);
     overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: transparent transparent;
-    transition: scrollbar-color 0.3s ease;
-}
-
-.home-sidebar:hover {
-    scrollbar-color: rgba(102, 126, 234, 0.6) transparent;
-}
-
-/* Webkit滚动条样式 */
-.home-sidebar::-webkit-scrollbar {
-    width: 4px;
-}
-
-.home-sidebar::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.home-sidebar::-webkit-scrollbar-thumb {
-    background: transparent;
-    border-radius: 2px;
-    transition: background 0.3s ease;
-}
-
-.home-sidebar:hover::-webkit-scrollbar-thumb {
-    background: rgba(102, 126, 234, 0.6);
-}
-
-.home-sidebar::-webkit-scrollbar-thumb:hover {
-    background: rgba(102, 126, 234, 0.8);
 }
 
 .sidebar-section {
@@ -1560,8 +1529,8 @@ a:hover {
     flex: 1; /* 占据剩余空间 */
 }
 
-.post-meta {
-    /* margin-bottom: 15px; */
+/* 首页文章元信息特殊样式 */
+.featured-post .post-meta {
     font-size: 0.8em;
     color: #888;
     text-transform: uppercase;
@@ -1569,6 +1538,7 @@ a:hover {
     border-bottom: 0.5px dashed #b4abab;
 }
 
+.featured-post .post-meta span,
 .post-meta span {
     margin-right: 15px;
 }
@@ -1820,47 +1790,7 @@ a:hover {
     }
 }
 
-@media (max-width: 768px) {
-    .home-layout {
-        padding: 15px;
-        gap: 15px;
-    }
 
-    .profile-card,
-    .recent-posts,
-    .site-archive {
-        padding: 20px;
-    }
-
-    .featured-post {
-        margin-bottom: 20px;
-    }
-
-    .post-content {
-        padding: 20px;
-    }
-
-    .post-title {
-        font-size: 1.2em;
-    }
-
-    .profile-stats {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .stat-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 8px 0;
-    }
-
-    .stat-number,
-    .stat-label {
-        display: inline;
-    }
-}
 
 @media (max-width: 480px) {
     .home-layout {
@@ -1891,7 +1821,7 @@ a:hover {
     }
 }
 
-/* Posts页面布局样式 - 两栏布局 */
+/* ===== Posts页面布局样式 ===== */
 .posts-layout {
     display: flex;
     max-width: 1200px;
@@ -2223,34 +2153,7 @@ a:hover {
     }
 }
 
-@media (max-width: 768px) {
-    .posts-layout {
-        padding: 15px;
-        gap: 15px;
-    }
 
-    .posts-sidebar-left {
-        padding: 20px;
-    }
-
-    .filter-tabs {
-        flex-direction: column;
-    }
-
-    .filter-tab {
-        flex-direction: row;
-        justify-content: center;
-        padding: 10px;
-    }
-
-    .tab-icon {
-        margin-right: 8px;
-    }
-
-    .posts-header h1 {
-        font-size: 1.8em;
-    }
-}
 
 @media (max-width: 480px) {
     .posts-layout {
@@ -2270,14 +2173,7 @@ a:hover {
     }
 }
 
-/* ===== 新增模板样式 ===== */
 
-/* 通用容器 */
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
 
 /* 面包屑导航 */
 .breadcrumb {
@@ -2672,19 +2568,28 @@ a:hover {
     line-height: 1.3;
 }
 
-.post-meta {
-    border-top: 1px solid #eee;
-    padding-top: 5px;
-    font-size: 0.9em;
-    color: #666;
-}
-
+/* 文章元信息子元素样式 */
 .post-meta > div {
     margin-bottom: 8px;
 }
 
 .post-meta > div:last-child {
     margin-bottom: 0;
+}
+
+/* 文章元信息时间样式 */
+.post-meta time {
+    color: #667eea;
+}
+
+.post-meta .last-updated {
+    color: #f59e0b;
+    font-style: italic;
+}
+
+.post-meta .last-updated::before {
+    content: "🔄 ";
+    margin-right: 2px;
 }
 
 .meta-label {
@@ -2822,47 +2727,7 @@ a:hover {
     }
 }
 
-@media (max-width: 768px) {
-    .section-stats, .taxonomy-stats, .term-stats {
-        flex-direction: column;
-        gap: 10px;
-        text-align: center;
-    }
 
-    .post-nav {
-        grid-template-columns: 1fr;
-    }
-
-    .post-nav-next {
-        text-align: left;
-    }
-
-    .related-posts li {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 5px;
-    }
-
-    /* 首页响应式 */
-    .home-content {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .home-sidebar {
-        order: -1;
-        position: static;
-        max-height: none;
-    }
-
-    .home-intro h1 {
-        font-size: 2em;
-    }
-
-    .home-stats {
-        justify-content: center;
-    }
-}
 
 
 /* 行内代码块样式 */
@@ -2880,7 +2745,8 @@ div.highlight pre code {
 }
 
 /* ===== 表格样式 ===== */
-/* 表格容器 */
+/* 通用表格样式 */
+table,
 .single-post .single-post-content table {
     width: 100%;
     border-collapse: collapse;
@@ -2893,10 +2759,12 @@ div.highlight pre code {
 }
 
 /* 表头样式 */
+table thead,
 .single-post .single-post-content table thead {
     background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
 }
 
+table thead th,
 .single-post .single-post-content table thead th {
     color: white;
     font-weight: 600;
@@ -2908,6 +2776,7 @@ div.highlight pre code {
     position: relative;
 }
 
+table thead th:not(:last-child)::after,
 .single-post .single-post-content table thead th:not(:last-child)::after {
     content: '';
     position: absolute;
@@ -2919,19 +2788,23 @@ div.highlight pre code {
 }
 
 /* 表格主体样式 */
+table tbody tr,
 .single-post .single-post-content table tbody tr {
     transition: background-color 0.2s ease;
 }
 
+table tbody tr:nth-child(even),
 .single-post .single-post-content table tbody tr:nth-child(even) {
     background-color: #f8f9fa;
 }
 
+table tbody tr:hover,
 .single-post .single-post-content table tbody tr:hover {
     background-color: #e3f2fd;
 }
 
 /* 表格单元格样式 */
+table td,
 .single-post .single-post-content table td {
     padding: 14px 20px;
     border-bottom: 1px solid #e1e8ed;
@@ -2940,31 +2813,18 @@ div.highlight pre code {
     line-height: 1.5;
 }
 
+table tbody tr:last-child td,
 .single-post .single-post-content table tbody tr:last-child td {
     border-bottom: none;
 }
 
 /* 表格单元格垂直分隔线 */
+table td:not(:last-child),
 .single-post .single-post-content table td:not(:last-child) {
     border-right: 1px solid #f0f0f0;
 }
 
-/* 响应式表格 */
-@media (max-width: 768px) {
-    .single-post .single-post-content table {
-        font-size: 0.85em;
-        margin: 1em 0;
-    }
 
-    .single-post .single-post-content table thead th,
-    .single-post .single-post-content table td {
-        padding: 12px 16px;
-    }
-
-    .single-post .single-post-content table thead th {
-        font-size: 0.9em;
-    }
-}
 
 @media (max-width: 480px) {
     .single-post .single-post-content table {
@@ -2977,70 +2837,7 @@ div.highlight pre code {
     }
 }
 
-/* 表格在其他页面的样式 */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1.5em 0;
-    background: white;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e1e8ed;
-}
 
-table thead {
-    background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
-}
-
-table thead th {
-    color: white;
-    font-weight: 600;
-    text-align: left;
-    padding: 16px 20px;
-    font-size: 0.95em;
-    letter-spacing: 0.5px;
-    border: none;
-    position: relative;
-}
-
-table thead th:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    right: 0;
-    top: 25%;
-    height: 50%;
-    width: 1px;
-    background: rgba(255, 255, 255, 0.2);
-}
-
-table tbody tr {
-    transition: background-color 0.2s ease;
-}
-
-table tbody tr:nth-child(even) {
-    background-color: #f8f9fa;
-}
-
-table tbody tr:hover {
-    background-color: #e3f2fd;
-}
-
-table td {
-    padding: 14px 20px;
-    border-bottom: 1px solid #e1e8ed;
-    color: #333;
-    font-size: 0.9em;
-    line-height: 1.5;
-}
-
-table tbody tr:last-child td {
-    border-bottom: none;
-}
-
-table td:not(:last-child) {
-    border-right: 1px solid #f0f0f0;
-}
 
 /* ===== HintBox 提示框样式 ===== */
 .hintbox {
@@ -3148,30 +2945,7 @@ table td:not(:last-child) {
     border-left: 4px solid #ef4444;
 }
 
-/* 响应式设计 */
-@media (max-width: 768px) {
-    .hintbox {
-        margin: 1em 0;
-        border-radius: 8px;
-    }
 
-    .hintbox-header {
-        padding: 10px 16px;
-        gap: 8px;
-    }
-
-    .hintbox-content {
-        padding: 16px;
-    }
-
-    .hintbox-icon {
-        font-size: 1.1em;
-    }
-
-    .hintbox-title {
-        font-size: 0.95em;
-    }
-}
 
 /* ===== Tab 标签页样式 ===== */
 .tab-container {
@@ -3188,12 +2962,6 @@ table td:not(:last-child) {
     background: #f8f9fa;
     border-bottom: 1px solid #e1e8ed;
     overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-
-.tab-header::-webkit-scrollbar {
-    display: none;
 }
 
 .tab-button {
@@ -3258,12 +3026,6 @@ table td:not(:last-child) {
     background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
     border-bottom: 1px solid #d6d0bf;
     overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-
-.codetab-header::-webkit-scrollbar {
-    display: none;
 }
 
 .codetab-button {
@@ -3349,28 +3111,169 @@ table td:not(:last-child) {
     }
 }
 
-/* ===== 最近更新时间样式 ===== */
-.post-meta .last-updated {
-    color: #888;
-    font-style: italic;
-}
 
-.post-meta .last-updated::before {
-    content: "🔄 ";
-    margin-right: 2px;
-}
 
-/* 区分发布时间和更新时间的颜色 */
-.post-meta time {
-    color: #667eea;
-}
+/* ===== 响应式设计 ===== */
 
-.post-meta .last-updated {
-    color: #f59e0b;
-}
-
-/* 响应式调整 */
+/* 768px及以下设备 */
 @media (max-width: 768px) {
+    /* 代码块响应式 */
+    .codeblock-header {
+        padding: 0.5rem 0.75rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .copy-code-button {
+        padding: 0.375rem 0.5rem;
+        font-size: 0.7rem;
+        gap: 0.25rem;
+    }
+
+    .copy-icon {
+        width: 14px;
+        height: 14px;
+    }
+
+    .codeblock-content pre {
+        padding: 1rem !important;
+        font-size: 0.8rem;
+    }
+
+    .codeblock-language {
+        font-size: 0.7rem;
+    }
+
+    /* 文章布局响应式 */
+    .article-layout {
+        padding: 0 15px;
+        gap: 20px;
+    }
+
+    .sidebar-left,
+    .sidebar-right {
+        padding: 15px;
+    }
+
+    /* 首页布局响应式 */
+    .home-layout {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .profile-card,
+    .recent-posts,
+    .site-archive {
+        padding: 20px;
+    }
+
+    .featured-post {
+        margin-bottom: 20px;
+    }
+
+    .post-content {
+        padding: 20px;
+    }
+
+    .post-title {
+        font-size: 1.2em;
+    }
+
+    .profile-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .stat-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+    }
+
+    .stat-number,
+    .stat-label {
+        display: inline;
+    }
+
+    /* Posts页面响应式 */
+    .posts-layout {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .posts-sidebar-left {
+        padding: 20px;
+    }
+
+    .filter-tabs {
+        flex-direction: column;
+    }
+
+    .filter-tab {
+        flex-direction: row;
+        justify-content: center;
+        padding: 10px;
+    }
+
+    .tab-icon {
+        margin-right: 8px;
+    }
+
+    .posts-header h1 {
+        font-size: 1.8em;
+    }
+
+    /* 统计信息响应式 */
+    .section-stats,
+    .taxonomy-stats,
+    .term-stats {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    /* 表格响应式 */
+    .single-post .single-post-content table {
+        font-size: 0.85em;
+        margin: 1em 0;
+    }
+
+    .single-post .single-post-content table th,
+    .single-post .single-post-content table td {
+        padding: 8px 6px;
+    }
+
+    /* HintBox响应式 */
+    .hintbox {
+        margin: 1em 0;
+        border-radius: 8px;
+    }
+
+    .hintbox-header {
+        padding: 10px 12px;
+        font-size: 0.85em;
+    }
+
+    .hintbox-content {
+        padding: 12px;
+        font-size: 0.9em;
+    }
+
+    /* 标签页响应式 */
+    .tab-button,
+    .codetab-button {
+        min-width: 80px;
+        padding: 10px 12px;
+        font-size: 0.8em;
+    }
+
+    .tab-content,
+    .codetab-content {
+        border-radius: 0 0 6px 6px;
+    }
+
+    /* 文章元信息响应式 */
     .post-meta {
         flex-direction: column;
         gap: 4px;
