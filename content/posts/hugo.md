@@ -1,5 +1,5 @@
 ---
-title: "Hugo基础使用教程"
+title: "Hugo核心概念及应用"
 date: 2025-05-28T10:00:00+08:00
 months: ["2025-05"]
 draft: false
