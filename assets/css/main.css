@@ -55,15 +55,6 @@ a:hover {
     text-decoration: none;
 }
 
-/* 导航容器链接样式 */
-.nav-container a:hover {
-    text-decoration: none;
-    color: #202ab6;
-}
-
-.nav-container a:focus {
-    outline: none;
-}
 
 /* 全局容器 */
 .container {
@@ -108,8 +99,13 @@ a:hover {
     color: #fff; /* Logo 强制白色，覆盖默认 a 标签颜色 */
     text-decoration: none;
 }
-.site-logo:hover {
+.nav-container .site-logo:hover {
+    text-decoration: none;
     color: #e0e0e0; /* 鼠标悬停时稍暗 */
+}
+
+.nav-container a:focus {
+    outline: none;
 }
 
 /* 导航菜单基础样式 */
