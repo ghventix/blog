@@ -292,6 +292,7 @@ npm create react-app my-react-app
 ```
 `npm create react-app my-app` 会寻找 `create-react-app` 包 并使用它来创建一个新的 React 应用
 {{< /hintbox >}}
+
 ---
 
 ### npx

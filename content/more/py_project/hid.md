@@ -153,6 +153,7 @@ Windows系统下的常见输入流程：
 - ✅ **游戏程序通常每帧主动轮询按键状态，不依赖消息事件**；
 - ✅ **键盘会持续报告当前按下的所有按键状态，而不仅是变化的按键**；
 {{< /hintbox >}}
+
 ---
 
 ### 鼠标的运作机制
@@ -602,6 +603,7 @@ USB 设备插入主机后，主机通过 **枚举（Enumeration）** 过程识�
 - 主机根据 `idVendor` 和 `idProduct` 匹配并加载合适的 **USB 驱动程序**（如 HID、UVC、CDC 等）。
 - 如果是 **复合设备（Composite Device）**，可能需要加载多个驱动。
 {{< /hintbox >}}
+
 ---
 
 **USB 设备状态**
@@ -689,6 +691,7 @@ usb.transfer_type == 0x04：仅显示等时传输（Isochronous Transfer）的�
 usb.endpoint_address.direction=="in": 过滤所有从设备到主机的数据包
 usb.endpoint_address.direction=="out": 过滤所有从主机到设备的数据包
 {{< /hintbox >}}
+
 ---
 
 

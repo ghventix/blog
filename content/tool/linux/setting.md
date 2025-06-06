@@ -654,6 +654,7 @@ sudo blkid /dev/sdb1
 lsblk -f
 ```
 {{< /hintbox >}}
+
 ---
 
 

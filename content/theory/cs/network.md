@@ -318,6 +318,7 @@ Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 
 但是网关则更广泛地指代任何能够实现网络间协议转换和通信的设备或系统。例如，一个Web代理服务器就是一个应用层网关，它可以帮助客户端访问互联网资源
 {{< /hintbox >}}
+
 ---
 
 

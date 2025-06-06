@@ -166,6 +166,7 @@ sudo chmod 644 /docker_data/mysql/mysql8/conf.d/zz-custom.cnf
 docker restart mysql8
 ```
 {{< /hintbox >}}
+
 ---
 
 **示例: 使用 Docker Compose 部署两个不同版本的MySQL**  （不推荐使用，一定要用的话最好部署MySQL8以上的版本）
@@ -279,6 +280,7 @@ volumes:
     SHOW GLOBAL VARIABLES LIKE 'variable_name%';
     ```
 {{< /hintbox >}}
+
 ---
 
 
@@ -339,6 +341,7 @@ alter user postgres with password '123456';
 
 这些环境变量仅在数据库目录为空（即首次初始化）时生效。如果容器启动时发现数据目录中已存在数据库，则这些变量将被忽略 。
 {{< /hintbox >}}
+
 ---
 
 ### Redis
