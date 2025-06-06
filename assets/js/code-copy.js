@@ -26,11 +26,35 @@ function initCodeCopyButtons() {
 
         button.setAttribute('data-copy-initialized', 'true');
         button.addEventListener('click', function() {
-            const code = this.getAttribute('data-code');
-            if (code) {
-                copyToClipboard(code, this);
+            // 从代码块内容中直接提取文本
+            const codeWrapper = this.closest('.codeblock-wrapper');
+            const codeContent = codeWrapper.querySelector('.codeblock-content');
+
+            if (codeContent) {
+                // 尝试从 pre > code 中获取文本内容
+                const preElement = codeContent.querySelector('pre');
+                const codeElement = preElement ? preElement.querySelector('code') : null;
+
+                let code = '';
+                if (codeElement) {
+                    // 获取纯文本内容，去除语法高亮的HTML标签
+                    code = codeElement.textContent || codeElement.innerText || '';
+                } else if (preElement) {
+                    // 如果没有code标签，直接从pre获取
+                    code = preElement.textContent || preElement.innerText || '';
+                } else {
+                    // 最后尝试从整个内容区域获取
+                    code = codeContent.textContent || codeContent.innerText || '';
+                }
+
+                if (code.trim()) {
+                    copyToClipboard(code, this);
+                } else {
+                    console.warn('代码内容为空，无法复制');
+                    showCopyError(this);
+                }
             } else {
-                console.warn('代码内容为空，无法复制');
+                console.warn('未找到代码内容，无法复制');
                 showCopyError(this);
             }
         });
