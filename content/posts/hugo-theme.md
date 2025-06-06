@@ -82,6 +82,44 @@ Hugo的自定义主题实现原理和使用介绍，主要包括自定义模板�
 
 ---
 
+### 自定义样式
+
+以表格样式为例：通过自定义 CSS 实现美观的表格设计，支持响应式布局。
+
+````css
+/* ===== 表格样式 ===== */
+/* 通用表格样式 */
+table,
+.single-post .single-post-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e1e8ed;
+}
+
+/* 表头样式 */
+table thead,
+.single-post .single-post-content table thead {
+    background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+}
+````
+
+使用方式：直接使用标准 Markdown 表格语法：
+
+```markdown
+| 参数 | 说明 | 默认值 | 必需 |
+|------|------|--------|------|
+| `type` | 提示框类型 | `info` | 否 |
+| `title` | 提示框标题 | 自动设置 | 否 |
+```
+
+
+---
+
 ## 自定义功能
 
 ### HintBox
@@ -324,39 +362,8 @@ fn main() {
 
 ---
 
-## 自定义样式
 
-以表格样式为例：通过自定义 CSS 实现美观的表格设计，支持响应式布局。
+## 项目部署上线
 
-````css
-/* ===== 表格样式 ===== */
-/* 通用表格样式 */
-table,
-.single-post .single-post-content table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1.5em 0;
-    background: white;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e1e8ed;
-}
-
-/* 表头样式 */
-table thead,
-.single-post .single-post-content table thead {
-    background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
-}
-````
-
-使用方式：直接使用标准 Markdown 表格语法：
-
-```markdown
-| 参数 | 说明 | 默认值 | 必需 |
-|------|------|--------|------|
-| `type` | 提示框类型 | `info` | 否 |
-| `title` | 提示框标题 | 自动设置 | 否 |
-```
-
+Cloudflare Pages 参照：[deploy-with-cloudflare-pages](https://developers.cloudflare.com/pages/framework-guides/deploy-a-hugo-site/#deploy-with-cloudflare-pages)
 
