@@ -37,6 +37,31 @@ hugo new posts/demo.md --kind blog
 - 默认原型 (`archetypes/default.md`): 如果 Hugo 没有找到更具体的原型文件，它最终会使用 `archetypes/default.md` (初始化项目时都会自动创建一个默认原型)
 {{</hintbox>}} 
 
+例如，在 `archetypes` 目录下创建两个原型：
+
+`archetypes/posts.md` :
+```markdown
+---
+title: "{{ replace .Name "-" " " | title }}" 
+date: {{ .Date }} {{ $parsedDate := time .Date }} 
+months: ["{{ $parsedDate.Format "2006-01" }}"]
+categories: []
+tags: []
+weight: 1
+---
+```
+
+
+`archetypes/default.md`:
+```markdown
++++
+title = '{{ replace .File.ContentBaseName "-" " " | title }}'
+date = '{{ .Date }}'
+weight = 1
++++
+```
+
+当使用 `hugo new posts/demo.md` 时，将使用 posts 原型，当使用 `hugo new more/go/go-base.md` 时，将使用 default 原型
 
 
 
