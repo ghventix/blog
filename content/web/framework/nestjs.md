@@ -1,7 +1,8 @@
 ---
 date: 2022-02-09
 title: NestJs
-weight: 20
+weight: 35
+summary: NestJs框架简介和基础，进阶特性，中间件，异常处理，管道，守卫，拦截器，模块
 ---
 
 ## NestJS简介

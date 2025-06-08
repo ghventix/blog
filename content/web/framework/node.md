@@ -2,6 +2,7 @@
 date: 2023-07-02
 title: Node和包管理
 weight: 1
+summary: Node.js基础简介及包管理器：npm,yarn,pnpm
 ---
 
 ## Node.js基础简介

@@ -1,7 +1,8 @@
 ---
 date: 2023-05-29
 title: TypeScript基础
-weight: 1
+weight: 20
+summary: TypeScript基础：类型系统，类和面向对象，模块和命名空间，泛型，装饰器，异步编程
 ---
 
 

@@ -1,13 +1,14 @@
 ---
 date: 2022-06-08
 title: JavaScript基础
-weight: 1
+weight: 30
+summary: JavaScript简介：变量和作用域，流程控制，数据类型，函数，对象，数组
 ---
 
 
-## 一 JavaScript基础
+## JavaScript基础和数据类型
 
-### 1 JavaScript简介
+### JavaScript简介
 
 **JavaScript的起源与发展** ： 
 
@@ -30,7 +31,7 @@ Node.js的出现打破了JavaScript只能运行在浏览器中的限制，它不
 {{< /hintbox >}}
 总结来说，JavaScript从一个简单的网页脚本语言发展成为一个全面的、跨平台的编程语言，广泛应用于浏览器端、服务器端、移动应用、甚至物联网（IoT）等多个领域。浏览器环境和Node.js环境分别代表了JavaScript在前端和后端的应用场景，它们共同推动了JavaScript的广泛应用和发展。
 
-### 2 JS变量和作用域
+### JS变量和作用域
 
 变量是程序中用于存储数据的占位符，它允许你存储值（如文本字符串、数字或对象）并在之后的代码中引用和操作这些值。在JavaScript中，可以使用`var`、`let`和`const`关键字来声明变量。
 
@@ -88,7 +89,7 @@ console.log(globalVar); // 输出: 我是全局变量
 - 作用域决定了变量的可见性和生命周期，全局作用域在整个脚本中都可访问，而局部作用域或块级作用域限制了变量的访问范围。正确管理作用域可以避免命名冲突，提高代码的可维护性。
 
 
-### 3 JavaScript流程控制
+### JavaScript流程控制
 
 **1. 条件语句** ：条件语句用于基于不同的条件执行不同的代码块。
 
@@ -189,7 +190,7 @@ for (let i = 0; i < 10; i++) {
 
 
 
-## 二 JS常用数据类型 {#base_data_type_id}
+### JS常用数据类型 {#base_data_type_id}
 JavaScript是一种弱类型、动态类型的编程语言，它支持多种数据类型，可以大致分为两大类：基本数据类型（Primitive Data Types）和对象类型（Object Data Types）
 
 |      类型       |                                            说明                                            |
@@ -210,7 +211,7 @@ var person= new Object;
 ```
 
 
-### 1 数字(Number)
+### 数字(Number)
 - JavaScript 只有一种数字类型。数字可以带小数点，也可以不带。 极大或极小的数字可以通过科学（指数）计数法来书写：
 - 所有 JavaScript 数字均为 64 位，JavaScript 不是类型语言。与许多其他编程语言不同，JavaScript 不定义不同类型的数字，比如整数、短、长、浮点等等。
 - 如果前缀为 0，则 JavaScript 会把数值常量解释为八进制数，如果前缀为 0 和 "x"，则解释为十六进制数。
@@ -262,7 +263,7 @@ b=a.toPrecision(2); // b="1.2e+2"  返回一个指定精度的数字。
 ```
 
 
-### 2 布尔(Boolean)
+### 布尔(Boolean)
 
 - 布尔（逻辑）只能有两个值：true 或 false。布尔常用在条件测试中。
 - 如果布尔对象无初始值或者其值为: 0、-0、null、""、false、undefined、NaN 那么对象的值为 false。否则，其值为 true（即使当变量值为字符串 "false" 时）！
@@ -282,12 +283,13 @@ var y=false;
 
 
 
-### 3. 字符串(String)
+### 字符串(String)
 
-- 字符串可以是插入到引号中的任何字符。你可以使用 ==单引号或双引号== 
-- 你可以使用==索引==位置来访问字符串中的每个字符：字符串的索引从 0 开始，这意味着第一个字符索引值为 [0],第二个为 [1], 以此类推。
+字符串可以是插入到引号中的任何字符。可以使用 **单引号或双引号** 
+- 你可以使用**索引**位置来访问字符串中的每个字符：字符串的索引从 0 开始，这意味着第一个字符索引值为 `[0]`,第二个为 `[1]`, 以此类推。
 - 可以使用内置属性 `length` 来计算字符串的长度：
-- 字符串可以是对象，通常， JavaScript 字符串是原始值，可以使用字符创建： `var firstName = "John"`, 但我们也可以使用 new 关键字将字符串定义为一个对象： `var firstName = new String("John")`
+
+字符串可以是对象，JavaScript 字符串通常是原始值，可以使用字符创建： `var firstName = "John"`, 也可以使用 new 关键字将字符串定义为一个对象： `var firstName = new String("John")`
 
 ```javascript
 var carname = "Volvo XC60";
@@ -306,11 +308,11 @@ typeof y // 返回 Object
 
 开发中建议避免创建`String`对象，主要原因是性能问题和可能的副作用：
 
-1. **性能问题**：
-   - 创建`String`对象比直接使用字符串字面量要慢。字符串字面量是JavaScript中的原始类型，而通过`new String()`方式创建的是一个对象。对象的创建和销毁都需要额外的时间和内存，特别是在需要处理大量字符串的场景下，这种额外的开销会影响性能。
+1. **性能问题**： 创建`String`对象比直接使用字符串字面量要慢。
+   
+   字符串字面量是JavaScript中的原始类型，而通过`new String()`方式创建的是一个对象。对象的创建和销毁都需要额外的时间和内存，特别是在需要处理大量字符串的场景下，这种额外的开销会影响性能。
 
-2. **副作用**：
-   - 使用`new String()`创建的字符串是对象，而不是原始类型的字符串。这意味着即使它们看起来值相同，但在进行比较时会出现预期之外的结果。
+2. **副作用**：使用`new String()`创建的字符串是对象，而不是原始类型的字符串。这意味着即使它们看起来值相同，但在进行比较时会出现预期之外的结果。
    ```javascript
    const strLiteral = "hello";
    const strObject = new String("hello");
@@ -318,20 +320,23 @@ typeof y // 返回 Object
    console.log(strLiteral === "hello"); // 输出：true
    console.log(strObject === "hello"); // 输出：false
    ```
-   - 正如示例所示，一个是字符串原始类型，另一个是对象类型，它们在进行严格相等(`===`)比较时会返回`false`。此外，由于`strObject`是一个对象，它可以具有属性和方法，这可能导致不一致的行为。
+    正如上例所示，一个是字符串原始类型，另一个是对象类型，它们在进行严格相等(`===`)比较时会返回`false`。此外，由于`strObject`是一个对象，它可以具有属性和方法，这可能导致不一致的行为
 
-3. **自动装箱和拆箱**：
-   - JavaScript有一个称为"自动装箱"的特性，它允许原始类型的值在需要时自动被转换为相应的对象。这意味着，即便你没有显式创建一个`String`对象，JavaScript在需要时也会自动将字符串原始类型“装箱”成`String`对象，以便你可以调用`String`的方法。
+1. **自动装箱和拆箱**：JavaScript有一个称为"自动装箱"的特性，它允许原始类型的值在需要时自动被转换为相应的对象。
+   
+   这意味着，即便你没有显式创建一个`String`对象，JavaScript在需要时也会自动将字符串原始类型“装箱”成`String`对象，以便你可以调用`String`的方法。
    ```javascript
    const str = "hello";
    console.log(str.toUpperCase()); // 输出：HELLO
    ```
-   - 在上面的例子中，即使`str`是一个原始类型的字符串，我们仍可以调用`toUpperCase()`方法，这是因为`str`在执行方法时被临时转换为了`String`对象。
+  
+    该例中，即使`str`是一个原始类型的字符串，我们仍可以调用`toUpperCase()`方法，这是因为`str`在执行方法时被临时转换为了`String`对象。
 
 因此，考虑到性能和潜在的副作用，在日常开发中，我们更倾向于使用字符串字面量而不是`String`对象。这种做法简洁明了，更容易避免出现预期之外的问题，同时还能提升代码的执行效率。
 
 
-{{< hintbox type="info" title="字符串常用方法" >}}
+### 字符串常用方法
+
 **获取及比较字符**
 
 ```javascript
@@ -399,6 +404,9 @@ console.log(str.replace('WORLD', 'EVERYONE')); // 输出: "HELLO EVERYONE"
 // search() - 检索与正则表达式相匹配的值
 console.log(str.search(/LO/)); // 输出: 3
 ```
+在搜索和替换等方法中，JavaScript支持使用 [正则表达式](./js2.md#regex-id)
+
+---
 
 **字符串生成及转换**
 
@@ -420,27 +428,39 @@ console.log(strObj.valueOf()); // 输出: "hello world"
 // split() - 把字符串分割为子字符串数组
 console.log(str.split(' ')); // 输出: ["HELLO", "WORLD"]
 ```
-{{< /hintbox >}}
-- 在搜索和替换等方法中，JavaScript支持使用 [正则表达式](./js2.md#regex-id)
-- ES6中JavaScript还引入了 [模板字符串](./es6.md#template-string-id) ，进一步增强了字符串的能力
+
+ES6中JavaScript还引入了 [模板字符串](./es6.md#template-string-id) ，进一步增强了字符串的能力
 
 
-<br/>
+---
 
 
-### 4 Null和Undefined
+### Null和Undefined
 1. **Null**: 表示一个特意设置为空的对象，只有一个值`null`。它是一个基本类型，但被认为是对象类型的特殊值。
 
    ```javascript
    let empty = null;
    ```
+   
+    **`null`的使用场景**:
+   - **清空对象引用**: 当想要明确表示一个变量之前指向一个对象，现在不再指向任何对象时，可以赋值为`null`。
+   - **函数参数**: 有时用作函数的默认参数值，特别是当函数期望接收一个对象作为参数，而没有提供时，可以通过传递`null`来表示。
+   - **原型链的终点**: 在对象原型链的末端，`__proto__`属性指向`null`，表示原型链的结束。
 
-2. **Undefined**: 表示变量已被声明但未被赋值，只有一个值`undefined`。它也是一个基本类型。
+1. **Undefined**: 表示变量已被声明但未被赋值，只有一个值`undefined`。它也是一个基本类型。
 
    ```javascript
    let x;
    console.log(x); // 输出: undefined
    ```
+
+   **`undefined`的使用场景**:
+
+   - **变量声明**: 当声明了一个变量但没有赋值时，默认值为`undefined`。
+   - **函数参数**: 如果函数调用时没有提供应有的参数，对应的参数变量会被自动赋值为`undefined`。
+   - **对象属性访问**: 访问不存在的属性时返回`undefined`。
+
+
 {{< hintbox type="info" title="Null和Undefined的区别" >}}
 `null`和`undefined`在JavaScript中都是表示“空值”或“无值”的特殊类型，但它们之间存在一些关键差异，以及在不同场景下的使用方式：
 
@@ -456,21 +476,13 @@ console.log(str.split(' ')); // 输出: ["HELLO", "WORLD"]
    - `undefined`常出现在变量被声明但未初始化时，或者函数未返回值时的默认返回值。
    - `null`常用于清空对象引用，或者作为函数参数表明该参数预期接收一个对象但当前没有提供。
 
-#### `undefined`的使用场景:
-
-- **变量声明**: 当声明了一个变量但没有赋值时，默认值为`undefined`。
-- **函数参数**: 如果函数调用时没有提供应有的参数，对应的参数变量会被自动赋值为`undefined`。
-- **对象属性访问**: 访问不存在的属性时返回`undefined`。
-
-#### `null`的使用场景:
-
-- **清空对象引用**: 当想要明确表示一个变量之前指向一个对象，现在不再指向任何对象时，可以赋值为`null`。
-- **函数参数**: 有时用作函数的默认参数值，特别是当函数期望接收一个对象作为参数，而没有提供时，可以通过传递`null`来表示。
-- **原型链的终点**: 在对象原型链的末端，`__proto__`属性指向`null`，表示原型链的结束。
-
 总结来说，尽管`null`和`undefined`在某些逻辑判断中可能被视作等价（例如，它们在相等性比较中使用`==`时相等），但它们在概念上和使用目的上是不同的。开发者应该根据具体情况选择合适的一个来明确表达代码的意图。
 {{< /hintbox >}}
-### 5 JavaScript对象类型
+
+
+---
+
+### JavaScript对象类型
 
 对象类型是可变的，可以包含数据和方法。
 
@@ -506,11 +518,11 @@ console.log(str.split(' ')); // 输出: ["HELLO", "WORLD"]
    let today = new Date();
    ```
 
+---
 
+## JavaScript常用运算符介绍
 
-## 三 JavaScript运算符
-
-### 1 算术运算符
+### 算术运算符
 
 算术运算符用于执行基本的数学运算，如加、减、乘、除等。
 
@@ -537,7 +549,7 @@ let increment = a++; // a变为11, increment为10
 let decrement = b--; // b变为4, decrement为5
 ```
 
-### 2 比较运算符
+### 比较运算符
 
 比较运算符用于比较两个值，返回布尔值（`true`或`false`）。
 
@@ -563,7 +575,7 @@ console.log(x !== y); // true
 console.log(x < 15); // true
 ```
 
-### 3 逻辑运算符
+### 逻辑运算符
 
 逻辑运算符用于连接或反转布尔值。
 
@@ -582,7 +594,7 @@ console.log(isTrue || isFalse); // true
 console.log(!isTrue); // false
 ```
 
-### 4 三元运算符
+### 三元运算符
 
 三元运算符是一种简化的条件表达式，格式为`条件 ? 表达式1 : 表达式2`。
 
@@ -594,7 +606,7 @@ let canVote = age >= 18 ? "可以投票" : "不能投票";
 console.log(canVote); // 输出: 可以投票
 ```
 
-### 5 位运算符
+### 位运算符
 
 位运算符直接对整数在内存中的二进制位进行操作。
 
@@ -620,11 +632,14 @@ let notResult = ~a; // -6 (二进制：1111111111111101)
 console.log(andResult, orResult, xorResult, notResult);
 ```
 
+---
 
-## 四 JavaScript函数
+
+## JavaScript函数及其应用
+
 JavaScript中的函数是一等公民，意味着它们可以像其他数据类型一样被赋值给变量、作为参数传递给其他函数，甚至可以作为其他函数的返回值。
 
-### 1 函数定义和使用
+### 函数定义和使用
 
 JavaScript提供了多种定义函数的方式：
 
@@ -660,10 +675,12 @@ sayGoodbye("Bob");
 greet("Charlie");
 ```
 
+---
 
-### 2 JavaScript闭包
+### JavaScript闭包
 
-JavaScript中的闭包（Closure）是一个非常核心且强大的概念，它使得函数可以访问并记住其自身作用域、外部函数作用域乃至全局作用域中的变量，即使在其外部函数已经执行完毕。闭包的关键在于函数与其词法环境（作用域链）的组合保持活跃，形成了一个“封闭”的状态。
+JavaScript中的闭包（Closure）是一个非常核心且强大的概念，它使得函数可以访问并记住其自身作用域、外部函数作用域乃至全局作用域中的变量，即使在其外部函数已经执行完毕。
+
 
 {{< hintbox type="info" title="闭包的形成条件和作用" >}}
 ### 闭包的形成条件
@@ -676,7 +693,10 @@ JavaScript中的闭包（Closure）是一个非常核心且强大的概念，它
 2. **状态记忆**：使得函数可以“记住”并累积执行过程中的状态，实现计数器等功能。
 3. **模块化**：通过闭包实现模块模式，减少全局变量的污染，增强代码的组织和可维护性。
 {{< /hintbox >}}
-<br/>
+
+闭包的关键在于函数与其词法环境（作用域链）的组合保持活跃，形成了一个“封闭”的状态。
+
+---
 
 **使用场景及代码示例**： 
 
@@ -739,15 +759,17 @@ setupCounter("myButton");
 ```
 在这个例子中，事件处理器形成了一个闭包，维持了对`count`变量的引用，每次按钮点击时更新并记录点击次数。
 
-**注意事项**： 
-- **内存泄漏**：不当使用闭包可能会导致内存泄漏，尤其是当闭包长时间持有大量数据或DOM元素引用时。
-- **性能考量**：大量使用闭包可能影响性能，尤其是在每个闭包中都保存大量数据的情况下。
-- **理解上下文**：清楚闭包如何工作，何时使用，以及如何避免不必要的副作用，是使用闭包的关键。
+> **注意事项** 
+> - **内存泄漏**：不当使用闭包可能会导致内存泄漏，尤其是当闭包长时间持有大量数据或DOM元素引用时。
+> - **性能考量**：大量使用闭包可能影响性能，尤其是在每个闭包中都保存大量数据的情况下。
 
+清楚闭包如何工作，何时使用，以及如何避免不必要的副作用，是使用闭包的关键。
 
-## 五 JavaScript面向对象
+---
 
-### 1 对象字面量
+## JavaScript面向对象
+
+### 对象字面量
 
 对象字面量是直接创建一个对象的简单方式，通过大括号`{}`包裹一系列键值对来定义。
 
@@ -763,7 +785,7 @@ let person = {
 person.sayHello(); // 输出: Hello, my name is Alice
 ```
 
-### 2 构造函数与原型链
+### 构造函数与原型链
 
 构造函数用于初始化新创建的对象，使用`new`关键字调用。每个函数都有一个`prototype`属性，指向一个对象，这个对象就是将来实例化对象的原型对象。
 
@@ -794,7 +816,9 @@ alice.sayHello(); // 输出: Hello, my name is Alice
 console.log(alice.toString()); // 调用了Object.prototype.toString
 ```
 {{< /hintbox >}}
-### 3 `this`关键字
+
+
+### `this`关键字
 
 `this`的值在函数调用时确定，主要遵循以下规则：
 
@@ -841,9 +865,11 @@ cat.speak(); // 输出: Kitty says meow.
 dog.speak(); // 输出: Doggy makes a noise.
 ```
 
+---
 
-### 4 call()和对象的继承
-在JavaScript中，`call()`方法是一个非常强大的函数原型(`Function.prototype.call`)上的方法，它允许你以一个指定的对象作为`this`值来调用一个函数，并可以传入额外的参数。`call()`方法在多个场景中都非常有用，特别是在需要灵活控制函数执行上下文或者复用函数逻辑时。
+### call()和对象的继承
+在JavaScript中，`call()`方法是一个非常强大的函数原型(`Function.prototype.call`)上的方法，它允许你以一个指定的对象作为`this`值来调用一个函数，并可以传入额外的参数。
+
 
 ```javascript
 functionName.call(thisArg, arg1, arg2, ...);
@@ -853,11 +879,15 @@ functionName.call(thisArg, arg1, arg2, ...);
 - `thisArg`: 在函数执行期间希望作为`this`的值。如果`thisArg`为`null`或`undefined`，则`this`指向全局对象（在浏览器中通常是`window`，Node.js中是`global`）。
 - `arg1, arg2, ...`: 传递给函数的参数列表，可以在`thisArg`之后列出。
 
+
+`call()`方法在多个场景中都非常有用，特别是在需要灵活控制函数执行上下文或者复用函数逻辑时。
+
 {{< hintbox type="tips" title="注意" >}}
 - `call()`方法执行后会立即调用函数，与之相似的是`apply()`方法，它们的主要区别在于传递参数的方式不同：`call()`接受的是参数列表，而`apply()`接受的是一个参数数组。
 - 使用`call()`可以实现非常灵活的函数调用模式，但过度使用可能会导致代码难以理解和维护，因此应当适度并清晰地使用。
 {{< /hintbox >}}
-<br/>
+
+---
 
 **应用场景与示例**：
 
@@ -879,7 +909,7 @@ greet.call(person2); // 输出: Hello, Bob
 
 #### 2. 复用函数逻辑
 
-如果你有一个通用的函数，希望在不同对象上调用时执行相同的操作但基于不同的上下文，可以利用`call()`。
+如果有一个通用的函数，希望在不同对象上调用时执行相同的操作但基于不同的上下文，可以利用`call()`
 
 ```javascript
 function logDetails(job, location) {
@@ -889,8 +919,10 @@ function logDetails(job, location) {
 let user1 = {name: "John"};
 let user2 = {name: "Jane"};
 
-logDetails.call(user1, "developer", "New York"); // 输出: John is a developer from New York.
-logDetails.call(user2, "designer", "San Francisco"); // 输出: Jane is a designer from San Francisco.
+logDetails.call(user1, "developer", "New York"); 
+// 输出: John is a developer from New York.
+logDetails.call(user2, "designer", "San Francisco"); 
+// 输出: Jane is a designer from San Francisco.
 ```
 
 #### 3. 作为继承的工具
@@ -919,8 +951,9 @@ myDog.speak(); // 输出: Some generic sound
 console.log(myDog.name, myDog.breed); // 输出: Rex German Shepherd
 ```
 
-{{< hintbox type="info" title="ES6中对于继承等特性的优化" >}}
 ES6中的`class`和`extends`关键字提供了一种更简洁、更易于理解的方式来实现继承，相对于传统的原型链继承方式，它在语法上进行了封装和优化，使得继承过程更加直观，并且自动处理了一些常见的问题，比如原型链的设置和构造函数的引用修复。
+
+{{< hintbox type="info" title="ES6中对于继承等特性的优化" >}}
 
 1. **自动设置原型链**: 当你使用`class Child extends Parent`时，JavaScript引擎会自动为`Child`的原型设置一个指向`Parent`原型的链接，这就是原型链的自动建立。这意味着`Child`的实例可以访问到`Parent`原型上的方法和属性，实现了继承。
 

@@ -2,13 +2,14 @@
 date: 2023-06-21
 title: HTML5新特性
 weight: 5
+summary: HTML5新增标签、语义化标签、多媒体标签、表单新特性
 ---
 
-## HTML5新增标签
+## HTML5新增标签介绍
 
-{{< hintbox type="tips" title="HTML5新增特性" >}}
 HTML5带来了许多新特性和改进，以下是一些主要的：
 
+{{< hintbox type="tips" title="HTML5新增特性" >}}
 - 离线存储：通过Application Cache（应用程序缓存）和Web Storage API（Web存储API），HTML5允许网页在用户的设备上存储数据，使得网页能在离线状态下工作。
 
 - 多媒体支持：HTML5引入了 `<audio>` 和 `<video>` 标签，使得开发者可以直接在网页上嵌入音频和视频内容，而无需依赖第三方插件。
@@ -21,7 +22,9 @@ HTML5带来了许多新特性和改进，以下是一些主要的：
 
 - 拖放API：HTML5的拖放API允许用户通过拖放操作来与网页元素进行交互。
 {{< /hintbox >}}
-### 1. 语义化标签
+
+
+### 语义化标签
 
 HTML语义化是指使用具有明确含义的标签来构建网页内容。这样做的好处包括：
 
@@ -54,7 +57,7 @@ HTML语义化是指使用具有明确含义的标签来构建网页内容。这�
 
 
 
-### 2. 多媒体标签
+### 多媒体标签
 
 **① 音频 audio**
 ```html
@@ -64,38 +67,13 @@ HTML语义化是指使用具有明确含义的标签来构建网页内容。这�
 </audio>
 ```
 
-<table class="dataintable"> 
-  <tbody><tr>
-    <th style="width:20%;">属性</th>
-    <th style="width:16%;">值</th>
-    <th>描述</th>
-  </tr>
-  <tr>
-    <td class="html5_new"><a href="/tags/att_audio_autoplay.asp" title="HTML5 <audio> autoplay 属性">autoplay</a></td>
-    <td>autoplay</td>
-    <td>如果出现该属性，则音频在就绪后马上播放。</td>
-  </tr>
-  <tr>
-    <td class="html5_new"><a href="/tags/att_audio_controls.asp" title="HTML5 <audio> controls 属性">controls</a></td>
-    <td>controls</td>
-    <td>如果出现该属性，则向用户显示控件，比如播放按钮。</td>
-  </tr>
-    <tr>
-    <td class="html5_new"><a href="/tags/att_audio_loop.asp" title="HTML5 <audio> loop 属性">loop</a></td>
-    <td>loop</td>
-    <td>如果出现该属性，则每当音频结束时重新开始播放。</td>
-  </tr>
-  <tr>
-    <td class="html5_new"><a href="/tags/att_audio_preload.asp" title="HTML5 <audio> preload 属性">preload</a></td>
-    <td>preload</td>
-    <td>如果出现该属性，则音频在页面加载时进行加载，并预备播放如果使用 "autoplay"，则忽略该属性。</td>
-  </tr>
-  <tr>
-    <td class="html5_new"><a href="/tags/att_audio_src.asp" title="HTML5 <audio> src 属性">src</a></td>
-    <td><i>url</i></td>
-    <td>要播放的音频的 URL。</td>
-  </tr>
-</tbody></table>
+| 属性       | 值       | 描述                                                                 |
+|------------|----------|----------------------------------------------------------------------|
+| `autoplay`   | autoplay | 如果出现该属性，则音频在就绪后马上播放。                             |
+| `controls`   | controls | 如果出现该属性，则向用户显示控件，比如播放按钮。                     |
+| `loop`       | loop     | 如果出现该属性，则每当音频结束时重新开始播放。                       |
+| `preload`    | preload  | 如果出现该属性，则音频在页面加载时进行加载，并预备播放如果使用 "autoplay"，则忽略该属性。 |
+| `src`        | *url*    | 要播放的音频的 URL。                                                |
 
 
 **② 视频**
@@ -115,7 +93,7 @@ HTML语义化是指使用具有明确含义的标签来构建网页内容。这�
 
 HTML 和 HTML5 在表单方面的主要区别在于 HTML5 引入了一系列新的表单元素和属性，这些改进增强了表单的交互性、可用性和数据验证能力。下面将详细解释这些区别，并给出相应的示例。
 
-### 1. 新的表单输入类型
+### 新的表单输入类型
 
    HTML5 为 `<input>` 标签引入了一些新的 type 属性值，这些值提供了不同的输入控件，使得收集数据更加便捷。例如：
 
@@ -142,11 +120,9 @@ HTML 和 HTML5 在表单方面的主要区别在于 HTML5 引入了一系列新�
 </form>
 ```
 
-### 2. 表单验证
+### 表单验证
 
-HTML5 提供了原生的表单验证功能，通过在表单控件上添加 required 属性，可以确保用户在提交表单前填写了必填字段。此外，新的输入类型如 email 会自动验证输入内容是否符合相应的格式。
-
-示例：
+HTML5 提供了原生的表单验证功能，通过在表单控件上添加 required 属性，可以确保用户在提交表单前填写了必填字段。此外，新的输入类型如 email 会自动验证输入内容是否符合相应的格式
 
 ```html
 <form>  
@@ -160,13 +136,11 @@ HTML5 提供了原生的表单验证功能，通过在表单控件上添加 requ
 </form>
 ```
 
-### 3. 新的表单属性
+### 新的表单属性
 - autofocus：此属性规定在页面加载时，哪个表单元素应自动获得焦点。
 - placeholder：此属性提供了一种在表单元素中显示提示信息的机制，通常显示为灰色的占位文本。
 - form：此属性允许你将表单控件与表单本身分离，使得布局更加灵活。
 - novalidate：将此属性添加到 `<form>` 标签可以禁用浏览器的默认验证。
-
-示例：
 
 ```html
 <form>  
@@ -177,20 +151,16 @@ HTML5 提供了原生的表单验证功能，通过在表单控件上添加 requ
 </form>
 ```
 
-### 4. 进度和度量
+### 进度和度量
 HTML5 引入了 `<progress>` 和 `<meter>` 元素，分别用于表示任务的进度和特定范围的度量。
-
-示例：
 
 ```html
 <progress value="70" max="100">70%</progress>
 <meter value="0.8" min="0" max="1">80%</meter>
 ```
 
-### 5. 表单输出
+### 表单输出
    HTML5 的 `<output>` 元素表示计算结果或用户操作的结果。
-
-示例：
 
 ```html
 <form oninput="result.value=parseInt(a.value)+parseInt(b.value)">  

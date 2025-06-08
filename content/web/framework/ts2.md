@@ -1,7 +1,8 @@
 ---
 date: 2022-08-26
 title: TypeScript进阶
-weight: 10
+weight: 25
+summary: TypeScript进阶：类和面向对象，接口实现，高级类型，类型断言
 ---
 
 

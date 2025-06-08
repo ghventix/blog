@@ -1,7 +1,8 @@
 ---
 date: 2022-01-19
-title: JavaScript应用
-weight: 5
+title: JavaScript常用对象
+weight: 35
+summary: JavaScript常用对象：Date,Math,String,Array,Object等
 ---
 
 ## 日期和时间处理
@@ -170,7 +171,7 @@ console.log("日本标准时间(JST): ", convertTZ(date, "Asia/Tokyo").toLocaleS
 
 
 
-## 常用数学运算
+## 常用数学运算实践
 
 ### Math常用方法
 在JavaScript中，与数学计算相关的操作大多可以通过内置的`Math`对象来完成。`Math`对象提供了一系列的属性和方法用于执行常见的数学任务。
@@ -779,10 +780,10 @@ console.log(obj); // 输出JavaScript对象{name: "John", age: 30}
 ```
 
 
+---
 
 
-
-## Regex正则表达式 {#regex-id}
+## JavaScript正则表达式
 
 JavaScript中的正则表达式（Regular Expressions，简称regex）是一个强大的字符串匹配工具，它使用一种特殊的文本字符串来描述一个搜索模式，可用于字符串搜索、替换、测试等操作。
 
@@ -799,17 +800,17 @@ JavaScript中的正则表达式（Regular Expressions，简称regex）是一个�
      ```javascript
      const regex = new RegExp('pattern', 'flags');
      ```
-{{< hintbox type="info" title="正则表达式的组成" >}}
-- **模式**：包含了各种字符和元字符（有特殊含义的字符），用于设定匹配规则。
-   - **标志**：
-     - `g` (全局搜索)
-     - `i` (不区分大小写)
-     - `m` (多行搜索)
-     - `u` (Unicode模式)
-     - `y` (粘性搜索)
-     - `s` (dotAll模式，使`.`匹配包括换行符在内的所有字符)
-{{< /hintbox >}}
-2. **JS中正则表达式的常用方法**:
+  {{< hintbox type="info" title="正则表达式的组成" >}}
+  **模式**：包含了各种字符和元字符（有特殊含义的字符），用于设定匹配规则。
+  - `g` (全局搜索)
+  - `i` (不区分大小写)
+  - `m` (多行搜索)
+  - `u` (Unicode模式)
+  - `y` (粘性搜索)
+  - `s` (dotAll模式，使`.`匹配包括换行符在内的所有字符)
+  {{< /hintbox >}}
+
+1. **JS中正则表达式的常用方法**:
 
    JavaScript的`String`对象提供了几个可以使用正则表达式的方法，例如：
 
@@ -820,7 +821,7 @@ JavaScript中的正则表达式（Regular Expressions，简称regex）是一个�
    - `replace()`: 替换与正则表达式匹配的子串。
    - `split()`: 使用正则表达式或固定字符串分割字符串。
 
-3. **示例**: 查找字符串中所有的数字：
+2. **示例**: 查找字符串中所有的数字：
    ```javascript
    const text = 'Room 101 or Room 202';
    const regex = /\b\d+\b/g;

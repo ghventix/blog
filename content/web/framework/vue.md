@@ -1,7 +1,8 @@
 ---
 date: 2023-01-04
 title: Vue.js
-weight: 1
+weight: 50
+summary: Vue.js框架：WebComponent,SSR,脚手架工具,组合式API,生命周期钩子,多根节点支持,响应式系统,Vite构建工具
 ---
 
 Vue官方文档：https://cn.vuejs.org/guide/introduction.html

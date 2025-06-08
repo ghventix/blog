@@ -1,7 +1,8 @@
 ---
 date: 2023-03-11
 title: 代码质量与格式化
-weight: 20
+weight: 15
+summary: 常用代码质量与格式化工具 (Code Quality & Formatting Tools)
 ---
 
 

@@ -1,7 +1,8 @@
 ---
 date: 2022-02-22
 title: React.js
-weight: 10
+weight: 40
+summary: React.js框架：jsx,hook,状态管理,服务器端渲染,脚手架工具
 ---
 
 

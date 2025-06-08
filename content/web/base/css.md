@@ -1,14 +1,12 @@
 ---
 date: 2022-05-12
 title: CSS选择器与盒模型
-weight: 8
+weight: 10
+summary: CSS基础样式，CSS常见选择器（标签选择器，类选择器，id选择器等）与盒模型的实践应用
 ---
 
 
-
-
-
-## CSS基础和样式
+## CSS基础和样式介绍
 
 ### 书写规范及注释
 
@@ -17,7 +15,7 @@ weight: 8
 3. **语句结尾加分号**：每条CSS语句的结尾加分号，即使是最后一条规则。
 4. **缩进与对齐**：用两个或四个空格进行缩进，确保代码结构清晰。
 
-**注释**：
+CSS注释：
   ```css
   /* 这是单行注释 */
   p {
@@ -71,6 +69,7 @@ weight: 8
 - 内部样式表适用于单页面快速开发和测试。
 - 内联样式应尽量避免，以保持HTML的整洁和可读性。
 
+---
 
 ### 常用样式介绍
 
@@ -110,24 +109,24 @@ p {
 | `background-attachment` | 背景固定还是滚动            | `scroll` / `fixed`                       |
 | `background`           | 综合简写                    | `color url(图片路径) repeat attachment position;` |
 
-注: **background-position**  必须先指定`background-image`属性，常用于背景图片居中对齐。
+> 注: **background-position**  必须先指定`background-image`属性，常用于背景图片居中对齐。
 
-#### `background-position` 详细讲解
+{{< hintbox type="tips" title="background-position" >}}
 - `position`语法：`background-position: <horizontal> <vertical>;`
 - 值可以是长度单位 (如 `px`, `em`), 或者方位名词 (如 `left`, `center`, `right`, `top`, `bottom`)
-
-**示例解释**：
-   ```css
-   background-position: right top;       /* 背景图片右上角对齐容器右上角 */
-   background-position: center center;   /* 背景图片居中对齐 */
-   background-position: right;           /* 背景图片水平靠右，垂直居中 */
-   background-position: 10px 50px;       /* 背景图片从容器左上角 10px 右移, 50px 下移 */
-   background-position: 10px;            /* 背景图片从容器左上角 10px 右移，垂直居中 */
-   background-position: right 20px;      /* 背景图片水平靠右，垂直移动 20px */
-   ```
 ```css
-/*--- 背景颜色样式示例 ---*/
+background-position: right top;       /* 背景图片右上角对齐容器右上角 */
+background-position: center center;   /* 背景图片居中对齐 */
+background-position: right;           /* 背景图片水平靠右，垂直居中 */
+background-position: 10px 50px;       /* 背景图片从容器左上角 10px 右移, 50px 下移 */
+background-position: 10px;            /* 背景图片从容器左上角 10px 右移，垂直居中 */
+background-position: right 20px;      /* 背景图片水平靠右，垂直移动 20px */
+```
+{{< /hintbox >}}
 
+
+背景颜色样式示例:
+```css
 /* 背景颜色设置 */
 .bg-color-example {
     background-color: #00aaff; /* 十六进制颜色 */
@@ -153,7 +152,7 @@ p {
 }
 ```
 
-
+---
 
 ### 文本和字体样式
 
@@ -206,13 +205,15 @@ p {
 }
 ```
 
-{{< hintbox type="info" title="文本居中实现方式" >}}
+---
+
+### 文本居中实现方式
 - **水平居中**：常用`text-align: center;`，也可使用Flexbox和Grid布局。
 - **垂直居中**：方法较多，常用方法包括行高法、Table-cell法、Flexbox、Grid布局和绝对定位法。
 
-### 水平居中
+#### 水平居中
 
-#### 1. 使用 `text-align`
+**1. 使用 `text-align`**
 
 `text-align:center;` 是文本水平居中的最常用方法，适用于块级元素中的文本。
 
@@ -228,7 +229,7 @@ p {
 </div>
 ```
 
-#### 2. 使用 Flexbox
+**2. 使用 Flexbox**
 
 Flexbox 是一个强大的布局工具，也可以用于实现文本的水平居中。
 
@@ -244,12 +245,13 @@ Flexbox 是一个强大的布局工具，也可以用于实现文本的水平居
     <p>这是使用Flexbox实现水平居中的文本。</p>
 </div>
 ```
+---
 
-### 垂直居中
+#### 垂直居中
 
 垂直居中通常比水平居中稍复杂，有几种常用的方法：
 
-#### 1. 行高（Line Height）法
+**1. 行高（Line Height）法**
 
 这种方法适用于单行文本，通过将行高设置为元素的高度来实现。
 
@@ -267,7 +269,7 @@ Flexbox 是一个强大的布局工具，也可以用于实现文本的水平居
 </div>
 ```
 
-#### 2. Table-cell 法
+**2. Table-cell 法**
 
 这个方法将父元素的 `display` 属性设为 `table`，将子元素的 `display` 属性设为 `table-cell`，然后使用 `vertical-align` 属性。
 
@@ -291,7 +293,7 @@ Flexbox 是一个强大的布局工具，也可以用于实现文本的水平居
 </div>
 ```
 
-#### 3. Flexbox 法
+**3. Flexbox 法**
 
 Flexbox 是实现垂直居中的强大方法之一。除了水平居中外，还可以实现垂直居中。
 
@@ -309,7 +311,9 @@ Flexbox 是实现垂直居中的强大方法之一。除了水平居中外，还
     <p>这是使用Flexbox实现水平和垂直居中的文本。</p>
 </div>
 ```
-{{< /hintbox >}}
+
+---
+
 ### Display属性
 
 HTML标签一般分为块标签和行内标签两种类型，它们也称块元素和行内元素。
@@ -319,7 +323,7 @@ HTML标签一般分为块标签和行内标签两种类型，它们也称块元�
 | 行内元素   | 一行可以放多个行内元素 | 不可以直接设置宽度高度 | 它本身内容的宽度 | 容纳文本或则其他行内元素 |
 | 行内块元素 | 一行放多个行内块元素   | 可以设置宽度和高度     | 它本身内容的宽度 |                       |
 
-{{< hintbox type="info" title="Display属性" >}}
+{{< hintbox type="important" title="Display属性" >}}
 `display` 属性用于定义元素的显示类型，它决定了元素在页面中的布局方式。常见的显示类型有：
 - **block**：块级元素，占据父元素的全部宽度。
   常见的块元素有`<h1>~<h6>、<p>、<div>、<ul>、<ol>、<li>`等，其中`<div>`标签是最典型的块元素。
@@ -330,17 +334,21 @@ HTML标签一般分为块标签和行内标签两种类型，它们也称块元�
 - **none**：隐藏元素，不占空间。
 - **flex** 和 **grid**：带有布局功能的复杂显示模式。
 {{< /hintbox >}}
-## CSS选择器及权重
+
+
+---
+
+## 选择器与盒模型(Box Model)
 
 ### 基础选择器
 
-基础选择器（Basic Selectors）：
+常见的基础选择器（Basic Selectors）：
 
-- **通配符选择器（Universal Selector）**：选择所有元素（`*`）。
-- **类型选择器（Type Selector）**：也称为元素（标签）选择器，选择所有某一类型的元素（如`p`、`div`）。
-- **类选择器（Class Selector）**：选择特定类名的所有元素（如`.classname`）。
-- **ID选择器（ID Selector）**：选择特定ID的所有元素（如`#idname`）。
+- **类型选择器（Type Selector）**：也称为`元素（标签）选择器`，选择某一类型的元素（如`p`、`div`）
+- **类选择器（Class Selector）**：选择特定 **类名** 的所有元素（如`.classname`）。
+- **ID选择器（ID Selector）**：选择特定 ID 的所有元素（如`#idname`）。
 - **属性选择器（Attribute Selector）**：选择具有特定属性的元素（如`[type="text"]`）。
+- **通配符选择器（Universal Selector）**：选择所有元素（`*`）。
 
 ```css
 /* 通配符选择器：设置所有元素的字体 */
@@ -373,7 +381,7 @@ input[type="text"] {
 
 复合选择器（Compound Selectors）：
 - **后代选择器（Descendant Selector）**：如选择div中的所有p元素（`div p`）。
-- **子选择器（Child Selector）**：如选择div中的直接子元素p（`div > p`）。
+- **子选择器（Child Selector）**：如选择div中的 **直接子元素** p（`div > p`）。
 - **相邻兄弟选择器（Adjacent Sibling Selector）**：如选择紧接在h1之后的p元素（`h1 + p`）。
 - **通用兄弟选择器（General Sibling Selector）**：如选择h1之后的所有p元素（`h1 ~ p`）。
 - **交集选择器 (Intersection Selector)**：如选择同时具有class1和class2的元素（`.class1.class2`）
@@ -495,8 +503,8 @@ a:active {
 | 继承性    | 子标签会继承父标签的某些样式（例如，`text-`、`font-`、`line-`这些开头的属性以及`color`属性可以继承）。 |
 | 优先级    | 定义CSS样式时，经常出现两个或更多规则应用在同一元素上，此时若选择器相同，则执行层叠性；若选择器不同，就会出现优先级的问题。 |
 
-{{< hintbox type="info" title="CSS权重计算公式" >}}
-CSS Specificity（特殊性）的计算直接影响样式的最终应用。
+
+**CSS权重计算公式：CSS Specificity（特殊性）** 的计算直接影响样式的最终应用
 
 | 选择器                 | 权重公式       |
 |------------------------|----------------|
@@ -509,8 +517,9 @@ CSS Specificity（特殊性）的计算直接影响样式的最终应用。
 | `!important`             | `∞`（无穷大）<br/>  行内样式的 `!important` 权重最高  |
 
 - 权重值从左到右依次递减，左边的数值更大，权重更高。
-- 权重级别之间不可超越，不存在进位。
-{{< /hintbox >}}
+- 权重级别之间不可超越，**不存在进位**。
+
+
 多个基础选择器组合使用时，权重会叠加:
 
 ```css
@@ -535,7 +544,7 @@ a:hover {
 }
 ```
 
-- 注意：数位之间没有进制关系，例如：`0, 0, 0, 5 + 0, 0, 0, 5 = 0, 0, 0, 10` 而不是 `0, 0, 1, 0`，不会存在10个 div 元素选择器的权重能超越一个类选择器权重的情况。
+> 注意：数位之间没有进制关系，例如：`0, 0, 0, 5 + 0, 0, 0, 5 = 0, 0, 0, 10` 而不是 `0, 0, 1, 0`，不会存在10个 div 元素选择器的权重能超越一个类选择器权重的情况。
 
 
 {{< hintbox type="tips" title="继承的权重为0" >}}
@@ -548,10 +557,7 @@ a:hover {
 - **继承性**指某些特定属性可以从父元素继承给子元素，但继承的权重为0。
 - **优先级**依靠权重计算公式，较高权重的选择器将覆盖较低权重的选择器。
 
-
-
-
-## 盒模型(Box Model)
+---
 
 ### CSS盒模型
 CSS 盒模型描述了一个元素及其内容、内边距（padding）、边框（border）和外边距（margin）如何组合在一起。盒模型的组成部分主要包括：
@@ -564,7 +570,21 @@ CSS 盒模型描述了一个元素及其内容、内边距（padding）、边框
 <img src="https://www.runoob.com/images/box-model.gif">
 
 
-### Margin/Padding
+### Padding和Margin
+
+1. **避免负值的内边距**：内边距不允许负值，尝试设置负值会导致样式无效。 外边距可以使用负值来实现元素的部分重叠。
+    ```css
+    .negative-margin {
+        margin-top: -10px; /* 元素向上移动10px，与上一个元素重叠 */
+    }
+    ```
+
+2. **使用百分比内边距与外边距**：内外边距可以使用百分比值，此时值是相对于包含块（父元素）的宽度来计算。
+    ```css
+    .percentage-padding {
+        padding: 5%; /* 相对于父元素宽度的5% */
+    }
+    ```
 
 #### 内边距（Padding）
 
@@ -671,58 +691,34 @@ CSS 盒模型描述了一个元素及其内容、内边距（padding）、边框
    }
    ```
 
+---
 
-{{< hintbox type="tips" title="注意事项" >}}
-1. **重叠外边距（Margin Collapsing）**
-   - 垂直方向的相邻两元素外边距如果相遇，较大的外边距将会“吞掉”较小的那个，而不是叠加。这是为了避免相邻的块元素被两个外边距累加后变得间隔过开。
-     ```css
-     .box1 {
-         margin-bottom: 20px;
-         background-color: lightgrey;
-         height: 50px;
-     }
-     .box2 {
-         margin-top: 30px;
-         background-color: lightpink;
-         height: 50px;
-     }
-     ```
-     ```html
-     <div class="box1">Box 1</div>
-     <div class="box2">Box 2</div>
-     ```
-     实际效果：两段元素之间的间距为较大的外边距，即 30px，而不是 50px。
 
-2. **内边距影响盒子尺寸**
-   - 默认情况下，内边距会增加盒子的总尺寸（宽高），这会导致实际显示的盒子比指定的宽高要大。
-   - 可以使用 `box-sizing: border-box;` 来包括 padding 和 border，在指定的宽高之内。
-     ```css
-     .box {
-         width: 100px;
-         height: 100px;
-         padding: 20px;
-         border: 5px solid black;
-         box-sizing: border-box; /* 包括 padding 和 border */
-     }
-     ```
+### Margin Collapsing
 
-3. **避免负值的内边距**
-   - 内边距不允许负值，尝试设置负值会导致样式无效。
-   - 外边距可以使用负值来实现元素的部分重叠。
-     ```css
-     .negative-margin {
-         margin-top: -10px; /* 元素向上移动10px，与上一个元素重叠 */
-     }
-     ```
+**重叠外边距（Margin Collapsing）**: 垂直方向的相邻两元素外边距如果相遇，较大的外边距将会“吞掉”较小的那个，而不是叠加。这是为了避免相邻的块元素被两个外边距累加后变得间隔过开。
+```css
+.box1 {
+    margin-bottom: 20px;
+    background-color: lightgrey;
+    height: 50px;
+}
+.box2 {
+    margin-top: 30px;
+    background-color: lightpink;
+    height: 50px;
+}
+```
+```html
+<div class="box1">Box 1</div>
+<div class="box2">Box 2</div>
+```
+实际效果：两段元素之间的间距为较大的外边距，即 30px，而不是 50px。
 
-4. **使用百分比内边距与外边距**
-   - 内外边距可以使用百分比值，此时值是相对于包含块（父元素）的宽度来计算。
-     ```css
-     .percentage-padding {
-         padding: 5%; /* 相对于父元素宽度的5% */
-     }
-     ```
-{{< /hintbox >}}
+
+
+---
+
 ### Border边框
 
 边框用来为元素增加视觉边界。常见属性包括：
@@ -770,7 +766,7 @@ CSS 盒模型描述了一个元素及其内容、内边距（padding）、边框
 
 
 
-
+---
 
 
 
@@ -778,16 +774,12 @@ CSS 盒模型描述了一个元素及其内容、内边距（padding）、边框
 
 `box-sizing`定义了元素盒模型的计算方式，决定了元素的宽度和高度如何包括边框、内边距以及内容区域。此属性有助于简化布局过程，特别是在处理包含边框和内边距的元素时。
 
-1. **content-box**（默认值）:
-   - **含义**: 元素的宽度和高度只包括内容区域，不包括边框和内边距。增加边框和内边距会导致元素尺寸变大。
-   - **使用场景**: 当你需要遵循传统的W3C盒模型时。
+1. **content-box**（默认值）: 元素的宽度和高度只包括内容区域，不包括边框和内边距。增加边框和内边距会导致元素尺寸变大。**使用场景**: 当你需要遵循传统的W3C盒模型时。
 
-2. **border-box**:
-   - **含义**: 元素的宽度和高度包括内容区域、边框和内边距。设置的宽度和高度固定，不会因边框和内边距而变化。
-   - **使用场景**: 这是进行布局时的推荐选择，因为它让元素尺寸更容易预测，尤其是在响应式设计中
+1. **border-box**: 元素的宽度和高度包括内容区域、边框和内边距。设置的宽度和高度固定，不会因边框和内边距而变化。**使用场景**: 这是进行布局时的推荐选择，因为它让元素尺寸更容易预测，尤其是在响应式设计中
 
 ```css
-/* 将所有元素的盒模型设置为border-box */
+/* 将所有元素的盒模型设置为 border-box */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -802,7 +794,23 @@ CSS 盒模型描述了一个元素及其内容、内边距（padding）、边框
 }
 ```
 
-在上述代码示例中，首先通过通配符选择器`*`将页面上所有元素的`box-sizing`属性设置为`border-box`，这是一种常见的做法，有助于全局统一盒模型计算方式，简化布局工作。随后，定义了一个`.example`类，展示了如何设置一个固定尺寸的盒子，其中宽度和高度包括了边框和内边距，由于使用了`border-box`，即便增加了内边距和边框，该元素的总尺寸仍然保持为300px宽和200px高。
+在上述代码示例中，首先通过通配符选择器`*`将页面上所有元素的`box-sizing`属性设置为`border-box`，这是一种常见的做法，有助于全局统一盒模型计算方式，简化布局工作。
+
+随后，定义了一个`.example`类，展示了如何设置一个固定尺寸的盒子，其中宽度和高度包括了边框和内边距，由于使用了`border-box`，即便增加了内边距和边框，该元素的总尺寸仍然保持为300px宽和200px高。
+
+{{< hintbox type="tips" title="内边距影响盒子尺寸" >}}
+- 默认情况下**内边距会增加盒子的总尺寸（宽高）**，这会导致实际显示的盒子比指定的宽高要大
+- 可以使用 `box-sizing: border-box;` 来让 宽高 包括 `padding` 和 `border`，使盒子总尺寸保持在指定的宽高之内。
+  ```css
+  .box {
+      width: 100px;
+      height: 100px;
+      padding: 20px;
+      border: 5px solid black;
+      box-sizing: border-box; /* 包括 padding 和 border */
+  }
+  ```
+{{< /hintbox >}}
 
 
 
@@ -811,13 +819,12 @@ CSS 盒模型描述了一个元素及其内容、内边距（padding）、边框
 
 
 
+---
 
 
 
 
-
-
-## CSS应用实践
+## CSS常用属性及应用实践
 ### 显示与隐藏
 
 | 属性           | 区别                   | 用途                                                         |
@@ -826,15 +833,13 @@ CSS 盒模型描述了一个元素及其内容、内边距（padding）、边框
 | **visibility** | 隐藏对象，保留位置     | 使用较少                                                     |
 | **overflow**   | 只是隐藏超出大小的部分 | 1. 可以清除浮动  2. 保证盒子里面的内容不会超出该盒子范围     |
 
-~~~css
-display: none   隐藏对象  特点： 隐藏之后，不再保留位置。
-display：block  除了转换为块级元素之外，同时还有显示元素的意思。
-~~~
+```css
+display: none   /* 隐藏对象  特点： 隐藏之后，不再保留位置。*/
+display：block  /* 除了转换为块级元素之外，同时还有显示元素的意思。*/
 
-~~~css
-visibility：visible ; 　对象可视
-visibility：hidden; 　  对象隐藏  特点： 隐藏之后，继续保留原有位置。
-~~~
+visibility：visible ; 　/* 对象可视 */
+visibility：hidden; 　  /* 对象隐藏  特点： 隐藏之后，继续保留原有位置。*/
+```
 
 **overflow溢出** ：检索或设置当对象的内容超过其指定高度及宽度时如何管理内容
 
@@ -893,11 +898,11 @@ text-overflow: ellipsis;     /*3. 文字用省略号替代超出的部分*/
 
 
 
-### 水平/垂直居中
+### 元素居中对齐
 
-- 有宽度的块级元素居中对齐，是margin: 0 auto;
-- 让文字居中对齐，是 text-align: center;
-- vertical-align
+- 有宽度的块级元素居中对齐，是 `margin: 0 auto;`
+- 让文字居中对齐，是 `text-align: center;`
+- `vertical-align`
 
 **水平居中**
 
@@ -996,6 +1001,9 @@ img {
 ```
 通过上述方法，你可以有效地解决水平和垂直居中问题，以及消除行内块元素下方的空白缝隙。
 {{< /hintbox >}}
+
+
+
 ### margin负值
 
 margin负值之美：
@@ -1011,19 +1019,18 @@ margin负值之美：
 
 ### CSS三角形
 
-~~~css
+```css
  div {
- 	width: 0; 
+    width: 0; 
     height: 0;
     line-height:0；
     font-size: 0;
-    
-	border-top: 10px solid red;
-	border-right: 10px solid green;
-	border-bottom: 10px solid blue;
-	border-left: 10px solid #000; 
+    border-top: 10px solid red;
+    border-right: 10px solid green;
+    border-bottom: 10px solid blue;
+    border-left: 10px solid #000; 
  }
-~~~
+```
 
 **做法如下：**
 1. 我们用css 边框可以模拟三角效果

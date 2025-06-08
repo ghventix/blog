@@ -1,17 +1,18 @@
 ---
 date: 2023-05-12
 title: ECMAScript6+
-weight: 10
+weight: 50
+summary: ES6+新特性：解构赋值，箭头函数，Async异步编程，MetaProgramming
 ---
 
 
 【注】此处ES6+泛指ES6（ES5）之后所有版本的新特性
 
-## 一 ES6+语法改进
+## ECMAScript语法改进
 
 参考：[ECMAScript2015~2020语法全解析](http://es.xiecheng.live/)
 
-### 1 变量及解构赋值
+### 变量及解构赋值
 
 ES6（ECMAScript 2015）对JavaScript的变量声明和管理方式进行了重大改进，主要体现在引入了新的关键字let和const，以及更严格的变量作用域规则
 
@@ -69,7 +70,7 @@ let {height = 170, weight} = {weight: 60};
 - 数组解构用中括号包裹，多个变量用逗号隔开，对象解构用花括号包裹，多个变量用逗号隔开
 
 
-### 2 参数展开和剩余参数
+### 参数展开和剩余参数
 
 ES6（ECMAScript 2015）引入了参数展开（Spread Syntax）特性，它允许你将数组或者可迭代对象的内容展开为独立的元素。这一特性在函数调用、数组构造、对象字面量等方面非常有用。
 
@@ -142,7 +143,9 @@ console.log(s1);  // 'wangwu'
 console.log(s2);  // ['zhangsan', 'lisi']
 ```
 {{< /hintbox >}}
-### 3 箭头函数及this
+
+
+### 箭头函数及this
 在ES6中引入的箭头函数（Arrow Function）提供了一种更简洁的函数表达方式，并且改进了函数内`this`值的行为。
 
 箭头函数使用`=>`的新语法代替了传统的`function`关键字。例如：
@@ -232,7 +235,7 @@ ES6中引入箭头函数的目的是简化函数的写法，并解决传统函�
 
 
 
-### 4 模板字符串 {#template-string-id}
+### 模板字符串
 
 ES6引入了模板字面量（也称模板字符串），是增强版的字符串字面量，可以使用反引号 (`` ` ``) 来创建。模板字面量提供了很多新的特性来创建动态字符串。
 
@@ -314,7 +317,7 @@ console.log(sentence);
 
 
 
-### 5 增强的对象字面量
+### 增强的对象字面量
 ES6（ECMAScript 2015）对对象字面量进行了增强，提供了几个新的语法糖，使得对象的创建和操作更加简洁和直观
 
 #### **1. 属性值缩写（Property Shorthand）**
@@ -397,7 +400,7 @@ dog.bark(); // 输出: Woof!
 ```
 
 
-### 6 新增数据类型
+### 新增数据类型
 ES6（ECMAScript 2015）为JavaScript语言引入了几种新的数据类型，旨在丰富语言的功能，提高开发效率和代码的可维护性。
 
 #### **1. Symbol（符号）**
@@ -452,7 +455,7 @@ ws.add(obj);
 ```
 
 
-### 7 模块系统的改进{#module-id}
+### 模块系统的改进
 
 ES6（ECMAScript 2015）对JavaScript的模块系统进行了根本性的改进，引入了原生的模块支持，这在之前是通过非标准的解决方案如AMD（异步模块定义）和CommonJS（主要用于Node.js环境）来实现的。ES6模块的关键特性包括静态加载、导入和导出机制，以及模块作用域的明确界定。以下是ES6模块系统的主要改进点及导入导出方式与之前的区别：
 
@@ -590,7 +593,7 @@ console.log(add(2, 3)); // 输出: 5
 
 
 
-### 8 类(Class)和对象
+### 类(Class)和对象
 
 在ES6之前，JavaScript使用基于原型链的对象创建和继承机制，这种方式比较灵活但也相对复杂，容易造成理解和维护上的困难。ES6引入了`class`语法，使得面向对象编程的语法更加接近于其他面向对象语言，如Java或C++，尽管底层仍然是基于原型的实现。
 
@@ -688,7 +691,7 @@ console.log(MathUtils.add(5, 3)); // 输出: 8
 ```
 
 
-### 9 迭代器Iterators
+### 迭代器Iterators
 
 在ES6之前，JavaScript中没有内建的迭代器和遍历机制，通常需要使用循环（如`for`，`while`）来遍历数组或对象的属性。ES6引入了迭代器（Iterator）和可迭代协议（Iterable protocol），使得数据集合的遍历变得更加灵活和高效。
 
@@ -741,6 +744,7 @@ console.log(it.next().value); // 3
 
 这个过程可以使得迭代的消费代码（如`for...of`循环）与数组的内部表示分离，使得数组可以通过自定义迭代器来改变迭代行为，同时维持和提供一致的迭代接口。
 {{< /hintbox >}}
+
 #### **使用for...of遍历可迭代对象**：
 
 `for...of`循环是基于迭代器协议的高级语法，让遍历操作变得更为简洁：
@@ -753,7 +757,7 @@ for (let value of myArray) {
 ```
 
 
-### 10 Optional Chaining
+### Optional Chaining
 
 可选链（Optional Chaining）操作符最初是在ES2020（ECMAScript 2020）规范中正式引入的。
 
@@ -792,20 +796,22 @@ let addressWithOptionalChaining = user?.profile?.address;
 
 可选链操作符与解构赋值、扩展运算符、Rest参数等一起构成了ES6及以后版本中关于对象处理的重要改进。它也属于ES的新语法特性，反映了现代JavaScript在类型安全和代码简洁性方面的发展趋势。
 
+---
 
+## Async异步编程详解
 
-## 二 Async异步编程
 JavaScript中的异步编程是处理延迟操作（如网络请求、文件读写等）的关键技术，旨在不阻塞主线程的同时执行这些操作。
 
-`setTimeout`和`setInterval`是JavaScript中用于处理异步操作的两个重要函数，它们允许你在某段时间后执行代码，或者定期执行代码，分别用于实现单次延时执行和重复执行。这两个函数都是Window接口的方法，因此在浏览器环境下全局可用。在Node.js环境下，这些方法属于全局对象global，但用法相同。
+`setTimeout`和`setInterval`是JavaScript中用于处理异步操作的两个重要函数，它们允许你在某段时间后执行代码，或者定期执行代码，分别用于实现单次延时执行和重复执行。
 
-**setTimeout**: `setTimeout`函数用于设置一个计时器，该计时器在指定的毫秒数之后执行一个函数或指定的一段代码。
+这两个函数都是Window接口的方法，因此在浏览器环境下全局可用。在Node.js环境下，这些方法属于全局对象global，但用法相同。
 
-- **语法**：
+### setTimeout
 
-    ```javascript
-    setTimeout(function, delay, ...args);
-    ```
+`setTimeout`函数用于设置一个计时器 —> 在指定的毫秒数之后执行一个函数或指定的一段代码
+  ```javascript
+  setTimeout(function, delay, ...args);
+  ```
 
 - **参数**：
     - `function`: 要执行的函数。
@@ -815,7 +821,7 @@ JavaScript中的异步编程是处理延迟操作（如网络请求、文件读�
 - **返回值**：
     - 返回一个定时器的标识，可以用来取消该定时器。
 
-- **示例**：
+  示例：
 
     ```javascript
     function greet(name) {
@@ -831,15 +837,15 @@ JavaScript中的异步编程是处理延迟操作（如网络请求、文件读�
 在这个示例中，`greet`函数将在3秒后执行，并输出“Hello, Alice!”。
 
 
-<br/>
+---
+
+### setInterval
 
 **setInterval**: `setInterval`函数用于重复调用函数或执行代码片段，以固定的时间间隔执行。
 
-- **语法**：
-
-    ```javascript
-    setInterval(function, interval, ...args);
-    ```
+  ```javascript
+  setInterval(function, interval, ...args);
+  ```
 
 - **参数**：
     - `function`: 要定期执行的函数。
@@ -849,7 +855,7 @@ JavaScript中的异步编程是处理延迟操作（如网络请求、文件读�
 - **返回值**：
     - 返回一个定时器的标识，可以用来取消该计时器。
 
-- **示例**：
+  **示例**：
 
     ```javascript
     let count = 0;
@@ -875,14 +881,15 @@ JavaScript中的异步编程是处理延迟操作（如网络请求、文件读�
 - 可以使用`clearTimeout`和`clearInterval`函数来取消由`setTimeout`和`setInterval`设置的定时器。需要传递定时器的标识作为参数。
 
 
+---
 
+### Callback
 
-### 1 Callback
 在过去异步编程的主要方式是回调函数
 
 **回调函数（Callbacks）和回调地狱（Callback Hell）**
 
-- 回调是 ==一个被作为参数 传递给另一个函数 并在适当时机被调用 的函数==
+- 回调是 一个被作为参数 传递给另一个函数 并在适当时机被调用 的函数
 - 回调允许异步操作完成后执行相关的后续代码。
 - 大量嵌套回调（俗称“回调地狱”或“回调金字塔”）会使代码难以阅读和维护。
 
@@ -954,9 +961,9 @@ login('john', '12345', (error, user) => {
 
 在这个所谓的“回调地狱”例子中，每一个异步动作完成后，下一个操作都嵌套在上一个的回调函数中，导致代码向右边不断地增加缩进，形成“金字塔”状。这样的代码结构很快就变得难以阅读和维护。
 
+---
 
-
-### 2 Promise
+### Promise
 Promise是JavaScript中用于异步编程的一种重要机制。它代表了一个异步操作的最终完成（或失败）及其结果值。Promise在ES6（ECMAScript 2015）中被引入，提供了一种比传统回调函数更好的异步处理方案。
 
 **Promise实现原理**：
@@ -1015,9 +1022,9 @@ async function fetchDataAsync() {
 fetchDataAsync();
 ```
 
+---
 
-
-### 3 Generator
+### Generator
 
 Generator在ES6（ECMAScript 2015）中被引入。Generator函数通过`function*`语法声明。在函数体内部，使用`yield`关键字来暂停函数的执行。每次调用Generator的`next()`方法时，Generator函数会执行到下一个`yield`表达式处并暂停，同时返回一个对象，该对象包含`value`（yield表达式的值）和`done`（表示Generator是否已运行完毕）两个属性。
 
@@ -1088,8 +1095,10 @@ function* myGenerator() {
 let gen = myGenerator(); // 创建生成器对象
 
 console.log(gen.next()); // {value: 'Hello', done: false}
-console.log(gen.next('From User')); // 输出：Received: From User, {value: 'Hello From User', done: false}
-console.log(gen.next('Another message')); // 输出：Received again: Another message, {value: undefined, done: true}
+console.log(gen.next('From User')); 
+// 输出：Received: From User, {value: 'Hello From User', done: false}
+console.log(gen.next('Another message')); 
+// 输出：Received again: Another message, {value: undefined, done: true}
 ```
 
 在这个示例中，`myGenerator`是一个Generator函数，它包含两个`yield`表达式。
@@ -1102,9 +1111,9 @@ console.log(gen.next('Another message')); // 输出：Received again: Another me
 Generator为异步编程提供了强大而灵活的工具，但在实际应用中，你会发现`async/await`更加常用，因为它提供了更简洁和直观的语法。
 
 
+---
 
-
-### 4 async/await
+### async/await
 `async/await`是JavaScript中处理异步操作的一个语法特性，它于ECMAScript 2017（ES8）引入
 
 `async/await`实际上是基于Promises和Generators的语法糖。一个使用`async`关键字声明的函数会返回一个Promise。当函数执行到`await`表达式时，它会暂停函数的执行，等待Promise解决。
@@ -1143,9 +1152,10 @@ readFileAsync('./example.txt');
 在这个例子中，`readFileAsync`是一个异步函数，它等待`fs.readFile`的Promise解决。如果文件成功读取，输出文件内容；如果发生错误，通过`catch`捕捉到并打印错误信息。这显示了`async/await`如何用更直观的方式处理异步操作及其错误。
 
 
+---
 
 
-## 三 MetaProgramming
+## MetaProgramming元编程
 
 在JS（JavaScript）中，元编程(metaprogramming)通常指的是操作和扩展语言的默认行为的能力。这些操作包括改变对象属性的读写行为、改变函数调用的行为、动态修改原型链等。
 
@@ -1169,7 +1179,7 @@ JavaScript中元编程的一些常见工具和方法包括：
 元编程的应用非常广泛，它提供了极大的灵活性和强大的功能，但是如果使用不当，也可能导致代码难以维护和理解，甚至引入安全问题。因此，合理和谨慎的使用元编程技术是非常重要的。
 
 
-### 1 精确操控对象属性
+### 精确操控对象属性
 
 `Object.defineProperty()` 和 `Object.defineProperties()` 是JavaScript中使用 `描述符（Descriptor）` 来精确添加或修改对象属性的方法，提供了比传统赋值更多的控制能力，包括属性是否可枚举、可写、可配置等。
 
@@ -1231,8 +1241,9 @@ console.log(person.age); // 30
 ```
 在使用这些方法时，需要注意默认情况下，除非显式指定，否则所有配置选项（`writable`、`configurable`、`enumerable`）都默认为`false`。这使得属性成为不可枚举、不可写和不可配置的，这是使用这些方法的一个重要考虑点。
 
+---
 
-{{< hintbox type="info" title="描述符（Descriptor）" >}}
+### 描述符（Descriptor）
 在JavaScript中，描述符（Descriptor）是与对象属性相关联的一组元数据，控制着属性的行为，如是否可写、可配置或可枚举等。描述符主要分为两种类型：数据描述符（用于普通值属性）和存取描述符（用于getter/setter属性）。描述符属于JavaScript的原型和继承机制的知识领域，特别是与`Object.defineProperty()`方法紧密相关，这是ECMAScript 5引入的一个重要特性，用于精确控制对象属性的各个方面。
 
 #### 描述符的组成部分
@@ -1295,8 +1306,11 @@ console.log(counterObj.count); // 输出: 5
 counterObj.count = -1; // 输出: Count cannot be negative.
 console.log(counterObj.count); // 仍然是: 5
 ```
-{{< /hintbox >}}
-### 2 eval和function
+
+---
+
+
+### eval和function
 
 `eval` 和 `Function` 构造函数都允许在JavaScript中动态执行字符串形式的代码。尽管它们在某些场景下非常有用，但由于安全和性能的考虑，它们的使用应该非常谨慎。
 
@@ -1343,8 +1357,9 @@ new Function ([arg1[, arg2[, ...argN]],] functionBody)
 
 尽量避免使用`eval`和`Function`构造函数，特别是在处理外部不可控的输入情况下。如果需要，尽量使用`Function`构造函数以提供更好的安全性。同时，寻找这些方法的替代方案，比如使用对象映射代替动态执行代码字符串，通常可以提供更安全、更高效的解决方案。
 
+---
 
-### 2 Reflect反射
+### Reflect反射
 
 ES6（ECMAScript 2015）添加了一个全新的全局对象`Reflect`，该对象提供了一系列静态方法，用于执行JavaScript对象和函数的反射操作。反射特性主要用于拦截和修改底层JavaScript操作。
 
@@ -1422,8 +1437,9 @@ console.log(descriptor); // 输出 {value: 1, writable: true, enumerable: true, 
 当配合`Proxy`对象使用时，`Reflect`方法在语义上与对应的`Proxy`处理程序方法对应，让`Proxy`的默认行为更容易实现，同时也确保了`Proxy`处理程序的返回值符合期望。
 
 
+---
 
-### 3 Proxy对象代理
+### Proxy对象代理
 
 ES6引入了一项强大的新特性：代理（Proxy）。代理可以用来创建一个对象的代理，允许你拦截并重新定义基本操作，例如属性查找、赋值、枚举、函数调用等。
 
@@ -1494,68 +1510,68 @@ person.age = 25;  // 有效
 {{< hintbox type="info" title="handler对象及其方法" >}}
 代理(`Proxy`)的`handler`对象是一个包含“陷阱”（trap）方法的对象，这些方法定义了操作代理时的自定义行为。当执行一个操作时，如果`handler`对象有相应的“陷阱”方法，就会拦截原始操作，执行“陷阱”方法。下面是一些常用的“陷阱”方法及其说明：
 
-### get(target, propKey, receiver)
+#### get(target, propKey, receiver)
 拦截对象属性的读取操作。
 - `target`：目标对象。
 - `propKey`：属性名。
 - `receiver`：代理或继承代理的对象。
 
-### set(target, propKey, value, receiver)
+#### set(target, propKey, value, receiver)
 拦截对象属性的设置操作。
 - `target`：目标对象。
 - `propKey`：属性名。
 - `value`：属性将被赋予的值。
 - `receiver`：最初被调用的对象。
 
-### has(target, propKey)
+#### has(target, propKey)
 拦截`propKey in proxy`的操作，返回一个布尔值。
 - `target`：目标对象。
 - `propKey`：属性名。
 
-### deleteProperty(target, propKey)
+#### deleteProperty(target, propKey)
 拦截`delete proxy[propKey]`的操作，返回一个布尔值。
 - `target`：目标对象。
 - `propKey`：属性名。
 
-### ownKeys(target)
+#### ownKeys(target)
 拦截对象自身属性的读取操作，返回一个数组。该方法返回目标对象所有自有属性的属性名。
 - `target`：目标对象。
 
-### getOwnPropertyDescriptor(target, propKey)
+#### getOwnPropertyDescriptor(target, propKey)
 拦截`Object.getOwnPropertyDescriptor(proxy, propKey)`，返回属性的描述对象。
 - `target`：目标对象。
 - `propKey`：属性名。
 
-### defineProperty(target, propKey, propDesc)
+#### defineProperty(target, propKey, propDesc)
 拦截`Object.defineProperty(proxy, propKey, propDesc)`，返回一个布尔值。
 - `target`：目标对象。
 - `propKey`：属性名。
 - `propDesc`：属性描述符。
 
-### getPrototypeOf(target)
+#### getPrototypeOf(target)
 拦截获取对象原型的操作，返回对象的原型(`[[Prototype]]`)。
 - `target`：目标对象。
 
-### setPrototypeOf(target, prototype)
+#### setPrototypeOf(target, prototype)
 拦截设置对象原型的操作，返回一个布尔值。
 - `target`：目标对象。
 - `prototype`：一个对象或`null`。
 
-### isExtensible(target)
+#### isExtensible(target)
 拦截`Object.isExtensible(proxy)`，返回一个布尔值。
 - `target`：目标对象。
 
-### preventExtensions(target)
+#### preventExtensions(target)
 拦截`Object.preventExtensions(proxy)`，返回一个布尔值。
 - `target`：目标对象。
 
-### apply(target, thisArg, argumentsList)
+#### apply(target, thisArg, argumentsList)
 拦截函数的调用、`call`和`apply`操作。
 - `target`：目标函数。
 - `thisArg`：`this`绑定的值。
 - `argumentsList`：调用函数时传入的参数列表数组。
 
-### construct(target, argumentsList, newTarget)
+#### construct(target, argumentsList, newTarget)
 拦截`new`操作，用来初始化对象。
 - `target`：目标函数。
 - `argumentsList`：构造函数的参数列表。
@@ -1563,6 +1579,8 @@ person.age = 25;  // 有效
 
 `handler`对象可以根据需要包含上面提到的任意多个陷阱方法，以实现对目标对象的各种操作的拦截和自定义处理。这使得`Proxy`成为强大的元编程工具，允许开发人员对JavaScript的基本操作进行控制和扩展。
 {{< /hintbox >}}
+
+
 **常用的包含“陷阱”（trap）方法：**：
 虽然handler对象中含“陷阱”（trap）方法的很多，但常用的只有下面几个：
 - `get`：拦截对象属性的读取。
