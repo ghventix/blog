@@ -2,9 +2,8 @@
 title = '变量和数据类型'
 date = '2025-06-07T08:08:17+08:00'
 weight = 10
+summary = "Golang变量/常量的声明和使用，基本数据类型（bool, int, float, string), 数据类型转换, 常用运算符"
 +++
-
-Golang变量/常量的声明和使用，基本数据类型（bool, int, float, string), 数据类型转换, 常用运算符
 
 
 ## Golang变量的使用

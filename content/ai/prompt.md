@@ -2,6 +2,7 @@
 date: 2022-04-11
 title: Prompt Engineering
 weight: 10
+summary: "Prompt Engineering是AI应用开发中非常重要的一环，直接影响到AI应用的性能和用户体验。"
 ---
 
 

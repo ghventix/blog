@@ -2,6 +2,7 @@
 date: 2023-07-26
 title: MCP
 weight: 66
+summary: "模型上下文协议（Model Context Protocol，简称MCP）由Anthropic公司于2024年11月首次提出，旨在解决大型语言模型（LLM）与外部数据源和工具之间的交互问题。"
 ---
 
 

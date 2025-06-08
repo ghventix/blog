@@ -6,10 +6,7 @@ draft: false
 star: true
 categories: ["Hugo"]
 tags: ["hugo"]
----
-
-Hugo 是一个基于 Go 语言的现代的静态站点生成器。Hugo 提供了 **强大的模板引擎** 和 **灵活的主题系统**，并支持 **Shortcodes** 和 **Hooks** 扩展功能。
-
+summary: "Hugo 是一个基于 Go 语言的现代的静态站点生成器。Hugo 提供了 **强大的模板引擎** 和 **灵活的主题系统**，并支持 **Shortcodes** 和 **Hooks** 扩展功能。"
 ---
 
 ## Hugo Introduction

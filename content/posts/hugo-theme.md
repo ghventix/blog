@@ -5,9 +5,8 @@ months: ["2025-06"]
 draft: false
 categories: ["Hugo"]
 tags: ["Hugo"]
+summary: "Hugo的自定义主题实现和使用介绍，主要包括自定义模板，HintBox, Tab, Anchor Navigation, Code Copy等功能，以及如何修改默认表格样式等。"
 ---
-
-Hugo的自定义主题实现和使用介绍，主要包括自定义模板，HintBox, Tab, Anchor Navigation, Code Copy等功能。以及如何修改默认表格样式等。
 
 ## Hugo常用功能
 
