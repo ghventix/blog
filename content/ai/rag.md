@@ -1,9 +1,10 @@
 ---
 date: 2022-08-24
-title: Retrieval-Augmented Generation
+title: RAG
 weight: 20
 ---
 
+检索增强生成（Retrieval-Augmented Generation, RAG）是一种将信息检索技术与生成式语言模型相结合的新型架构。
 
 ## 一、RAG技术概述
 
