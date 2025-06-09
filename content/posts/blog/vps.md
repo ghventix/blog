@@ -18,8 +18,18 @@ title: Virtual Private Server
 各种VPN软件，Clash, v2ray etc...
 
 
-从网络协议层等方面详述其代理原理
+命令行代理设置：
 
+powershell:
+```powershell
+$env:http_proxy="http://192.168.43.62:7897"
+$env:https_proxy="http://192.168.43.62:7897"
+```
+
+Git:
+```bash
+
+```
 
 
 ---
