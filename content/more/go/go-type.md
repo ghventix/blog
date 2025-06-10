@@ -22,8 +22,6 @@ summary = "Golang变量/常量的声明和使用，基本数据类型（bool, in
 
 Go（Golang）是一门静态类型语言，变量在使用前必须声明。它对变量的声明和使用有明确的规范，语法简洁且安全。
 
-
-
 #### 1. 使用 `var` 声明变量（标准方式）
 
 ```go
@@ -62,10 +60,9 @@ fmt.Printf("Type of d is %T\n", d)
 // Type of d is string
 ```
 
-{{< hintbox type="warning" title="查看数据类型" >}}
-Go 语言中查看变量类型的方法是使用 `%T` 格式符。 `%T` 会输出变量的类型信息，这对于调试和理解代码的类型系统非常有帮助。
-{{< /hintbox >}}
-
+> **查看数据类型**
+>
+> Go 语言中查看变量类型的方法是使用 `%T` 格式符。 `%T` 会输出变量的类型信息，这对于调试和理解代码的类型系统非常有帮助。
 
 #### 3. 简短声明（Short Variable Declaration）——最常用
 
@@ -78,7 +75,21 @@ g, h := true, 3.14 // bool, float64
 fmt.Println(e, f, g, h)
 ```
 
-> ⚠️ 注意：`:=` 不能用于已经声明过的变量名（除非在同一作用域重新声明）。
+> **Common Pitfall: `:=` 不能用于已经声明过的变量**
+> `:=` 是一个声明操作符，不是赋值操作符。但有一个例外：当 `:=` 左侧至少有一个新变量时，已存在的变量可以被重新赋值。
+> ```go
+> // 错误：one已经被声明
+> one := 0
+> one := 1 // 编译错误: no new variables on left side of :=
+>
+> // 正确：two是新变量，允许one被重新赋值
+> one := 0
+> one, two := 1, 2 // 正确
+>
+> // 实际应用：重复使用err变量
+> file, err := os.Open("a.txt")
+> content, err := ioutil.ReadAll(file) // err被重新赋值，而不是新声明
+> ```
 
 ---
 
@@ -167,16 +178,41 @@ func main() {
     // fmt.Println(insideIf)
 }
 ```
+> **Common Pitfall: 变量覆盖 (Shadowing)**
+> 在一个新的作用域（如 `if` 或 `for` 块）中使用 `:=` 可能会无意中创建一个同名的新变量，而不是修改外部作用域的变量。这是一种非常常见且难以发现的错误。
+> ```go
+> var client *http.Client // 全局或外部变量
+>
+> if someCondition {
+>     client, err := createClientWithProxy() // 错误！这里的client是新声明的局部变量
+>     if err != nil {
+>         // ...
+>     }
+>     // 此if块结束后，这个新的client就被销毁了
+> }
+>
+> // 这里的client可能仍然是nil，因为它没有被赋值
+> client.Get("...") // 可能导致 panic: nil pointer dereference
+>
+> // 正确做法：使用 = 进行赋值
+> var err error
+> if someCondition {
+>     client, err = createClientWithProxy() // 正确，给外部的client赋值
+>     if err != nil {
+>         // ...
+>     }
+> }
+> ```
+> **Best Practice:** 可以使用 `go vet -shadow` 工具来检查代码中潜在的变量覆盖问题。
 
 ---
-
-
 
 ### 常量 (Constants)
 
 常量使用 `const` 关键字定义。常量的值在编译时确定，不能在运行时修改。常量可以是 **有类型的 (typed)** 或 **无类型的 (untyped)**。
 *   **无类型常量**: `const Pi = 3.14159`。它们具有“理想的”数字类型，可以根据上下文自动转换为所需的类型，直到被用于需要特定类型的操作或赋值给一个有类型的变量。这提供了很大的灵活性。
 *   **有类型常量**: `const TypedPi float64 = 3.14159`。它们具有明确的类型，并且只能赋值给相同类型的变量。
+
 常量可以使用 `iota` 生成器，`iota` 在每个 `const` 声明块中从 0 开始，每增加一个常量声明（通常是换行）则自动加 1。
 
 ```go
@@ -299,18 +335,12 @@ func main() {
 // array: [0 0 0]
 // struct: {Name: Age:0}
 ```
-注意，对于 `slice`, `map`, `channel`，虽然它们的零值是 `nil`，但某些操作（如对 `nil` 切片 `append`，对 `nil` map 读取）是安全的，而另一些（如对 `nil` map 写入）则会引发 `panic`。
+> **Common Pitfall: `nil` 接口、切片和Map的行为差异**
+> 1.  **接口 (interface):** 一个 `nil` 接口值 (`var i interface{}`) 和一个持有 `nil` 指针的接口值 (`var p *int; i = p`) 是不相等的。前者类型和值都为 `nil`，后者类型为 `*int`，值为 `nil`。 `if i != nil` 在后一种情况下为 `true`，是常见的错误源。
+> 2.  **切片 (slice):** 对一个 `nil` 切片执行 `len()`, `cap()`, `for range` 或 `append` 操作都是**安全**的。
+> 3.  **Map:** 对一个 `nil` map 执行 `len()`, `for range` 或读取操作是**安全**的（读取会返回零值）。但是，向一个 `nil` map **写入**数据会立即引发 `panic`。
 
 ---
-
-
-
-
-
-
-
-
-
 
 ## Golang数据类型及转换
 
@@ -472,7 +502,7 @@ package main
 import "fmt"
 
 func main() {
-    var s1 string = "Hello, World!"
+    s1 := "Hello, World!"
     s2 := "你好, 世界！"
 
     // 使用反引号创建多行字符串
@@ -964,6 +994,26 @@ func main() {
 // 断言为 int 失败, n (int的零值) 为: 0, ok 的值为: false
 // x 断言为 int: 10
 ```
+> **Common Pitfall: 失败的类型断言和变量覆盖**
+> 当使用 `if data, ok := data.(int)` 这种形式时，如果断言失败，`else` 块中的 `data` 将是新声明的、类型为 `int` 且值为 `0` 的 `data`，而不是原始的接口变量 `data`。这会覆盖原始变量，导致意外行为。
+> ```go
+> var data interface{} = "great"
+> // 错误示例
+> if data, ok := data.(int); ok {
+>     fmt.Println("[is an int], data:", data)
+> } else {
+>     // 这里的 data 是 int 类型的零值 0，而不是原始的 "great"
+>     fmt.Println("[not an int], data:", data) // 输出: [not an int], data: 0
+> }
+> 
+> // 正确做法：使用不同的变量名
+> if res, ok := data.(int); ok {
+>     fmt.Println("[is an int], data:", res)
+> } else {
+>     // 这里的 data 仍然是原始的接口变量 "great"
+>     fmt.Println("[not an int], data:", data) // 输出: [not an int], data: great
+> }
+> ```
 
 #### 类型选择 (Type Switch)
 
@@ -1083,11 +1133,30 @@ func main() {
 // 25.0 C is 77.0 F (using method)
 // 77.0 F is 25.0 C (using method)
 ```
+> **Common Pitfall: 定义新类型不继承方法**
+> 从一个非接口类型（如 `sync.Mutex`）定义一个新类型时，新类型**不会**继承原有类型的方法。
+> ```go
+> type myMutex sync.Mutex
+> 
+> func main() {
+>     var mtx myMutex
+>     // mtx.Lock() // 编译错误: mtx.Lock undefined (type myMutex has no field or method Lock)
+> }
+> ```
+> **Best Practice:** 如果你需要扩展一个类型并使用其原有方法，应该使用**嵌入 (embedding)** 的方式，将原类型作为匿名字段嵌入到你的新 `struct` 中。
+> ```go
+> type MyLocker struct {
+>     sync.Mutex // 嵌入Mutex，MyLocker自动获得Lock和Unlock方法
+> }
+> 
+> func main() {
+>     var locker MyLocker
+>     locker.Lock()   // 正确
+>     locker.Unlock() // 正确
+> }
+> ```
 
----  
-
-
-
+---
 
 ## Go常见运算符及优先级
 
@@ -1095,7 +1164,7 @@ func main() {
 
 了解更过运算符相关内容: 查阅 [Go 官方文档](https://golang.org/doc/) 。
 
-#### 1. **算术运算符**
+### 算术运算符
 
 | 运算符 | 描述       | 示例 |
 |--------|------------|------|
@@ -1107,11 +1176,37 @@ func main() {
 | `++`   | 自增（后缀）| a++  |
 | `--`   | 自减（后缀）| a--  |
 
-> 注意：Go 不支持前缀 `++a` 或 `--a`。
+
+✅ 示例代码
+
+```go
+func main() {
+    var a int = 20
+    var b int = 10
+
+    fmt.Println("a + b =", a + b)
+    fmt.Println("a - b =", a - b)
+    fmt.Println("a * b =", a * b)
+    fmt.Println("a / b =", a / b)
+    fmt.Println("a % b =", a % b)
+}
+```
+
+**Note:** Go 不支持前缀 `++a` 或 `--a`，且 `a++` 和 `a--` 是语句，不是表达式，不能用于赋值，如 `b := a++` 是非法的。
+
+> **Common Pitfall: `++` 和 `--` 只是语句** : 
+> 在Go中，不能写 `j := i++` 或 `if i++ > 0`。自增和自减只能作为独立的语句使用，这简化了代码，避免了潜在的求值顺序问题。
+> ```go
+> i := 0
+> i++ // 正确
+> // j := i++ // 编译错误: syntax error: unexpected ++, expecting }
+> ```
+
+
 
 ---
 
-#### 2. **关系运算符（比较运算符）**
+### 比较运算符
 
 | 运算符 | 描述         |
 |--------|--------------|
@@ -1122,32 +1217,96 @@ func main() {
 | `>=`   | 大于等于     |
 | `<=`   | 小于等于     |
 
+
+
+✅ 示例代码
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    var a int = 20
+    var b int = 10
+
+    // 关系运算符
+    result = (a == b)
+    fmt.Printf("a == b -> %t\n", result)
+
+    result = (a > b)
+    fmt.Printf("a > b -> %t\n", result)
+}
+```
+
 ---
 
-#### 3. **逻辑运算符**
+### 逻辑运算符
 
 | 运算符 | 描述           | 示例             |
 |--------|----------------|------------------|
 | `&&`   | 逻辑与         | (a > b) && (c < d) |
-| `||`   | 逻辑或         | (a > b) || (c < d) |
+| `\|\|`   | 逻辑或         | (a > b) || (c < d) |
 | `!`    | 逻辑非         | !(a > b)          |
+
+
+
+✅ 示例代码
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    // 逻辑运算符
+    var x, y bool = true, false
+    fmt.Printf("x && y -> %t\n", x && y)
+    fmt.Printf("x || y -> %t\n", x || y)
+    fmt.Printf("!x -> %t\n", !x)
+}
+```
 
 ---
 
-#### 4. **位运算符**
+### 位运算符
 
 | 运算符 | 描述         |
 |--------|--------------|
 | `&`    | 按位与       |
-| `|`    | 按位或       |
-| `^`    | 按位异或     |
+| `\|`    | 按位或       |
+| `^`    | 按位异或 / 按位取反 (一元) |
 | `&^`   | 按位清除（a &^ b = a & (~b)) |
 | `<<`   | 左移         |
 | `>>`   | 右移         |
 
+
+✅ 示例代码
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    var a int = 20
+    var b int = 10
+
+    // 位运算符
+    fmt.Printf("a & b = %d\n", a & b)   // AND
+    fmt.Printf("a | b = %d\n", a | b)   // OR
+    fmt.Printf("a ^ b = %d\n", a ^ b)   // XOR
+    fmt.Printf("a << 2 = %d\n", a << 2) // Left shift
+    fmt.Printf("a >> 2 = %d\n", a >> 2) // Right shift
+}
+```
+
+> **Note: 按位取反**
+> Go 中没有专门的按位取反运算符 `~`。按位取反 `^x` (一元异或) 被用来实现这个功能。`^x` 等同于 `x XOR m`，其中 `m` 是所有位都为1的掩码。
+
 ---
 
-#### 5. **赋值运算符**
+### 赋值运算符
 
 | 运算符 | 描述         |
 |--------|--------------|
@@ -1163,37 +1322,6 @@ func main() {
 | `\|=`  | 按位或后赋值 |
 | `^=`   | 异或后赋值   |
 
----
-
-#### 6. **其他运算符**
-
-| 运算符 | 描述                       |
-|--------|----------------------------|
-| `&`    | 获取地址                   |
-| `*`    | 指针取值                   |
-| `<-`   | 向通道发送或从通道接收数据 |
-
----
-
-> Golang 运算符优先级表（由高到低）
-
-以下是 Go 中常见运算符的**优先级顺序**，数字越小表示优先级越高：
-
-| 优先级 | 运算符                     | 结合性       |
-|--------|----------------------------|--------------|
-| 5      | `^`（按位取反）、`!`、`+`、`-`（正负号） | 从右向左     |
-| 7      | `*`、`/`、`%`、`<<`、`>>`、`&`、`&^` | 从左向右     |
-| 8      | `+`、`-`                   | 从左向右     |
-| 9      | `==`、`!=`、`<`、`<=`、`>`、`>=` | 从左向右     |
-| 10     | `&&`                       | 从左向右     |
-| 11     | `||`                       | 从左向右     |
-| 12     | `=`、`+=`、`-=`、`*=`、`/=`、`%=`、`<<=`、`>>=`、`&=`、`|=`, `^=` | 从右向左     |
-
-
-在编写表达式时，建议使用括号 `()` 来提高可读性和避免优先级问题。
-
-
----
 
 ✅ 示例代码
 
@@ -1205,35 +1333,6 @@ import "fmt"
 func main() {
     var a int = 20
     var b int = 10
-    var c int
-    var result bool
-
-    // 算术运算符
-    fmt.Println("a + b =", a + b)
-    fmt.Println("a - b =", a - b)
-    fmt.Println("a * b =", a * b)
-    fmt.Println("a / b =", a / b)
-    fmt.Println("a % b =", a % b)
-
-    // 关系运算符
-    result = (a == b)
-    fmt.Printf("a == b -> %t\n", result)
-
-    result = (a > b)
-    fmt.Printf("a > b -> %t\n", result)
-
-    // 逻辑运算符
-    var x, y bool = true, false
-    fmt.Printf("x && y -> %t\n", x && y)
-    fmt.Printf("x || y -> %t\n", x || y)
-    fmt.Printf("!x -> %t\n", !x)
-
-    // 位运算符
-    fmt.Printf("a & b = %d\n", a & b)   // AND
-    fmt.Printf("a | b = %d\n", a | b)   // OR
-    fmt.Printf("a ^ b = %d\n", a ^ b)   // XOR
-    fmt.Printf("a << 2 = %d\n", a << 2) // Left shift
-    fmt.Printf("a >> 2 = %d\n", a >> 2) // Right shift
 
     // 赋值运算符
     c = a
@@ -1246,5 +1345,42 @@ func main() {
     fmt.Println("c <<= 2 -> c =", c)
 }
 ```
+
+---
+
+### 其他运算符
+
+| 运算符 | 描述                       |
+|--------|----------------------------|
+| `&`    | 获取地址                   |
+| `*`    | 指针取值                   |
+| `<-`   | 向通道发送或从通道接收数据 |
+
+---
+
+
+
+### Go运算符优先级
+
+以下是 Go 中运算符的**优先级顺序**，数字越大表示优先级越高。
+
+| 优先级 | 运算符                               | 描述                                     |
+|--------|--------------------------------------|------------------------------------------|
+| 5      | `*` `/` `%` `<<` `>>` `&` `&^`        | 乘法、除法、取模、位移、按位与、按位清除 |
+| 4      | `+` `-` `\|` `^`                      | 加法、减法、按位或、按位异或             |
+| 3      | `==` `!=` `<` `<=` `>` `>=`         | 比较运算符                               |
+| 2      | `&&`                                 | 逻辑与                                   |
+| 1      | `\|\|`                                 | 逻辑或                                   |
+
+**注意：** 所有一元运算符（如 `*` (取值), `&` (取址), `<-` (接收)）拥有最高优先级。
+
+> **Common Pitfall: 运算符优先级与其他语言的差异**
+> Go 的运算符优先级与 C/C++/Java 等语言有所不同。例如，位移运算符 (`<<`, `>>`) 的优先级低于算术运算符 (`+`, `-`)。
+> ```go
+> // 在 C++ 中: (2 + 2) << 1  -> 4 << 1 -> 8
+> // 在 Go 中: 2 + (2 << 1) -> 2 + 4 -> 6
+> fmt.Println(2 + 2 << 1) // 输出: 6
+> ```
+> **Best Practice:** 当不确定优先级时，**总是使用括号 `()`** 来明确意图，这能极大地提高代码的可读性和正确性。
 
 ---

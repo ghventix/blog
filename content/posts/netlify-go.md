@@ -589,7 +589,7 @@ summary: "基于Netlify平台的Go云函数开发和部署，并与Supabase或Ne
     ```toml
     # netlify.toml
 
-    # ... 您现有的 [build] 配置 ...
+    # 现有的 [build] 配置 ...
 
     [functions."keep-alive"]
     # 调度计划:
