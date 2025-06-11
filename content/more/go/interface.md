@@ -2,8 +2,211 @@
 title = '接口与Go的抽象编程'
 date = '2025-06-08T14:42:37+08:00'
 weight = 30
-summary = "定义和实现接口、空接口 interface{} 的使用、类型断言与类型选择（Type Switch） "
+summary = "定义和实现接口、空接口 interface{} 的使用、类型断言与类型选择（Type Switch）、封装与组合（继承）"
 +++
+
+## Golang 面向对象编程
+
+Go 语言虽然没有像 Java 或 C++ 那样的 `class` 关键字和经典的面向对象（OOP）体系，但它通过其独特的**结构体（Struct）**、**方法（Method）**、**接口（Interface）**以及**组合（Composition）**，提供了一套同样强大且更简洁的面向对象编程范式。
+
+其核心思想可以概括为：**组合优于继承，接口定义行为**。
+
+---
+
+### 封装（Encapsulation）
+
+封装的目的是**隐藏内部实现细节，只暴露必要的接口（API）供外部使用**。这有助于保护数据不被意外修改，并降低模块间的耦合度。
+
+Go 通过**包（package）**和**标识符的大小写**来实现封装：
+*   **首字母大写**：标识符（如变量、常量、类型、函数、结构体字段）是**公开的（Public）**，可以在任何包中被访问。
+*   **首字母小写**：标识符是**私有的（Private）**，只能在其定义的包内部被访问。
+
+#### 如何实现封装：
+1.  **定义结构体**，并将需要保护的字段设为首字母小写。
+2.  **提供一个首字母大写的工厂函数**（类似构造函数），用于创建结构体实例。
+3.  **提供首字母大写的 `Setter` 和 `Getter` 方法**，用于安全地访问和修改私有字段。
+
+#### 代码示例：
+
+假设我们有一个 `employee` 包。
+
+`employee/employee.go`:
+```go
+package employee
+
+import "fmt"
+
+// Employee 结构体的字段是小写的，外部包无法直接访问
+type Employee struct {
+    name   string
+    age    int
+    salary float64
+}
+
+// New 是一个工厂函数，用于创建 Employee 实例
+// 我们可以在这里加入初始化的逻辑和验证
+func New(name string, age int, salary float64) (*Employee, error) {
+    if name == "" {
+        return nil, fmt.Errorf("name cannot be empty")
+    }
+    if age <= 0 {
+        return nil, fmt.Errorf("age must be positive")
+    }
+    return &Employee{
+        name:   name,
+        age:    age,
+        salary: salary,
+    }, nil
+}
+
+// Name 是一个 Getter 方法，用于获取 name 字段
+func (e *Employee) Name() string {
+    return e.name
+}
+
+// SetSalary 是一个 Setter 方法，用于修改 salary 字段
+// 可以在这里加入数据验证逻辑
+func (e *Employee) SetSalary(newSalary float64) error {
+    if newSalary < 0 {
+        return fmt.Errorf("salary cannot be negative")
+    }
+    e.salary = newSalary
+    return nil
+}
+
+// GetSalary 是另一个 Getter
+func (e *Employee) GetSalary() float64 {
+    return e.salary
+}
+```
+
+`main.go`:
+```go
+package main
+
+import (
+    "fmt"
+    "log"
+    "your_module_name/employee" // 替换为你的模块名
+)
+
+func main() {
+    // 只能通过工厂函数创建实例
+    emp, err := employee.New("Alice", 30, 5000)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // emp.name = "Bob" // 这行代码会编译错误！因为 name 是私有的
+
+    // 只能通过公开的方法访问数据
+    fmt.Printf("Employee Name: %s\n", emp.Name())
+
+    // 通过 Setter 安全地修改数据
+    err = emp.SetSalary(6000)
+    if err != nil {
+        log.Fatal(err)
+    }
+    fmt.Printf("New Salary: %.2f\n", emp.GetSalary())
+
+    // 尝试设置一个无效值
+    err = emp.SetSalary(-100)
+    if err != nil {
+        fmt.Println("Error setting salary:", err)
+    }
+}
+```
+
+---
+
+### 组合（替代继承）
+
+Go 语言**没有传统意义上的继承**。它通过**结构体嵌入（Composition，即组合）**来鼓励代码复用，这种方式通常比继承更灵活、更清晰。
+
+当一个结构体**匿名地**嵌入另一个结构体时，外部结构体可以直接访问被嵌入结构体的字段和方法，就好像是自己的一样。这在形式上看起来很像“继承”，但其本质是**组合**。
+
+#### 代码示例：
+
+```go
+package main
+
+import "fmt"
+
+// 1. 定义一个基础结构体 Animal
+type Animal struct {
+    Name string
+    Age  int
+}
+
+// 为 Animal 添加方法
+func (a *Animal) Eat() {
+    fmt.Printf("%s is eating.\n", a.Name)
+}
+
+// 2. 定义 Dog 结构体，匿名嵌入 Animal
+type Dog struct {
+    Animal // 匿名嵌入，Dog "继承" 了 Animal 的所有字段和方法
+    Breed  string
+}
+
+// Dog 也可以有自己的方法
+func (d *Dog) Bark() {
+    fmt.Printf("%s is barking!\n", d.Name)
+}
+
+// 3. 定义 Bird 结构体，也匿名嵌入 Animal
+type Bird struct {
+    Animal
+    CanFly bool
+}
+
+// Bird 可以 "重写" Animal 的方法
+// 注意：这不是真正的重写，只是 Bird 类型有了一个同名的方法
+// 它会覆盖掉从 Animal "继承" 来的 Eat 方法
+func (b *Bird) Eat() {
+    fmt.Printf("%s is pecking at seeds.\n", b.Name)
+}
+
+func main() {
+    // 创建 Dog 实例
+    dog := Dog{
+        Animal: Animal{Name: "Buddy", Age: 5},
+        Breed:  "Golden Retriever",
+    }
+    fmt.Println("Dog's name:", dog.Name) // 直接访问 Animal 的字段
+    fmt.Println("Dog's age:", dog.Age)
+    dog.Eat()  // 调用从 Animal "继承" 的方法
+    dog.Bark() // 调用自己的方法
+
+    fmt.Println("---")
+
+    // 创建 Bird 实例
+    bird := Bird{
+        Animal: Animal{Name: "Tweety", Age: 2},
+        CanFly: true,
+    }
+    fmt.Println("Bird's name:", bird.Animal.Name) // 也可以这样访问
+    bird.Eat() // 调用 Bird 自己的 Eat 方法
+}
+```
+输出：
+```
+Dog's name: Buddy
+Dog's age: 5
+Buddy is eating.
+Buddy is barking!
+---
+Bird's name: Tweety
+Tweety is pecking at seeds.
+```
+
+#### 组合的注意事项：
+*   **清晰的所属关系**: 组合使得关系非常明确（"Dog **has an** Animal"），避免了传统继承中复杂的“is-a”层级关系和脆弱的基类问题。
+*   **方法覆盖**: 如上例所示，外层结构体可以定义与内层结构体同名的方法，调用时会优先使用外层的方法。这提供了类似方法重写（override）的功能。
+*   **避免滥用**: 虽然组合很强大，但也不应滥用。只有当两个实体确实存在“has-a”关系时才适合使用。否则，独立的组件或接口可能是更好的选择。
+
+
+---
 
 
 ## 接口（Interface）与多态
