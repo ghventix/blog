@@ -223,6 +223,32 @@ copy(dst, s) // dst 变为 [10 20 30]
 > ```
 
 
+
+---
+
+### slice源码浅析
+
+在 Go 源码 `src/runtime/slice.go` 文件中，定义了一个名为 `slice` 的结构体。**一个 slice 变量，在内存中就是一个 `slice` 结构体的实例**。
+
+这就是它的定义：
+
+```go
+// src/runtime/slice.go
+
+type slice struct {
+    array unsafe.Pointer // 指向底层数组的指针
+    len   int            // 切片的当前长度
+    cap   int            // 切片的容量
+}
+```
+
+**解析：**
+
+*   **它就是一个结构体**: `slice` 就是一个包含三个字段的、非常普通的结构体。在64位系统上，它占用24个字节（指针8字节 + len 8字节 + cap 8字节）。
+*   **赋值行为 (`s2 := s1`)**: 当你执行这个操作时，Go 会进行**结构体的浅拷贝**。`s2` 会得到一个与 `s1` 内容完全相同的、新的 `slice` 结构体副本。
+*   **共享数据的根源**: 因为 `s2` 是 `s1` 的副本，所以 `s2.array` 这个指针字段的值和 `s1.array` 的值是**一样的**。它们都指向了**同一块底层数组内存**。这就是为什么通过 `s2` 修改元素会影响到 `s1` 的根本原因。
+
+
 ---
 
 ## 映射（Map）-键值对
@@ -344,6 +370,67 @@ for name, score := range scores {
 > Go 的 map 类型本身不是并发安全的。如果在没有锁保护的情况下，多个 goroutine 同时对同一个 map 进行读写操作，程序会崩溃（`fatal error: concurrent map read and map write`）。
 > 
 > **Best Practice:** 对于需要并发访问的 map，必须使用 `sync.Mutex` 或 `sync.RWMutex` 进行保护，或者使用 Go 1.9 引入的 `sync.Map`。
+
+---
+
+### map源码浅析
+
+`map` 在源码中的真实身份：`hmap` 结构体的指针。
+- **一个 `map` 类型的变量，在内存中就是一个指向 `hmap` 结构体的指针**。
+- 当声明 `var m map[string]int` 时，`m` 的类型在运行时可以理解为 `*hmap`。
+
+`hmap` 和它的核心组件 `bmap`（哈希桶）定义在 `src/runtime/map.go` 文件中。
+
+#### `hmap` 结构体（哈希表头部）
+
+这是 `map` 的“大脑”和“控制中心”。它包含了 `map` 的所有元数据。
+
+```go
+// src/runtime/map.go
+
+// A header for a Go map.
+type hmap struct {
+    count     int            // map中元素的数量，len()函数就是返回它
+    flags     uint8
+    B         uint8          // 哈希桶数量的对数，即 buckets 数量 = 2^B
+    noverflow uint16         // 溢出桶的大约数量
+    hash0     uint32         // 哈希种子，用于计算哈希值
+
+    buckets    unsafe.Pointer // 指向桶数组的指针，数组大小为 2^B
+    oldbuckets unsafe.Pointer // 扩容时指向旧桶数组的指针
+    nevacuate  uintptr        // 扩容进度计数器
+    
+    // ... 其他字段
+}
+```
+
+#### `bmap` 结构体（哈希桶）
+
+`hmap.buckets` 指针指向的就是一个由 `bmap` 组成的数组。`bmap` 才是真正存储键值对的地方。
+
+```go
+// src/runtime/map.go
+
+// A bucket for a Go map.
+type bmap struct {
+    // tophash 存储了每个key的哈希值的高8位，用于快速定位
+    tophash [8]uint8
+    // keys, values 和 overflow 字段在编译时会根据map的具体类型确定
+    // 其内存布局大致如下：
+    // keys      [8]keytype
+    // values    [8]valuetype
+    // overflow  *bmap   (指向下一个溢出桶的指针)
+}
+```
+
+**解析：**
+
+*   **map是一个指针**: `map` 变量本身就是一个指针。它的零值是 `nil`。
+*   **赋值行为 (`m2 := m1`)**: 当执行这个操作时，只是在**复制这个指针**。`m1` 和 `m2`现在是两个内容相同的指针，它们都指向了**同一个 `hmap` 结构体实例**。
+*   **共享数据的根源**: 因为 `m1` 和 `m2` 指向的是同一个 `hmap` 对象，所以任何通过 `m2` 进行的操作（如 `m2["key"] = value`），都会直接修改这个共享的 `hmap` 及其关联的 `bmap`。`m1` 自然也能看到这些变化。
+
+
+
 
 ---
 
