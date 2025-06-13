@@ -2,6 +2,7 @@
 date: 2023-12-25
 title: Java面向对象
 weight: 30
+summary: "Java类和对象，内部类和匿名内部类，Object类，Java异常体系"
 ---
 
 

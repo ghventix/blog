@@ -2,6 +2,7 @@
 date: 2022-06-02
 title: Java入门语法
 weight: 20
+summary: "变量和常量，基本数据类型和运算符，流程控制语句，Java方法"
 ---
 
 

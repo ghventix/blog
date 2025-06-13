@@ -4,11 +4,10 @@ date: 2024-11-11T10:00:00+08:00
 months: ["2024-11"]
 draft: false
 categories: ["java"]
-tags: ["Kryo"]
+tags: ["Kryo", "序列化"]
 weight: 60
+summary: "深藏不露的Bug：当Kryo序列化遇上`toString()`"
 ---
-
-深藏不露的Bug：当Kryo序列化遇上`toString()`
 
 在软件开发中，我们时常与各种Bug不期而遇。有些Bug显而易见，错误日志直指病灶；而另一些则如冰山一角，表面现象可能误导我们偏离真正的根源。
 

@@ -6,6 +6,7 @@ draft: false
 categories: ["Kubernetes"]
 tags: ["kubeadm"]
 weight: 110
+summary: "Linux环境准备，kubeadm安装，kubernetes的安装与节点配置"
 ---
 
 CentOS虚拟机的Kubernetes主从架构集群搭建

@@ -31,3 +31,24 @@ Java开发者迅速开发零成本应用所需掌握技术：
 5.  **Supabase (BaaS 后端):** 重点是学习它的 JavaScript 客户端库如何与你的 Next.js 应用交互，以及 Edge Functions 的编写方式（使用 Deno/TypeScript）。
 
 ---
+
+
+
+### 写作资源
+
+
+字符宇宙：https://www.zifuyvzhou.com/all/10218166?from_tag=1
+
+
+
+
+
+
+---
+
+
+
+
+## 浏览器导航插件
+
+管理常用网站和密码

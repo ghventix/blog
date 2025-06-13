@@ -6,9 +6,8 @@ draft: false
 categories: ["Kubernetes"]
 tags: ["kubesphere"]
 weight: 120
+summary: "使用KubeSphere离线安装Kubernetes集群"
 ---
-
-KubeSphere离线安装Kubernetes集群
 
 官网也有介绍关于离线环境中部署 Kubernetes v1.28.12 和 KubeSphere v4.1.2 的教程： [离线安装 KubeSphere](https://kubesphere.io/zh/docs/v4.1/03-installation-and-upgrade/02-install-kubesphere/04-offline-installation/)
 

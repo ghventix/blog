@@ -6,9 +6,8 @@ draft: false
 categories: ["linux"]
 tags: ["VMware"]
 weight: 100
+summary: "Virtual Machines | Linux安装  | 常用终端工具"
 ---
-
-Virtual Machines | Linux安装  | 终端工具
 
 
 ## VMware Workstation

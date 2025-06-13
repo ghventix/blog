@@ -2,6 +2,7 @@
 date: 2022-02-25
 title: Annotation
 weight: 110
+summary: "注解和元注解：Java注解（Annotation）是JDK 5引入的一个重要特性..."
 ---
 
 

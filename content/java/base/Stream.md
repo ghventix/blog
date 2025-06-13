@@ -2,6 +2,7 @@
 date: 2022-07-04
 title: Stream API
 weight: 150
+summary: "Stream API 允许以声明性的方式处理集合数据，可以进行过滤、映射、排序等操作"
 ---
 
 

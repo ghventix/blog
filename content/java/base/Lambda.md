@@ -2,6 +2,7 @@
 date: 2022-11-27
 title: Lambda表达式
 weight: 140
+summary: "Lambda表达式-匿名内部类：本质是 局部内部类"
 ---
 
 

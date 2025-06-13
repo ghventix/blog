@@ -2,6 +2,7 @@
 date: 2023-01-18
 title: Enum枚举
 weight: 130
+summary: "Java枚举（Enumeration）是Java语言中一种特殊的类，用于定义固定的常量集合"
 ---
 
 
