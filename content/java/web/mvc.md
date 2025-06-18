@@ -2,6 +2,7 @@
 date: 2023-05-17
 title: MVC架构及发展史
 weight: 30
+summary: MVC架构及发展史，静态网页时期到MVC架构发展史
 ---
 
 

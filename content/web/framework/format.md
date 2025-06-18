@@ -31,6 +31,7 @@ summary: 常用代码质量与格式化工具 (Code Quality & Formatting Tools)
 
 ESLint与Prettier可以很好地集成在VSCode等常用的开发环境中，可以在你保存文件时自动修复和格式化你的代码，大大提高开发效率。
 {{< /hintbox >}}
+
 ## EsLint+Prettier
 
 ### EsLint

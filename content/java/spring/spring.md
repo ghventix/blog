@@ -2,6 +2,7 @@
 date: 2023-01-31
 title: Spring容器基础
 weight: 1
+summary: IoC容器基础，向IoC容器注册Bean, 依赖注入，AOP原理和应用
 ---
 
 
@@ -502,6 +503,7 @@ public class MyApplicationBean {
 - 使用非Singleton（如Prototype、Request、Session等）作用域时，如果需要在Singleton作用域的Bean中注入这些Bean，通常需要使用ScopedProxy（如`proxyMode = ScopedProxyMode.TARGET_CLASS`），以确保正确地处理作用域代理。
 - 在非Web环境中，只有Singleton和Prototype两种作用域是可用的。
 {{< /hintbox >}}
+
 ### Java配置方式
 Java配置方式是Spring框架提供的现代化配置方式，它允许开发者通过Java类而非传统的XML文件来定义和配置Bean。这种方式更加灵活，便于利用IDE的代码补全和编译时检查等特性，提高开发效率和配置的可维护性。
 
@@ -664,6 +666,7 @@ public class MyService {
 
 总的来说，选择哪种方式取决于项目的需求、团队的偏好以及是否需要向新式配置风格过渡。随着Spring Boot的流行，越来越多的新项目倾向于使用`@ComponentScan`和Java配置方式。然而，了解两者并能根据实际情况灵活选择，对于维护和开发跨时代的Spring应用是必要的。
 {{< /hintbox >}}
+
 ### XML与注解配置对比
 
 XML配置与注解配置是Spring框架中两种主要的Bean定义和管理方式，它们各有特点和适用场景。以下是两者之间的一些关键对比：
@@ -847,6 +850,7 @@ public class ExampleService {
 
 在选择使用`@Resource`还是`@Autowired`时，考虑依赖注入的精确性和便利性。如果需要JDK标准的注解且按名称注入，使用`@Resource`。如果需要Spring框架提供的高级自动装配功能，使用`@Autowired`。
 {{< /hintbox >}}
+
 ### 依赖注入-字段注入
 
 字段注入（Field Injection）是指Spring容器直接对类中的字段进行赋值，无需通过构造器或setter方法。这种依赖注入方法通过反射机制实现，允许私有字段被注入，不需要暴露公共的setter方法。
@@ -892,6 +896,7 @@ public class ExampleService {
 
 鉴于以上问题，现在通常推荐使用构造器注入来替代字段注入。构造器注入强制依赖在对象构造时就必须提供，有利于依赖的明确性和对象的不变性，同时也提高了代码的可测试性。此外，构造器注入自然地避免了循环依赖的问题，因为它要求循环依赖在编译时就被解决。
 {{< /hintbox >}}
+
 ### 依赖注入-Setter注入
 
 Setter注入是一种通过调用Bean的setter方法来实现依赖注入的方式。在Spring中，使用Setter方法注入意味着容器调用无参构造器或无参静态工厂方法来实例化Bean，然后调用Bean的setter方法来注入依赖。
@@ -959,6 +964,7 @@ Setter注入最适合的场景是下列其中之一：
 
 - **循环依赖**：可能需要使用Setter注入来解决构造器注入时出现的循环依赖问题（尽管使用setter并不是解决循环依赖的最佳方式，而是应该重新设计代码）。
 {{< /hintbox >}}
+
 ### 依赖注入-构造器注入
 
 构造器注入是通过类的构造函数来实现依赖注入的。当创建Bean实例时，Spring容器会通过匹配的构造器参数来注入所需的依赖。
@@ -1155,6 +1161,7 @@ Spring AOP（面向切面编程）和AspectJ是两个在Java领域广泛使用�
 ```
 `aspectjweaver.jar` 包含了 `aspectjrt.jar` 中的功能。简单来说，如果你的项目中同时需要AspectJ的库支持，通常推荐直接引入 aspectjweaver，这样就不必单独再添加 aspectjrt 的依赖了。这样做可以简化依赖管理，并确保所有必要的AspectJ组件都已经包含在内。
 {{< /hintbox >}}
+
 ### 通过XML配置实现AOP
 实现步骤：
 1. 定义切面（Aspect）和相关的通知（Advice）。

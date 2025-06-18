@@ -2,6 +2,7 @@
 date: 2023-08-30
 title: Linux基础设置
 weight: 1
+summary: Linux基础信息，常用设置，硬盘管理，常见发行版
 ---
 
 VM和Linux的安装参照：[VM和Linux](/posts/om/vm.md)，[WSL2](/posts/blog/windows.md#二-wsl-wsl2)
@@ -812,6 +813,7 @@ vim /etc/fstab
 /dev/vg01/lv01 /mnt/mylv ext4 defaults 0 0
 ```
 {{< /hintbox >}}
+
 ## Linux发行版及镜像
 
 

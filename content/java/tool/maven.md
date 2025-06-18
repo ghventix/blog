@@ -2,6 +2,7 @@
 date: 2022-03-08
 title: Maven依赖管理
 weight: 10
+summary: Maven 是一个项目管理工具，是Apache 下的一个纯 Java 开发的开源 项目, 可以对 Java 项目进行构建、依赖管理
 ---
 
 
@@ -9,10 +10,6 @@ weight: 10
 ## Maven的安装和使用
 
 Maven 翻译为"专家"、"内行"，是 Apache 下的一个纯 Java 开发的开源 项目。
-
-Maven 是一个项目管理工具，可以对 Java 项目进行构建、依赖管理。
-
-<br/>
 
 
 
@@ -173,6 +170,7 @@ IDEA可以便捷的创建一个maven项目，但一个普通的java项目也可�
 
 ![](https://image.ventix.top/img01/202101101704539.png)
 {{< /hintbox >}}
+
 ### 5. Maven常见问题
 
 添加依赖下载后报红，reload也无效: 可能是网络或其他原因导致依赖没有下载完整，在Maven仓库中生成了 `xxx.lastUpdated` 文件。检查是否存在该种类文件的命令：

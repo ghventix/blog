@@ -15,6 +15,7 @@ Java注解（Annotation）是JDK 5引入的一个重要特性，它提供了一�
 - **注解（Annotations）**：是程序的一部分，它们以机器可读的形式提供信息，可以被编译器、开发工具或运行时环境解析和使用。注解有严格的语法和语义规则，用于指定如何处理或解释被注解的代码。
 - **注释（Comments）**：是程序员写给其他阅读代码的人（或自己）看的文字说明，对编译器和程序的执行没有影响。注释可以是任意文本形式，帮助理解代码的目的和工作原理。
 {{< /hintbox >}}
+
 ### 元注解
 
 meta-annotation（元注解）是用于定义其他注解的注解，它们提供了一种控制注解行为的方式。Java提供了以下几种重要的元注解：
@@ -212,6 +213,7 @@ public boolean isAnnotationPresent(Class<? extends Annotation> annotationClass);
 public Annotation[][] getParameterAnnotations();
 ```
 {{< /hintbox >}}
+
 ## 注解的处理和应用
 
 **注解的处理**：
@@ -235,6 +237,7 @@ public Annotation[][] getParameterAnnotations();
   - **缓存注解信息**：若确实需要在运行时访问注解，考虑缓存解析结果，避免重复解析。
   - **性能评估**：在高性能要求的应用中，应进行性能测试，以评估注解对系统性能的具体影响，并据此做出调整。
 {{< /hintbox >}}
+
 ### 注解设计原则
 
 - **何时使用注解**：

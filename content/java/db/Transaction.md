@@ -2,11 +2,8 @@
 date: 2023-11-07
 title: 事务与锁机制
 weight: 15
+summary: 事务的ACID特性, 事务隔离级别，MVCC机制详解, 幻读问题深入与总结
 ---
-
-
-
-
 
 
 ## MySQL Transaction
@@ -60,6 +57,7 @@ rollback;             -- 回滚：使得当前的修改被放弃
 - 作用：确保事务的结果能够持久保存，不会因为系统崩溃或其他问题而丢失。
 - 实现方式：**Redo Log & [doublewrite buffer](https://dev.mysql.com/doc/refman/5.7/en/glossary.html#glos_doublewrite_buffer)**
 {{< /hintbox >}}
+
 ### 事务的并发问题
 
 在不同的隔离级别下，多个事务并发执行时可能会产生一些问题，如：脏读，不可重复读，幻读
@@ -132,6 +130,7 @@ MySQL中InnoDB存储引擎默认支持的隔离级别是 `REPEATABLE READ`，但
 
 - The default isolation level for `InnoDB` is [`REPEATABLE READ`](https://dev.mysql.com/doc/refman/5.7/en/innodb-transaction-isolation-levels.html#isolevel_repeatable-read).
 {{< /hintbox >}}
+
 ## MVCC机制详解
 
 多版本并发控制（Multi-Version Concurrency Control，简称 MVCC，`Copy on Write`的思想）通过维护数据的不同版本来实现**对同一数据的无锁并发访问**，大大提高了数据库的吞吐量及读写性能。
@@ -144,6 +143,7 @@ MVCC最大的好处是读不加锁，读写不冲突。在读多写少的系统�
 - undo log：存储数据行的多个版本信息
 - read view：提供了数据版本确定的依据，用于确定应该获取哪个版本的数据
 {{< /hintbox >}}
+
 MySQL官网关于MVCC的介绍参照：[innodb-multi-versioning](https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html), [Consistent Nonlocking Reads](https://dev.mysql.com/doc/refman/8.0/en/innodb-consistent-read.html)
 
 
@@ -175,6 +175,7 @@ InnoDB 存储引擎在每个数据行中添加了几个隐藏字段，用于支�
 {{< hintbox type="warning" title="版本链" >}}
 每次更新操作，旧值会被保存到一条undo日志中，随着更新次数的增加，所有的版本都会通过`DB_ROLL_PTR`连接成一个链表，称之为**版本链**。
 {{< /hintbox >}}
+
 ### Read View
 
 readview视图存在如下4个字段
@@ -549,7 +550,7 @@ INSERT INTO locations (geom) VALUES (ST_GeomFromText('Point(...)'));
 
 
 
-
+---
 
 
 

@@ -1,7 +1,8 @@
 ---
 date: 2022-10-15
 title: YOLOv8
-weight: -15
+weight: 15
+summary: YOLOv8快速入门,数据集处理，训练和部署识别
 ---
 
 

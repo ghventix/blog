@@ -2,6 +2,7 @@
 date: 2022-03-02
 title: Servlet技术
 weight: 20
+summary: Servlet基础及应用，Cookie和Session, 监听器和过滤器, 文件上传和下载
 ---
 
 
@@ -33,6 +34,7 @@ tomcat10版本中，默认Servlet为5.0，官网对应信息：https://tomcat.ap
 
 Servlet5.0起全类名不再是javax开头了，而是变成了Jakarta  ，在Tomcat10 + Servlet5.0 的环境下，一些依赖低版本servlet的库不能正常了，如Apache的 fileUpload
 {{< /hintbox >}}
+
 ### 创建Servlet项目
 
 下面将介绍如何使用Java和一个简单的IDE（如Eclipse或IntelliJ IDEA）来创建和开发一个Servlet项目：
@@ -588,6 +590,7 @@ DefaultServlet 会去寻找对应的静态资源，若存在则返回对应静�
 
 ![](https://image.ventix.top/java/image-20220408212201594.png)
 {{< /hintbox >}}
+
 ### Servlet执行流程
 
 从浏览器发起请求到Servlet执行完成并返回响应的整个过程如下：
@@ -993,6 +996,7 @@ public class MyDefaultServlet extends HttpServlet {
 }
 ```
 {{< /hintbox >}}
+
 ### Servlet编码问题
 
 Request和Response的乱码问题： （ *在service中使用的编码解码方式默认为：ISO-8859-1编码* ）

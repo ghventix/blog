@@ -64,6 +64,7 @@ var domObject2 = $('div').get(0)          // 2.2 jQuery对象.get(索引值)
 ```
 实际开发比较常用的是把DOM对象转换为jQuery对象，这样能够调用功能更加强大的jQuery中的方法
 {{< /hintbox >}}
+
 ### 常用选择器
 
 jQuery 选择器支持已经存在的 CSS 选择器，除此之外它还有一些自定义的选择器、 jQuery 中所有选择器都以美元符号开头：`$()` 

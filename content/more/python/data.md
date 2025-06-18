@@ -1,7 +1,8 @@
 ---
 date: 2023-12-17
 title: Python数据类型
-weight: 3
+weight: 10
+summary: int,float,str,list,tuple,dict。索引，切片，集合，collections标准库
 ---
 
 
@@ -64,6 +65,7 @@ classDiagram
 10. Dictionary：
     用于表示可变的键值对类型的数据，存储一组键和对应的值，支持字典的添加、修改、删除和遍历等操作。
 {{< /hintbox >}}
+
 ## Python常用数据类型
 
 ### 整数-int
@@ -535,6 +537,7 @@ print(f_string)   # 输出：My name is Alice and I am 25 years old.
 
 官方文档链接：[https://docs.python.org/3/library/stdtypes.html#printf-style-string-formatting](https://docs.python.org/3/library/stdtypes.html#printf-style-string-formatting)
 {{< /hintbox >}}
+
 ### 序列索引-index
 在Python中，索引用于访问序列（如字符串、列表、元组等）中的元素。索引从0开始，表示第一个元素，依次递增。索引可以是正数，也可以是负数。
 

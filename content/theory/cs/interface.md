@@ -2,6 +2,7 @@
 date: 2022-11-30
 title: 网络接口层（Network Interface Layer）
 weight: 1
+summary: 网络接口层（Network Interface Layer）负责处理硬件细节和物理传输
 ---
 
 网络接口层（Network Interface Layer）：对应于OSI模型的物理层（Physical Layer）和数据链路层（Data Link Layer），负责处理硬件细节和物理传输

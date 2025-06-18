@@ -2,6 +2,7 @@
 date: 2023-03-06
 title: Netty核心原理
 weight: 180
+summary: Netty是一个高性能、异步事件驱动的网络应用程序框架，用于快速开发可维护的高性能协议服务器和客户端
 ---
 
 Netty是一个高性能、异步事件驱动的网络应用程序框架，用于快速开发可维护的高性能协议服务器和客户端。
@@ -80,6 +81,7 @@ EventLoopGroup workerGroup = new NioEventLoopGroup();  // 多个线程用于处�
 3. **事件分发**：一旦检测到有事件发生，`EventLoop`会调用相应的`ChannelHandler`来处理这些事件。
 4. **任务执行**：除了处理I/O事件外，`EventLoop`还会执行提交到它的任务队列中的任务。
 {{< /hintbox >}}
+
 ### Bootstrap
 
 在 Netty 中，`Bootstrap` 和 `ServerBootstrap` 是两个重要的类，它们分别用于客户端和服务端的初始化设置。
@@ -465,6 +467,7 @@ class NettyServerHandler extends io.netty.channel.SimpleChannelInboundHandler<St
 6. **`writeAndFlush(Object msg)`**：
    - 向 `ChannelPipeline` 中的出站处理器写入数据并刷新。
 {{< /hintbox >}}
+
 ### ByteBuf
 `ByteBuf` 是 Netty 中用于存储和操作二进制数据的主要抽象类。与 Java NIO 的 `ByteBuffer` 相比，`ByteBuf` 提供了更多的功能和更好的性能。`ByteBuf` 是线程安全的，可以用于跨线程的数据传输。下面是几种常用的创建 `ByteBuf` 的方法:
 - **使用内存池**：`PooledByteBufAllocator.DEFAULT` 明确使用了内存池机制来优化性能。

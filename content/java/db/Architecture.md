@@ -2,6 +2,7 @@
 date: 2022-10-14
 title: MySQL体系架构
 weight: 10
+summary: MySQL体系架构,Innodb存储引擎,Select查询流程，Update流程与日志机制，MySQL日志管理
 ---
 
 ## MySQL体系架构
@@ -59,7 +60,7 @@ MySQL Server架构自顶向下大致可以分网络连接层、服务层、存�
 
 
 
-
+---
 
 
 ## Innodb存储引擎
@@ -160,7 +161,7 @@ Adaptive Hash Index：自适应哈希索引，用于优化对BP数据的查询�
 
 
 
-
+---
 
 
 
@@ -268,6 +269,7 @@ query_cache_type = DEMAND
 
 移除查询缓存后，推荐使用 **InnoDB 缓冲池** 和 **外部缓存系统（如 Redis）** 来优化查询性能，以满足现代应用的需求。
 {{< /hintbox >}}
+
 ### 解析器和优化器
 
 **解析器（Parser）** 将客户端发送的SQL进行语法解析，生成 **"解析树"**。 ==预处理器==根据一些MySQL规则进一步检查“解析树”是否合法，例如这里将检查数据表和数据列是否存在，还会解析名字和别名，看看它们是否有歧义，最后生成==新的“解析树”==。
@@ -284,7 +286,7 @@ query_cache_type = DEMAND
 - 提前终止查询: 使用了limit查询，获取limit所需的数据，就不在继续遍历后面数据
 - in的优化: MySQL对in查询，会先进行排序，再采用二分法查找数据。比如where id in (2,1,3)，变成 in (1,2,3)
 
-
+---
 
 ## Update流程与日志机制
 
@@ -397,6 +399,7 @@ MySQL 的恢复过程是完全自动的，发生在实例启动时（启动时�
 - **两阶段提交保障一致性**：通过两阶段提交机制，确保 Redo Log 和 Binlog 的一致性，无需手动介入。
 - **建议启用安全参数**：如 `innodb_flush_log_at_trx_commit=1` 和 `sync_binlog=1`，以最大程度减少数据丢失风险。
 {{< /hintbox >}}
+
 ### Redo Log
 
 Redo Log 是物理增量日志，核心在于持久性、性能优化和崩溃恢复。
@@ -455,6 +458,7 @@ Redo Log刷盘时机由`innodb_flush_log_at_trx_commit`参数控制，详见：[
    - 为日志存储独立分区，避免与数据文件竞争 I/O。
 3. **批量事务：** 合并多个小事务为一个大事务，降低日志写入频率。
 {{< /hintbox >}}
+
 ### Binlog
 
 Binary log（二进制日志），简称Binlog（MySQL Server自己的日志）。Binlog是记录所有数据库==表结构变更==以及==表数据修改==的**二进制日志**，不会记录SELECT和SHOW这类操作。Binlog日志是以**事件形式**记录，还包含语句所执行的消耗时间。开启Binlog日志有以下两个最重要的使用场景。
@@ -535,7 +539,7 @@ client-cert.pem  ib_logfile0     mysql        mysql-bin.index   performance_sche
 
 
 
-
+---
 
 
 

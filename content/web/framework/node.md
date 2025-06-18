@@ -700,6 +700,7 @@ Yarn 是 Facebook 推出的一个快速、可靠、安全的依赖管理工具�
 
 所以，`--save`可以省略的原因是因为npm版本5及以上默认就具备了保存依赖到`package.json`的功能。不过，为了明确意图和兼容旧版npm或某些特定场景，你仍然可以选择显式使用`--save`。对于开发依赖（devDependencies），则依然需要使用`--save-dev`（或简写为`-D`）来指定。
 {{< /hintbox >}}
+
 ### npm执行脚本
 
 在npm中，可以通过`scripts`字段在`package.json`文件中定义自定义脚本，这些脚本极大地便利了前端开发过程中的自动化任务，比如启动开发服务器、编译代码、运行测试等。
@@ -774,6 +775,7 @@ Node.js开始实验性支持ESM（ECMAScript Modules）是从Node.js 8.x版本�
 
 注意，当你在Node.js中使用ES6模块时，你需要注意依赖包的兼容性。并非所有NPM包都支持ES6模块，你可能需要查看特定包的文档来了解如何正确地导入它们。
 {{< /hintbox >}}
+
 #### CommonJS模块规范
 
 **定义**：CommonJS是一种用于服务器端JavaScript的模块规范，它在Node.js中被广泛采用。在CommonJS中，每个`.js`文件都被视为一个独立的模块，有自己的作用域。

@@ -2,6 +2,7 @@
 date: 2023-11-26
 title: tk-mybatis
 weight: 60
+summary: tk-mybatis是基于mybatis实现的ORM框架
 ---
 
 

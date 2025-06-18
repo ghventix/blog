@@ -1,7 +1,8 @@
 ---
 date: 2022-10-07
 title: Carrying bricks
-weight: 25
+weight: 125
+summary: Carrying bricks by yolov8 and VKM
 ---
 
 ## 一 项目环境准备

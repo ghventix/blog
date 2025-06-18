@@ -2,6 +2,7 @@
 date: 2023-11-21
 title: 内存管理
 weight: 70
+summary: 内存分配，回收，地址转换，内存保护，内存共享
 ---
 
 ## 内存管理基础
@@ -13,6 +14,7 @@ weight: 70
 4. **内存保护**：确保进程只能访问自己的内存空间
 5. **内存共享**：允许多个进程共享同一块内存
 {{< /hintbox >}}
+
 ### 内存分配策略
 
 {{< hintbox type="tips" title="主要的内存分配算法" >}}
@@ -32,6 +34,7 @@ weight: 70
    - 基于2的幂进行分配
    - 便于合并，减少外部碎片
 {{< /hintbox >}}
+
 ### 地址转换
 
 {{< hintbox type="info" title="地址转换机制" >}}
@@ -48,6 +51,7 @@ weight: 70
    - 加载时绑定
    - 运行时绑定
 {{< /hintbox >}}
+
 ### 内存保护
 
 {{< hintbox type="tips" title="内存保护机制" >}}
@@ -63,6 +67,7 @@ weight: 70
    - 段级别的访问控制
    - 支持共享和保护
 {{< /hintbox >}}
+
 ## 虚拟内存
 
 {{< hintbox type="info" title="虚拟内存的基本概念" >}}
@@ -78,6 +83,7 @@ weight: 70
   2. 请求分段
   3. 段页式
 {{< /hintbox >}}
+
 ### 页面置换算法
 
 {{< hintbox type="tips" title="常见的页面置换算法" >}}
@@ -97,6 +103,7 @@ weight: 70
    - LRU的近似实现
    - 使用循环队列和使用位
 {{< /hintbox >}}
+
 ### 工作集
 
 {{< hintbox type="info" title="工作集管理" >}}

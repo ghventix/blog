@@ -2,6 +2,7 @@
 date: 2023-04-21
 title: RocketMQ
 weight: 50
+summary: RocketMQ
 ---
 
 

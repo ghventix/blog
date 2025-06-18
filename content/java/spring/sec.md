@@ -2,6 +2,7 @@
 date: 2022-11-13
 title: Spring Security
 weight: 80
+summary: Spring Security是一款基于Spring的安全框架，主要包含认证和授权两大安全模块
 ---
 
 
@@ -46,6 +47,7 @@ security:
 ```
 ==注意== ：Spring Boot 2.0引入了Spring Security 5，并随之移除了`security.basic.enabled`这个配置属性。在Spring Security 5中，默认情况下，如果你引入了Spring Security的依赖项，基础的安全特性会自动启用。
 {{< /hintbox >}}
+
 ### Spring Security基本原理
 
 Spring Security的核心设计基于一系列过滤器（Filter）组成的过滤器链（Filter Chain），这些过滤器共同协作处理HTTP请求，确保每个请求在访问受保护资源前都经过适当的安全检查。
@@ -104,6 +106,7 @@ graph TD
 {{< hintbox type="tips" title="Spring Security 6.1新特性" >}}
 在SpringSecurity6版本中`@EnableGlobalMethodSecurity`被弃用，使用了新的注解 `@EnableMethodSecurity`。
 {{< /hintbox >}}
+
 #### 核心配置元素
 
 - **身份验证**：通过`.authenticationManager()`配置全局的身份验证策略。可以使用内存中的用户、JDBC或LDAP来存储用户信息。
@@ -462,6 +465,7 @@ $2a$strength$salt$encryptedpassword
 
 这种设计巧妙地解决了需要保留盐值以供以后密码验证的问题。盐值无需单独存储，因为它已经是加密密码字符串的一部分，这也就简化了系统的设计和实现。
 {{< /hintbox >}}
+
 ## Spring Security权限管理
 
 ### @EnableMethodSecurity

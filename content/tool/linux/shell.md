@@ -2,6 +2,7 @@
 date: 2023-09-25
 title: Shell编程
 weight: 20
+summary: Shell基础及变量，常用命令和运算符，流程控制，函数
 ---
 
 
@@ -20,6 +21,7 @@ cat /etc/shells      # 查看系统已有的shell
 - **Ksh（Korn Shell）**：结合了 C Shell 和 Bourne Shell 的特点，适合脚本编写。
 - **Tcsh/Csh**：C Shell 及其改进版本，语法更接近 C 语言。
 {{< /hintbox >}}
+
 ### 脚本执行方式
 
 Shell 脚本通常以 `.sh` 为扩展名，第一行应包含解释器路径，如 `#!/bin/bash`。
@@ -277,6 +279,7 @@ sudo systemctl daemon-reexec && sudo systemctl restart myapp
    - 采用 `/etc/bashrc`，而不是 `/etc/bash.bashrc`。  
    - `/etc/profile` 中通常会调用 `/etc/bashrc` 以确保其被加载。
 {{< /hintbox >}}
+
 ### shell特殊变量
 
 
@@ -616,6 +619,7 @@ FILE="/path/to/newfile"
    [ "abc" = "abce" ];echo $?    # 1
     ```
 {{< /hintbox >}}
+
 ## Shell流程控制语句
 
 ### if else

@@ -29,6 +29,7 @@ Vue官方文档：https://cn.vuejs.org/guide/introduction.html
 
 Vue的发展过程中，始终保持着渐进式框架的特点，即开发者可以根据需要选择框架的组成部分进行使用，这使得Vue在不同的项目规模和复杂度下都能发挥出高效率。
 {{< /hintbox >}}
+
 ## Vue使用方式
 
 ### 独立脚本方式

@@ -2,6 +2,7 @@
 date: 2022-01-01
 title: IO底层原理
 weight: 150
+summary: 从操作系统的角度来理解传统IO（Blocking IO）、NIO（Non-blocking IO）、AIO（Asynchronous IO）以及多路复用机制的底层原理
 ---
 
 该篇主要介绍从操作系统的角度来理解传统IO（Blocking IO）、NIO（Non-blocking IO）、AIO（Asynchronous IO）以及多路复用机制的底层原理。
@@ -24,6 +25,7 @@ I/O（Input/Output）是计算机科学中用于描述数据在硬件设备之�
 
 **缓冲区**：缓冲区是用于暂时存储数据的内存区域，用于提高I/O操作效率。当数据从设备读取或写入设备前，它们会被先存放在缓冲区内，这样可以减少对物理设备的直接访问次数，从而提高性能。
 {{< /hintbox >}}
+
 ### DMA与CPU拷贝
 
 在计算机系统中，数据的移动是一个常见的操作，特别是在需要在不同设备之间传输数据时，比如从磁盘读取数据到内存，或者从内存写数据到网络接口。数据的移动可以通过不同的方式进行，其中最常见的是DMA（Direct Memory Access）拷贝和CPU拷贝。
@@ -245,6 +247,7 @@ Windows操作系统同样具有内核态（Kernel Mode）和用户态（User Mod
 {{< hintbox type="info" title="IOCP（I/O Completion Ports）" >}}
 IOCP是一种Windows特有的异步I/O机制，它允许多个线程共享一个I/O端口，通过一个或多个线程来处理完成的I/O操作。每个I/O端口可以关联多个文件或套接字，当一个I/O操作完成时，操作系统会将该操作的信息放入一个完成端口的队列中。应用程序可以通过调用`GetQueuedCompletionStatus`函数来获取已完成的操作信息，然后在适当的线程中处理这些操作。
 {{< /hintbox >}}
+
 ## JavaIO的底层原理
 
 ### BIO拷贝流程

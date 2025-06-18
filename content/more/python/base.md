@@ -2,6 +2,7 @@
 date: 2022-05-09
 title: Python入门语法
 weight: 2
+summary: python变量和运算符，输入输出，流程控制，异常处理和模块
 ---
 
 
@@ -248,6 +249,7 @@ print("等级:", grade)
 {{< hintbox type="warning" title="if语句的缩进" >}}
 需要注意的是，在条件语句中，`if`、`elif`和`else`语句后面的代码块必须缩进，以表示它们属于条件语句的一部分。通常使用四个空格作为标准的缩进风格。
 {{< /hintbox >}}
+
 ### Python循环语句
 
 在Python中，循环语句用于重复执行一段代码，直到满足特定条件或循环次数达到预定值。Python提供了两种类型的循环语句：`for`循环和`while`循环。

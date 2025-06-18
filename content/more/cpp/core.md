@@ -2,6 +2,7 @@
 date: 2022-07-26
 title: 数组/函数/指针
 weight: 10
+summary: 数组（Arrays），函数（Functions），指针（Pointer）
 ---
 
 ## 数组（Arrays）
@@ -11,6 +12,7 @@ weight: 10
 {{< hintbox type="info" title="数组的定义" >}}
 数组是一种用于存储相同类型数据项（elements）的集合的数据结构。每个数据项可以通过索引（index）来访问，索引从0开始。
 {{< /hintbox >}}
+
 ### 声明与初始化
 - 一维数组（One-dimensional Arrays）的声明语法如下：
     ```c
@@ -1402,6 +1404,7 @@ int main() {
 - `malloc` 返回 `void*`，通常需要强制类型转换为所需类型的指针（如 `(int *)`）。
 - 使用 `sizeof` 运算符确保分配足够存储指定类型数据的字节数，提高代码的可移植性和可读性。
 {{< /hintbox >}}
+
 #### 2. `calloc()` - 清零分配 (Cleared Allocation)
 - `calloc(size_t num, size_t size)` 函数分配 `num` 个大小为 `size` 字节的连续内存块。
 - 与 `malloc` 不同，`calloc` 会将分配的内存块**初始化为零**。
@@ -1495,6 +1498,7 @@ int main() {
 - **检查返回值**：务必检查 `realloc` 的返回值是否为 `NULL`。
 - **使用临时指针**：将 `realloc` 的返回值赋给一个临时指针。如果分配失败，原指针 `arr` 仍然有效，可以用于后续操作或释放。如果直接 `arr = realloc(arr, ...)` 且失败，将丢失原内存块的地址，导致内存泄漏。
 {{< /hintbox >}}
+
 #### 4. `free()` - 释放内存 (Free Memory)
 - `free(void *ptr)` 函数用于释放先前通过 `malloc`, `calloc`, 或 `realloc` 分配的内存块。
 - `ptr`：必须是指向动态分配内存块起始地址的指针。

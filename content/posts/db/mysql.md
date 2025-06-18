@@ -781,6 +781,7 @@ jdbc:mysql://hostname:3306/db_name?useSSL=false&allowPublicKeyRetrieval=true&ser
 
    将 `'your_username'` 替换为你要更改的用户名，将 `'your_password'` 替换为该用户的密码。
 {{< /hintbox >}}
+
 ## 数据库设计理论
 
 ### 数据完整性
@@ -957,6 +958,7 @@ CREATE TABLE Students (
 
 冗余字段的设计：==反范式化设计==
 {{< /hintbox >}}
+
 ### 多表设计原则
 
 多表设计是数据库设计中的一个重要方面，通过合理地拆分数据表来减少数据冗余和提高查询效率。
@@ -1179,6 +1181,7 @@ MySQL数据库的备份与恢复是数据库管理中的重要组成部分，它
 - 在执行 `SOURCE` 之前，确保目标数据库已经存在（除非备份文件本身包含了创建数据库的语句）。
 - 如果遇到错误，可以查看 MySQL 的错误日志来获取更多信息。
 {{< /hintbox >}}
+
 #### 2. 从物理备份恢复
 物理备份的恢复过程依赖于使用的工具，通常涉及准备步骤和应用二进制日志。例如，使用 Percona XtraBackup 时：
 

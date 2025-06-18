@@ -2,6 +2,7 @@
 date: 2023-02-19
 title: 文件与IO管理
 weight: 80
+summary: 文件系统，目录，磁盘和IO管理
 ---
 
 ## 文件系统
@@ -17,6 +18,7 @@ weight: 80
 3. 文件的命名和组织
 4. 提供用户接口
 {{< /hintbox >}}
+
 ### 文件管理
 
 {{< hintbox type="tips" title="文件的基本操作" >}}
@@ -36,6 +38,7 @@ weight: 80
    - 访问控制列表（ACL）
    - 用户权限管理
 {{< /hintbox >}}
+
 ### 目录管理
 
 {{< hintbox type="info" title="目录结构" >}}
@@ -44,6 +47,7 @@ weight: 80
 3. **树形目录**：现代操作系统普遍采用
 4. **图形目录**：允许文件共享的目录结构
 {{< /hintbox >}}
+
 ### 磁盘调度
 
 {{< hintbox type="tips" title="常见的磁盘调度算法" >}}
@@ -63,6 +67,7 @@ weight: 80
    - 单向扫描
    - 返回时直接移动到起始位置
 {{< /hintbox >}}
+
 ## I/O管理
 
 {{< hintbox type="info" title="I/O管理的基本功能" >}}
@@ -78,6 +83,7 @@ weight: 80
    - 实现设备的具体操作
    - 提供统一的设备接口
 {{< /hintbox >}}
+
 ### I/O控制方式
 
 {{< hintbox type="tips" title="主要的I/O控制方式" >}}

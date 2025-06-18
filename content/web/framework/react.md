@@ -39,6 +39,7 @@ React是一个由Facebook（现Meta）开发的开源JavaScript库，主要用�
   - React拥有庞大的生态系统，涵盖了大量的第三方库和工具，如Redux、React Router等。
   - Vue 3的生态系统虽然规模较小，但也足够丰富，且Vue 3自带的状态管理和 Composition API 减少了对外部状态管理库的依赖。
 {{< /hintbox >}}
+
 ## React使用方式
 
 ### 独立脚本方式

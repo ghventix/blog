@@ -2,6 +2,7 @@
 date: 2022-01-04
 title: Linux常用命令
 weight: 5
+summary: Linux常用命令 文件和目录管理，权限，链接，服务，网络
 ---
 
 
@@ -352,6 +353,7 @@ sudo chmod 764 fileName
 
 - **x (access directory)**：目录不可以被执行，目录的x代表的是==用户能否进入该目录使其成为工作目录==！ 所谓的工作目录(work directory)就是你目前所在的目录！举例来说，当你登入Linux时， 你所在的家目录就是你当下的工作目录。而变换目录的指令是『cd』(change directory)
 {{< /hintbox >}}
+
 ### 用户和用户组
 
 用户管理：用户管理涉及创建、修改、删除用户账户，以及管理用户的密码和权限

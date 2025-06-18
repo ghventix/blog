@@ -2,6 +2,7 @@
 date: 2023-12-19
 title: Java基础
 weight: 1
+summary: Java基础
 ---
 
 
@@ -89,6 +90,7 @@ BigDecimal bd3 = new BigDecimal(123.456);    // 使用double初始化，可能�
     - `toString()` --可能会是科学记数法
     - `toPlainString()` --始终提供完整的十进制字符串表示
 {{< /hintbox >}}
+
 ### Java字符串对象
 
 Java中处理字符串的主要类是String、StringBuilder和StringBuffer。 参考：[Java字符串](/java/base/数组和字符串.md#三-字符串-string)
@@ -217,6 +219,7 @@ Java 中的访问修饰符有哪些？
 - **抽象类**： 可以包含抽象方法和具体方法。 只能单继承。可以包含成员变量。
 - **接口**： 只能包含抽象方法（Java 8 以后可以包含默认方法和静态方法）。 可以多实现。 成员变量默认是 `public static final`。
 {{< /hintbox >}}
+
 ### 深浅拷贝
 
 Java 中的深拷贝和浅拷贝有什么区别？
@@ -371,6 +374,7 @@ Java反射机制是Java语言提供的一种能够在运行时分析类和对象
 6. **设置访问权限**：
    - **`AccessibleObject.setAccessible(boolean flag)`**：设置是否允许访问私有成员。
 {{< /hintbox >}}
+
 ### Java泛型
 
 Java 泛型（generics）是 JDK 5 中引入的一个新特性, 泛型提供了编译时类型安全检测机制，该机制允许开发者在编译时检测到非法的类型。
@@ -386,6 +390,7 @@ Java 泛型（generics）是 JDK 5 中引入的一个新特性, 泛型提供了�
 
 - 下界通配符 `< ? super E>`：表示参数化的类型可能是所指定的类型，或者是此类型的父类型，直至 Object
 {{< /hintbox >}}
+
 ### 异常和错误
 
 ![](https://image.ventix.top/java/image-20211009131219704.png)
@@ -430,6 +435,7 @@ JDK8 有哪些新特性？Java 的 Optional 类是什么？它有什么用？
 - `Optional<T>` 是一个容器类，代表一个值存在或不存在，而不是使用 null。
 - 用于避免 NullPointerException，使代码更清晰地表达可能缺失的值，并提供了多种方法来优雅地处理这种情况。
 {{< /hintbox >}}
+
 ### Lambda&Stream
 
 [Lambda表达式](/java/base/Lambda.html#lambda表达式) 和 [Stream API](/java/base/Stream.html#什么是stream)

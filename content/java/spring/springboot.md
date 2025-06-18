@@ -2,6 +2,7 @@
 date: 2022-10-20
 title: SpringBoot
 weight: 60
+summary: SpringBoot 是 Spring 生态系统中的一个框架，旨在简化 Spring 应用的初始搭建和开发过程
 ---
 
 ## 一、SpringBoot 简介

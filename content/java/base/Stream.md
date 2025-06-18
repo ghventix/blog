@@ -88,6 +88,7 @@ Stream通过链式调用各种中间操作（例如过滤、映射）和最终�
 
 - Stream的设计原则之一就是优化处理流程，确保效率。中间操作本质上是构建一个操作链，它们不会立即执行计算，而是将操作累积起来形成一个操作计划。这些操作只有在遇到一个终端操作时才会被实际执行，并且是在尽可能优化的情况下执行一次遍历。
 {{< /hintbox >}}
+
 ## 常用中间操作
 - **映射（Map）**：转换Stream中的每个元素，如`map()`和`flatMap()`。
 - **过滤（Filter）**：基于条件移除Stream中的某些元素，如`filter()`。
@@ -416,6 +417,7 @@ public class ForEachExample {
 {{< hintbox type="tips" title="Tips" >}}
 在并行流中，forEach不保证处理的顺序，而forEachOrdered会保证按照流中元素的出现顺序进行处理。
 {{< /hintbox >}}
+
 ### 收集(Collect)
 
 收集操作是一个强大的终端操作，它允许你将流中的元素累积到一个可变容器中，如List、Set、Map等，或者通过聚合操作生成一个单一的结果，如求和、平均值等。主要通过`collect()`方法配合Collectors工具类实现。
@@ -1018,6 +1020,7 @@ public class ParallelStreamExample {
 
 6. **使用`collect()`时的并行收集器**：默认的收集器在并行Stream中可能不是最优的，考虑使用特定的并行收集器（如`Collectors.toConcurrentMap`）来优化性能。
 {{< /hintbox >}}
+
 ### 实际开发示例
 
 在Java后端开发中，尽管关系型数据库查询主要通过SQL完成，但Java的Stream API在处理内存中的数据集合、尤其是在后端服务的数据处理层依然有着广泛的应用。当数据从数据库取出并转换为Java对象集合后，Stream API可以在以下场景中发挥作用：

@@ -2,6 +2,7 @@
 date: 2022-03-15
 title: 文件编辑与查看
 weight: 10
+summary: Linux文件编辑与查看
 ---
 
 ## 查看文件内容
@@ -63,6 +64,7 @@ weight: 10
 less -N content.txt     # 显示文件内容并显示行号
 ```
 {{< /hintbox >}}
+
 ### head/tail
 
   ==head、tail 从头（尾）查看文件（指定行数）== : 		

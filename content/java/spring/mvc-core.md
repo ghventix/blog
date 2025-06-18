@@ -2,6 +2,7 @@
 date: 2022-03-27
 title: SpringMVC应用实践
 weight: 50
+summary: Controller和Handler，请求参数类型转换和格式化, 请求参数校验与结果处理, 过滤器和拦截器
 ---
 
 
@@ -550,6 +551,7 @@ public class RegistrationController {
   - 作为应用程序中所有类型转换的中心服务。
   - 可以在服务层或其他组件中重用已经注册的Converter和Formatter。
 {{< /hintbox >}}
+
 ### Formatter转换器
 - 实现`org.springframework.format.Formatter`接口，用于自定义格式转换规则。
 - 适用于文本和特定对象类型之间的转换。
@@ -868,6 +870,7 @@ public class EventService {
 
 简单来说，第一种方法更专注于Web层面的转换（如HTTP请求到控制器方法的参数转换），而第二种更通用，可以用于整个应用程序范围内的类型转换。根据应用程序的结构和需求，开发者可以选择最合适的注册方式。
 {{< /hintbox >}}
+
 ## 请求参数校验与结果处理
 
 ### 使用Validation API
@@ -903,6 +906,7 @@ Bean Validation API是一套Java规范，允许通过注解来声明如何对Jav
 - `@Email`：确保Bean的属性值为电子邮件格式。
 - `@NotBlank`：确保Bean的字符串属性值非空且不仅包含空白字符。
 {{< /hintbox >}}
+
 #### 使用Validation API进行验证
 
 要使用Validation API，首先要在你的Java Bean属性上添加相应的验证注解。然后，你可以在接受用户输入的地方（如Spring MVC的控制器中）使用`@Valid`或`@Validated`注解来触发验证。
@@ -1131,6 +1135,7 @@ public class UserController {
 - 条件性验证：在某些条件下，某些字段可能是必填的，而在其他条件下则不是。可以通过分组检验来根据条件决定是否需要验证这些字段。
 - 视图层验证：在多视图应用中，不同的视图可能需要验证不同的字段集。分组验证允许你为每个视图定义一个专门的验证逻辑。
 {{< /hintbox >}}
+
 ### 跨字段验证(Cross-field validation)
 
 跨字段验证涉及到了基于多个字段的值进行逻辑判断的需求，例如，确认密码字段是否与密码字段相匹配。为了实现跨字段验证，你通常需要自定义验证注解并创建相应的验证器。
@@ -1208,6 +1213,7 @@ public class UserRegistrationDto {
 - 全局业务规则：可能涉及到多个字段，比如一组字段的总和不得超过特定的数值。
 - 条件式验证：如果字段A的值满足某一条件，则字段B必须非空，否则可以为空。
 {{< /hintbox >}}
+
 ### 使用AOP进行参数校验
 
 面向切面编程（AOP）是一种编程范式，旨在通过将横切关注点（如日志、事务管理、安全性和参数校验）从业务逻辑中分离出来，提高代码的模块化。在Spring框架中，通常可以使用AOP来实现参数校验，从而使得代码更加简洁和易于管理。
@@ -1438,6 +1444,7 @@ public class GlobalExceptionHandler {
 
 这个方法的关键是，它利用了 `MethodArgumentNotValidException` 异常中包含的 `BindingResult` 对象，该对象保存了所有的字段错误(`FieldError`)。方法通过映射(`map`)每个 `FieldError` 到其默认消息(`getDefaultMessage()`)来获取所有验证消息，并将它们收集到一个列表中，最终返回这个包含错误消息的列表。通过这种方式，前端可以收到一个包含所有验证错误信息的响应体，从而能提供更准确的用户反馈。
 {{< /hintbox >}}
+
 ## 过滤器和拦截器的应用
 
 在Spring MVC中，拦截器（Interceptors）和过滤器（Filters）是两种在请求处理生命周期中不同阶段拦截请求进行处理的组件。它们都能实现类似的功能，但它们的使用范围和控制粒度不同。

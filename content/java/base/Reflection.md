@@ -51,6 +51,7 @@ Java反射机制是Java语言提供的一种能够在运行时分析类和对象
 {{< hintbox type="tips" title="Tips" >}}
 在java中，一个普通事物、如人类可以用一个Person类来表示，那么众多的java类用什么来表示呢？其实所有的java类同样属于一类事物，而描述这类事物的java类就是 Class
 {{< /hintbox >}}
+
 ### 获取Class对象
 
 在一个普通类中，如Person代表一个类，我们通过new获得该类的对象，那Class类又如何获得其对象呢？ 想要获得一个类的 Class类型 （即Class实例对象、或者说内存中代表该类的字节码文件），通常有以下三种方式：
@@ -99,6 +100,7 @@ System.out.println(Integer.TYPE);  // int
 System.out.println(Integer.class); // class java.lang.Integer
 ```
 {{< /hintbox >}}
+
 ### Class类常用方法
 
 #### 1. `getName()`、`getSimpleName()`
@@ -546,6 +548,7 @@ Constructor ..> AccessibleObject : inherits
 - 带declared能无视访问权限获取自身类的全部属性（包括private、static修饰的属性），但只能获取本类的成员
 - 不带的只能获取自身public所修饰的属性（但还能获取继承自父类的public所修饰的属性、同样包括静态属性）
 {{< /hintbox >}}
+
 ### 反射中的注解处理
 
 Java反射中的注解处理能力，允许我们在运行时动态地访问和分析类、方法、字段等元素上的注解信息，为程序提供了高度的灵活性和元数据操作能力。

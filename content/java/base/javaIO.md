@@ -104,6 +104,7 @@ public class OutputStreamDemo {
   - LF：Linefeed，对应ASCII中转义字符`\n`，表示换行
   - CRLF：Carriage Return & Linefeed，`\r\n`，表示回车并换行
 {{< /hintbox >}}
+
 ### 字节输入流
 
 - **功能**：InputStream 抽象类 用于读取二进制数据。
@@ -569,6 +570,7 @@ public class BufferedReaderDemo {
 - 字节流缓冲区的单位是 byte ，`protected volatile byte buf[]; ` 故其缓冲区实际大小为 8kb
 - 字符流缓冲区的单位是 char ，`private char cb[]; ` 故其缓冲区实际大小为 16kb
 {{< /hintbox >}}
+
 ## 其他常用流
 
 ### 数据流(Data)

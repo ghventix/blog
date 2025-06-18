@@ -2,6 +2,7 @@
 date: 2022-10-18
 title: JVM性能调优
 weight: 50
+summary: JVM监控与分析，常用命令和工具，JVM参数调整
 ---
 
 
@@ -75,6 +76,8 @@ JVM（Java Virtual Machine）提供了一系列命令行工具，用于监控和
   - `option`：如`-Joption`用于向jhat JVM传递JVM选项。
   - `heapfile`：由jmap生成的堆转储文件。
 {{< /hintbox >}}
+
+
 **使用场景**：
 - **性能监控**：jstat、jmap、jstack常用于性能监控和问题排查，帮助理解内存使用、线程状态和垃圾回收行为。
 - **配置查询**：jinfo用于查询和修改运行中的Java应用程序的JVM配置。
@@ -111,6 +114,9 @@ jcmd [options] <pid> | <remote id>
 
 `jcmd` 的引入简化了Java应用程序的管理和调试过程，使得开发者和运维人员能够更加高效地处理与JVM相关的各种问题。
 {{< /hintbox >}}
+
+---
+
 ### JConsole
 
 JConsole是Java Development Kit (JDK) 中的一个图形化工具，用于监控和管理运行在Java虚拟机(JVM)上的应用程序。它允许用户查看JVM的各个方面，如内存使用、垃圾收集(GC)活动、线程信息、类加载情况等，并且可以远程监控JVM实例。
@@ -270,12 +276,13 @@ GCViewer是一个开源的图形化工具，专门设计用于分析Java虚拟�
 - 在分析GC日志时，注意观察GC停顿时间是否超出可接受范围，以及Full GC的频率和触发原因。
 - 根据GCViewer提供的信息，尝试调整JVM参数，比如改变年轻代和老年代的大小，选择不同的GC算法，或调整其他相关参数，以达到最佳性能。
 {{< /hintbox >}}
+
 通过上述步骤，你可以利用GCViewer有效地分析和优化Java应用的GC行为，提高应用的稳定性和响应速度。
 
 
 
 
-
+---
 
 
 ## 调整JVM参数
@@ -315,6 +322,7 @@ GCViewer是一个开源的图形化工具，专门设计用于分析Java虚拟�
   - `-XX:InitiatingHeapOccupancyPercent`：设置触发混合GC的堆使用百分比。
   - `-XX:G1ReservePercent`：设置G1预留的内存百分比，用于防止堆耗尽。
 {{< /hintbox >}}
+
 ### 查看配置参数
 
 可以使用`-XX:+PrintCommandLineFlags`选项来查看JVM启动时使用的默认参数：
@@ -364,6 +372,7 @@ java -Xms2g -Xmx2g -jar yourapplication.jar  # 为JVM分配2GB的初始堆和最
 java -XX:InitialHeapSize=1g -XX:MaximumHeapSize=2g yourApp.jar
 ```
 {{< /hintbox >}}
+
 ### 年轻代和老年代
 
 **年轻代和老年代比例**：通过 `-XX:NewRatio` 或 `-XX:NewSize` 和 `-XX:MaxNewSize` 控制年轻代与老年代的比例。
@@ -459,6 +468,7 @@ G1垃圾收集器采用了自适应的晋升策略，它会根据当前的堆内
 
 5. **类数据共享（CDS）**：在JDK 8及以后的版本中，可以使用类数据共享（Class Data Sharing）来减少元空间的占用。CDS允许多个JVM实例共享相同的类信息，从而节省内存。
 {{< /hintbox >}}
+
 ### 其他调优参数
 
 - `-XX:+UseCompressedOops`：使用压缩的对象指针，节省内存。
@@ -522,6 +532,7 @@ JIT编译优化：
 
 - **标量替换**（Scalar Replacement）是指将对象字段替换为其原始类型的标量变量的过程。例如，如果一个对象仅包含几个简单的字段（如整数、浮点数等），JIT编译器可能会决定不创建整个对象，而是直接使用这些字段的值。这样可以避免不必要的对象创建和随后的垃圾回收开销，提高程序的运行效率。
 {{< /hintbox >}}
+
 ## 测试与最佳实践
 
 - **持续监控和调优**：性能调优是一个迭代过程，需要不断测试和调整。

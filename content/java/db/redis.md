@@ -2,6 +2,7 @@
 date: 2023-05-17
 title: Redis数据缓存
 weight: 90
+summary: Redis安装与配置，Redis数据类型（String，Hash,List,Set,Sorted sets）
 ---
 
 

@@ -452,6 +452,7 @@ kubectl expose deployment mynginx --port=80 --type=NodePort
 
 访问nginx：浏览器输入`http://192.168.16.101:32116`，任意节点IP都可以访问nginx首页表示测试成功。
 {{< /hintbox >}}
+
 ### 初始化kubectl配置
 
 使用 kubeadm 安装的 Kubernetes 集群，需要使用以下命令来初始化 kubectl 配置（否则后续使用`kubectl get xxx`会报错）：
@@ -559,6 +560,7 @@ kubectl -n kubernetes-dashboard create token admin-user
 
 复制生成的 Token，用于登录 Dashboard。需要注意的是这种方式1小时就会过期。
 {{< /hintbox >}}
+
 ### Metrics Server
 
 Metrics Server 是 Kubernetes 集群中的一个组件，负责提供节点和 Pod 的资源使用指标（如 CPU、内存）。这些指标被 Dashboard 和 kubectl top 等工具使用，用于显示集群运行状态。

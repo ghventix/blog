@@ -2,6 +2,7 @@
 date: 2022-11-21
 title: JavaServer Pages
 weight: 25
+summary: JSP全名为Java Server Pages，中⽂名叫java服务器⻚⾯，其根本是⼀个简化的Servlet设计
 ---
 
 

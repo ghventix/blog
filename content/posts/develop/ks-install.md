@@ -447,6 +447,7 @@ ca.crt  dockerhub.kubekey.local.cert  dockerhub.kubekey.local.key
 
 并且`/etc/hosts` 文件中有  `192.168.16.60  dockerhub.kubekey.local` 这个配置（`192.168.16.60` 为自建镜像仓库主机的IP地址）
 {{< /hintbox >}}
+
 ### 推送镜像到仓库 
 
 推送离线镜像到刚才创建的镜像仓库：

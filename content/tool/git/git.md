@@ -2,6 +2,7 @@
 date: 2022-12-28
 title: Git版本控制
 weight: 1
+summary: Git版本控制, SVN 和 Git的本质区别
 ---
 
 ::: details SVN 和 Git的本质区别
@@ -203,6 +204,7 @@ git clone https://github.com/user/repo.git mylocaldir
 {{< hintbox type="tips" title="Tips" >}}
 注意 远程仓库的 `.git` 拓展名克隆到本地时会被去除。它表明了本地仓库的非裸状态
 {{< /hintbox >}}
+
 ### 忽略文件
 
 `git` 的忽略文件（`.gitignore`）是一个非常有用的工具，用于指定哪些文件或目录不应该被 `git` 跟踪。
@@ -818,6 +820,7 @@ git push origin v1.0.1
      git pull --rebase
      ```
 {{< /hintbox >}}
+
 ### git stash
 
 `git stash` 允许你暂时保存当前工作目录中的更改，而不需要提交这些更改。这对于以下几种场景特别有用：

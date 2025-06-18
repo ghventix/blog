@@ -2,6 +2,7 @@
 date: 2022-01-15
 title: Java NIO/AIO
 weight: 160
+summary: Non-blocking I/O， I/O多路复用, Asynchronous I/O
 ---
 
 
@@ -33,6 +34,8 @@ Java NIO通过Buffer、Channel和Selector提供了高效、灵活的I/O处理方
 
 SelectionKey: 是Selector和Channel之间的桥梁，表示一个Channel在Selector上的注册状态。它记录了Channel的注册信息和感兴趣的事件（如读、写、连接等）。
 {{< /hintbox >}}
+
+
 NIO的设计是为了更好地处理高并发和大数据量的情况，而传统的IO流更适合简单的、低并发的数据处理场景。NIO通过Buffer和Channel的组合使用，提供了更高效的数据传输机制，同时通过Selector增强了对I/O操作的管理和控制。
 
 
@@ -131,6 +134,7 @@ public class BufferExample {
 
 由于NIO允许数据的批量处理，因此在大数据量的读写操作中，NIO通常比基于流的IO提供更好的性能。此外，NIO提供了更多的控制选项，如通过选择器管理多个通道的事件。
 {{< /hintbox >}}
+
 ### Channels通道
 
 **通道的创建方式**：
@@ -544,6 +548,7 @@ public class FileToNetworkExample {
   key.cancel();
   ```
 {{< /hintbox >}}
+
 ### NIO应用示例
 
 服务端代码示例
@@ -682,7 +687,7 @@ public class WebClient {
 ```
 
 
-
+---
 
 
 ## I/O多路复用原理
@@ -868,6 +873,7 @@ int epoll_wait(int epfd, struct epoll_event *events, int maxevents, int timeout)
   - 仅在 Linux 系统可用。
   - 相对复杂，需要更多的代码来管理。
 {{< /hintbox >}}
+
 ## 高级特性与原理
 
 堆内内存与堆外内存介绍：
@@ -1132,7 +1138,7 @@ public class FileMappingExample {
 
 
 
-
+---
 
 
 

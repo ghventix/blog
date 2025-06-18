@@ -2,6 +2,7 @@
 date: 2022-05-25
 title: Java集合
 weight: 10
+summary: Java集合
 ---
 
 ## Java集合体系

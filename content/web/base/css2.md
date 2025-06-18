@@ -439,6 +439,7 @@ Flex布局的兼容性已经非常广泛，现代浏览器（包括Chrome、Fire
 - 查阅Can I Use等在线资源，了解特定Flex属性在不同浏览器中的支持情况，必要时采取回退策略或渐进增强方案。
 - 对于需要支持老旧浏览器的项目，可能需要编写额外的CSS代码或使用其他布局方法（如浮动、定位或CSS Grid）作为替代或补充。
 {{< /hintbox >}}
+
 ### 常用属性介绍
 
 - [`display`](./css.md#display属性): 指定 HTML 元素的显示类型（如块级、内联、行内块、flex或grid等）
@@ -821,6 +822,7 @@ align-self: auto | flex-start | flex-end | center | baseline | stretch;
 - 尽管 `align-self` 能覆盖 `align-items` 的设置，但它不会影响其他兄弟元素的对齐，每个子项可以通过独立的 `align-self` 值来定制自己的对齐方式。
 - 不同于 `align-items` 属性应用于容器并影响所有子元素，`align-self` 是应用于单个 flex 子项的。
 {{< /hintbox >}}
+
 ### flex 属性
 
 Flex属性是`flex-grow`, `flex-shrink`, 和 `flex-basis`这三个属性的简写形式。通过设置或检索这些属性，可以控制弹性盒子模型对象的子元素如何分配空间
@@ -875,6 +877,7 @@ flex: initial; /* 等同于 flex: 0 1 auto; */
 - 弹性容器必须通过`display: flex`或`display: inline-flex`来定义。
 - 在实际应用中，合理搭配使用`justify-content`, `align-items`, `align-self`等属性可以进一步完善布局设计。
 {{< /hintbox >}}
+
 ## Grid布局(CSS Grid)
 
 CSS Grid布局是一种二维布局系统，它使开发者能更加灵活地创建和控制网页布局，特别是在处理复杂且结构化的网格布局时更为高效。Grid布局允许你在容器中创建行和列的网格结构，然后将子元素放入这些网格单元格中，实现精确的布局控制。

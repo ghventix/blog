@@ -2,6 +2,8 @@
 date: 2023-12-09
 title: SpringBoot原理深入剖析
 weight: 61
+summary: 自动装配的实现原理, SpringBoot 启动流程, 嵌入式 Web 容器，外部化配置原理,Spring Boot Actuator
+
 ---
 
 ## 一、自动装配原理

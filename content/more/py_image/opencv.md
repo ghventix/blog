@@ -2,6 +2,7 @@
 date: 2022-06-17
 title: OpenCV图像处理
 weight: 9
+summary: OpenCV（Open Source Computer Vision Library）是一个开源的计算机视觉和图像处理库
 ---
 
 ## OpenCV快速上手
@@ -88,6 +89,7 @@ cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
 {{< /hintbox >}}
+
 ### 基本图像数据信息
 
 在OpenCV中，`shape`是用于获取图像数据的维度和通道数的属性。它返回一个包含图像高度、宽度和通道数的元组。以下是对`shape`属性以及类似的常用属性和方法的详细解释：

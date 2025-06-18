@@ -2,6 +2,7 @@
 date: 2022-05-20
 title: Spring设计模式
 weight: 30
+summary: Spring常见设计模式，动态代理，工厂设计模式
 ---
 
 ## 动态代理及其实现
@@ -403,6 +404,7 @@ public static <T> T getProxyObject(Class<T> clazz) throws Exception {
 - **字节码操作**：两者都涉及字节码操作，但JDK是基于接口生成代理类，CGLIB是生成目标类的子类。
 - **应用场景**：如果目标对象有接口且代理逻辑较为简单，JDK动态代理是轻量级的选择；如果需要代理没有接口的类或需要更复杂的继承结构，CGLIB是更合适的选择。
 {{< /hintbox >}}
+
 ### Spring中的动态代理
 
 Spring框架中使用了两种动态代理技术，具体使用哪种取决于目标类是否实现了接口。

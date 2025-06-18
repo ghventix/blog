@@ -1,7 +1,8 @@
 ---
 date: 2022-02-02
 title: PICO RP2040
-weight: 2
+weight: 60
+summary: 🍓PICO RP2040, Thonny开发方式，Raspberry Pi Pico 介绍
 ---
 
 

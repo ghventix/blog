@@ -2,6 +2,7 @@
 date: 2023-04-10
 title: Spring事务管理
 weight: 20
+summary: Spring事务管理，事务传播，Spring事务处理架构
 ---
 
 

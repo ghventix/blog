@@ -1,7 +1,8 @@
 ---
 date: 2023-01-01
 title: HID设备及USB
-weight: 1
+weight: 40
+summary: HID（Human Interface Device）是计算机与人类交互的接口设备的标准，如键盘、鼠标、游戏控制器等
 ---
 
 

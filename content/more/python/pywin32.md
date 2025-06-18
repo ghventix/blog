@@ -1,12 +1,11 @@
 ---
 date: 2023-07-02
 title: Pywin32
-weight: 15
+weight: 150
+summary: Pywin32 是Python编程中针对 Windows 的扩展库，提供了对大部分 Win32 API 的访问、创建、和使用COM对象的能力以及Pythonwin环境
 ---
 
 ## 一 Pywin32相关介绍
-
-Pywin32 是Python编程中针对 Windows 的扩展库，提供了对大部分 Win32 API 的访问、创建、和使用COM对象的能力以及Pythonwin环境。
 
 ### Windows消息机制
 
@@ -32,6 +31,7 @@ typedef struct tagMsg
 }MSG;
 ```
 {{< /hintbox >}}
+
 ### Windows窗口句柄
 Windows的窗口句柄，是指在Windows系统中用来标识和操作窗口的一个值。窗口句柄的类型是 HWND ，它是一个32位无符号整数，全系统唯一。窗口句柄是一个指向系统内部数据结构的引用，这个数据结构包含了窗口的属性和状态，如位置、大小、样式、文本、子窗口等。
 
@@ -92,6 +92,7 @@ hwin = win32gui.GetDesktopWindow()
 ```
 win32gui.GetDesktopWindow() 的返回值是一个 HWND 类型的值，表示桌面窗口的句柄。如果要使用这个句柄，可以调用一些其他的 win32gui 函数，如 win32gui.GetWindowRect 、 win32gui.SetWindowPos 、 win32gui.EnumChildWindows 等。
 {{< /hintbox >}}
+
 ### EnumChildWindows
 
 win32gui.EnumChildWindows() 用来调用 Windows API 中的 EnumChildWindows 函数，枚举属于指定父窗口的子窗口。子窗口是指在父窗口的工作区内创建的窗口，它们与父窗口共享相同的消息队列和输入状态。
@@ -108,6 +109,7 @@ result = win32gui.EnumChildWindows(hWndParent, lpEnumFunc, lParam)
 - lParam 是一个应用程序定义值，它将传递给回调函数。
 - result 是一个布尔值，表示函数是否成功。如果成功，则返回 True ，如果失败，则返回 False 。可以调用 win32api.GetLastError() 来获取更多的错误信息。
 {{< /hintbox >}}
+
 ### GetWindowText
 
 win32gui.GetWindowText() 用来调用 Windows API 中的 GetWindowTextW 函数，获取指定窗口句柄的标题栏文本。
@@ -163,6 +165,7 @@ RECT结构可以用来表示窗口、区域、位图等的位置、大小、形�
 - CRect类，是对RECT的封装，提供了一些方便的操作和转换方法。
 - CDC类，提供了一些绘图函数，如FillRect、Draw3dRect等，可以使用RECT作为参数。
 {{< /hintbox >}}
+
 ### GetWindowDC
 
 win32gui.GetWindowDC()获取了窗口设备上下文句柄
@@ -220,6 +223,7 @@ saveDC.BitBlt((0, 0), (width, height), mfcDC, (0, 0), win32con.SRCCOPY)
 
 此时，位图对象saveBitMap中存储了从窗口截取的图像
 {{< /hintbox >}}
+
 ## 三 Pywin32应用总结
 
 ### 获取窗口句柄

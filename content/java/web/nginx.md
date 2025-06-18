@@ -2,6 +2,7 @@
 date: 2023-09-24
 title: Nginx服务器
 weight: 50
+summary: Nginx — 高性能的静态web服务器，反向代理
 ---
 
 

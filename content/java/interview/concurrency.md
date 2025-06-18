@@ -2,6 +2,7 @@
 date: 2023-10-13
 title: Java并发编程
 weight: 20
+summary: Java并发编程相关问题
 ---
 
 
@@ -114,6 +115,7 @@ Java 线程池中 shutdown 与 shutdownNow 的区别是什么？
 {{< hintbox type="info" title="ForkJoinPool" >}}
 ForkJoinPool是Fork/Join框架的核心执行器，它是一个特殊的线程池，用于管理和调度任务。它使用了==工作窃取（Work-Stealing）算法==，这意味着当一个线程完成其分配的任务并且没有更多任务可执行时，它会尝试“窃取”其他线程的任务，从而提高CPU利用率。 具体使用方法参照：[ForkJoinPool使用示例](/java/core/thread/pool.md#使用及代码示例)
 {{< /hintbox >}}
+
 ### synchronized 
 
 synchronized 的本质是通过 监视器锁（Monitor） 来实现对共享资源的访问控制。它可以通过两种形式使用：同步方法和同步代码块。
@@ -125,6 +127,7 @@ synchronized的底层实现与Java对象头的`Mark Word`紧密相关
 - 轻量级锁: 当另一个线程尝试获取已经被偏向的锁时，锁会升级为轻量级锁，使用CAS 操作来减少锁竞争的开销。
 - 重量级锁: 当 CAS 失败无法获取锁，锁会升级为重量级锁，线程会被挂起，直到锁被释放。
 {{< /hintbox >}}
+
 ### Locks.Lock
 
 与synchronized的区别：Lock提供了更多的控制权，比如尝试获取锁、定时获取锁、可中断的锁等待等。Lock支持中断等待锁的线程，而synchronized不支持。使用Lock需要更仔细地管理锁的获取和释放。synchronized的有一个锁升级的过程，实测两者性能差异不大。
@@ -150,6 +153,7 @@ ReentrantLock 其实就是基于 AQS 实现的一个可重入锁，支持公平�
 
 一种更高级的锁，提供了乐观读锁、悲观读锁、写锁以及尝试转换锁状态的能力，使用“邮票”（stamp）来标识锁状态。
 {{< /hintbox >}}
+
 ## AQS及相关工具
 
 底层使用到AQS的并发工具:

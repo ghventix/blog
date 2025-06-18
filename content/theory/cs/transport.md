@@ -2,6 +2,7 @@
 date: 2023-09-26
 title: 传输层（Transport Layer）
 weight: 20
+summary: 传输层通过端口机制和端到端逻辑信道，实现了真正意义上的进程间通信
 ---
 
 

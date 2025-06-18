@@ -2,6 +2,7 @@
 date: 2022-09-29
 title: Redis
 weight: 30
+summary: Redis
 ---
 
 

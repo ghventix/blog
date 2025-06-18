@@ -2,6 +2,7 @@
 date: 2022-10-20
 title: 索引及优化
 weight: 20
+summary: 索引数据结构，MySQL数据库调优，EXPLAIN
 ---
 
 
@@ -157,6 +158,7 @@ CREATE TABLE employees (
 3. **搜索引擎**：B+树用于索引大量的文档和网页，支持高效的检索操作。
 4. **内存数据库**：B+树也用于内存数据库中，如 Redis 的有序集合。
 {{< /hintbox >}}
+
 ### 回表/覆盖索引
 
 **回表（Table Lookup）** 是指在使用非聚集索引（Secondary Index）进行查询时，数据库引擎需要先通过非聚集索引找到数据行的指针，然后再访问实际的数据行的过程(即需要再返回到主键索引树查询一次)。
@@ -192,6 +194,7 @@ SELECT order_date, order_amount FROM orders WHERE customer_id = 123;
 
 这个查询的条件 `customer_id` 是索引的最左列，返回的结果 `order_date` 和 `order_amount` 也在索引列中，因此可以利用覆盖索引，提高查询性能。
 {{< /hintbox >}}
+
 ### 最左前缀原则
 
 最左前缀原则指的是在组合索引中，查询条件必须从索引的最左边的列开始匹配，才能有效利用索引。换句话说，查询条件中的列必须是索引列的前缀，这样才能利用索引进行快速查找。
@@ -388,6 +391,7 @@ SHOW VARIABLES LIKE 'default_storage_engine';
 SHOW CREATE TABLE table_name;
 ```
 {{< /hintbox >}}
+
 ### 索引的分类和创建
 
 - 主键索引: 主键自带索引效果，也就意味着通过主键来查询表中的记录，性能是非常好的
@@ -459,6 +463,7 @@ alter table 表名  drop index 索引名
 show index from 表名;
 ```
 {{< /hintbox >}}
+
 ### 使用EXPLAIN
 
 在 SQL语句 前面加上 `explain` 关键字，MySQL 就不会真正去执行这条语句，而是模拟优化器执行 SQL 查询语句，最后会输出一系列的指标告诉我们这条语句的性能如何。

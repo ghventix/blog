@@ -2,6 +2,7 @@
 date: 2022-04-30
 title: Java线程池
 weight: 100
+summary: Java线程池,Executor,ThreadPoolExecutor,ForkJoinPool
 ---
 
 
@@ -363,6 +364,10 @@ public class ScheduledThreadPoolDemo {
 - 对于周期性任务，特别是使用 `scheduleAtFixedRate` 时，要考虑任务执行时间是否可能超过周期间隔，以免任务逐渐累积导致系统资源耗尽。
 - 使用 `ScheduledExecutorService` 前，通常需要通过 `Executors.newScheduledThreadPool(int corePoolSize)` 创建一个实例，其中 `corePoolSize` 指定线程池的核心线程数。
 {{< /hintbox >}}
+
+
+---
+
 ## ThreadPoolExecutor
 
 虽然 `Executors` 类提供了便捷的静态方法来创建不同类型（如 `newFixedThreadPool`, `newCachedThreadPool` 等）的线程池，但这些方法往往使用了较为简化的配置，例如使用无界队列（可能导致内存泄漏或OOM），或固定大小线程池（可能导致任务堆积或资源浪费）。这些简化的配置在某些场景下可能不适合，容易导致性能问题或资源管理不当。所以更推荐使用 `ThreadPoolExecutor` 自定义线程池。
@@ -465,6 +470,7 @@ ThreadPoolExecutor executor = new ThreadPoolExecutor(
 
 总之，`CallerRunsPolicy` 是一种折衷的解决方案，它牺牲了一定程度的性能和响应性，以换取任务处理的可靠性，确保即使在资源紧张的情况下，任务也不会被轻易放弃。在设计线程池时，选择合适的拒绝策略应当基于对应用程序特性的深入理解及性能需求的权衡。
 {{< /hintbox >}}
+
 ### 自定义线程池
 
 1. **明确需求**：首先明确应用的并发需求，包括任务性质（CPU密集型或IO密集型）、任务的数量和频率、任务执行的平均时间和最长时间等。
@@ -531,7 +537,7 @@ ThreadPoolExecutor executor = new ThreadPoolExecutor(
 上述配置仅为示例，实际应用中应根据压力测试和监控数据进行调整优化，确保线程池既能高效处理任务，又能避免资源过度消耗。
 
 
-
+---
 
 ## ForkJoinPool
 
@@ -660,6 +666,7 @@ public class SumTask extends RecursiveTask<Integer> {
 9. **`isTerminated()`**:
    如果此池已终止，则返回`true`，意味着所有任务已完成，并且没有任务正在执行，也没有任务在等待执行。
 {{< /hintbox >}}
+
 ### 使用及代码示例
 
 **ForkJoinPool使用步骤**:

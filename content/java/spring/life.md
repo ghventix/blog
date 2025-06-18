@@ -2,6 +2,7 @@
 date: 2022-02-06
 title: Spring生命周期
 weight: 10
+summary: 实例化并设置属性,Aware相关接口,初始化Bean,使用和销毁Bean
 ---
 
 
@@ -122,6 +123,7 @@ public class MyBean implements ApplicationContextAware {
 
 总结起来，调用顺序是：**BeanNameAware → BeanFactoryAware → ApplicationContextAware**。这样的顺序保证了Bean可以逐步获得越来越多的上下文信息，从最基础的Bean名称开始，直到拥有整个应用上下文的访问权限。在实际开发中，根据具体需求选择实现相应的Aware接口，以获取必要的环境信息和支持。
 {{< /hintbox >}}
+
 ### BeanPostProcessor
 在Spring框架中，`BeanPostProcessor`接口是一个非常重要的扩展点，它允许开发者干预Bean的初始化过程，通过自定义逻辑在Bean的初始化前后添加额外的操作。这使得开发者能够对Bean进行额外的处理，如属性修改、代理生成等，而无需修改Bean本身的代码
 
@@ -204,6 +206,7 @@ public class AppConfig {
 
 6. **谨慎修改Bean**：在`BeanPostProcessor`中修改Bean的状态时要格外小心，确保不会破坏Bean的预期行为或导致不可预料的后果。特别是对于第三方库的Bean，直接修改可能违反其内部假设，导致运行时错误。
 {{< /hintbox >}}
+
 ### 初始化Bean
 初始化Bean主要包括实现接口和声明`init-method`两种方式。这些机制允许开发者在Bean被Spring容器完全初始化后执行自定义的初始化逻辑。
 
@@ -296,6 +299,7 @@ public class MyBean {
 
 - 开发者应根据实际需求选择合适的初始化机制，避免不必要的复杂性，保持代码的清晰和可维护性。
 {{< /hintbox >}}
+
 ### 销毁Bean
 
 在Spring框架中，销毁Bean也有几种不同的机制，包括实现特定接口和声明`destroy-method`，以便在Bean不再需要时执行清理或资源释放操作。
@@ -387,6 +391,7 @@ public class MyBean {
 
 开发者应根据Bean的实际需求选择合适的销毁机制，确保资源得到恰当的管理和释放，避免内存泄漏和资源占用问题。
 {{< /hintbox >}}
+
 ### 完整的生命周期
 
 Spring Bean的生命周期从Bean的定义开始，经过实例化、属性填充、初始化、使用，直到最终的销毁，是一个完整的过程。在此过程中，SpringAOP主要在Bean实例化后但在初始化前后介入，通过代理模式来增强Bean的功能。以下是Spring Bean生命周期的详细步骤，以及Spring AOP的作用位置，最后附上一个简化的Mermaid流程图表示。

@@ -2,6 +2,7 @@
 date: 2023-05-13
 title: 单元测试与日志管理
 weight: 30
+summary: 单元测试（Junit，Spring单元测试，SpringBootTest）与日志管理（Log4j，Logback，SLF4J）
 ---
 
 
@@ -137,6 +138,7 @@ public class MathUtilsTest {
 
 当运行这个测试类时，JUnit 会为每组数据运行一次 `testAdd` 方法。输出结果会显示每组数据的测试结果。
 {{< /hintbox >}}
+
 ### Spring单元测试
 
 Spring 单元测试通过集成 JUnit 提供了强大的测试支持，特别适用于需要依赖注入和 Spring 容器管理的测试场景。

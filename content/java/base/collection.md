@@ -638,6 +638,7 @@ public class IteratorTest {
 
 **场景**：`java.util.concurrent`包下的容器都是安全失败，可以在多线程下并发使用，并发修改。例如：`CopyOnWriteArrayList` 和 `ConcurrentHashMap`
 {{< /hintbox >}}
+
 ### 3) foreach
 
 除了使用 Iterator 接口迭代访问 Collection 集合里的元素，jdk1.5 还提供的 foreach 循环迭代访问集合元素，而且更加便捷。

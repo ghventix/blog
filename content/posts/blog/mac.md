@@ -52,6 +52,7 @@ s
 - **Xcode Command Line Tools**：安装 Homebrew 之前，需要确保已安装 Xcode Command Line Tools。如果没有，Homebrew 安装脚本会提示安装。
 - **Cask 安装**：安装 GUI 应用通常需要使用 Homebrew Cask，通过 `brew install --cask [application]` 完成。
 {{< /hintbox >}}
+
 ### Homebrew常用命令
 
 - Homebrew路径相关命令
@@ -293,6 +294,7 @@ which $SHELL
 4. **性能**：在某些情况下，zsh可能因为更多的功能而稍微影响启动速度或资源消耗，但这通常对日常使用影响不大。
 5. **自动补全**：zsh的自动补全系统更为先进，支持更复杂的匹配逻辑和上下文感知补全。
 {{< /hintbox >}}
+
 #### 在macOS中切换bash和zsh
 
 - **切换到bash**：
@@ -490,6 +492,7 @@ Login Shell 是指当用户首次登录或从休眠状态唤醒计算机, 或通
 
 在某些情况下，`.bash_profile` 会包含一行来源 `.bashrc` 文件，使得即使在登录shell中也会应用 `.bashrc` 中的设置。
 {{< /hintbox >}}
+
 ### curl和wget文件下载
 
 在macOS中，有几个常用的命令行工具可用于网络下载文件，主要包括`curl`、`wget`（如果已安装）以及通过SSH和SCP进行的文件传输。
@@ -549,6 +552,7 @@ curl -x http://127.0.0.1:7890  https://www.google.com
 
 记得将上述的`端口号`替换成ClashX实际使用的端口号。设置完成后，`curl`命令应该就会通过指定的ClashX代理访问网络了。
 {{< /hintbox >}}
+
 #### 2. `wget`（如果已安装）
 
 `wget` 是另一个常用的下载工具，它在macOS上不是默认安装的，但可以通过Homebrew等包管理器安装。`wget` 提供了丰富的下载选项。

@@ -28,6 +28,7 @@ summary: 常用构建工具 (Build Tools), 常用编译工具 (Compiler Tools)
 
 - **特定需求或习惯**：**Gulp** 和 **Grunt** 仍然有其应用场景，特别是对于那些已经习惯了这些工具的团队，或是项目中特定任务需要高度定制化处理时。Gulp 的流式处理特别适合处理大量文件转换任务。
 {{< /hintbox >}}
+
 ## Webpack
 
 [**Webpack**](https://webpack.docschina.org/concepts/)：起初作为一个模块打包器，Webpack 专为解决JavaScript模块化问题而生，特别是在需要处理大量依赖和模块的复杂应用中。
@@ -102,6 +103,7 @@ Webpack 最初于2012年首次发布, 2014年开始在前端社区普遍使用�
 
 随着React, Angular, Vue等现代前端框架的兴起，Webpack也被广泛采用作为模块打包器。到现在，Webpack依然是主流的前端构建工具之一。
 {{< /hintbox >}}
+
 ## Parcel
 
 [**Parcel**](https://parceljs.org/docs/)：作为新一代的打包工具，Parcel 强调零配置，即开即用。它自动处理各种资源，包括代码转换、优化和热更新，极大地简化了开发者的工作。
@@ -111,6 +113,7 @@ Parcel 内置了对热门技术的支持，如React、Vue等，且具有较快�
 {{< hintbox type="info" title="出现时期及流行时期" >}}
 Rollup 最初于2015年左右推出, 2016年开始热度渐盛。其专注于ES模块打包，产出结果更加精简，尤其对库和组件的打包十分友好。未来几年，随着ES模块的广泛应用，Rollup的使用会更加理想。
 {{< /hintbox >}}
+
 ## Gulp
 
 [**Gulp**](http://gulpjs.com)：Gulp 几乎与Grunt同期出现，它主打的是基于流的处理方式，提高了构建速度和效率。
@@ -120,6 +123,7 @@ Gulp 利用Node.js的流技术，使得文件在处理过程中无需频繁地�
 {{< hintbox type="info" title="出现时期及流行时期" >}}
 Gulp 最初于2013年发布，2014年开始广泛被使用，提供了一种新颖的基于流的代码处理方式，用户可以通过编写简洁的代码定义任务并处理文件。但随着 webpack 等工具的流行，Gulp 的使用频率有所下降。
 {{< /hintbox >}}
+
 ## Grunt
 
 [**Grunt**](https://gruntjs.com)：作为早期的自动化构建工具，Grunt 凭借其强大的插件生态和易用性，在前端社区迅速流行起来。
@@ -129,6 +133,7 @@ Grunt采用配置优先的方式，通过定义任务和加载插件来自动化
 {{< hintbox type="info" title="出现时期及流行时期" >}}
 Grunt 最初于2012年发布，并在2013-2015年期间被大量使用，是最早的一批前端自动化构建工具。然而，由于配置较为繁琐，随着新一代构建工具（如webpack）的出现，Grunt 的使用率大大降低。
 {{< /hintbox >}}
+
 ## Babel编译器
 
 Babel的官方网站是：[https://babeljs.io](https://babeljs.io)

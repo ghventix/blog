@@ -2,6 +2,7 @@
 date: 2022-02-27
 title: Gradle项目构建
 weight: 15
+summary: Gradle 是一款Google 推出的基于 JVM、通用灵活的项目构建工具，支持 Maven，JCenter 多种第三方仓库
 ---
 
 
@@ -60,6 +61,7 @@ Groovy 是基于Java 语言的，所以完全兼容Java 语法,所以对于java 
 
 2  配置path环境变量: D:\Develop\env\groovy\groovy-4.0.4\bin
 {{< /hintbox >}}
+
 ### 1. Groovy基本语法
 
 Groovy是基于Java语言的，完全兼容Java语法（注释也与Java相同），但也可以作为脚本类型的语言。

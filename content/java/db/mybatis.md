@@ -2,6 +2,7 @@
 date: 2022-08-01
 title: Mybatis
 weight: 50
+summary: mybatis基础语法，输入输出映射，mybatis动态SQL，mybatis多表查询
 ---
 
 

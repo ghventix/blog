@@ -2,6 +2,7 @@
 date: 2022-06-04
 title: Java多线程基础
 weight: 80
+summary: 并发与并行，锁的简介，线程的创建和启动，线程状态及转换，线程通信和同步
 ---
 
 
@@ -66,6 +67,7 @@ weight: 80
 - **复杂度**：异步编程通常比同步编程更为复杂，需要处理回调地狱、线程同步等问题。
 - **资源利用**：异步能更好地利用多核CPU，提高资源使用率；同步则可能造成资源闲置。
 {{< /hintbox >}}
+
 ### 线程与进程
 
 **进程（Process）**：
@@ -171,6 +173,7 @@ Java中线程的优势主要包括以下几点：
 {{< hintbox type="tips" title="随机性" >}}
 假如计算机只有一个 CPU，那么 CPU 在某一个时刻只能执行一条指令，线程只有得到CPU时间片，也就是使用权，才可以执行指令。即多线程程序的执行是有随机性，因为谁抢到CPU的使用权是不一 定的
 {{< /hintbox >}}
+
 ### 线程优先级
 
 操作系统的线程优先级: （静态优先级+动态优先级）
@@ -235,6 +238,7 @@ public final static int MAX_PRIORITY = 10;
 - **非阻塞算法**：使用原子操作和CAS（Compare and Swap）指令等非阻塞算法可以在不需要锁的情况下实现线程安全，从而减少锁的使用。
 - **锁细化**：对于需要频繁访问的数据，可以考虑使用细粒度锁，而对于访问频率较低的数据，可以使用粗粒度锁。
 {{< /hintbox >}}
+
 ### 锁的本质
 
 Java中的锁机制主要通过两种底层实现方式：基于Monitor的锁和基于AbstractQueuedSynchronizer (AQS)的锁。
@@ -443,6 +447,7 @@ public class CallableDemo {
   - `V get() throws InterruptedException, ExecutionException`: 等待计算完成并返回结果，可能会抛出异常。
   - `V get(long timeout, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException`: 等待指定时间获取结果，超时则抛出异常。
 {{< /hintbox >}}
+
 ## 线程状态及其转换
 
 ### 线程状态的划分
@@ -954,6 +959,7 @@ public class ProducerConsumerExample {
 - **绑定关系**：`Condition`对象与一个具体的`Lock`实例绑定，而非直接与对象本身，因此可以更自由地管理线程的等待和通知逻辑，而不局限于单一的监视器锁。
 - **方法**：`await()`替代了`wait()`，`signal()`替代了`notify()`，`signalAll()`替代了`notifyAll()`，提供了类似的功能，但更加强大和灵活。
 {{< /hintbox >}}
+
 ### LockSupport
 
 `LockSupport` 是 Java 并发包 (`java.util.concurrent`) 中的一个强大工具类，用于实现线程的阻塞和唤醒操作。它是构建其他同步组件如锁和条件队列的基础。`LockSupport` 提供了非常灵活且细粒度的线程控制能力，与传统的 `synchronized` 关键字或 `Object` 类的 `wait()`、`notify()` 方法相比，它具有更高的灵活性和控制力。

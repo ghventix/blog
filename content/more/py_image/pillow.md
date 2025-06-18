@@ -2,6 +2,7 @@
 date: 2022-11-13
 title: Pillow图像处理
 weight: 5
+summary: PIL（Python Imaging Library）是一个用于图像处理的Python库，而Pillow是PIL的一个分支
 ---
 
 
@@ -105,6 +106,7 @@ with Image.open('rgba_image.jpg') as image:
     print(image.mode)  # 输出：RGBA
 ```
 {{< /hintbox >}}
+
 ### 通道和颜色模式
 
 在Pillow库中，图像对象（PIL Image对象）包含了图像的数据和元数据，其中包括数据格式、通道和颜色模式等。下面对这些概念进行详解：
@@ -343,6 +345,7 @@ with Image.open('image.jpg') as image:
 
 这种复制行为确保了裁剪后的图像对象与原始图像对象之间的数据隔离，因此您可以对裁剪后的图像对象进行任何操作，而不会影响原始图像对象。
 {{< /hintbox >}}
+
 ### 调整图像尺寸
 
 `Image.resize()` 方法用于调整图像的尺寸大小。它可以将图像调整为指定的尺寸，可以是固定的宽度和高度，或者是按比例缩放。

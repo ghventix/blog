@@ -2,6 +2,7 @@
 date: 2022-10-29
 title: SpringMVC快速上手
 weight: 40
+summary: SpringMVC基础及应用，SpringMVC架构介绍
 ---
 
 ## 创建Spring MVC项目

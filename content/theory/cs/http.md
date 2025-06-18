@@ -2,6 +2,7 @@
 date: 2022-08-21
 title: HTTP/HTTPS
 weight: 40
+summary: HTTP(Hyper Text Transfer)和HTTPS协议（HyperText Transfer Protocol Secure）
 ---
 
 

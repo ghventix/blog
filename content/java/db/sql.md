@@ -2,6 +2,7 @@
 date: 2023-04-30
 title: MySQL数据库
 weight: 1
+summary: 数据定义和操纵，单表和多表查询，数据类型和运算符
 ---
 
 MySQL安装和配置：[MySQL](/posts/db/mysql.md)
@@ -243,6 +244,7 @@ DELETE FROM Employees WHERE EmployeeID = 1;
   WHERE some_other_condition;
   ```
 {{< /hintbox >}}
+
 ## DQL单表查询
 
 DQL（Data Query Language）,   数据查询语言，用来 **查询记录（数据）** 
@@ -382,6 +384,7 @@ WHERE Rank <= 3;
 - `GROUP_CONCAT`函数返回的字符串长度受限于系统变量`group_concat_max_len`，可以通过设置该变量来改变长度限制。
 - `HAVING`子句可以在聚合之后过滤数据，因此可以包含聚合函数，而`WHERE`子句不能包含聚合函数。
 {{< /hintbox >}}
+
 ### 分页(LIMIT和OFFSET)
 
 `LIMIT`和`OFFSET`用于限制结果集的行数，并可以实现分页查询。
@@ -518,6 +521,7 @@ INNER JOIN Employees e2
 ON e1.ManagerID = e2.EmployeeID;
 ```
 {{< /hintbox >}}
+
 ### 外连接(OUTER JOIN)
 
 左连接（`LEFT JOIN` 或 `LEFT OUTER JOIN`）返回左表（表1）中的所有行，即使右表（表2）中没有匹配的行。如果右表中不存在匹配行，则结果集中相应的位置为 `NULL`。
@@ -675,6 +679,7 @@ WHERE Salary > (SELECT AVG(Salary) FROM Employees);
    HAVING AVG(Salary) > (SELECT AVG(Salary) FROM Employees);
    ```
 {{< /hintbox >}}
+
 ## MySQL数据类型
 
 数据类型选择原则：
@@ -758,6 +763,7 @@ SELECT username FROM users WHERE FIND_IN_SET('Reading', hobbies) > 0;
 - 如果 `str` 不在 `strlist` 中，则返回0。
 - 如果 `strlist` 或 `str` 为空字符串，或者 `strlist` 不是有效的逗号分隔列表，则返回0。
 {{< /hintbox >}}
+
 ## SQL常见运算符
 
 在标准SQL中，常见的运算符包括算术运算符、比较运算符、逻辑运算符和位运算符等。这些运算符用于执行各种数学计算、逻辑判断和位操作。下面详细介绍这些运算符及其用法：

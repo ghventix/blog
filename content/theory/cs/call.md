@@ -2,6 +2,7 @@
 date: 2023-09-15
 title: OS系统调用
 weight: 90
+summary: 操作系统系统调用 进程控制，文件操作，信息维护和通信
 ---
 
 进程控制：fork、exec、wait等
@@ -26,6 +27,7 @@ fork() 系统调用用于创建一个新的进程，这个新进程被称为子�
    - 在子进程中返回0
    - 创建失败时返回-1
 {{< /hintbox >}}
+
 ### exec()
 exec系列系统调用（execve、execl、execlp等）用于在当前进程中加载并执行新的程序。
 
@@ -39,6 +41,7 @@ execl("/bin/ls", "ls", "-l", NULL);
 2. 进程ID保持不变
 3. 如果执行成功，不会返回；如果失败，返回-1
 {{< /hintbox >}}
+
 ### wait()
 wait系列系统调用（wait、waitpid）用于父进程等待子进程结束。
 
@@ -47,6 +50,7 @@ wait系列系统调用（wait、waitpid）用于父进程等待子进程结束�
 2. 回收子进程的资源
 3. 获取子进程的退出状态
 {{< /hintbox >}}
+
 ### 实际应用场景
 
 在Java中，虽然不直接使用这些系统调用，但Runtime.exec()和ProcessBuilder在底层就是通过这些系统调用来实现的：
@@ -73,6 +77,7 @@ open() 系统调用用于打开或创建一个文件。
    - O_RDWR：读写模式
 3. 文件权限（创建文件时使用）
 {{< /hintbox >}}
+
 ### read() 和 write()
 这两个系统调用用于文件的读写操作。
 
@@ -89,6 +94,7 @@ ssize_t bytes_written = write(fd, "Hello", 5);
 2. write()返回实际写入的字节数
 3. 都可能因为各种原因（如磁盘满）而读/写的字节数少于请求的字节数
 {{< /hintbox >}}
+
 ### 实际应用场景
 
 Java的FileInputStream和FileOutputStream在底层就是通过这些系统调用实现的：
@@ -118,6 +124,7 @@ ioctl (input/output control) 系统调用用于控制设备的特性。
 3. 控制设备行为
 4. 执行设备特定的操作
 {{< /hintbox >}}
+
 ### 实际应用场景
 
 在Java中，通过JNI调用native方法来实现设备控制：
@@ -147,6 +154,7 @@ getpid() 系统调用返回当前进程的进程ID。
 3. alarm()：设置定时器
 4. time()：获取系统时间
 {{< /hintbox >}}
+
 ### 实际应用场景
 
 ```java
@@ -167,6 +175,7 @@ pipe() 系统调用用于创建一个管道，实现单向数据传输。
 2. 只能用于有亲缘关系的进程间通信
 3. 数据是字节流形式
 {{< /hintbox >}}
+
 ### 其他IPC机制
 
 {{< hintbox type="info" title="常用的IPC机制" >}}
@@ -175,6 +184,7 @@ pipe() 系统调用用于创建一个管道，实现单向数据传输。
 3. 信号量（semget、semop）
 4. Socket（socket、bind、listen等）
 {{< /hintbox >}}
+
 ### 实际应用场景
 
 ```java

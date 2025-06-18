@@ -2,6 +2,7 @@
 date: 2023-01-26
 title: 代码生成
 weight: 80
+summary: MyBatis-Generator，XML Configuration，生成接口中的常用方法
 ---
 
 
