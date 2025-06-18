@@ -2,6 +2,7 @@
 date: 2022-04-11
 title: 常用Docker镜像安装
 weight: 10
+summary: MySQL, Redis, MongoDB, Elasticsearch, Nginx,  OpenList，etc.
 ---
 
 
@@ -20,18 +21,17 @@ weight: 10
 
 下面将演示使用 Docker 部署 MySQL 5.7 和 MySQL 8.4
 
-{{< tab titles="mysql5.7 (mysql:5.7.32),MySQL 8.x (`mysql:8.4.2`)" active="1" >}}
+{{< tab titles="mysql5.7 (mysql:5.7.32),MySQL 8.x (mysql:8.4.2)" active="1" >}}
 1. 准备工作：宿主机目录
+    ```shell
+    # 为后续存放配置文件创建根目录
+    sudo mkdir -p /docker_data/mysql/mysql5.7
 
-```shell
-# 为后续存放配置文件创建根目录
-sudo mkdir -p /docker_data/mysql/mysql5.7
+    sudo chown -R ${USER}:docker /docker_data
+    sudo chmod -R 775 /docker_data
+    ```
 
-sudo chown -R ${USER}:docker /docker_data
-sudo chmod -R 775 /docker_data
-```
-
-2. 手动部署 (`docker run`) - 获取默认配置
+1. 手动部署 (`docker run`) - 获取默认配置
     ```shell
     docker pull mysql:5.7.32
 
@@ -46,16 +46,16 @@ sudo chmod -R 775 /docker_data
       -d mysql:5.7.32
     ```
 
-3.  **复制默认配置文件到宿主机:**
+2.  **复制默认配置文件到宿主机:**
     ```shell
     sudo docker cp mysql5_7:/etc/mysql/conf.d /docker_data/mysql/mysql5.7/
     ```
 
-4.  **停止并删除初始容器 (已获取所需配置):**
+3.  **停止并删除初始容器 (已获取所需配置):**
     ```shell
     docker stop mysql5_7 && docker rm mysql5_7
     ```
-5. 重新部署并启动容器：
+4. 重新部署并启动容器：
     ```shell
     docker run -p 3307:3306 --name mysql5_7 \
       --ulimit nproc=65535:65535 \
@@ -70,14 +70,13 @@ sudo chmod -R 775 /docker_data
 ---
 
 1. 准备工作：宿主机目录
+    ```shell
+    # 为后续存放配置文件创建根目录
+    sudo mkdir -p /docker_data/mysql/mysql8
 
-```shell
-# 为后续存放配置文件创建根目录
-sudo mkdir -p /docker_data/mysql/mysql8
-
-sudo chown -R ${USER}:docker /docker_data
-sudo chmod -R 775 /docker_data
-```
+    sudo chown -R ${USER}:docker /docker_data
+    sudo chmod -R 775 /docker_data
+    ```
 
 2. 手动部署 (`docker run`) - 获取默认配置
     ```shell
@@ -114,6 +113,8 @@ sudo chmod -R 775 /docker_data
       -d mysql:8.4.2
     ```
 {{< /tab >}}
+
+
 ---
 
 {{< hintbox type="info" title="Docker部署MySQL时如何自定义配置文件？" >}}
@@ -666,24 +667,31 @@ portainer/agent
 ## Docker常见应用部署
 
 
-### Alist
+### OpenList
 
-GitHub: https://github.com/AlistGo/alist
+GitHub: https://github.com/OpenListTeam/OpenList
 
-官方文档：https://alistgo.com/guide/install/docker.html
+官方文档：https://docs.openlist.team/zh/
 
 ```bash
-docker pull xhofe/alist:v3.45.0
+docker pull openlistteam/openlist:beta
 
-docker run -d --restart=unless-stopped --name="alist" \
-  -v alist_data:/opt/alist/data \
+docker run -d --name="openlist" --restart=unless-stopped \
   -p 5244:5244 -e PUID=0 -e PGID=0 -e UMASK=022 \
-  xhofe/alist:v3.45.0
+  -v openlist_data:/opt/openlist/data \
+  openlistteam/openlist:beta
 ```
+
+正式版暂未上线，版本信息参照 [Docker HUb](https://hub.docker.com/r/openlistteam/openlist/tags)
+
 
 获取管理员密码/设置密码：
 ```bash
-docker exec -it alist ./alist admin set 123456
+# 随机生成一个密码
+docker exec -it openlist ./openlist admin random
+
+# 手动设置一个密码,`NEW_PASSWORD`是指你需要设置的密码
+docker exec -it openlist ./openlist admin set NEW_PASSWORD
 ```
 
 浏览器访问：http://192.168.43.236:5244
