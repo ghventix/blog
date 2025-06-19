@@ -38,7 +38,7 @@ ja-netfilter code：https://jetbra.in/s
 
 自动导包、自动删除不需要的import语句
 
-![](https://image.ventix.top/img01/202101101736156.png)
+![](https://img.202898.xyz/img01/202101101736156.png)
 
 
 <br>
@@ -55,7 +55,7 @@ ja-netfilter code：https://jetbra.in/s
  */
 ```
 
-![](https://image.ventix.top/img01/202101101736331.png)
+![](https://img.202898.xyz/img01/202101101736331.png)
 
 
 
@@ -65,7 +65,7 @@ ja-netfilter code：https://jetbra.in/s
 
 **File–>Settings–>Editor–>Live Templates、点击右边的 + 号, 选择 Template Group** 、创建自己的组名
 
-![](https://image.ventix.top/img01/202101101737626.png)
+![](https://img.202898.xyz/img01/202101101737626.png)
 
 
 
@@ -80,13 +80,13 @@ $params$
  */
 ```
 
-![](https://image.ventix.top/img01/202101101737521.png)
+![](https://img.202898.xyz/img01/202101101737521.png)
 
 
 
 点击 Define 选择java，也可以选择everywhere 、设置Edit variables 
 
-![](https://image.ventix.top/img01/202101101737299.png)
+![](https://img.202898.xyz/img01/202101101737299.png)
 
 ```groovy
 groovyScript("def result=''; def params=\"${_1}\".replaceAll('[\\\\[|\\\\]|\\\\s]', '').split(',').toList(); for(i = 0; i < params.size(); i++) {result+=' * @param ' + params[i] + ((i < params.size() - 1) ? '\\r\\n' : '')}; return result", methodParameters())
@@ -151,7 +151,7 @@ mvn dependency:resolve -Dclassifier=sources
 
 如图：
 
-![](https://image.ventix.top/img01/202101101742956.png)
+![](https://img.202898.xyz/img01/202101101742956.png)
 
 <br>
 
@@ -165,7 +165,7 @@ mvn dependency:resolve -Dclassifier=sources
 
 国内下载vscode速度慢问题解决
 
-![](https://image.ventix.top/img01/202101101743207.png)
+![](https://img.202898.xyz/img01/202101101743207.png)
 
 ```bash
 
@@ -212,7 +212,7 @@ vscode.cdn.azure.cn       # <--------就是左边这个 (国内的镜像)
 
 Tomcat：
 
-![](https://image.ventix.top/img01/202101101745123.png)
+![](https://img.202898.xyz/img01/202101101745123.png)
 
 <br/>
 
@@ -220,7 +220,7 @@ Tomcat：
 
 设置 → 时间和语言 —— 语言 —— 管理语言设置 
 
-![](https://image.ventix.top/img01/202101101745240.png)
+![](https://img.202898.xyz/img01/202101101745240.png)
 
 <br/>
 
@@ -230,7 +230,7 @@ Tomcat：
 
 进行过（不明骚操作的）可以直接去C盘用户目录下寻找对应文件，参考路径如下：
 
-![](https://image.ventix.top/img01/202101101745023.png)
+![](https://img.202898.xyz/img01/202101101745023.png)
 
 ```bash
 
@@ -243,7 +243,7 @@ Tomcat：
 
 IDEA设置中的编码修改：
 
-![](https://image.ventix.top/img01/202101101746355.png)
+![](https://img.202898.xyz/img01/202101101746355.png)
 
 
 

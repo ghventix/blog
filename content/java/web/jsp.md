@@ -33,7 +33,7 @@ JSP全名为Java Server Pages，中⽂名叫java服务器⻚⾯，其根本是�
 
 JSP是一种建立在Servlet规范功能之上的动态网页技术、JSP文件在用户第一次请求时，会被编译成Servlet，然后再由这个Servlet处理用户的请求，所以JSP也可以被看成是运行时的Servlet。（Web容器和JSP容器是同义的）
 
-![](https://image.ventix.top/java/image-20211101170023815.png)
+![](https://img.202898.xyz/java/image-20211101170023815.png)
 
 JSP容器管理JSP页面生命周期的两个阶段：
 

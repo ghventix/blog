@@ -57,7 +57,7 @@ WorldWideWeb 第一个版本出现的时间是 1990 年 12 月 25 日。它不�
 
 这一阶段，Web 服务器基本上只是一个静态资源服务器，每当客户端浏览器发来访问请求，它都来者不拒的建立连接，查找URL指向的静态页面，再返回给客户端。
 
-![](https://image.ventix.top/java/image-20220410140326771.png)
+![](https://img.202898.xyz/java/image-20220410140326771.png)
 
 随着网页的飞速发展，人们发现要 **人工实现所有信息的编写** 是非常困难的，而且非常耗时。
 
@@ -345,7 +345,7 @@ Web服务器以静态HTML网页的形式将HTTP response返回到您的浏览器
 
 用一句话来讲：**每个JSP都最终会变成对应的Servlet执行**  
 
-![](https://image.ventix.top/java/image-20211101170023815.png)
+![](https://img.202898.xyz/java/image-20211101170023815.png)
 
 <br>
 
@@ -375,7 +375,7 @@ Web服务器以静态HTML网页的形式将HTTP response返回到您的浏览器
 
 于是出现了JSP+JavaBean的开发模式
 
-![](https://image.ventix.top/java/image-20220410203532288.png)
+![](https://img.202898.xyz/java/image-20220410203532288.png)
 
 <br>
 
@@ -488,7 +488,7 @@ Servlet(C)：Servlet完成Controller的功能再加上部分代码逻辑；(Serv
 
 Model(M)：Servlet将数据发送给Ｍodel，Ｍodel包括部分代码逻辑，同时代表着被组织好的用于返回的数据 ( jdbc )
 
-![](https://image.ventix.top/java/image-20220414155659942.png)
+![](https://img.202898.xyz/java/image-20220414155659942.png)
 
 此后、Model层逐渐被拆分，从JavaBean开始：即分离出以前JavaBean中的义务逻辑代码（大多是操作数据库的代码），
 
@@ -591,7 +591,7 @@ Controllers can extend and import other Controllers. A BaseController provides c
 
 常见的Java单体服务端应用架构：
 
-![](https://image.ventix.top/java/image-20220415175224513.png)
+![](https://img.202898.xyz/java/image-20220415175224513.png)
 
 <br>
 
@@ -696,7 +696,7 @@ JavaBean来源于 C/S 架构的桌面程序开发中，在Web时代初期其含�
 
 <br>
 
-![](https://image.ventix.top/java/image-20220410230705190.png)
+![](https://img.202898.xyz/java/image-20220410230705190.png)
 
 <br/>
 
@@ -763,7 +763,7 @@ AWS: [*Architectural pattern for web application*](https://docs.aws.amazon.com/w
 
 ```
 
-![](https://image.ventix.top/java/image-20220415174126500.png)
+![](https://img.202898.xyz/java/image-20220415174126500.png)
 
 <br>
 
@@ -782,7 +782,7 @@ AWS: [*Architectural pattern for web application*](https://docs.aws.amazon.com/w
 
 ```
 
-![](https://image.ventix.top/java/image-20220415174253487.png)
+![](https://img.202898.xyz/java/image-20220415174253487.png)
 
 当然、将前后端代码均部署到同一个服务器也可以，通过使用不同端口即可实现。
 

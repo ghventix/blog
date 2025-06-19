@@ -28,13 +28,13 @@ PicGo: [Github](https://github.com/Molunerfinn/PicGo)， [Download](https://gith
   - 点击 `Personal access tokens`（个人访问令牌）,选择 `Token`(classic)
   - 点击 `Generate new token` 开始创建一个新的令牌，选择 classic 方式
 
-  ![](https://image.ventix.top/img02/20220111111556617.png)
+  ![](https://img.202898.xyz/img02/20220111111556617.png)
 
 #### 3. 保存生成的tokens
 
 输入个人令牌名称(自定义) --> Expiration选择 `No expiration`(永久) --> repo全部打勾，其他保持默认，然后点击`Generate token`
 
-![](https://image.ventix.top/img02/20220111112303274.png)
+![](https://img.202898.xyz/img02/20220111112303274.png)
 
 保存生成的tokens, 注意页面关闭后就无法查看!
 {{< /hintbox >}}
@@ -43,11 +43,11 @@ PicGo: [Github](https://github.com/Molunerfinn/PicGo)， [Download](https://gith
 
 1. 登录 Cloudflare，新建并部署 Workers
 
-![](https://image.ventix.top/img02/20240111113331308.png)
+![](https://img.202898.xyz/img02/20240111113331308.png)
 
 点击 `Create Worker`，自定义应用名，点击 Deploy
 
-![](https://image.ventix.top/img02/20250111113620298.png)
+![](https://img.202898.xyz/img02/20250111113620298.png)
 
 
 2. 点击 `edit code`, 将代码替换为下面的内容：
@@ -256,7 +256,7 @@ async function device_status(user_agent_info) {
 
 在刚才创建的应用下点击 `Settings` --> 点击`Domains & Routes`后面的`Add` --> 点击`Custom domain`, 输入自定义域名：
 
-![](https://image.ventix.top/img02/20250111115624102.png)
+![](https://img.202898.xyz/img02/20250111115624102.png)
 
 点击右下角的 `Add domain` 即可
 
@@ -264,4 +264,4 @@ async function device_status(user_agent_info) {
 
 配置PicGo的Github图床
 
-![](https://image.ventix.top/img02/20240111112734212.png)
+![](https://img.202898.xyz/img02/20240111112734212.png)

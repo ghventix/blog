@@ -30,7 +30,7 @@ Nginx最核心的两个功能：
 1. 高性能的静态web服务器
 2. 反向代理
 
-![](https://image.ventix.top/java/image-20220513193605094.png)
+![](https://img.202898.xyz/java/image-20220513193605094.png)
 
 正向代理：代理服务器是代表用户客户端去访问后端服务器，代理的对象是用户
 反向代理：代理服务器是代表后端服务器供客户端去访问，对于用户来说是无感知的，代理的对象是后台服务器
@@ -306,7 +306,7 @@ Configuration File’s Structure: http://nginx.org/en/docs/beginners_guide.html#
 
 
 
-![](https://image.ventix.top/java/image-20220513195335164.png)
+![](https://img.202898.xyz/java/image-20220513195335164.png)
 
 #### main全局配置
 

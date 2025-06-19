@@ -351,14 +351,14 @@ ls -l --time=ctime 文件名         # 查看 ctime
 ls -l --time=atime 文件名         # 查看 atime
 ```
 
-![](https://image.ventix.top/img01/202101101731453.png)
+![](https://img.202898.xyz/img01/202101101731453.png)
 
 
 touch：将某个文件的所有日期更新为系统当前时间， 或将(mtime 与 atime)修改为指定时间 
 
-![](https://image.ventix.top/img01/202101101731191.png)
+![](https://img.202898.xyz/img01/202101101731191.png)
 
-![](https://image.ventix.top/img01/202101101732079.png)
+![](https://img.202898.xyz/img01/202101101732079.png)
 
 
 
@@ -617,7 +617,7 @@ Vim几种主要的模式（modes）：
 `Vim` 的核心特点是模式编辑，主要包括以下三种模式：
 
 
-![](https://image.ventix.top/img02/20220131161217085.png)
+![](https://img.202898.xyz/img02/20220131161217085.png)
 
 1. **普通模式（Normal Mode）**：默认模式,用于导航和操作文本, 按 `Esc` 键可以随时回到普通模式
 

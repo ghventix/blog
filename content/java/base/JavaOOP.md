@@ -197,7 +197,7 @@ new Car("Rolls Royce", "grey").show();  // 匿名对象（匿名对象只在堆�
 
 对象的访问方式取决于虚拟机实现，目前主流的访问方式有使用句柄和直接指针两种，HotSpot主要使用直接指针：
 
-![](https://image.ventix.top/java/image-20211006105633370.png)
+![](https://img.202898.xyz/java/image-20211006105633370.png)
 
 <br/>
 
@@ -292,7 +292,7 @@ public class StudentTest {
 }
 ```
 
-![](https://image.ventix.top/java/image-20211006232006308.png)
+![](https://img.202898.xyz/java/image-20211006232006308.png)
 
 <br/>
 
@@ -354,7 +354,7 @@ import 包名.*;        // 使用 import 语句导入指定包下全部类
 
 ### 9. 权限修饰符
 
-![](https://image.ventix.top/java/image-20211006223247048.png)
+![](https://img.202898.xyz/java/image-20211006223247048.png)
 
 - public：只要使用 import 语句引入 public 类，就可以访问和引用这个类
 - protected：允许其他包中它的子类来访问父类的特定属性和方法，否则可以使用默认访问控制符
@@ -891,7 +891,7 @@ public class Demo {
 
 面向对象的核心思想是：抽象、封装、继承、多态。在实践中用的比较多的术语就是 is a（是一个） ，和 has a（有一个）
 
-<img src="https://image.ventix.top/java/image-20211008210850686.png" alt="image-20211008210850686" style="zoom: 33%;" />
+<img src="https://img.202898.xyz/java/image-20211008210850686.png" alt="image-20211008210850686" style="zoom: 33%;" />
 
 - 继承（ is a）：主要是多态的体现。两个类之间是继承关系。
   
@@ -966,7 +966,7 @@ public class Demo {
    }
    ```
    
-   ![](https://image.ventix.top/java/image-20220210231711195.png)
+   ![](https://img.202898.xyz/java/image-20220210231711195.png)
    
    <br/>
 
@@ -1042,7 +1042,7 @@ public class Demo {
    }
    ```
    
-   ![](https://image.ventix.top/java/image-20220210233637084.png)
+   ![](https://img.202898.xyz/java/image-20220210233637084.png)
 
 ​        <br/>
 
@@ -1168,7 +1168,7 @@ Nested classes that are declared static are called static nested classes. Non-st
    
    主要就是考虑权限，先要有外围类权限，再要有静态内部类权限
    
-   ![](https://image.ventix.top/java/image-20220211085657120.png)
+   ![](https://img.202898.xyz/java/image-20220211085657120.png)
 
 <br/>
 
@@ -1620,7 +1620,7 @@ class Star implements Cloneable {
 }
 ```
 
-![](https://image.ventix.top/java/image-20220214205624892.png)
+![](https://img.202898.xyz/java/image-20220214205624892.png)
 
 <br/>
 
@@ -1677,7 +1677,7 @@ class Person {
 
 多次运行上述代码，有时打印 "释放资源!"，有时又不打印，表示垃圾回收具有不确定性和非准时性
 
-![](https://image.ventix.top/java/image-20220214210814669.png)
+![](https://img.202898.xyz/java/image-20220214210814669.png)
 
 <br/>
 
@@ -1697,7 +1697,7 @@ public final native Class<?> getClass();
 
 - 为了满足程序员的这种需求，于是，JVM在类加载某个类的同时，会在堆上会自动创建一个该类的**运行时类对象**，也就是这个类的Class对象。Class对象当中，包含了该类的所有类型信息**（比如类名，方法、变量、构造器等）** 
 
-![](https://image.ventix.top/java/image-20220214124021669.png)
+![](https://img.202898.xyz/java/image-20220214124021669.png)
 
 <br/>
 
@@ -1725,7 +1725,7 @@ class Animal{}
 class Cat extends Animal{}
 ```
 
-![](https://image.ventix.top/java/image-20220214103004016.png)
+![](https://img.202898.xyz/java/image-20220214103004016.png)
 
 <br/>
 
@@ -1739,7 +1739,7 @@ Java 通过面向对象的方法来处理异常。在一个方法的运行过程
 
 我们把生成异常对象，并把它提交给运行时系统的过程称为`拋出（throw）`异常。运行时系统在方法的调用栈中查找，直到找到能够处理该类型异常的对象，这一个过程称为`捕获（catch）`异常。
 
-<img title="" src="https://image.ventix.top/java/image-20211009131219704.png" alt="image-20211009131219704" style="zoom: 67%;">
+<img title="" src="https://img.202898.xyz/java/image-20211009131219704.png" alt="image-20211009131219704" style="zoom: 67%;">
 
 - Error和 Exception都是 java.lang.Throwable 类的子类，只有继承了 Throwable 类的实例才能被 throw 或者 catch。
 
@@ -1774,7 +1774,7 @@ try{
 }
 ```
 
-![](https://image.ventix.top/java/image-20211011112209555.png)
+![](https://img.202898.xyz/java/image-20211011112209555.png)
 
 1. 如果 try 代码块中没有拋出异常，则执行完 try 代码块之后直接执行 finally 代码块，然后执行 try catch finally 语句块之后的语句。
 2. 如果 try 代码块中拋出异常，并被 catch 子句捕捉，那么在拋出异常的地方终止 try 代码块的执行，转而执行相匹配的 catch 代码块，之后执行 finally 代码块。如果 finally 代码块中没有拋出异常，则继续执行 try catch finally 语句块之后的语句；如果 finally 代码块中拋出异常，则把该异常传递给该方法的调用者。
@@ -1810,7 +1810,7 @@ public class ExceptionDemo {
 }
 ```
 
-![](https://image.ventix.top/java/image-20211009143706534.png)
+![](https://img.202898.xyz/java/image-20211009143706534.png)
 
 <br/>
 
@@ -1838,7 +1838,7 @@ public class ExceptionDemo {
 }
 ```
 
-![](https://image.ventix.top/java/image-20211009143647721.png)
+![](https://img.202898.xyz/java/image-20211009143647721.png)
 
 <br/>
 
@@ -1870,7 +1870,7 @@ public class ExceptionDemo2 {
 }
 ```
 
-![](https://image.ventix.top/java/image-20211009143619632.png)
+![](https://img.202898.xyz/java/image-20211009143619632.png)
 
 **结论**：
 

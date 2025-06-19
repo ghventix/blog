@@ -31,15 +31,15 @@ summary: 索引数据结构，MySQL数据库调优，EXPLAIN
 {{< hintbox type="info" title="常见的可作为索引的数据结构" >}}
 #### 1. 数组和链表
 
-![](https://image.ventix.top/java/image-20220324204029868.png)
+![](https://img.202898.xyz/java/image-20220324204029868.png)
 
 #### 2. hash表
 
-![](https://image.ventix.top/java/image-20220324205314504.png)
+![](https://img.202898.xyz/java/image-20220324205314504.png)
 
 #### 3. 二叉树
 
-![](https://image.ventix.top/java/image-20220324204347069.png)
+![](https://img.202898.xyz/java/image-20220324204347069.png)
 
 - 可以适当的帮助我们提高查询单个值的效率
 - 可以适当的帮助我们提高查询范围值的效率
@@ -51,11 +51,11 @@ summary: 索引数据结构，MySQL数据库调优，EXPLAIN
 
 #### 4. B树和B+树
 
-![](https://image.ventix.top/java/image-20220324204721606.png)
+![](https://img.202898.xyz/java/image-20220324204721606.png)
 
 <br/>
 
-![](https://image.ventix.top/java/image-20220324204910192.png)
+![](https://img.202898.xyz/java/image-20220324204910192.png)
 {{< /hintbox >}}
 - 在数据库中B+树的高度一般都在2～4层，也就是说查找某一行记录时最多只需要2到4次IO
 - B+树索引的主要特点在于：
@@ -326,12 +326,12 @@ MySQL支持多种存储引擎。其中最常用的两种存储引擎是 InnoDB �
 {{< hintbox type="info" title="MySQL存储引擎：InnoDB和MyISAM" >}}
 #### InnoDB索引
 
-![](https://image.ventix.top/java/image-20220325121029629.png)
+![](https://img.202898.xyz/java/image-20220325121029629.png)
 
 
 #### MyISAM索引
 
-![](https://image.ventix.top/java/image-20220325121053355.png)
+![](https://img.202898.xyz/java/image-20220325121053355.png)
 {{< /hintbox >}}
 InnoDB和MyISAM有什么区别？什么情况下使用MyISAM？
 {{< hintbox type="tips" title="InnoDB和MyISAM的区别" >}}
@@ -677,15 +677,15 @@ innodb这样的策略是在 `可能导致回表` 和 `必然进行IO 之中的�
 
 
 
-![](https://image.ventix.top/java/image-20220326090301653.png)
+![](https://img.202898.xyz/java/image-20220326090301653.png)
 
 
 
-![](https://image.ventix.top/java/image-20220326090335787.png)
+![](https://img.202898.xyz/java/image-20220326090335787.png)
 
 
 
-![](https://image.ventix.top/java/image-20220326090348362.png)
+![](https://img.202898.xyz/java/image-20220326090348362.png)
 
 
 

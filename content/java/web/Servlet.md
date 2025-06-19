@@ -25,7 +25,7 @@ Servlet是运行在服务器里面的一个程序，可以对客户端的请求�
 - 狭义的Servlet是指Java语⾔实现的⼀个接⼝
 - ⼴义的Servlet 是指任何实现了这个Servlet接⼝的类（⼀般情况下，⼈们将Servlet理解为后者）
 
-![](https://image.ventix.top/java/image-20211031001649955.png)
+![](https://img.202898.xyz/java/image-20211031001649955.png)
 
 tomcat10版本中，默认Servlet为5.0，官网对应信息：https://tomcat.apache.org/whichversion.html
 
@@ -48,7 +48,7 @@ Servlet5.0起全类名不再是javax开头了，而是变成了Jakarta  ，在To
 ::: details JavaToJavaWeb
 新建一个java普通项目，并在该项目根目录下新建一个 web 目录
 
-![](https://image.ventix.top/java/image-20220408164426017.png)
+![](https://img.202898.xyz/java/image-20220408164426017.png)
 
 <br/>
 
@@ -56,7 +56,7 @@ Servlet5.0起全类名不再是javax开头了，而是变成了Jakarta  ，在To
 
 将 web 目录设置为 资源目录：
 
-![](https://image.ventix.top/java/image-20220408165257150.png)
+![](https://img.202898.xyz/java/image-20220408165257150.png)
 
 此时web目录下会新增 WEB-INF 目录，且WEB-INF 目录下有一个web.xml目录
 
@@ -65,42 +65,42 @@ Servlet5.0起全类名不再是javax开头了，而是变成了Jakarta  ，在To
 
 此时还需设置 Artifacts：
 
-![](https://image.ventix.top/java/image-20220408170425489.png)
+![](https://img.202898.xyz/java/image-20220408170425489.png)
 
 
 配置本地Tomcat服务器：
 
-![](https://image.ventix.top/java/image-20220408170030452.png)
+![](https://img.202898.xyz/java/image-20220408170030452.png)
 
 
 点击Fix，使用前面设置的 Artifacts ，再设置一下 Deployment ，如下：
 
-![](https://image.ventix.top/java/image-20220408170637873.png)
+![](https://img.202898.xyz/java/image-20220408170637873.png)
 
 #### 3) 访问静态资源
 
 这时已经可以启动项目访问静态资源了，先在 web 目录下新建一个 index.html, 再启动项目
 
-![](https://image.ventix.top/java/image-20220408170941550.png)
+![](https://img.202898.xyz/java/image-20220408170941550.png)
 
-![](https://image.ventix.top/java/image-20220408171156503.png)
+![](https://img.202898.xyz/java/image-20220408171156503.png)
 
 
 #### 4) Servlet设置
 
 想要实现servlet 相关的功能，必须要是用其 jar包，由于是java普通项目，这里这能借助 Tomcat 下的库来使用
 
-![](https://image.ventix.top/java/image-20220408173515405.png)
+![](https://img.202898.xyz/java/image-20220408173515405.png)
 
 
 然后新建一个Servlet，如下：
 
-![](https://image.ventix.top/java/image-20220408175403703.png)
+![](https://img.202898.xyz/java/image-20220408175403703.png)
 
 
 重新部署项目，访问：http://localhost:8080/se2ee/hello
 
-![](https://image.ventix.top/java/image-20220408175600698.png)
+![](https://img.202898.xyz/java/image-20220408175600698.png)
 
 
 找不到jar包的异常：**JAVAEE项目中jar包必须得放置在build后的 应用根目录/WEB-INF/lib目录中**。 
@@ -119,9 +119,9 @@ Servlet5.0起全类名不再是javax开头了，而是变成了Jakarta  ，在To
 
 3. 在pom.xml文件中添加 war 打包方式
 
-![](https://image.ventix.top/java/image-20220416100121860.png)
+![](https://img.202898.xyz/java/image-20220416100121860.png)
 
-![](https://image.ventix.top/java/image-20220416095505054.png)
+![](https://img.202898.xyz/java/image-20220416095505054.png)
 
 ```xml
 
@@ -144,14 +144,14 @@ Servlet5.0起全类名不再是javax开头了，而是变成了Jakarta  ，在To
 
 IDEA2018创建JavaWeb项目：
 
-![](https://image.ventix.top/java/image-20220416101821267.png)
+![](https://img.202898.xyz/java/image-20220416101821267.png)
 
 2018版IDEA创建的项目默认不支持maven，建议使用先创建Maven项目的方式，具体参照 MavenToJavaWeb
 
 
 新版本IDEA中，可以一步到位：
 
-![](https://image.ventix.top/java/image-20220416101520444.png)
+![](https://img.202898.xyz/java/image-20220416101520444.png)
 
 :::
 
@@ -365,9 +365,9 @@ This interface defines methods to initialize a servlet, to service requests, and
 2. **Any calls from clients to the `service` method are handled.**
 3. The servlet is taken out of service, then destroyed with the `destroy` method, then garbage collected and finalized.
 
-![](https://image.ventix.top/java/image-20211031003242807.png)
+![](https://img.202898.xyz/java/image-20211031003242807.png)
 
-![](https://image.ventix.top/java/image-20211031165350044.png)
+![](https://img.202898.xyz/java/image-20211031165350044.png)
 
 <br/>
 
@@ -479,7 +479,7 @@ Caused by: java.lang.IllegalArgumentException: Invalid <url-pattern> [servletTes
 
 ```
 
-![](https://image.ventix.top/java/image-20220408195921035.png)
+![](https://img.202898.xyz/java/image-20220408195921035.png)
 
 <br/>
 
@@ -499,7 +499,7 @@ Caused by: java.lang.IllegalArgumentException: Invalid <url-pattern> [servletTes
 
 示例 （ 特殊的 `/*` ）：
 
-![](https://image.ventix.top/java/image-20220408203938810.png)
+![](https://img.202898.xyz/java/image-20220408203938810.png)
 
 值得注意的是 jsp 文件实际也是一个 servlet，Tomcat中有一个统一处理 jsp 的 Servlet
 
@@ -535,13 +535,13 @@ Caused by: java.lang.IllegalArgumentException: Invalid <url-pattern> [servletTes
 {{< hintbox type="info" title="缺省Servlet" >}}
 先看看这两个请求（毫无疑问，由于 /* 的优先级在这儿最高，结果跟上面一样）
 
-![](https://image.ventix.top/java/image-20220408205735576.png)
+![](https://img.202898.xyz/java/image-20220408205735576.png)
 
 <br/>
 
 现在 注释掉 `/*` ，再看看结果：
 
-![](https://image.ventix.top/java/image-20220408210416290.png)
+![](https://img.202898.xyz/java/image-20220408210416290.png)
 
 a.jsp 匹配了 Tomcat 提供的 `*jsp` （如果非要比较  `*.jsp` 和 `/` 的优先级，想必结果已经不言而喻了）
 
@@ -588,7 +588,7 @@ DefaultServlet 会去寻找对应的静态资源，若存在则返回对应静�
 
 参照下图：
 
-![](https://image.ventix.top/java/image-20220408212201594.png)
+![](https://img.202898.xyz/java/image-20220408212201594.png)
 {{< /hintbox >}}
 
 ### Servlet执行流程
@@ -906,7 +906,7 @@ public class HelloServlet extends HttpServlet {
 
 ```
 
-![](https://image.ventix.top/java/image-20220409171505296.png)
+![](https://img.202898.xyz/java/image-20220409171505296.png)
 
 ```
 
@@ -1064,7 +1064,7 @@ getServletContext().getRequestDispatcher("/index.jsp").forward(request, response
 
 转发和重定向的区别：
 
-![](https://image.ventix.top/java/386324416220452.png)
+![](https://img.202898.xyz/java/386324416220452.png)
 
 ```java
 protected void doPost(HttpServletRequest request, HttpServletResponse response) 
@@ -1325,7 +1325,7 @@ response.sendRedirect(path);
 
 Servlet API中定义了8个监听器接口，可以用于监听ServletContext、HttpSession和ServletRequest对象的生命周期事件，以及这些对象的属性改变事件
 
-![](https://image.ventix.top/java/image-20211101171958362.png)
+![](https://img.202898.xyz/java/image-20211101171958362.png)
 
 ```java
 @WebListener 
@@ -1433,7 +1433,7 @@ public class LoginFilter implements Filter {
 
 上传文件需要设置 ` enctype="multipart/form-data" ` ，如果不设置呢？会怎么样呢？ 参考下图抓包结果：
 
-![](https://image.ventix.top/java/image-20220412142719112.png)
+![](https://img.202898.xyz/java/image-20220412142719112.png)
 
 结论：如果不设置 ` enctype="multipart/form-data" ` ，那么文件只会被当做一个普通参数（值为文件名）
 
@@ -1443,7 +1443,7 @@ public class LoginFilter implements Filter {
 
 下面加上 ` enctype = "multipart/form-data"` , 再抓包看看：
 
-![](https://image.ventix.top/java/image-20220412145009564.png)
+![](https://img.202898.xyz/java/image-20220412145009564.png)
 
 可以看到：文件倒是能上传了，但是多了一些 Boundary 的东西，包括普通表单项也是如此，
 
@@ -1471,7 +1471,7 @@ Commons-FileUpload组件是Apache组织jakarta-commons项目组下的一个小�
 
 <br>
 
-![](https://image.ventix.top/java/image-20220413085811828.png)
+![](https://img.202898.xyz/java/image-20220413085811828.png)
 
 ```java
 
@@ -1600,11 +1600,11 @@ JavaEE项目中通过fileupload新上传的图片文件要等至少5秒以后才
 
 <br>
 
-![](https://image.ventix.top/java/image-20220413110945753.png)
+![](https://img.202898.xyz/java/image-20220413110945753.png)
 
 <br>
 
-![](https://image.ventix.top/java/image-20220413100126581.png)
+![](https://img.202898.xyz/java/image-20220413100126581.png)
 
 <br>
 
@@ -1907,11 +1907,11 @@ public class UserServlet extends HttpServlet {
 
 <br/>
 
-![](https://image.ventix.top/java/image-20220412222936502.png)
+![](https://img.202898.xyz/java/image-20220412222936502.png)
 
 <br>
 
-![](https://image.ventix.top/java/image-20220412223016441.png)
+![](https://img.202898.xyz/java/image-20220412223016441.png)
 
 
 

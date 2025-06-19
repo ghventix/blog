@@ -228,7 +228,7 @@ Java I/O包主要位于`java.io`和`java.nio`包中，其中：
 {{< /hintbox >}}
 下面看一下使用缓存I/O从磁盘文件读取数据并发送到网络上的过程：
 
-![](https://image.ventix.top/java/send_file_by_io.png)
+![](https://img.202898.xyz/java/send_file_by_io.png)
 
 Linux在2.1版本中引入了 ==`sendfile`== 函数，可以实现将数据从一个文件描述符传输到另外一个文件描述符。减少了一次数据从内核缓冲区拷贝到用户缓冲区的过程，可以直接将内核缓冲区的数据拷贝到socket缓冲区。
 

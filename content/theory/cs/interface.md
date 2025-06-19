@@ -134,7 +134,7 @@ summary: 网络接口层（Network Interface Layer）负责处理硬件细节和
 
 现代家庭网络通常由 **光纤宽带 + 以太网（网线）+ Wi-Fi** 组成
 
-![](https://image.ventix.top/img02/20220207145759466.png)
+![](https://img.202898.xyz/img02/20220207145759466.png)
 
 同样涉及**数字信号和模拟信号的转换**：
 
@@ -327,7 +327,7 @@ PPP协议是早期互联网接入技术的重要组成部分。主要用于 拨�
 
 MAC 地址（Media Access Control Address）：是设备在局域网（LAN）中的唯一标识，由 **48 位（6 字节）** 的十六进制数表示，前 24 位（厂商标识 OUI） 和 后 24 位（设备标识 NIC） 组成
 
-![](https://image.ventix.top/img02/20220207191832171.png)
+![](https://img.202898.xyz/img02/20220207191832171.png)
 
 
 如何查询电脑的MAC地址：
@@ -362,7 +362,7 @@ MAC 帧（Media Access Control Frame）是数据链路层中用于在物理介�
 
 MAC 帧定义了数据如何在网络中从一个设备传输到另一个设备。使用 `Wireshark` 或其他类似的网络协议分析器查看捕获的数据包时，看到的MAC帧将直接以目的MAC地址开头，不会包含 **前导码（Preamble）** 和 **帧开始定界符（Start Frame Delimiter, SFD）**
 
-![](https://image.ventix.top/img02/20220207193011791.png)
+![](https://img.202898.xyz/img02/20220207193011791.png)
 
 1. **前导码(Preamble)**: 7字节， 由交替的`1`和`0`组成，主要用于同步发送端和接收端的时钟频率，使得双方能够在正确的时刻采样信号
 

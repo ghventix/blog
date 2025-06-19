@@ -591,7 +591,7 @@ public class Demo {
 // 看看运行结果，差距极大
 ```
 
-![](https://image.ventix.top/java/image-20220312203616197.png)
+![](https://img.202898.xyz/java/image-20220312203616197.png)
 
 <br/>
 
@@ -627,7 +627,7 @@ public static void main(String[] args) {
 }
 ```
 
-<img src="https://image.ventix.top/java/image-20211013001617925.png" alt="image-20211013001617925" style="zoom: 67%;" />
+<img src="https://img.202898.xyz/java/image-20211013001617925.png" alt="image-20211013001617925" style="zoom: 67%;" />
 
 上例中的对象创建解释：
 

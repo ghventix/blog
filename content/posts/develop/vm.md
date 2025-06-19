@@ -23,7 +23,7 @@ VMnet1：这是VMware用于虚拟 `Host-Only` （仅主机）网络下的虚拟�
 
 VMnet8：这是VMware用于虚拟 `NAT网络` 下的虚拟交换机;
 {{< /hintbox >}}
-![](https://image.ventix.top/img02/20220122173703373.png)
+![](https://img.202898.xyz/img02/20220122173703373.png)
 
 
 在主机的`网络连接`里面可以看到多了两块 **网卡** ：
@@ -45,7 +45,7 @@ vmware为我们提供了三种网络工作模式，它们分别是：Bridged(桥
 {{< hintbox type="tips" title="Bridged(桥接模式)配置静态IP" >}}
 1. 在VM的虚拟机 `设置` --> `网络适配器` 将网络连接模式选择为桥接模式
     并确保 `编辑` --> `虚拟网络编辑器` 中将桥接 `VMnet0` 桥接至主机中的正确网卡
-    ![](https://image.ventix.top/img02/20220122211601570.png)
+    ![](https://img.202898.xyz/img02/20220122211601570.png)
 2. 先通过 `ipconfig` 查看宿主机的网络信息（因为桥接模式虚拟机与宿主机在同一网段下）
     ```bash
    连接特定的 DNS 后缀 . . . . . . . :
@@ -114,7 +114,7 @@ NAT模式下虚拟机IP可能会变，我们可以通过设置静态 IP ，这�
 
 VMware 点击 编辑 ——> 虚拟网络编辑器 (如图：)
 
-![](https://image.ventix.top/img01/202101101724339.png)
+![](https://img.202898.xyz/img01/202101101724339.png)
 
 注意图中的 NETMASH 有误，应该是 `NETMASK`，该选项也可以配置为：`PREFIX=24`
 
@@ -314,7 +314,7 @@ vagrant version
 
 - 配置vagrant (虚拟机镜像文件存储目录，默认为：C:\Users\用户名\.vagrant.d)  —— `VAGRANT_HOME`
 
-![](https://image.ventix.top/img01/202101101726397.png)
+![](https://img.202898.xyz/img01/202101101726397.png)
 
 <br/>
 
@@ -382,7 +382,7 @@ config.vm.network "private_network", ip: "192.168.56.10"
 ipconfig
 ```
 
-![](https://image.ventix.top/img01/202101101727590.png)
+![](https://img.202898.xyz/img01/202101101727590.png)
 
 ```shell
 

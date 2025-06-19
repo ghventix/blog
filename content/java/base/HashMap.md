@@ -11,7 +11,7 @@ summary: "HashMap底层原理和源码剖析：数组 + 链表 + 红黑树"
 
 ==数组 + 链表 + 红黑树==   （jdk1.8之前没有红黑树结构，只是简单的 数组 + 链表 ）
 
-![](https://image.ventix.top/java/image-20220310170842726.png)
+![](https://img.202898.xyz/java/image-20220310170842726.png)
 
 Java 8对HashMap的实现进行了优化，在哈希冲突比较严重的情况下，即大量元素映射到同一个链表的情况下（具体是至少已保存8个元素，且总的键值对个数至少是64）, Java 8会将该链表转换为一个红黑树，以提高查询的效率
 
@@ -189,7 +189,7 @@ HashMap是如何把一个键值对（key-value）保存起来的？
     - 若是红黑树，则调用 putTreeVal() 方法
 ```
 
-![](https://image.ventix.top/java/HashMap-putVal方法.png)
+![](https://img.202898.xyz/java/HashMap-putVal方法.png)
 
 ```java
 // 参照上述步骤进行源码解读

@@ -393,7 +393,7 @@ Java 泛型（generics）是 JDK 5 中引入的一个新特性, 泛型提供了�
 
 ### 异常和错误
 
-![](https://image.ventix.top/java/image-20211009131219704.png)
+![](https://img.202898.xyz/java/image-20211009131219704.png)
 
 1. **Java 中 Exception 和 Error 有什么区别？**
    - `Exception` 表示程序可以捕获和处理的异常情况，

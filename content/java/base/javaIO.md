@@ -15,7 +15,7 @@ Java中所有数据都是使用流读写的, 流是一组有序的数据序列�
 
 - 按照流的方向主要分为：输入（Input）流和输出（Output）流两种
 
-  ![](https://image.ventix.top/java/image-20220217210243271.png)
+  ![](https://img.202898.xyz/java/image-20220217210243271.png)
 
 - 数据流按照数据单位的不同分为：字节流、字符流
 
@@ -33,7 +33,7 @@ Java中所有数据都是使用流读写的, 流是一组有序的数据序列�
 
 **常用的IO流实现类**：
 
-![](https://image.ventix.top/java/image-20211018023119385.png)
+![](https://img.202898.xyz/java/image-20211018023119385.png)
 
 
 
@@ -89,7 +89,7 @@ public class OutputStreamDemo {
 }
 ```
 
-{{< hintbox type="info" title="两种输出换行符" >}}
+{{< hintbox type="warning" title="两种输出换行符" >}}
 - `System.lineSeparator() ` 根据不同的操作系统使用对应的换行符
 
 - 各个操作系统的换行符不同 win: `\r\n` ，  mac: `\r` ,   linux: `\n` ，直接使用 `\r\n` 即可三个平台都生效
@@ -152,7 +152,7 @@ public class FileInputStreamDemo {
 }
 ```
 
-![](https://image.ventix.top/java/image-20220218132819531.png)
+![](https://img.202898.xyz/java/image-20220218132819531.png)
 
 
 
@@ -262,7 +262,7 @@ Java字符流的核心类位于`java.io`包中，主要包括Reader，Writer两�
 - **转换流**：为了桥接字节流和字符流，Java提供了`InputStreamReader`和`OutputStreamWriter`，可以将字节流转换为字符流，并指定字符编码。
 
 
-![](https://image.ventix.top/java/image-20220218162134606.png)
+![](https://img.202898.xyz/java/image-20220218162134606.png)
 
 字符流在处理文本数据时提供了更为方便和高效的操作方式，特别是在需要考虑字符编码和文本格式的场景下。
 
@@ -554,7 +554,7 @@ public class BufferedReaderDemo {
 
 缓冲字节流和字符流都使用了缓冲区，详细如下：
 
-![](https://image.ventix.top/java/image-20220219135347553.png)
+![](https://img.202898.xyz/java/image-20220219135347553.png)
 
 【注】flush方法的使用说明：
 
@@ -577,7 +577,7 @@ public class BufferedReaderDemo {
 
 数据流用于处理基本Java数据类型（如int、double、char等）的读取和写入操作。`DataInputStream`和`DataOutputStream`这两个类提供了与机器无关的方式来进行数据的序列化和反序列化，使得数据可以在不同平台间传输时保持一致性和可读性。
 
-![](https://image.ventix.top/java/image-20220219150027978.png)
+![](https://img.202898.xyz/java/image-20220219150027978.png)
 
 - DataOutputStream
 
@@ -651,7 +651,7 @@ public class BufferedReaderDemo {
   }
   ```
 {{< /hintbox >}}
-![](https://image.ventix.top/java/image-20220219145224024.png)
+![](https://img.202898.xyz/java/image-20220219145224024.png)
 
 - **ObjectOutputStream**
 
@@ -737,7 +737,7 @@ public class Student implements Serializable{
 
 Java中的打印流（`PrintStream`和`PrintWriter`）分别是`OutputStream`和`Writer`类的子类，分别为处理字节输出和字符输出提供了更高级别的抽象。它们简化了数据的输出操作，特别是对于文本数据，支持直接打印各种数据类型而无需进行类型转换，是进行文本输出的便利工具。
 
-![](https://image.ventix.top/java/image-20220219145810616.png)
+![](https://img.202898.xyz/java/image-20220219145810616.png)
 
 
 {{< hintbox type="info" title="打印流的特点" >}}
@@ -1072,7 +1072,7 @@ public class RandomAccessFileDemo {
 }
 ```
 
-![](https://image.ventix.top/java/image-20220222085601424.png)
+![](https://img.202898.xyz/java/image-20220222085601424.png)
 
 
 
@@ -1165,7 +1165,7 @@ public class FileDemo {
 }
 ```
 
-![](https://image.ventix.top/java/image-20220217202032863.png)
+![](https://img.202898.xyz/java/image-20220217202032863.png)
 
 
 

@@ -837,7 +837,7 @@ public class SortDemo {
 }
 ```
 
-![](https://image.ventix.top/java/image-20220212154115918.png)
+![](https://img.202898.xyz/java/image-20220212154115918.png)
 
 
 上述代码展示了从传统的匿名内部类实现`Comparator`到使用Lambda表达式的过渡。不过，自从Java 8引入了Stream API，我们可以采用更简洁的方式来实现排序。下面是改进后的代码示例：

@@ -139,13 +139,13 @@ java.util.logging.ConsoleHandler.encoding = GBK  （UTF-8）
 
 <br>
 
-![](https://image.ventix.top/java/image-20220407211249850.png)
+![](https://img.202898.xyz/java/image-20220407211249850.png)
 
 如图，Tomcat原本就包含了一些 项目， 例如 examples目录 就是代表一个 项目（或者说应用）
 
 <br>
 
-![](https://image.ventix.top/java/image-20220407211847918.png)
+![](https://img.202898.xyz/java/image-20220407211847918.png)
 
 <br>
 
@@ -190,7 +190,7 @@ java.util.logging.ConsoleHandler.encoding = GBK  （UTF-8）
 
 <br>
 
-![](https://image.ventix.top/java/QQ20220407195734-16493383899362.png)
+![](https://img.202898.xyz/java/QQ20220407195734-16493383899362.png)
 
 <br>
 
@@ -211,7 +211,7 @@ java.util.logging.ConsoleHandler.encoding = GBK  （UTF-8）
 ```
 ~~~
 
-![](https://image.ventix.top/java/QQ20220407195338-16493383807361.png)
+![](https://img.202898.xyz/java/QQ20220407195338-16493383807361.png)
 
 
 
@@ -336,7 +336,7 @@ java.util.logging.ConsoleHandler.encoding = GBK  （UTF-8）
 
 <br/>
 
-![](https://image.ventix.top/java/image-20220408221824913.png)
+![](https://img.202898.xyz/java/image-20220408221824913.png)
 
 
 
@@ -365,7 +365,7 @@ servlet接口和Servlet容器这一整套内容叫作Servlet规范。
 
 ```
 
-![](https://image.ventix.top/java/image-20220412084942012.png)
+![](https://img.202898.xyz/java/image-20220412084942012.png)
 
 Tomcat 设计了两个核心组件连接器(Connector)和容器(Container)来完成Tomcat 的两大核心功能。
 
@@ -398,7 +398,7 @@ Coyote 是Tomcat 中连接器的组件名称，是对外的接口。客户端通
 
 <br>
 
-![](https://image.ventix.top/java/image-20220412093229140.png)
+![](https://img.202898.xyz/java/image-20220412093229140.png)
 
 <br>
 
@@ -425,7 +425,7 @@ Tomcat是一个由一系列可配置的组件构成的Web容器，而Catalina是
 
 比如︰通过Coyote模块提供链接通信，Jasper模块提供JSP引擎，Naming提供JNDI服务，Juli提供日志服务。
 
-![](https://image.ventix.top/java/image-20220412094032906.png)
+![](https://img.202898.xyz/java/image-20220412094032906.png)
 
 
 
@@ -435,7 +435,7 @@ Tomcat是一个由一系列可配置的组件构成的Web容器，而Catalina是
 
 **Servlet容器Catalina的结构**：
 
-![](https://image.ventix.top/java/image-20220421101830928.png)
+![](https://img.202898.xyz/java/image-20220421101830928.png)
 
 一般可以认为整个Tomcat就是一个Catalina实例，Tomcat启动的时候会初始化这个实例，Catalina实例通过加载server.xml完成其他实例的创建，创建并管理（1个）Server，Server创建并管理多个服务，每个服务又可以有多个Connector和一个Container。
 
@@ -623,7 +623,7 @@ sourceCode下载 地址为：https://tomcat.apache.org/download-80.cgi
 
 2. 配置启动类、添加一些VM运行参数。主要是构建项目的目标路径 catalina-home相关内容
 
-![](https://image.ventix.top/java/image-20220421194737923.png)
+![](https://img.202898.xyz/java/image-20220421194737923.png)
 
 ```bash
 
@@ -655,7 +655,7 @@ context.addServletContainerInitializer(new JasperInitializer(), null);
 
 ```
 
-![](https://image.ventix.top/java/image-20220421194951023.png)
+![](https://img.202898.xyz/java/image-20220421194951023.png)
 
 <br>
 

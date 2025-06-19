@@ -155,7 +155,7 @@ Parallel Scavenge 使用标记-复制算法，Parallel Old 使用标记-整理�
 
 从JDK 1.8开始，永久代被元空间（Metaspace）取代，元空间使用的是本机内存而不是堆内存。因此，堆内存划分变为：年轻代（Young Generation）和老年代（Old Generation）
 
-![堆内存划分](https://image.ventix.top/java/image-20220216221349177.png)
+![堆内存划分](https://img.202898.xyz/java/image-20220216221349177.png)
 
 
 {{< hintbox type="info" title="Heap" >}}

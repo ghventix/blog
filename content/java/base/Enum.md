@@ -55,7 +55,7 @@ public class WeekdayEnumTest {
 }
 ```
 
-![](https://image.ventix.top/java/image-20211105224800254.png)
+![](https://img.202898.xyz/java/image-20211105224800254.png)
 
 当你调用枚举常量的`toString()`方法时，它会返回枚举常量的名字（即你在定义枚举时所写的字符串，全部大写且单词间用下划线连接）, 如果不重写 `toString()` 方法，那么即使在带有构造方法和附加属性的枚举类中，它仍然会返回枚举常量的名称。
 

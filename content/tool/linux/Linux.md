@@ -175,7 +175,7 @@ stat a.txt
 
 touch命令有两个功能：一是创建新的空文件；二是改变已有文件的时间戳属性。
 
-![](https://image.ventix.top/img01/202101101730679.png)
+![](https://img.202898.xyz/img01/202101101730679.png)
 
 ```shell
 touch a.txt b.txt          # 创建多个文件
@@ -203,7 +203,7 @@ cp -r dir1 dir4  # 等同于 cp -r dir1 dir4/ 或 cp -r dir1/ dir4
 cp -r dir2/. dir4
 ```
 
-![](https://image.ventix.top/img01/202101101733552.png)
+![](https://img.202898.xyz/img01/202101101733552.png)
 
 
 
@@ -238,7 +238,7 @@ rm -rf ./kubernetes/dashboard        # 删除dashboard整个目录(包括内部�
 rm -rf ./kubernetes/dashboard/
 ```
 
-![](https://image.ventix.top/img01/202101101734001.png)
+![](https://img.202898.xyz/img01/202101101734001.png)
 
 
 
@@ -299,7 +299,7 @@ gunzip file.txt.gz  # 解压 file.txt.gz，恢复为 file.txt
 
 Linux里面，任何一个文件都具有『`User`, `Group`及`Others`』三种身份的权限
 
-![](https://image.ventix.top/img01/202101101735327.png)
+![](https://img.202898.xyz/img01/202101101735327.png)
 
 `rwx`这三个参数对文件和目录的意义是不同的，如下：
 

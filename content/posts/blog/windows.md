@@ -363,7 +363,7 @@ brightWhite ： 目录箭头左边和中间的提示文字。
 winget install JanDeDobbeleer.OhMyPosh -s winget
 ```
 
-![](https://image.ventix.top/img01/202101101748981.png)
+![](https://img.202898.xyz/img01/202101101748981.png)
 
 <br/>
 
@@ -542,7 +542,7 @@ powershell中输入以下命令，根据提示设置密钥保存路径、密钥�
 ```bash
 ssh-keygen -t rsa
 ```
-![](https://image.ventix.top/img01/202101101750804.png)
+![](https://img.202898.xyz/img01/202101101750804.png)
 
 **第二步 在远程主机安装公钥**：
 
@@ -559,7 +559,7 @@ sftp> exit
 ```
 比如这里就需要在远程主机的家目录 先创建 `.ssh` 目录才能上传 ：`mkdir -m 700 ~/.ssh `
 
-![](https://image.ventix.top/img01/202101101750738.png)
+![](https://img.202898.xyz/img01/202101101750738.png)
 
 **连接到远程主机，修改密钥及所在文件夹权限**
 ```bash

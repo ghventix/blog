@@ -229,7 +229,7 @@ Byte 4: 水平滚轮（int8，可选）
 
 下图是 Windows下USB HID设备（键鼠）报文流动路径：
 
-![](https://image.ventix.top/img02/20230407221113827.png)
+![](https://img.202898.xyz/img02/20230407221113827.png)
 
 Windows 下 USB HID 数据流动路径
 
@@ -450,7 +450,7 @@ USB功能设备（Function Device）提供具体功能（如存储、输入、�
   - 带指纹识别的键盘（HID + Biometric）。
 - **驱动加载**：主机为每个 Interface 加载独立驱动。
 
-![](https://image.ventix.top/img02/20250415140601710.png)
+![](https://img.202898.xyz/img02/20250415140601710.png)
 
 ---
 
@@ -642,7 +642,7 @@ USB 设备插入主机后，主机通过 **枚举（Enumeration）** 过程识�
 
 要使用Wireshark+USBPcap抓包，安装Wireshark时要手动勾选USBPcap才能使用，安装重启后打开Wireshark会出现USBPcap选项：
 
-![](https://image.ventix.top/img02/20250411140029217.png)
+![](https://img.202898.xyz/img02/20250411140029217.png)
 
 可能会出现多个USBPcap接口（如USBPcap1~USBPcap4），这是因为当电脑中存在多个USB根集线器（Root Hub）时，每个根集线器会对应一个独立的USBPcap接口。
 
@@ -652,7 +652,7 @@ USB 设备插入主机后，主机通过 **枚举（Enumeration）** 过程识�
 
 Wireshark抓取USB数据包示例及各个字段的含义：
 
-![](https://image.ventix.top/img02/20250411142853187.png)
+![](https://img.202898.xyz/img02/20250411142853187.png)
 
 | 字段名        | 含义                                                         |
 |---------------|--------------------------------------------------------------|

@@ -162,7 +162,7 @@ System.out.println(user);
 
 <br/>
 
-![](https://image.ventix.top/java/image-20220328142420298.png)
+![](https://img.202898.xyz/java/image-20220328142420298.png)
 
 
 
@@ -189,7 +189,7 @@ System.out.println(user);
 
 创建mapper接口（注意接口与xml配置文件的对应关系，如下图所示：）
 
-![](https://image.ventix.top/java/image-20220328153000252.png)
+![](https://img.202898.xyz/java/image-20220328153000252.png)
 
 <br/>
 
@@ -262,7 +262,7 @@ public void testSelectByProxy() throws IOException {
   <properties resource="jdbc.properties"/>
   ```
 
-  ![](https://image.ventix.top/java/image-20220329090047702.png)
+  ![](https://img.202898.xyz/java/image-20220329090047702.png)
 
 <br/>
 
@@ -556,7 +556,7 @@ Mybatis的一级缓存默认是开启的，也没有提供开关给用户关闭�
 
 二级缓存是一个<span style='color:red;font-size:文字大小;font-family:字体;'>**namespace级别**</span>的缓存。意思就是每一个Mapper.xml配置文件，都可以开启自己的缓存。
 
-![](https://image.ventix.top/java/image-20220331211827277.png)
+![](https://img.202898.xyz/java/image-20220331211827277.png)
 
 <br/>
 
@@ -571,17 +571,17 @@ Mybatis的一级缓存默认是开启的，也没有提供开关给用户关闭�
 
 - 需要打开具体的Mapper.xml 配置文件的缓存开关
 
-  ![](https://image.ventix.top/java/image-20220331155958577.png)
+  ![](https://img.202898.xyz/java/image-20220331155958577.png)
 
 - 查询涉及到的实例对象，需要实现序列化接口
 
-  ![](https://image.ventix.top/java/image-20220331161218301.png)
+  ![](https://img.202898.xyz/java/image-20220331161218301.png)
 
 
 
 ​	如何开启呢？
 
-![](https://image.ventix.top/java/image-20220331161307273.png)
+![](https://img.202898.xyz/java/image-20220331161307273.png)
 
 
 
@@ -603,7 +603,7 @@ Mybatis的一级缓存和二级缓存在工作中用不用呢？ 现在的情况
 
 - Redis
 
-![](https://image.ventix.top/java/image-20220331162653277.png)
+![](https://img.202898.xyz/java/image-20220331162653277.png)
 
 
 
@@ -1287,11 +1287,11 @@ public void testInsertOrderBatch(){
 
 ### 1. 一对一查询
 
-![](https://image.ventix.top/java/image-20220330154112463.png)
+![](https://img.202898.xyz/java/image-20220330154112463.png)
 
 <br/>
 
-![](https://image.ventix.top/java/image-20220330154913251.png)
+![](https://img.202898.xyz/java/image-20220330154913251.png)
 
 <br/>
 
@@ -1407,7 +1407,7 @@ public class GoodsMapperTest {
 
 ### 2. 一对多查询
 
-![](https://image.ventix.top/java/image-20220330192058797.png)
+![](https://img.202898.xyz/java/image-20220330192058797.png)
 
 <br/>
 
@@ -1500,7 +1500,7 @@ public void testSelectUserVOById(){
 
 ### 3. 多对多查询
 
-![](https://image.ventix.top/java/image-20220330201309679.png)
+![](https://img.202898.xyz/java/image-20220330201309679.png)
 
 <br/>
 
@@ -1702,7 +1702,7 @@ Mybatis有很多类似的插件，这些插件的功能大同小异。
 
 文件模板设置步骤：
 
-![](https://image.ventix.top/java/image-20220329155905784.png)
+![](https://img.202898.xyz/java/image-20220329155905784.png)
 
 
 
@@ -1714,7 +1714,7 @@ Mybatis有很多类似的插件，这些插件的功能大同小异。
 
 具体问题描述：mybatis开启日志时，IDEA控制台会输出一些多余的干扰信息以及乱码，如下：
 
-![](https://image.ventix.top/java/image-20220329144640587.png)
+![](https://img.202898.xyz/java/image-20220329144640587.png)
 
 <br/>
 

@@ -49,7 +49,7 @@ MySQL 是最流行的关系型数据库软件之一，由于其体积小、速�
 
 MySQL从最初的1.0、3.1到后来的8.0，发生了各种各样的变化。
 
-![](https://image.ventix.top/img02/20220114231545605.png)
+![](https://img.202898.xyz/img02/20220114231545605.png)
 
 - 被Oracle收购后，MySQL的版本演化出了多个分支，除了需要付费的MySQL企业版本，还有很多MySQL社区版本。
 - 还有一条分支非常流行的开源分支版本叫Percona Server，它是MySQL的技术支持公司Percona推出的，也是在实际工作中经常碰到的。Percona Server在MySQL官方版本的基础上做了一些补丁和优化，同时推出了一些工具。
@@ -73,11 +73,11 @@ MySQL从最初的1.0、3.1到后来的8.0，发生了各种各样的变化。
 
     - 对于V1.0和V2.0遇到写入瓶颈和存储瓶颈时，可以通过水平拆分来解决，水平拆分和垂直拆分有较大区别，垂直拆分拆完的结果，每一个实例都是拥有全部数据的，而水平拆分之后，任何实例都只有全量的1/n的数据。
     - 水平拆分后数据如何路由成为一个关键问题， 一般可以采用范围拆分，List拆分、Hash拆分等。如何保持数据的一致性也是个难题。
-    ![](https://image.ventix.top/img02/20220114233526259.png)
+    ![](https://img.202898.xyz/img02/20220114233526259.png)
 
 - 架构V4.0 - 云数据库
     对于数据存储的MySQL来说，如何让其成为一个saas（Software as a Service）是关键点。
-    ![](https://image.ventix.top/img02/20220114233547664.png)
+    ![](https://img.202898.xyz/img02/20220114233547664.png)
     MySQL作为一个saas服务，服务提供商负责解决可配置性，可扩展性，多用户存储结构设计等问题
 
 ## MySQL安装和配置
@@ -87,7 +87,7 @@ MySQL是一个C/S架构的软件，我们安装的MySQL 是服务端。
 {{< tab titles="Windows平台,WSL2-Ubuntu,Linux手动安装,Linux平台-RPM" active="1" >}}
 下载MySQL：https://dev.mysql.com/downloads/mysql/
 
-![](https://image.ventix.top/java/image-20220318112150056.png)
+![](https://img.202898.xyz/java/image-20220318112150056.png)
 
 Windows平台下的安装步骤:
 
@@ -179,7 +179,7 @@ sudo usermod -d /var/lib/mysql/ mysql    # 修改用户的主目录
 
 下为Linux通用版本下载选项（Windows类似）：
 
-![](https://image.ventix.top/java/image-20220318084801233.png)
+![](https://img.202898.xyz/java/image-20220318084801233.png)
 
 
 Linux平台手动安装MySql:

@@ -220,7 +220,7 @@ Spring要管理事务，必然要使用平台事务管理器（帮我们开启�
 
 此接口定义了事务控制的核心标准，在实际开发过程中可能有若干种数据库操作事务控制会实现此接口，这样就可以被Spring进行统一管理
 
-![](https://image.ventix.top/java/image-20220428211852285.png)
+![](https://img.202898.xyz/java/image-20220428211852285.png)
 
 HibernateTransactionManager → Hibernate( ssh → ssm)
 

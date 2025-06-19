@@ -25,7 +25,7 @@ Java 5中引入了Executor框架，其内部使用了线程池机制，它在jav
 
   this逃逸问题——如果我们在构造器中启动一个线程，因为另一个任务可能会在构造器结束之前开始执行，此时可能会访问到初始化了一半的对象
 
-<img src="https://image.ventix.top/java/image-20211019165336109.png" alt="image-20211019165336109" style="zoom:50%;" />
+<img src="https://img.202898.xyz/java/image-20211019165336109.png" alt="image-20211019165336109" style="zoom:50%;" />
 
 **Executor 、 ExecutorService**：
 
@@ -117,7 +117,7 @@ public class CachedThreadPoolDemo {
 }
 ```
 
-![](https://image.ventix.top/java/image-20220224084847444.png)
+![](https://img.202898.xyz/java/image-20220224084847444.png)
 
 
 {{< hintbox type="info" title="可缓存线程池的使用场景和弊端" >}}
@@ -181,7 +181,7 @@ public class FixedThreadPoolDemo {
 }
 ```
 
-![](https://image.ventix.top/java/image-20220224083333946.png)
+![](https://img.202898.xyz/java/image-20220224083333946.png)
 
 
 {{< hintbox type="info" title="定长线程池的使用场景和弊端" >}}
@@ -245,7 +245,7 @@ public class SingleThreadExecutorDemo {
 }
 ```
 
-![](https://image.ventix.top/java/image-20220224083833100.png)
+![](https://img.202898.xyz/java/image-20220224083833100.png)
 
 {{< hintbox type="info" title="单线程线程池的使用场景和弊端" >}}
 #### 使用场景

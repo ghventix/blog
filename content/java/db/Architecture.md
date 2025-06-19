@@ -17,7 +17,7 @@ MySQL Server架构自顶向下大致可以分网络连接层、服务层、存�
 
 - **File System**：该层负责将数据库的数据和日志存储在文件系统之上，并完成与存储引擎的交互，是文件的物理存储层。主要包含日志文件，数据文件，配置文件，pid 文件，socket 文件等。
 
-![](https://image.ventix.top/img02/mysql-architecture.png)
+![](https://img.202898.xyz/img02/mysql-architecture.png)
 
 
 
@@ -113,7 +113,7 @@ show variables like '%innodb_page_size%'; # 查看page页大小
 {{< /hintbox >}}
 缓冲池作为一个列表进行管理，使用了一种变体的 LRU 算法 -->[a variation of the LRU algorithm](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html)
 
-![](https://image.ventix.top/img02/20220118130345103.png)
+![](https://img.202898.xyz/img02/20220118130345103.png)
 
 加入元素时并不是从表头插入，而是从中间`midpoint`位置插入，如果数据很快被访问，那么page就会向new列表头部移动，如果数据没有被访问，会逐步向old尾部移动，等待淘汰。
 
@@ -169,7 +169,7 @@ Adaptive Hash Index：自适应哈希索引，用于优化对BP数据的查询�
 
 Select执行流程: 一条SQL查询语句是如何执行的？
 
-![](https://image.ventix.top/img02/20220115174918720.png)
+![](https://img.202898.xyz/img02/20220115174918720.png)
 
 查询执行引擎负责执行 SQL 语句，查询执行引擎会根据 SQL 语句中表的存储引擎类型，以及对应的API接口与底层存储引擎缓存或者物理文件的交互，得到查询结果并返回给客户端。
 
@@ -411,7 +411,7 @@ Redo Log 是物理增量日志，核心在于持久性、性能优化和崩溃�
 - **日志条目结构：** 包括事务 ID、数据页编号、页偏移量、修改内容等信息。
 - **文件组成：** Redo Log 由多个日志文件组成（如 `ib_logfile0`、`ib_logfile1`，默认为 2 个, 位于 MySQL 数据目录中），以环形方式写入
 
-![](https://image.ventix.top/img02/20220117040655928.png)
+![](https://img.202898.xyz/img02/20220117040655928.png)
 
 - write pos（写入位置）表示当前日志写入的位置。随着事务执行，write pos 向前移动。
 - 只有对应日志刷入数据文件（即数据页写入磁盘）后，checkpoint 才能推进。

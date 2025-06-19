@@ -467,7 +467,7 @@ public class CallableDemo {
 
 五种状态线程在各种状态之间转换（这只是帮助理解的状态模型，并非真正的java线程状态）：
 
-![](https://image.ventix.top/java/image-20220223201814461.png)
+![](https://img.202898.xyz/java/image-20220223201814461.png)
 
 
 六种状态的划分更细致，特别是区分了`等待状态`和`超时等待状态`
@@ -535,7 +535,7 @@ public enum State {
 2. **可运行（Runnable）**:
     Java把 `Ready（就绪）`和`Running（执行）`两种状态合并为一种状态：`RUNNABLE（可执行）`状态。当Java线程的Thread实例的start()方法被调用后，操作系统中的对应线程进入的并不是运行状态，而是就绪状态，而Java线程并没有这个就绪状态。JVM的线程状态与其幕后的操作系统线程状态之间的转换关系简化后如图：
 
-  ![](https://image.ventix.top/java/image-20220223212210867.png)
+  ![](https://img.202898.xyz/java/image-20220223212210867.png)
 
 {{< hintbox type="info" title="线程进入就绪状态（Runnable）的条件" >}}
 1. **线程创建后调用`start()`方法**：当使用`new`关键字创建一个线程对象后，调用该线程的`start()`方法，线程将从新建状态进入就绪状态。
@@ -562,7 +562,7 @@ public enum State {
    - `LockSupport.park()`：除非收到许可，否则一直等待。
         对应的唤醒方式为：`LockSupport.unpark(Thread)`
 
-![](https://image.ventix.top/java/image-20220223210052497.png)
+![](https://img.202898.xyz/java/image-20220223210052497.png)
 
 5. **超时等待（Timed Waiting）**:
    与等待状态相似，但线程在指定的时间后会自动返回到可运行状态，无论是否收到了预期的通知或事件。进入此状态的方法包括但不限于：
@@ -637,7 +637,7 @@ public enum State {
   }
   ```
 
-  ![](https://image.ventix.top/java/image-20211019020845359.png)
+  ![](https://img.202898.xyz/java/image-20211019020845359.png)
 
   
 
@@ -1153,7 +1153,7 @@ public class DaemonDemo {
 }
 ```
 
-![](https://image.ventix.top/java/image-20211019023243206.png)
+![](https://img.202898.xyz/java/image-20211019023243206.png)
 
 
 {{< hintbox type="info" title="使用守护线程的注意事项" >}}

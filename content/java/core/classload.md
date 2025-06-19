@@ -20,7 +20,7 @@ summary: 类加载机制和过程，类加载器，双亲委派模型，模块�
 
 一个类型从被加载到虚拟机内存中开始，到卸载出内存为止，它的整个生命周期将会经历加载（Loading）、验证（Verification）、准备（Preparation）、解析（Resolution）、初始化（Initialization）、使用（Using）和卸载（Unloading）七个阶段，其中验证、准备、解析三个部分统称为连接（Linking）。这七个阶段的发生顺序如图所示：
 
-![](https://image.ventix.top/java/image-20220227162728247.png)
+![](https://img.202898.xyz/java/image-20220227162728247.png)
 
 
 

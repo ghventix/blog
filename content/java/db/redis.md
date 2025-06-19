@@ -43,7 +43,7 @@ make && make install
 
 如果是普通 (非root用户) 应该会报下面错误:
 
-![](https://image.ventix.top/java/image-20220402194342248.png)
+![](https://img.202898.xyz/java/image-20220402194342248.png)
 
 
 这时需要手动复制一些文件到指定目录
@@ -70,7 +70,7 @@ cd /usr/local/redis
 
 启动客户端连接试试：
 
-![](https://image.ventix.top/java/image-20220402202046595.png)
+![](https://img.202898.xyz/java/image-20220402202046595.png)
 
 ```shell
 
@@ -297,7 +297,7 @@ RDB是将内存中数据的快照（指定的时间间隔存储数据集的时�
 
 AOF则是通过日志记录Redis内的所有操作。redis服务重启时通过这些操作重建原始数据集
 
-<img src="https://image.ventix.top/java/image-20220403131502350.png" alt="image-20220403131502350" style="zoom: 50%;" />
+<img src="https://img.202898.xyz/java/image-20220403131502350.png" alt="image-20220403131502350" style="zoom: 50%;" />
 
 <br/>
 
@@ -494,7 +494,7 @@ RDB、AOF、混合持久，我应该用哪一个？
 
 具体流程如下图所示：
 
-![](https://image.ventix.top/java/image-20220404121522026.png)
+![](https://img.202898.xyz/java/image-20220404121522026.png)
 
 
 

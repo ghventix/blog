@@ -200,7 +200,7 @@ shutdown是一个用来安全关闭或重启Linux系统的命令，系统在关�
 
 
 
-![](https://image.ventix.top/img01/202101101729451.png)
+![](https://img.202898.xyz/img01/202101101729451.png)
 
 
 
@@ -236,7 +236,7 @@ sudo init 6              # 用于重启系统，运行级别6表示重启
 
 
 
-![](https://image.ventix.top/img01/202101101729509.png)
+![](https://img.202898.xyz/img01/202101101729509.png)
 
 
 
@@ -671,7 +671,7 @@ LVM（逻辑卷管理，Logical Volume Manager）是Linux系统中用于磁盘�
 3. **逻辑卷（Logical Volume, LV）**： 逻辑卷是在卷组之上创建的虚拟分区。==它们就像传统意义上的分区一样使用，但是提供了更大的灵活性==，比如可以在不影响数据的情况下动态调整大小。
 
 
-![](https://image.ventix.top/img02/20240203222145690.png)
+![](https://img.202898.xyz/img02/20240203222145690.png)
 
 
 

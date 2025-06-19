@@ -29,11 +29,11 @@ summary: 运行时数据区（Runtime Data Area）的划分，垃圾回收及相
 
 下面是一个经典的JVM内存区域划分图（JDK1.8以前）：
 
-![](https://image.ventix.top/java/image-20220207230852752.png)
+![](https://img.202898.xyz/java/image-20220207230852752.png)
 
 JDK 1.8 之前的版本（如 JDK 1.6 和 JDK 1.7）和 JDK 1.8 在内存区域划分上有显著的不同，尤其是涉及到方法区的实现。JDK8前后的运行时内存变化（Hotspot）：
 
-![](https://image.ventix.top/java/image-20220215142240397.png)
+![](https://img.202898.xyz/java/image-20220215142240397.png)
 
 方法区（在JDK 1.8中更改为元数据区/Metaspace）用于存储已被虚拟机加载的类信息、常量、静态变量、即时编译后的代码等数据。在JDK 1.7及以前的版本中，方法区被称为永久代（PermGen space），并位于堆中。从JDK 1.8开始，方法区被移动到本机内存中，称为Metaspace，它不在Java堆中，也不受垃圾回收的影响，而是受到系统本机内存限制。
 
@@ -75,7 +75,7 @@ Java虚拟机栈（Java Virtual Machine Stack，简称JVM栈）负责管理线�
 ==当一个方法被调用时，JVM栈会创建一个新的**栈帧（Stack Frame）**，用于存储该方法的局部变量、操作数栈、动态链接信息和返回地址==等。当方法执行完毕，其对应的栈帧会被弹出，释放占用的资源。
 每一个方法从调用直到执行完成的过程就对应着一个栈帧在虚拟机栈中从入栈到出栈的过程。
 
-![](https://image.ventix.top/java/image-20220216080917450.png)
+![](https://img.202898.xyz/java/image-20220216080917450.png)
 
 栈帧是JVM栈的基本单元，通常包含以下部分：
 
@@ -116,7 +116,7 @@ public static void main(String[] args) {
 }
 ```
 
-![](https://image.ventix.top/java/image-20220217083301260.png)
+![](https://img.202898.xyz/java/image-20220217083301260.png)
 
 
 **第一步：将变量存储到局部变量表**
@@ -186,12 +186,12 @@ JVM栈的大小可以通过JVM启动参数进行配置，如`-Xss`用于设置�
 2. **老年代（Old Generation）**
 3. **永久代（Permanent Generation）**
 
-![](https://image.ventix.top/java/image-20220216221403691.png)
+![](https://img.202898.xyz/java/image-20220216221403691.png)
 
 
 从JDK 1.8开始，永久代被元空间（Metaspace）取代，元空间使用的是本机内存而不是堆内存。因此，堆内存划分变为：年轻代（Young Generation）和老年代（Old Generation）
 
-![](https://image.ventix.top/java/image-20220216221349177.png)
+![](https://img.202898.xyz/java/image-20220216221349177.png)
 
 在Java8以后，方法区的内存不在分配在Java堆上，而是存储于本地内存元空间Metaspace中
 
@@ -215,7 +215,7 @@ JVM栈的大小可以通过JVM启动参数进行配置，如`-Xss`用于设置�
   - Eden空间和另外两个Survivor空间占比分别为8:1:1 ，可以通过操作选项 `-XX:SurvivorRatio` 调整这个空间比例。 比如 `-XX:SurvivorRatio=8`
   
   
-  ![](https://image.ventix.top/java/image-20220216231858327.png)
+  ![](https://img.202898.xyz/java/image-20220216231858327.png)
 
   几乎所有的java对象都在Eden区创建, 但80%的对象生命周期都很短,创建出来就会被销毁
 
@@ -255,7 +255,7 @@ JVM 每次只会使用 Eden 和其中的一块 Survivor 区域来为对象服务
 
 6. 如果老年代执行了Major GC后仍然没有办法进行对象的保存,就会报OOM异常
 {{< /hintbox >}}
-![](https://image.ventix.top/java/image-20220216231533915.png)
+![](https://img.202898.xyz/java/image-20220216231533915.png)
 
 
 

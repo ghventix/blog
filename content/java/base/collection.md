@@ -22,7 +22,7 @@ Java 集合类型分为 Collection 和 Map，它们是 Java 集合的根接口�
 ​    Map集合体系: 存储的都是key-value数据 (具有自我描述性 )
 ```
 
-![](https://image.ventix.top/java/image-20220308201600093.png)
+![](https://img.202898.xyz/java/image-20220308201600093.png)
 
 Java集合接口的作用：
 
@@ -215,7 +215,7 @@ ArrayList实现了, Collection以及List定义的所有api
 
 注意: ArrayList的clone方法, 复制两层, 一个ArrayList对象本身会复制, 另外一层是ArrayList对象的持有的elementData也会复制, 在elementData存储的数据就不会再复制了
 
-![](https://image.ventix.top/java/image-20220308202206544.png)
+![](https://img.202898.xyz/java/image-20220308202206544.png)
 
 <br/>
 
@@ -249,7 +249,7 @@ class ArrayList{
 
 Java开发手册强制规定：
 
-![](https://image.ventix.top/java/image-20220309100045946.png)
+![](https://img.202898.xyz/java/image-20220309100045946.png)
 
 <br/>
 
@@ -537,7 +537,7 @@ ArrayDeque和LinkedList都实现了Deque接口，应该用哪一个呢？
 //    重点注意: put和take方法
 ```
 
-<img src="https://image.ventix.top/java/image-20220309145819951.png" alt="image-20220309145819951" style="zoom: 67%;" />
+<img src="https://img.202898.xyz/java/image-20220309145819951.png" alt="image-20220309145819951" style="zoom: 67%;" />
 
 ```vb
 // 什么是阻塞队列? 大小有限的队列
@@ -545,7 +545,7 @@ ArrayDeque和LinkedList都实现了Deque接口，应该用哪一个呢？
 //   当队列为空的时候, 删除线程等待/阻塞
 ```
 
-![](https://image.ventix.top/java/image-20220310192241606.png)
+![](https://img.202898.xyz/java/image-20220310192241606.png)
 
 <br/>
 
@@ -646,7 +646,7 @@ public class IteratorTest {
 - 与使用 Iterator 接口迭代访问集合元素类似的是，foreach 循环中的迭代变量也不是集合元素本身，系统只是依次把集合元素的值赋给迭代变量，因此在 foreach 循环中修改迭代变量的值也没有任何实际意义。
 - 它的内部原理其实也是Iterator迭代器，所以在遍历的过程中，不能对集合中的元素进行增删操作，否则将引发异常。
 
-![](https://image.ventix.top/java/image-20220308142823957.png)
+![](https://img.202898.xyz/java/image-20220308142823957.png)
 
 我们可以使用foreach循环对Collection对象进行遍历,  foreach循环遍历Collection对象,  在编译的时候本质还是Iterator遍历
 
@@ -659,7 +659,7 @@ public class IteratorTest {
 {{< /hintbox >}}
 Java开发手册强制规定：
 
-![](https://image.ventix.top/java/image-20220309090951234.png)
+![](https://img.202898.xyz/java/image-20220309090951234.png)
 
 <br/> 
 
@@ -763,4 +763,4 @@ public class SortDemo {
 }
 ```
 
-![](https://image.ventix.top/java/image-20211017154231946.png)
+![](https://img.202898.xyz/java/image-20211017154231946.png)

@@ -54,7 +54,7 @@ Git 通过记录快照来换取更快的操作速度，但通过优化技术，�
 
 learn git branching: https://learngitbranching.js.org/
 
-![](https://image.ventix.top/img01/202101101709051.png)
+![](https://img.202898.xyz/img01/202101101709051.png)
 
 Git教程-GitHub：https://github.com/geeeeeeeeek/git-recipes 
 
@@ -587,11 +587,11 @@ git merge --no-ff feature-branch
 
 现有这样一个项目（共有两次提交）：
 
-![](https://image.ventix.top/img01/202101101711452.png)
+![](https://img.202898.xyz/img01/202101101711452.png)
 
 共有两个项目成员（Neil 和 itdrizzle）进行开发：
 
-![](https://image.ventix.top/img01/202101101713329.png)
+![](https://img.202898.xyz/img01/202101101713329.png)
 
 Neil 先对 demo.txt 文件进行了修改：
 
@@ -603,33 +603,33 @@ Neil change file  # 新增的内容
 
 然后进行了提交，并push到了 远程仓库
 
-![](https://image.ventix.top/img01/202101101714618.png)
+![](https://img.202898.xyz/img01/202101101714618.png)
 
 现在 itdrizzle 还不知道有人 进行了提交，他也想对 demo.txt 文件进行一些修改：
 
-![](https://image.ventix.top/img01/202101101715829.png)
+![](https://img.202898.xyz/img01/202101101715829.png)
 
 同样，他也进行了 提交 并push 到远程仓库：
 
-![](https://image.ventix.top/img01/202101101716605.png)
+![](https://img.202898.xyz/img01/202101101716605.png)
 
 显然，结果不尽人意，冲突已经发生，需要解决
 
 itdrizzle 这时先将远程仓库的代码拉取到本地，而且使用了 git pull ，希望能自动合并
 
-![](https://image.ventix.top/img01/202101101717509.png)
+![](https://img.202898.xyz/img01/202101101717509.png)
 
 结果显然不行，需要 itdrizzle 手动解决冲突再进行提交：
 
-![](https://image.ventix.top/img01/202101101718653.png)
+![](https://img.202898.xyz/img01/202101101718653.png)
 
 解决冲突后，itdrizzle 再次进行了提交：
 
-![](https://image.ventix.top/img01/202101101718656.png)
+![](https://img.202898.xyz/img01/202101101718656.png)
 
 此时 Neil 再去 git pull 即可获取最新的项目信息：
 
-![](https://image.ventix.top/img01/202101101718521.png)
+![](https://img.202898.xyz/img01/202101101718521.png)
 
 
 
@@ -959,7 +959,7 @@ git merge master
 git merge master feature
 ```
 
-![](https://image.ventix.top/img01/202201101721194.png)
+![](https://img.202898.xyz/img01/202201101721194.png)
 
 
 you can ==rebase the feature branch onto main branch== using the following commands:
@@ -973,7 +973,7 @@ rebase 会使项目历史呈现出完美的线性，但也会失去安全性和�
 Rebase 的黄金法则: ==绝不要在公共的分支上使用它==。
 
 For example:  rebased main onto feature branch
-![](https://image.ventix.top/img01/202201101721628.png)
+![](https://img.202898.xyz/img01/202201101721628.png)
 这将导致你的代码仓库中 master 分支上的所有提交都移到 feature 分支后面，但其他所有的开发者还在原来的 master 上工作，你的 master 分支和其他人的 master分支已经"分叉了"。
 
 如果你想把 rebase 之后的 master 分支推送到远程仓库，Git 会阻止你这么做，因为两个分支包含冲突。但你可以传入 `--force` 标记来强行推送：
@@ -992,7 +992,7 @@ git checkout feature
 git rebase -i HEAD~3
 ```
 通过指定 `HEAD~3` 作为新的基提交，实际上没有移动分支, 只是将之后的 3 次提交重写了
-![](https://image.ventix.top/img01/202201101721802.png)
+![](https://img.202898.xyz/img01/202201101721802.png)
 `HEAD~n`: 表示从当前 HEAD 开始往前数 n 个提交。
 
 如果你想用这个方法重写整个 feature 分支，`git merge-base` 命令非常方便地找出 feature 分支开始分叉的基:

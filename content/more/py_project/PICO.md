@@ -48,7 +48,7 @@ VSCode的Raspberry Pi Pico插件支持一键创建项目并自动配置工具链
 - 安装插件：VS code 插件市场搜索 `Raspberry Pi Pico` ，安装完成后左侧工具栏出现 `Raspberry Pi Pico` 的图标，点击即用
 - 创建项目：点击左侧工具栏的 `Raspberry Pi Pico` 图标，选择对应的项目和需求即可
 
-![](https://image.ventix.top/img02/20250410183356538.png)
+![](https://img.202898.xyz/img02/20250410183356538.png)
 
 首次创建项目安装插件时，工具链（如CMake、交叉编译器）和SDK会被下载到本地固定路径（用户目录下的 `.pico-sdk` 或自定义路径）。后续新建项目时，插件会直接引用本地已存在的文件，无需重复下载
 
