@@ -1,7 +1,7 @@
 ---
 date: 2022-04-01
 title: Stable diffusion
-weight: 1
+weight: 12
 summary: Stable diffusion基础介绍，webui的安装和使用
 ---
 

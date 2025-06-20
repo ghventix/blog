@@ -1,7 +1,7 @@
 ---
 date: 2022-08-08
 title: 常见图像处理库
-weight: 120
+weight: 3
 summary: 常见的Python图像处理库简介, Pillow, OpenCV, scikit-image, NumPy, Mahotas, pyopencv
 ---
 

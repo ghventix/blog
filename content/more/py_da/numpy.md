@@ -1,7 +1,7 @@
 ---
 date: 2022-09-26
 title: Numpy
-weight: 80
+weight: 10
 summary: ndarray和数据类型，数据处理和计算，常用统计和数学函数
 ---
 
