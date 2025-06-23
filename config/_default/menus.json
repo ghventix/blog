@@ -219,7 +219,7 @@
       "parent": "more",
       "weight": 51,
       "params": {
-        "description": "语法、数据结构、函数",
+        "description": "Python开发环境和基础语法、数据结构、函数",
         "category": "Python入门与进阶"
       }
     },

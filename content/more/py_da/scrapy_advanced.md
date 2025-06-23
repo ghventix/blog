@@ -91,7 +91,7 @@ scrapy-playwright：唯一作用就是将 playwright 的功能接入到 Scrapy �
 uv add scrapy-playwright
 
 # 安装浏览器驱动:
-playwright install
+uv run playwright install
 ```
 
 
