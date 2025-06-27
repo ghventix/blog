@@ -197,9 +197,38 @@ https://digvps.com/
 
 
 
+---
+
+## 手机号和国际支付
+
+
+### GiffGaff
+
+
+一些关于GiffGaff的基础使用指南：[GiffGaff新手指南](https://bx7h0mz5l4n.feishu.cn/wiki/EUrzwYL6liPT35kfiSOcubAmnDh)
+
+- 查询手机号：编辑短信内容 number 到 2020 或 43430
+- 关闭来电转移：拨号界面输入 `##002#` , 然后按下拨号键
+- 默认PIN： 5555
+
+常用功能网址直达：
+
+
+*   **首次激活:** https://www.giffgaff.com/activate
+*   **登录账户/重置密码:** https://www.giffgaff.com/auth/login
+*   **查询话费余额/手机号码:** https://www.giffgaff.com/dashboard
+*   **续费充值:** https://www.giffgaff.com/top-up
+*   **账单查询:** https://www.giffgaff.com/profile/usage-statement
+*   **资料修改:** https://www.giffgaff.com/profile/details
+*   **PUK码申请:** https://www.giffgaff.com/help/articles/i-blocked-my-sim-what-can-i-do
+*   **申请换号:** https://www.giffgaff.com/profile/details/getnumber
+*   **换SIM卡:** https://www.giffgaff.com/support/lost/sim
 
 
 
+
+
+### Paypal
 
 
 
