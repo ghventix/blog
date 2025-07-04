@@ -15,6 +15,7 @@ summary = "Dockerfile的使用， 离线镜像，镜像仓库的搭建和管理"
 **导出镜像**：使用 `docker save` 命令将指定的镜像保存为一个tar文件
 
 ```bash
+# 导出指定镜像
 docker save -o myimage.tar myimage:tag
 
 # 导出所有镜像
