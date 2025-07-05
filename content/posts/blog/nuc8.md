@@ -684,59 +684,383 @@ PVE提供了非常强大的内置备份功能，可以将整个虚拟机（包�
 
 ---
 
-## NUC8安装Ubuntu
+## 安装 Ubuntu Server
 
-Intel的NUC8i5BEK用来搞黑苹果性能可能不太够，所以打算换个Ubuntu试试。
+下载Ubuntu镜像（如：`ubuntu-24.10-live-server-amd64.iso`）：[华为云下载](https://repo.huaweicloud.com/ubuntu-releases/24.10/) 。优先使用种子下载
 
-### 准备工作
+下载完成后，在PVE的管理界面选择镜像上传即可
 
-1. 下载Ubuntu镜像（如：`ubuntu-24.10-desktop-amd64.iso`）：[华为云下载](https://repo.huaweicloud.com/ubuntu-releases/24.10/)
+如果是安装到实体机，需要制作/烧录安装U盘, 可使用 [balenaEtcher](https://etcher.balena.io/), 下载完工具后插入U盘，然后选择镜像文件，点击`Flash!`即可。
 
-2. 制作/烧录安装U盘, 我使用的是 [balenaEtcher](https://etcher.balena.io/), 下载完工具后插入U盘，然后选择镜像文件，点击`Flash!`即可。
+ 
 
 ---
 
 ### 安装Ubuntu
 
-启动NUC8，按下`F2`进入BIOS设置，将 U 盘的启动优先级设置为最高，然后保存并退出。
+1. 创建虚拟机 
+    - General： node默认pve, vm id 不重复即可，一般默认即可， name自定义
+    - OS：在local 中 选择自己上传的镜像即可
+    - System：Machine 选择 q35， BIOS选择OVMF(UEFI) -> 存储 local-lvm 即可
+    - Disks， CPU, Memory：设置自己所需大小即可，其他默认。CPU的type可选 host
+    - Nerwork：选择自己所需网桥即可
+    - 确认后，可在 Options 中将镜像所在存储设备选为第一个启动项，然后开机
 
-选择安装系统后开始安装，安装过程中会有一些设置，这里不再赘述，如果发现 wifi 和蓝牙相关驱动报错先无视即可，安装完成后再手动安装相应驱动
+2. 安装过程及设置 (设置时通过上下键选择， Enter键确认)
+   - 刚进入时直接回车，直到进入安装选项，选择 `Ubuntu Server (minimized)` -> Done
+   - 网络设置：默认dhcp即可。网络代理默认跳过即可，更新源也可以跳过
+   - 选择系统要安装的位置（硬盘），然后配置分区：
+     - 先将默认的分区(包括中间的 AVAILABLE DEVICES 下的选项 )删除（除了`/boot/efi`）
+     - 然后在 free space 处进行分区即可，`/` 总大小减5g , `/boot` 剩余4~5g全部分这儿
+   - 设置服务器名，账户名和密码 
+   - 选中 `Install OpenSSH Server` , 确认后将自动安装，知道底部出现 `Reboot Now`
+   - PVE管理界面直接 STOP，删除原本镜像所在的 CD/DVD 设备，再次启动即可
 
-安装完成后，可以安装一些常用的软件：
+    由于安装过程中已经安装了SSH，所以到这里可以直接使用远程工具连接即可
+
+
+如果后续发现无法解析DNS，可参考下面的配置：
 ```bash
-sudo apt install -y openssh-server
-sudo apt install net-tools -y
+sudo sh -c 'cat > /etc/netplan/50-cloud-init.yaml << EOF
+network:
+  version: 2
+  ethernets:
+    enp6s18:
+      addresses:
+      - "192.168.10.123/24"
+      routes:
+      - to: "default"
+        via: "192.168.10.1"
+      nameservers:
+        addresses: [114.114.114.114, 8.8.8.8]
+EOF'
 ```
-
-注意：安装完成后，如果没有没有网线，可利用手机的 USB共享网络 来连接网络。
-
-
-
+刷新网络(应用网络配置)：`sudo netplan apply`
 
 
 ---
 
-### 安装三方驱动
 
-由于我的 NUC 买的时候就是硬改过的，所以 wifi 和 蓝牙 Ubuntu原生并没有驱动，安装系统后需要手动安装下驱动
 
+### 替换软件源
+
+以阿里云镜像源为例（也可替换为清华、中科大等国内源）：
+
+先备份原配置文件
 ```bash
-sudo apt purge bcmwl-kernel-source
-sudo apt-get install -y broadcom-sta-source
-sudo apt-get install -y broadcom-sta-dkms
-sudo apt-get install -y broadcom-sta-common
+sudo cp /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list.d/ubuntu.sources.bak
 ```
 
-参照：
-- https://bugs.launchpad.net/bugs/1878045
-- https://bugs.launchpad.net/ubuntu/+source/bcmwl/+bug/1878045
+替换为阿里云镜像源的内容：
+```bash
+sudo sh -c 'cat > /etc/apt/sources.list.d/ubuntu.sources << EOF
+Types: deb
+URIs: https://mirrors.aliyun.com/ubuntu
+Suites: noble noble-security noble-updates noble-backports noble-proposed
+Components: main restricted universe multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+EOF'
+```
+或者使用清华源：
+```bash
+sudo sh -c 'cat > /etc/apt/sources.list.d/ubuntu.sources << EOF
+Types: deb
+URIs: https://mirrors.tuna.tsinghua.edu.cn/ubuntu
+Suites: noble noble-security noble-updates noble-backports noble-proposed
+Components: main restricted universe multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+EOF'
+```
+中科大源：
+```bash
+sudo sh -c 'cat > /etc/apt/sources.list.d/ubuntu.sources << EOF
+Types: deb
+URIs: https://mirrors.ustc.edu.cn/ubuntu
+Suites: noble noble-security noble-updates noble-backports noble-proposed
+Components: main restricted universe multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+EOF'
+```
 
+验证是否成功（应看到从新镜像源下载信息，和安装更新）
+```bash
+sudo apt update && sudo apt upgrade -y     
+```
 
+---
+
+国内常见镜像源（替换URL）
+| 镜像站   | URL前缀                          |
+|----------|----------------------------------|
+| **阿里云** | `https://mirrors.aliyun.com/ubuntu/` |
+| **清华**  | `https://mirrors.tuna.tsinghua.edu.cn/ubuntu/` |
+| **中科大**| `https://mirrors.ustc.edu.cn/ubuntu/` |
+| **华为云**| `https://repo.huaweicloud.com/ubuntu/` |
+
+> 只需将上述命令中的 `https://mirrors.aliyun.com/ubuntu/` 替换为其他URL即可。
 
 ---
 
 
-## NUC8安装黑苹果
 
-- 硬改方案：
-- 原装硬件
+恢复默认源:
+```bash
+sudo cp /etc/apt/sources.list.d/ubuntu.sources.bak /etc/apt/sources.list.d/ubuntu.sources
+sudo apt update
+```
+
+
+---
+
+最后可以安装一些常用的软件：
+```bash
+sudo apt install net-tools iputils-ping -y
+
+sudo apt install vim git -y 
+```
+
+---
+
+
+
+### 启用 root 账户
+
+
+注意：在 Ubuntu 中启用 root 账户并允许远程登录需要谨慎操作，因为这会带来安全风险。
+
+1. 启用 root 账户并设置密码
+```bash
+# 设置 root 密码（会提示输入两次新密码）
+sudo passwd root
+
+# 切换到 root 用户测试
+su - root
+```
+
+2. 配置 SSH 允许 root 登录
+```bash
+# 备份 SSH 配置文件
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+
+# 编辑 SSH 配置文件
+sudo vim /etc/ssh/sshd_config
+```
+
+找到以下行并进行修改：
+```ini
+# 将 PermitRootLogin 改为 yes
+PermitRootLogin yes
+
+# 如果存在 PasswordAuthentication，确保设置为 yes
+PasswordAuthentication yes
+```
+
+保存文件后重启 SSH 服务：
+```bash
+sudo systemctl restart ssh
+```
+
+3. 测试 root 远程登录
+```bash
+# 在另一台机器上测试连接
+ssh root@your_server_ip
+```
+
+
+
+
+#### 安全增强建议（强烈推荐）
+
+允许 root 远程登录会显著增加系统被入侵的风险。在大多数情况下，使用普通用户配合 sudo 是更安全的选择。如果必须使用 root 登录，请务必结合密钥认证、防火墙和 fail2ban 等多重保护措施。
+
+#### 1. 使用密钥认证替代密码登录
+```bash
+# 生成密钥对（在客户端执行）
+ssh-keygen -t rsa
+
+# 将公钥复制到服务器的 root 账户
+ssh-copy-id root@your_server_ip
+
+# 修改 SSH 配置禁用密码登录
+sudo vi /etc/ssh/sshd_config
+```
+修改内容：
+```ini
+PermitRootLogin prohibit-password  # 允许密钥登录但禁用密码
+PasswordAuthentication no          # 禁用密码验证
+```
+重启 SSH：
+```bash
+sudo systemctl restart ssh
+```
+
+#### 2. 限制 root 登录的 IP 地址
+```bash
+sudo vi /etc/ssh/sshd_config
+```
+添加：
+```ini
+AllowUsers root@your_trusted_ip
+```
+重启 SSH：
+```bash
+sudo systemctl restart ssh
+```
+
+#### 3. 使用非标准端口
+```bash
+sudo vi /etc/ssh/sshd_config
+```
+修改：
+```ini
+Port 2222  # 或其他非标准端口
+```
+重启 SSH：
+```bash
+sudo systemctl restart ssh
+```
+
+---
+
+如果需要恢复原始安全设置：
+```bash
+# 恢复 SSH 配置
+sudo cp /etc/ssh/sshd_config.bak /etc/ssh/sshd_config
+sudo systemctl restart ssh
+
+# 锁定 root 账户
+sudo passwd -l root
+```
+
+---
+
+
+### 安装 Docker
+
+在 Ubuntu 24 中安装 Docker 的详细步骤:
+
+#### 1. 安装依赖包
+```bash
+sudo apt update
+sudo apt install -y \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    software-properties-common \
+    gnupg \
+    lsb-release
+```
+
+#### 2. 添加 Docker 的 GPG 密钥
+```bash
+# 创建必要的目录
+sudo install -m 0755 -d /etc/apt/keyrings
+
+# 下载并添加阿里云镜像的 GPG 密钥
+curl -fsSL http://mirrors.aliyun.com/docker-ce/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+```
+
+#### 3. 添加 Docker 的 APT 软件源
+添加阿里云镜像源：
+```bash
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] http://mirrors.aliyun.com/docker-ce/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
+
+#### 4. 解决可能的 GPG 警告
+如果遇到 GPG 警告，执行以下步骤：
+```bash
+# 创建 trusted.gpg.d 目录（如果不存在）
+sudo mkdir -p /etc/apt/trusted.gpg.d
+
+# 复制现有的 GPG 密钥
+sudo cp /etc/apt/trusted.gpg /etc/apt/trusted.gpg.d/
+
+# 重新添加软件源
+sudo add-apt-repository "deb [arch=amd64] http://mirrors.aliyun.com/docker-ce/linux/ubuntu $(lsb_release -cs) stable"
+```
+
+#### 5. 更新软件包列表
+```bash
+sudo apt update
+```
+
+#### 6. 安装 Docker CE
+```bash
+sudo apt install -y \
+    docker-ce \
+    docker-ce-cli \
+    containerd.io \
+    docker-buildx-plugin \
+    docker-compose-plugin
+```
+
+#### 7. 启动并启用 Docker 服务
+```bash
+sudo systemctl start docker && sudo systemctl enable docker
+```
+
+#### 8. 验证安装
+```bash
+sudo docker run hello-world
+```
+如果看到 "Hello from Docker!" 消息，说明安装成功
+
+#### 9. 添加用户到 docker 组（避免每次使用 sudo）
+```bash
+sudo usermod -aG docker $USER
+newgrp docker  # 刷新组权限，或重新登录
+```
+
+
+---
+
+#### 常见问题解决方案
+
+#### 1. 遇到 GPG 密钥警告
+```bash
+sudo apt-key list  # 查看现有密钥
+sudo apt-key del <key-id>  # 删除冲突密钥
+sudo apt update  # 重试更新
+```
+
+#### 2. 软件源不匹配问题
+确认系统版本代号：
+```bash
+lsb_release -cs  # 应返回 "noble"
+```
+在软件源 URL 中使用正确的代号
+
+#### 3. 安装特定版本 Docker
+列出可用版本：
+```bash
+apt-cache madison docker-ce
+```
+安装指定版本：
+```bash
+sudo apt install docker-ce=<version> docker-ce-cli=<version> containerd.io
+```
+
+完全卸载 Docker
+```bash
+sudo apt purge docker-ce docker-ce-cli containerd.io
+sudo rm -rf /var/lib/docker
+sudo rm -rf /var/lib/containerd
+sudo rm -rf /etc/docker
+```
+
+ 验证 Docker 运行状态
+```bash
+# 检查 Docker 版本
+docker --version
+
+# 查看 Docker 系统信息
+docker info
+
+# 查看运行中的容器
+docker ps
+
+# 测试运行容器
+docker run -it --rm ubuntu:24.04 bash
+```
+

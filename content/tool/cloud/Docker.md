@@ -43,7 +43,6 @@ systemctl start docker && systemctl enable docker
 docker version
 ```
 
----
 
 **安装指定版本docker**
 
@@ -64,7 +63,63 @@ yum install docker-ce-3:20.10.5-3.el7.x86_64 docker-ce-cli-3:20.10.5-3.el7.x86_6
 
 ---
 
-参照 docker 官网安装教程：https://docs.docker.com/engine/install/ubuntu/ 
+Ubuntu 参照 docker 官网安装教程：https://docs.docker.com/engine/install/ubuntu/ 
+
+在 Ubuntu 24 中安装 Docker 的详细步骤:
+
+#### 1. 安装依赖包
+```bash
+sudo apt update
+sudo apt install -y \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    software-properties-common \
+    gnupg \
+    lsb-release
+```
+
+#### 2. 添加 Docker 的 GPG 密钥
+```bash
+# 创建必要的目录
+sudo install -m 0755 -d /etc/apt/keyrings
+
+# 下载并添加阿里云镜像的 GPG 密钥
+curl -fsSL http://mirrors.aliyun.com/docker-ce/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+```
+
+#### 3. 添加 Docker 的 APT 软件源
+添加阿里云镜像源：
+```bash
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] http://mirrors.aliyun.com/docker-ce/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
+
+#### 4. 更新软件包列表
+```bash
+sudo apt update
+```
+
+#### 5. 安装 Docker CE
+```bash
+sudo apt install -y \
+    docker-ce \
+    docker-ce-cli \
+    containerd.io \
+    docker-buildx-plugin \
+    docker-compose-plugin
+```
+
+#### 6. 启动并启用 Docker 服务
+```bash
+sudo systemctl start docker && sudo systemctl enable docker
+```
+
+#### 7. 验证安装
+```bash
+docker --version
+docker info
+```
 
 Ubuntu通常不使用root用户，所以很多命令都需要加sudo来执行，为了方便使用docker命令，建议将当前用户加入docker用户组：
 ```bash
