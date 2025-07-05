@@ -123,130 +123,9 @@ apt update && apt upgrade -y
 
 ---
 
-### 禁用IPv6
-
-对于家庭网络和大多数PVE应用场景，IPv6并不是必需的。禁用它可以极大地简化网络配置，避免很多问题。在系统层面彻底禁用IPv6：
-
-1.  **编辑 sysctl 配置文件**:
-    ```bash
-    vim /etc/sysctl.conf
-    ```
-
-2.  **在文件末尾添加以下三行**:
-    ```
-    # Disable IPv6
-    net.ipv6.conf.all.disable_ipv6 = 1
-    net.ipv6.conf.default.disable_ipv6 = 1
-    net.ipv6.conf.lo.disable_ipv6 = 1
-    ```
-
-3.  **保存并退出，让配置立即生效**:
-    ```bash
-    sysctl -p
-    ```
-
-4.  **重启系统以确保完全生效**:
-    虽然 `sysctl -p` 会应用设置，但网络服务和内核的一些部分可能需要重启才能完全释放IPv6的绑定。重启是最彻底的方式。
-    ```bash
-    reboot
-    ```
-
-
-系统重启后：
-
-1.  **检查 `ip a`**:
-    ```bash
-    ip a
-    ```
-    所有接口（`lo`, `eno1`, `vmbr0`, `wlp0s20f3`）下面的 `inet6` 地址行都**消失了**。
-
-2.  **尝试 `ping`**:
-    ```bash
-    ping www.baidu.com
-    ```
 
 
 
-
-
-
----
-
-
-### 使用Wifi连接网络
-
-由于硬改的NUC8是使用 SD 卡的位置，可以轻松切换网卡和蓝牙，在BIOS启用原生的无线网卡和蓝牙后，可通过连接wifi接入网络
-
-1. 安装 wpa_supplicant 和 wireless-tools
-
-    ```bash
-    apt install wpasupplicant wireless-tools
-    ```
-
-2. 扫描可用的Wi-Fi网络
-
-- 激活无线网卡 (接口名是 `wlp0s20f3` , 可通过 `ip a` 查看)
-    ```bash
-    ip link set wlp0s20f3 up
-    ```
-- 扫描可用网络：
-    ```bash
-    iwlist wlp0s20f3 scan | grep ESSID
-    ```
-    这个命令会列出所有扫描到的Wi-Fi网络的名称（ESSID）
-
-
-3. 生成Wi-Fi配置文件
-
-    wpa_supplicant 需要一个配置文件，里面包含Wi-Fi名称（SSID）和密码
-
-    ```bash
-    wpa_passphrase "MyHomeWiFi" "MySuperSecretPassword" > /etc/wpa_supplicant/wpa_supplicant-wlp0s20f3.conf
-    ```
-
-    将命令中的 MyHomeWiFi 和 MySuperSecretPassword 替换成自己的真实信息。执行命令后会生成一个包含 **加密** 后密码（PSK）的配置文件
-    ```bash
-    cat /etc/wpa_supplicant/wpa_supplicant-wlp0s20f3.conf
-    ```
-
-4. 修改网络配置文件，将Wi-Fi作为联网的连接
-    ```bash
-    vim /etc/network/interfaces
-    ```
-    注释掉有线配置，并在末尾添加无线配置：
-    ```bash
-    #auto vmbr0
-    #iface vmbr0 inet static
-            address 192.168.16.55/24
-            gateway 192.168.16.172
-            bridge-ports eno1
-            bridge-stp off
-            bridge-fd 0
-
-    # WiFi Interface Configuration 
-    allow-hotplug wlp0s20f3
-    iface wlp0s20f3 inet dhcp
-        wpa-conf /etc/wpa_supplicant/wpa_supplicant-wlp0s20f3.conf
-    ```
-    应用配置：
-    ```bash
-    # 关闭有线接口
-    ifdown vmbr0 
-
-    # 启动无线接口
-    ifup wlp0s20f3
-    ```
-
-测试网络连接和域名解析：
-
-```bash
-ping 192.168.16.54
-ping -c 4 www.baidu.com
-```
-
-
-
----
 
 
 ### PVE常用命令
@@ -368,6 +247,145 @@ pve-firewall status    # 查看防火墙当前状态
 
 
 
+---
+
+
+
+
+### 使用Wifi连接网络
+
+由于硬改的NUC8是使用 SD 卡的位置，可以轻松切换网卡和蓝牙，在BIOS启用原生的无线网卡和蓝牙后，可通过连接wifi接入网络
+
+1. 安装 wpa_supplicant 和 wireless-tools
+
+    ```bash
+    apt install wpasupplicant wireless-tools
+    ```
+
+2. 扫描可用的Wi-Fi网络
+
+- 激活无线网卡 (接口名是 `wlp0s20f3` , 可通过 `ip a` 查看)
+    ```bash
+    ip link set wlp0s20f3 up
+    ```
+- 扫描可用网络：
+    ```bash
+    iwlist wlp0s20f3 scan | grep ESSID
+    ```
+    这个命令会列出所有扫描到的Wi-Fi网络的名称（ESSID）
+
+
+3. 生成Wi-Fi配置文件
+
+    wpa_supplicant 需要一个配置文件，里面包含Wi-Fi名称（SSID）和密码
+
+    ```bash
+    wpa_passphrase "MyHomeWiFi" "MySuperSecretPassword" > /etc/wpa_supplicant/wpa_supplicant-wlp0s20f3.conf
+    ```
+
+    将命令中的 MyHomeWiFi 和 MySuperSecretPassword 替换成自己的真实信息。执行命令后会生成一个包含 **加密** 后密码（PSK）的配置文件
+    ```bash
+    cat /etc/wpa_supplicant/wpa_supplicant-wlp0s20f3.conf
+    ```
+
+4. 修改网络配置文件，将Wi-Fi作为联网的连接
+    ```bash
+    vim /etc/network/interfaces
+    ```
+    参考配置：
+    ```bash
+    auto lo
+    iface lo inet loopback
+
+    iface eno1 inet manual
+
+    auto wlp0s20f3
+    iface wlp0s20f3 inet dhcp
+            wpa-conf /etc/wpa_supplicant/wpa_supplicant-wlp0s20f3.conf
+
+    auto vmbr0
+    iface vmbr0 inet manual
+            bridge-ports eno1
+            bridge-stp off
+            bridge-fd 0
+    ```
+    应用配置：
+    ```bash
+    # 关闭有线接口
+    ifdown vmbr0 
+
+    # 启动无线接口
+    ifup wlp0s20f3
+    ```
+
+测试网络连接和域名解析：
+
+```bash
+ping 192.168.216.54
+ping -c 4 www.baidu.com
+```
+
+
+
+---
+
+
+
+
+
+
+### 禁用IPv6
+
+对于家庭网络和大多数PVE应用场景，IPv6并不是必需的。禁用它可以极大地简化网络配置，避免很多问题。在系统层面彻底禁用IPv6：
+
+1.  **编辑 sysctl 配置文件**:
+    ```bash
+    vim /etc/sysctl.conf
+    ```
+
+2.  **在文件末尾添加以下三行**:
+    ```
+    # Disable IPv6
+    net.ipv6.conf.all.disable_ipv6 = 1
+    net.ipv6.conf.default.disable_ipv6 = 1
+    net.ipv6.conf.lo.disable_ipv6 = 1
+    ```
+
+3.  **保存并退出，让配置立即生效**:
+    ```bash
+    sysctl -p
+    ```
+
+4.  **重启系统以确保完全生效**:
+    虽然 `sysctl -p` 会应用设置，但网络服务和内核的一些部分可能需要重启才能完全释放IPv6的绑定。重启是最彻底的方式。
+    ```bash
+    reboot
+    ```
+
+
+系统重启后：
+
+1.  **检查 `ip a`**:
+    ```bash
+    ip a
+    ```
+    所有接口（`lo`, `eno1`, `vmbr0`, `wlp0s20f3`）下面的 `inet6` 地址行都**消失了**。
+
+2.  **尝试 `ping`**:
+    ```bash
+    ping www.baidu.com
+    ```
+
+
+
+
+
+
+
+
+
+
+
 
 ---
 
@@ -389,7 +407,7 @@ ImmortalWrt (社区版) 是基于OpenWrt的分支，默认集成了大量常用�
 
 ### 下载并解压镜像
 
-1.  访问 ImmortalWrt 官网 [Download Page](https://firmware-selector.immortalwrt.org/)
+1.  访问 ImmortalWrt 官网下载： [firmware-selector](https://firmware-selector.immortalwrt.org/) 或 [Download page](https://downloads.immortalwrt.org/releases/23.05.4/targets/x86/64/)
 2.  输入设备名找到对应的固件，这里NUC8使用的是 `Generic x86/64` 
 3.  下载 `immortalwrt-23.05.4-x86-64-generic-squashfs-combined.img` 文件。常见后缀解释：
     - `efi` 版本支持UEFI启动
@@ -428,11 +446,28 @@ ImmortalWrt (社区版) 是基于OpenWrt的分支，默认集成了大量常用�
 7.  **内存 (Memory)** 标签页:
     *   **内存 (Memory (MiB))**: `2048` (1GB对于软路由来说已经非常充裕)
 8.  **网络 (Network)** 标签页:
-    *   **桥接 (Bridge)**: `vmbr0` 默认
+    *   **桥接 (Bridge)**: `vmbr0` 默认 
     *   **模型 (Model)**: `VirtIO (半虚拟化)` 默认
     *   **去掉防火墙的勾选**
     > `VirtIO`是专为虚拟化设计的驱动，相比模拟真实网卡（如Intel E1000），它的性能要高得多，CPU占用也更低。
 9.  **确认 (Confirm)** 标签页: 检查所有配置无误后，点击 **"完成"**。
+
+
+创建后可以在PVE中再添加一各纯虚拟网桥，用来作为所有虚拟机之间的通信方式：
+
+`vim /etc/network/interfaces` ，添加以下内容：
+```bash
+auto vmbr1
+iface vmbr1 inet static
+        address 192.168.10.10/24
+        gateway 192.168.10.1  # 软路由的LAN网络
+        bridge-ports none
+        bridge-stp off
+        bridge-fd 0
+```
+然后在PVE的web管理界面添加这个刚创建好的网桥，作为软路由的LAN之一
+
+
 
 #### 2. 导入磁盘并扩容
 
@@ -470,23 +505,19 @@ ImmortalWrt (社区版) 是基于OpenWrt的分支，默认集成了大量常用�
 
 
 ### 添加硬件直通
-*   **a. 直通无线网卡**
-    *   点击 **"添加 (Add)"** -> **"PCI设备 (PCI Device)"**。
-    *   在 **设备 (Device)** 的 `Raw Device` 下拉菜单中，找到你的 **有线网卡**。如：`Ethernet conllection (6) I219V`
-    *   勾选 **"所有功能 (All Functions)"**。
-    *   点击 **"添加 (Add)"**。
-*   **b. 直通USB端口 (按端口)**
-    *   **首先，将你的手机用USB线连接到你选定的NUC物理USB口，并开启USB共享。**
-    *   点击 **"添加 (Add)"** -> **"USB设备 (USB Device)"**。
-    *   选择 **"使用USB端口 (Use USB Port)"**。
-    *   在 **端口 (Port)** 下拉菜单中，你应该能看到一个代表你物理端口的选项 (例如 `1-2` 或 `Host Bus 1, Port 2`)，选中它。
-    *   点击 **"添加 (Add)"**。
+
+**直通USB端口 (按端口)**
+*   **首先，将你的手机用USB线连接到你选定的NUC物理USB口，并开启USB共享。**
+*   点击 **"添加 (Add)"** -> **"USB设备 (USB Device)"**。
+*   选择 **"使用USB端口 (Use USB Port)"**。
+*   在 **端口 (Port)** 下拉菜单中，你应该能看到一个代表你物理端口的选项 (例如 `1-2` 或 `Host Bus 1, Port 2`)，选中它。
+*   点击 **"添加 (Add)"**。
   
-  到此我们已经将有线网卡和手机所在的USB端口直接“连接”到了ImmortalWrt虚拟机。对于ImmortalWrt来说，它就好像真的物理上插着这些设备一样。
+  到此我们已经将手机所在的USB端口直接“连接”到了ImmortalWrt虚拟机。对于ImmortalWrt来说，它就好像真的物理上插着这些设备一样。
 
 ---
 
-### 使用网线连接网络
+### 临时使用网线
 
 在将网口作为最终的LAN之前，先临时将它作为WAN口，目的是让ImmortalWrt虚拟机能上网，以便下载并安装手机USB共享网络所需的驱动。
 
@@ -498,7 +529,7 @@ ImmortalWrt (社区版) 是基于OpenWrt的分支，默认集成了大量常用�
 2.  **ImmortalWrt内部配置**
 
       * 启动ImmortalWrt虚拟机，通过**PVE Console**进入命令行。
-      * 用 `ip link show` 确认直通的物理网卡名称（通常是 `eth0`）。
+      * 用 `ip link show` 确认网卡名称（通常是 `eth0`）。
       * 编辑网络配置文件 `vi /etc/config/network`，将其内容**完全替换**为以下“临时上网”配置：
         ```
         config interface 'loopback'
@@ -511,16 +542,15 @@ ImmortalWrt (社区版) 是基于OpenWrt的分支，默认集成了大量常用�
                 option device 'eth0'   # 使用物理网卡作为WAN口
                 option proto 'dhcp'    # 从您的主路由器自动获取IP
         ```
-      * 保存文件后，运行 `service network restart`。
+      * 保存文件后，运行 `service network restart`。通过运行 `ping bilibili.com` 确认虚拟机已能上网。
 
 3.  **安装驱动**
 
-      * 通过运行 `ping bilibili.com` 确认虚拟机已能上网。
-      * 执行以下命令，安装所有需要的USB共享网络驱动：
-        ```bash
-        opkg update
-        opkg install kmod-usb-net-rndis kmod-usb-net-cdc-ether kmod-usb-net
-        ```
+执行以下命令，安装所有需要的USB共享网络驱动：
+```bash
+opkg update
+opkg install kmod-usb-net-rndis kmod-usb-net-cdc-ether kmod-usb-net usbutils
+```
 
 
 ---
@@ -541,36 +571,47 @@ ImmortalWrt (社区版) 是基于OpenWrt的分支，默认集成了大量常用�
       * 编辑网络配置文件 `vi /etc/config/network`，将其内容**完全替换**为以下“最终目标”配置：
         ```
         config interface 'loopback'
-                option device 'lo'
-                option proto 'static'
-                option ipaddr '127.0.0.1'
-                option netmask '255.0.0.0'
+        option device 'lo'
+        option proto 'static'
+        option ipaddr '127.0.0.1'
+        option netmask '255.0.0.0'
 
         config globals 'globals'
-                option ula_prefix 'auto'
+                option ula_prefix 'fd14:7ef3:1ae9::/48'
                 option packet_steering '1'
 
-        # WAN口配置为USB共享网络
-        config interface 'wan'
-                option device 'usb0'
-                option proto 'dhcp'
+        config device
+                option name 'br-lan'
+                option type 'bridge'
+                list ports 'eth0'
+                list ports 'eth1'
+                option ipv6 '0'
 
-        # LAN口配置为物理网口，这里使用192.168.10.x网段
         config interface 'lan'
-                option device 'eth0'
+                option device 'br-lan'
                 option proto 'static'
                 option ipaddr '192.168.10.1'
                 option netmask '255.255.255.0'
-                option type 'bridge'
 
-        # 为LAN口开启DHCP服务
-        config dhcp 'lan'
-                option interface 'lan'
-                option start '100'
-                option limit '150'
-                option leasetime '12h'
+        config interface 'wan'
+                option device 'usb0'
+                option proto 'dhcp'
+                option ipv6 '0'
         ```
       * 保存文件后，运行 `service network restart`。
+
+
+    测试USB共享网络常用到的命令：
+
+    ```bash
+    ip a
+    ls usb   # 需要安装 usbutils
+
+    # 相关日志查看
+    dmesg
+    logread -f
+    ```
+
 
 3.  **最终验证**
 
