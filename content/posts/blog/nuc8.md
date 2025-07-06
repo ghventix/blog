@@ -330,6 +330,57 @@ ping -c 4 www.baidu.com
 ---
 
 
+### 硬件单元挂起
+
+
+PVE系统网络出现了问题，导致断网，日志如下（太多了，而且是重复的，只截取了一部分）：
+
+```bash
+Jul 06 02:35:37 pve kernel: e1000e 0000:00:1f.6 eno1: Detected Hardware Unit Hang:
+TDH <8e>
+TDT <a5>
+next_to_use <a5>
+next_to_clean <8d>
+buffer_info[next_to_clean]:
+time_stamp <1055c3180>
+next_to_watch <8e>
+......
+```
+
+问题的核心在于网卡本身的设计。这是一个由来已久的问题，相关的 Bug 报告和社区讨论可以追溯到十多年前
+
+主要规避方案：使用 ethtool 禁用卸载功能
+
+```bash
+# 安装 ethtool 工具
+apt update && apt install ethtool
+
+# 查看所有网络接口
+ip a
+```
+
+找到网络接口名称后可执行下面命令临时禁用卸载功能：
+
+```bash
+ethtool -K eno1 tso off gso off
+```
+
+永久生效（Proxmox/Debian 环境）有多种方法可以实现永久化，以下以修改网络配置为例：
+
+```bash
+# 编辑网络配置文件
+vim /etc/network/interfaces
+
+# 在对应的网络接口配置末尾添加 post-up 指令行
+iface eno1 inet manual
+    post-up /sbin/ethtool -K eno1 tso off gso off
+```
+
+
+
+
+
+---
 
 
 
@@ -678,6 +729,46 @@ PVE提供了非常强大的内置备份功能，可以将整个虚拟机（包�
 2.  您会看到一个备份文件列表。**选中您想要恢复的那个时间点的备份文件**。
 3.  点击上方的 **`恢复`** 按钮。在弹出的窗口中，确认信息无误后，点击`恢复`。PVE会自动用备份文件覆盖当前的虚拟机状态。
 4.  恢复完成后，重新启动虚拟机即可
+
+
+---
+
+### OpenClash
+
+详细的安装过程参考：https://www.youtube.com/watch?v=7wiu1YA8Pbc   ， 简要步骤如下：
+
+- 直接从ImmortalWrt的软件包管理器中搜索 `luci-app-openclash` 并安装（先更新列表）
+- 安装内核：
+  1. 科学上网环境下直接安装 
+  2. 从可以科学上网的的电脑下载并上传 
+  3. 使用网页管理处提供的CDN入口尝试下载，偶尔也能用
+- 添加订阅，进行基础配置后即可使用
+
+
+订阅链接转换
+
+自建转换：https://sublink.202898.xyz/
+
+
+
+---
+
+
+### openwrt固件扩容
+
+前提：这是基于PVE安装的，而且已经在安装时在PVE管理界面扩容过了，所以只需要在openwrt中进行分区即可
+
+由于前面安装的是 `immortalwrt-23.05.4-x86-64-generic-squashfs-combined` ，扩容相对简单：
+
+- 安装 `luci-i18n-diskman-zh-cn` （注意要保证相关依赖一起安装完成）
+- 系统 -> 挂载点 —> 全局设置中取消自动挂载相关选项，然后保存并应用
+- 系统 —> 磁盘管理 -> 点击磁盘的编辑 -> 将剩余的空间都作为一个分区即可 -> 格式化（ext4）
+- 系统 -> 挂载点 -> 挂载点（添加） -> 选择刚才创建的分区挂载到`/mnt/sda3` (名字可以自定义)，保存并应用
+- 终端执行命令： `cp -r /overlay/* /mnt/sda3` , 检查拷贝成功即可
+- 系统 -> 挂载点 -> 删除该挂载点 -> 重新创建，挂载到 外部`/overlay` -> 保存并应用
+- 重启 `reboot` 后可发现扩容成功
+
+
 
 
 

@@ -220,12 +220,15 @@ https://www.duyaoss.com/archives/57/
 
 
 
-### 软路由的原理
+## 软路由及其使用
 
 
 
 
+---
 
+
+### 主路由模式
 
 
 
@@ -237,15 +240,7 @@ https://www.duyaoss.com/archives/57/
 
 
 
-### 网关模式
-
-
-CLash的允许局域网访问 类似的功能
-
-
-
-
-
+### 旁路由
 
 
 
@@ -256,6 +251,30 @@ CLash的允许局域网访问 类似的功能
 
 
 
+### 定制规则转换
+
+
+
+仓库直接可用的yaml文件：
+https://raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/config/mihomo/config.yaml
+
+
+mihomo内核官方wiki以及官方yaml完整示例：
+
+https://wiki.metacubex.one/config/
+https://raw.githubusercontent.com/MetaCubeX/mihomo/refs/heads/Meta/docs/config.yaml
+
+规则集仓库：https://github.com/MetaCubeX/meta-rules-dat/tree/meta
+
+icon图标仓库：https://github.com/Vbaethon/HOMOMIX
+
+
+
+
+
+
+
+---
 
 
 
