@@ -4,6 +4,7 @@ months: ["2021-06"]
 categories: ["tool"]
 tags: ["CMD", "PowerShell","WSL"]
 title: Windows命令和工具
+summary: CMD常用命令，PowerShell，WSL/WSL2
 ---
 
 

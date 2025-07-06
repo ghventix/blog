@@ -1,11 +1,11 @@
 ---
-article: true
 date: 2024-06-08
 months: ["2024-06"]
 categories: ["Hard Disk"]
 tags: ["SATA", "MBR", "GPT"]
 title: 硬盘接口和协议
 order: 50
+summary: 硬盘存储接口和协议, 常见分区和文件系统
 ---
 
 

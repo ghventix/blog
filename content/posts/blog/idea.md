@@ -6,6 +6,7 @@ categories: ["tool", "IDEA"]
 tags: ["IDEA", "JetbrainsIDEA"]
 title: JetbrainsIDEA
 order: 20
+summary: IDEA设置及常用插件，快捷键和常见问题
 ---
 
 

@@ -2,9 +2,10 @@
 article: true
 date: 2022-09-09
 months: ["2022-09"]
-categories: ["Github", "Cloudflare", "PicGo"]
-tags: ["Github", "Cloudflare", "PicGo"]
+categories: ["Cloudflare"]
+tags: ["Github", "PicGo"]
 title: 免费图床搭建
+summary: Github图床, Cloudflare加速, 自定义域名，PicGo配置
 ---
 
 免费图床搭建：Github+Cloudflare+PicGo
@@ -38,6 +39,8 @@ PicGo: [Github](https://github.com/Molunerfinn/PicGo)， [Download](https://gith
 
 保存生成的tokens, 注意页面关闭后就无法查看!
 {{< /hintbox >}}
+
+---
 
 ## Cloudflare加速
 
@@ -259,6 +262,8 @@ async function device_status(user_agent_info) {
 ![](https://img.202898.xyz/img02/20250111115624102.png)
 
 点击右下角的 `Add domain` 即可
+
+---
 
 ## PicGo配置
 

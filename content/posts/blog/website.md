@@ -4,6 +4,7 @@ months: ["2022-08"]
 categories: ["website"]
 tags: ["website", "favicon"]
 title: Setup a website 
+summary: 域名，CDN, 服务器，常用开发服务如Supabase, Netlify
 ---
 
 

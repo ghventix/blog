@@ -1,11 +1,11 @@
 ---
-article: true
 date: 2021-09-02
 months: ["2021-09"]
 categories: ["tool", "MacOS"]
 tags: ["MacOS", "Homebrew"]
 title: Mac常用工具和软件
 order: 10
+summary: Homebrew软件管理，MacOS常用命令和设置
 ---
 
 ## Homebrew软件管理
