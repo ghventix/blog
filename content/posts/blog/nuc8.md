@@ -733,9 +733,11 @@ PVE提供了非常强大的内置备份功能，可以将整个虚拟机（包�
 
 ---
 
-### OpenClash
+### 科学上网设置
 
-详细的安装过程参考：https://www.youtube.com/watch?v=7wiu1YA8Pbc   ， 简要步骤如下：
+#### OpenClash 
+
+详细的安装过程参考：https://www.youtube.com/watch?v=7wiu1YA8Pbc   ， 简要步骤：
 
 - 直接从ImmortalWrt的软件包管理器中搜索 `luci-app-openclash` 并安装（先更新列表）
 - 安装内核：
@@ -749,7 +751,24 @@ PVE提供了非常强大的内置备份功能，可以将整个虚拟机（包�
 
 自建转换：https://sublink.202898.xyz/
 
+---
 
+
+定制yaml配置文件（自动更新订阅， 规则分流） ...... 
+
+
+#### Nikki (原 Mihomo / MihomoTProxy)
+
+Github: https://github.com/nikkinikki-org/OpenWrt-nikki
+
+由于前面已经实现了通过Openclash科学上网，Nikki的安装其实很简单：
+  - 添加下载源 —  Install From Feed (Recommended)
+    ```bash
+    wget -O - https://github.com/nikkinikki-org/OpenWrt-nikki/raw/refs/heads/main/feed.sh | ash
+    ```
+  - 然后通过ImmortalWrt的Web界面安装，或者 `opkg`: `opkg install luci-i18n-nikki-zh-cn`
+
+使用时只需上传自己的 yaml 配置文件，简单设置首页即可
 
 ---
 

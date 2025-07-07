@@ -305,6 +305,17 @@ docker run -d --name postgres16 --restart=always \
   postgres:16
 ```
 
+或者直接使用带有 PGVector 的版本：
+```bash
+docker run -d --name postgres16 --restart=always \
+  -p 5432:5432 \
+  -v /docker_data/postgre/pg16/data:/var/lib/postgresql/data \
+  -e POSTGRES_PASSWORD=123456 \
+  pgvector/pgvector:pg16
+```
+
+
+
 3. 备份配置文件，并参考默认配置修改自定义配置文件(可选)：
 ```bash
 sudo cp /docker_data/postgre/pg16/data/postgresql.conf /docker_data/postgre/pg16/data/postgresql.conf.backup
@@ -679,11 +690,8 @@ docker pull openlistteam/openlist:beta
 docker run -d --name="openlist" --restart=unless-stopped \
   -p 5244:5244 -e PUID=0 -e PGID=0 -e UMASK=022 \
   -v openlist_data:/opt/openlist/data \
-  openlistteam/openlist:beta
+  openlistteam/openlist
 ```
-
-正式版暂未上线，版本信息参照 [Docker HUb](https://hub.docker.com/r/openlistteam/openlist/tags)
-
 
 获取管理员密码/设置密码：
 ```bash
@@ -694,4 +702,4 @@ docker exec -it openlist ./openlist admin random
 docker exec -it openlist ./openlist admin set NEW_PASSWORD
 ```
 
-浏览器访问：http://192.168.43.236:5244
+浏览器访问：http://192.168.10.123:5244
