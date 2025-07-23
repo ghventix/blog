@@ -361,31 +361,31 @@ alter user postgres with password '123456';
 1. 下载镜像，准备好配置文件（直接下载Github文档中的对应版本配置文件）
 
 ```shell
-docker pull redis:8  # 下载镜像
+docker pull redis  # 下载镜像
 
-sudo mkdir -p /docker_data/redis/redis8
+sudo mkdir -p /docker_data/redis
 
 # 下载配置文件
-sudo wget https://raw.githubusercontent.com/redis/redis/8.0/redis.conf \
-    -O /docker_data/redis/redis8/redis.conf.backup
+sudo wget http://download.redis.io/redis-stable/redis.conf \
+    -O /docker_data/redis/redis.conf.backup
 
 # 去除掉配置文件中的大量注释
 sudo grep -vE '^[[:space:]]*#|^[[:space:]]*$' \
-    /docker_data/redis/redis8/redis.conf.backup \
-    | sudo tee /docker_data/redis/redis8/redis.conf > /dev/null
+    /docker_data/redis/redis.conf.backup \
+    | sudo tee /docker_data/redis/redis.conf > /dev/null
 ```
 
 2. 创建实例并启动redis, 并使用 `Another Redis Desktop Manager` 连接
 
 ```bash
 docker run -p 6379:6379 --name redis8 --restart=always \
--v /docker_data/redis/redis8/redis.conf:/etc/redis/redis.conf \
+-v /docker_data/redis/redis.conf:/etc/redis/redis.conf \
 -v redis8_data:/data \
 -d redis:8 \
 redis-server /etc/redis/redis.conf
 ```
 - **数据挂载**：`-v redis8_data:/data` 将容器内的`/data`目录映射到宿主机上的`redis8_data`命名卷
-- **配置文件挂载**：`-v /docker/redis/redis8/redis.conf:/etc/redis/redis.conf` 将宿主机上的 `redis.conf` 文件映射到容器内的 `/etc/redis/redis.conf`。
+- **配置文件挂载**：`-v /docker/redis/redis.conf:/etc/redis/redis.conf` 将宿主机上的 `redis.conf` 文件映射到容器内的 `/etc/redis/redis.conf`。
 - **指定配置文件**：`redis-server /etc/redis/redis.conf` 告诉 Redis 容器使用指定的配置文件启动。
 
 {{< hintbox type="tips" title="远程连接注意事项" >}}
@@ -685,7 +685,7 @@ GitHub: https://github.com/OpenListTeam/OpenList
 官方文档：https://docs.openlist.team/zh/
 
 ```bash
-docker pull openlistteam/openlist:beta
+docker pull openlistteam/openlist
 
 docker run -d --name="openlist" --restart=unless-stopped \
   -p 5244:5244 -e PUID=0 -e PGID=0 -e UMASK=022 \
@@ -702,4 +702,4 @@ docker exec -it openlist ./openlist admin random
 docker exec -it openlist ./openlist admin set NEW_PASSWORD
 ```
 
-浏览器访问：http://192.168.10.123:5244
+浏览器访问：http://192.168.0.6:5244
