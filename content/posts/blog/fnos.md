@@ -279,9 +279,68 @@ dd if=immortalwrt-23.05.4-x86-64-generic-squashfs-combined-efi.img of=/dev/sda b
 Linux终端中突然出现 `e1000e 0000:00:1f.6 eno1: Detected Hardware Unit Hang` 相关的日志信息，机器断网无法访问，只能重启恢复
 
 
+尝试方法一：
+```bash
+vim /etc/network/interfaces
+
+# 示例 /etc/network/interfaces 文件配置
+auto eno1
+iface eno1 inet dhcp
+    # 添加此行以禁用有问题的卸载功能，防止 e1000e 硬件挂起
+    post-up /sbin/ethtool -K eno1 tso off gso off gro off
+
+# 如果使用的是静态 IP，配置可能如下：
+# auto eno1
+# iface eno1 inet static
+#     address 192.168.1.100
+#     netmask 255.255.255.0
+#     gateway 192.168.1.1
+#     post-up /sbin/ethtool -K eno1 tso off gso off gro off
+```
+
 网络卸载（TSO, GSO, GRO）
 
 - `TSO — TCP 分段卸载` (TCP Segmentation Offload, TSO): 当应用程序需要发送一个大的数据块时（例如，一个 64KB 的数据块），CPU 无需将其分割成符合以太网最大传输单元（MTU，通常为 1500 字节）的多个小数据包。相反，CPU 可以将整个大数据块直接交给网卡，由网卡硬件来完成分段工作。
 - `GSO 通用分段卸载` (Generic Segmentation Offload, GSO): GSO 是 TSO 在内核协议栈中的软件实现版本。它在数据包离开内核、进入驱动程序之前进行分段，如果网卡硬件不支持 TSO，GSO 也能起到优化作用。
 - `GRO 通用接收卸载` (Generic Receive Offload, GRO): GRO 是 GSO 的反向操作。它在接收端将多个相关的小数据包聚合成一个大的数据包，再递交给上层协议栈处理，从而减少了进入内核的中断次数和处理开销 。   
 
+
+
+---
+
+
+
+但是fnOS的默认网络管理工具为NetworkManager ，不适合该方式
+```bash
+ls /etc/NetworkManager/system-connections/
+
+systemctl status NetworkManager
+```
+
+可以创建一个 systemd 服务来禁用硬件卸载功能：
+```bash
+vim /etc/systemd/system/disable-offloading.service
+```
+将以下内容复制并粘贴到文件中:
+```ini
+[Unit]
+Description=Disable TSO, GSO, GRO for e1000e NIC stability
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/sbin/ethtool -K eno1 tso off gso off gro off
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+```
+
+保存文件并退出编辑器，然后启用该服务:
+```bash
+systemctl daemon-reload
+systemctl enable disable-offloading.service
+systemctl start disable-offloading.service
+```
+
+---
