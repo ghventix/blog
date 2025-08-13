@@ -58,6 +58,190 @@ ls /vol*
 ---
 
 
+### 雷电网桥
+
+Nuc8有一个雷电3接口，连接到支持雷电3/4，以及USB4的设备可以组建雷电网桥，实现高速传输。以连接到Windows11为例：
+- 分别配置好Nuc（`10.10.10.1`）和windows设备（`10.10.10.2`）的IP和子网掩码（`255.255.0.0`） 
+- 设置Linux巨型帧，以 debian 为例：`ip link set dev thunderbolt0 mtu 9000` 该命令为临时设置，永久设置如下：
+    ```bash
+    # 找到您的连接名称（Connection Name）
+    nmcli connection show  # Wired connection 2
+
+    # 修改MTU设置
+    nmcli connection modify "Wired connection 2" 802-3-ethernet.mtu 16000
+    ```
+    - 重新激活连接以应用更改
+    ```bash
+    nmcli connection down "Wired connection 2"
+    nmcli connection up "Wired connection 2"
+    ```
+    - 测试巨型帧是否生效
+    ```bash
+    ping 10.10.10.2 -M do -s 8972  # linux ping windows
+
+    ping 10.10.10.1 -f -l 8972     # windows ping linux
+    ```
+    
+
+
+
+---
+
+
+### NetworkManager
+
+要了解Debian系统的网络管理工具—NetworkManager，先要明白它的两个核心概念：**设备（Device）和连接（Connection）**。
+
+  * **设备 (Device):** 指的是您系统中的**物理或虚拟网络硬件**。例如，您的有线网卡 (`eno1`)、无线网卡 (`wlan0`)，雷电网桥 (`thunderbolt0`)。设备是客观存在的硬件。
+
+  * **连接 (Connection):** 指的是一套**网络配置方案**，或者说是一个“配置文件”。它定义了如何使用一个设备去连接网络，包含了IP地址、子网掩码、网关、DNS、MTU等所有设置。一个设备可以有多套连接配置方案，但同一时间只能激活一套。
+
+-----
+
+#### 常用命令：`nmcli` (NetworkManager Command-Line Interface)
+
+`nmcli`是您在终端中与NetworkManager交互的主要工具，功能极其强大。
+
+#### 1\. 查看状态
+
+  * **查看所有网络设备及其状态：**
+
+    ```bash
+    nmcli device status
+    # 或者简写
+    nmcli d
+    ```
+
+    这会列出所有物理/虚拟设备，以及它们当前是否被NetworkManager管理和连接状态。
+
+  * **查看所有“连接”配置及其关联的设备：**
+
+    ```bash
+    nmcli connection show
+    # 或者简写
+    nmcli c
+    ```
+
+#### 2\. 管理连接
+
+  * **激活（启动）一个连接：**
+
+    ```bash
+    sudo nmcli connection up "<连接名称>"
+    ```
+
+    例如：`sudo nmcli connection up "Wired connection 1"`
+
+  * **停用（关闭）一个连接：**
+
+    ```bash
+    sudo nmcli connection down "<连接名称>"
+    ```
+
+  * **修改一个连接的配置（永久生效）：**
+
+    ```bash
+    sudo nmcli connection modify "<连接名称>" <属性> <值>
+    ```
+
+      * **示例1：设置静态IP地址**
+        ```bash
+        sudo nmcli connection modify "Wired connection 1" ipv4.method manual ipv4.addresses "192.168.1.100/24" ipv4.gateway "192.168.1.1"
+        ```
+      * **示例2：设置DNS服务器**
+        ```bash
+        sudo nmcli connection modify "Wired connection 1" ipv4.dns "8.8.8.8 8.8.4.4"
+        ```
+      * **示例3：改回DHCP自动获取**
+        ```bash
+        sudo nmcli connection modify "Wired connection 1" ipv4.method auto
+        ```
+
+  * **添加一个新的连接配置：**
+
+    ```bash
+    sudo nmcli connection add type ethernet con-name "My Office LAN" ifname eno1
+    ```
+
+    这条命令会为`eno1`设备创建一个名为`My Office LAN`的新连接配置（默认为DHCP）。
+
+  * **删除一个连接配置：**
+
+    ```bash
+    sudo nmcli connection delete "<连接名称>"
+    ```
+
+#### 3\. 管理网络开关
+
+  * **关闭所有由NetworkManager管理网络：**
+
+    ```bash
+    sudo nmcli networking off
+    ```
+
+  * **开启所有由NetworkManager管理网络：**
+
+    ```bash
+    sudo nmcli networking on
+    ```
+
+-----
+
+#### 配置文件详解
+
+`nmcli`的所有操作最终都会体现在配置文件中。这些文件是纯文本，也可以直接手动编辑。
+
+  * **配置文件位置：**
+    `/etc/NetworkManager/system-connections/` 目录下
+
+  * **文件命名：**
+    每个连接配置都对应一个文件，文件名就是连接的名称，后缀为`.nmconnection`。例如 `Wired connection 2`对应的文件就是`/etc/NetworkManager/system-connections/Wired connection 2.nmconnection`。
+
+  * **文件结构（INI格式）：**
+    文件采用简单的INI格式，分为不同的配置段（Section）。
+
+    **一个典型的静态IP配置文件示例 (`My Static IP.nmconnection`):**
+
+    ```ini
+    [connection]
+    id=My Static IP
+    uuid=a1b2c3d4-e5f6-7890-1234-fedcba987654
+    type=ethernet
+    interface-name=eno1
+    permissions=
+
+    [ethernet]
+    mac-address-blacklist=
+    mtu=9000
+
+    [ipv4]
+    address1=192.168.1.100/24,192.168.1.1
+    dns=8.8.8.8;8.8.4.4;
+    method=manual
+
+    [ipv6]
+    addr-gen-mode=default
+    method=auto
+
+    [proxy]
+    ```
+
+    **关键配置段解释：**
+
+      * `[connection]`: 定义了连接的基本信息，如名称(id)、UUID、类型(type)和绑定的设备名(interface-name)。
+      * `[ethernet]`: 存放以太网相关的设置，例如`mtu`。
+      * `[ipv4]`: 存放IPv4相关的设置，`method`定义了是`manual`（手动）还是`auto`（DHCP），`address1`包含了IP、子网掩码和网关，`dns`则是DNS服务器。
+      * `[ipv6]`: 同理，存放IPv6的设置。
+
+
+NetworkManager通过`nmcli`提供了一个强大而一致的命令行接口来管理网络。它的核心是围绕“设备”和“连接”这两个概念。所有的配置更改都是永久性的，因为它们最终都会被写入到`/etc/NetworkManager/system-connections/`目录下的配置文件中。
+
+
+
+
+---
+
+
 ### Docker
 
 通过管理页面设置数据存储位置后就可以直接使用docker了。通过`docker info`可以看到:
@@ -194,9 +378,46 @@ docker run -d --name postgres16 --restart=always \
 ```
 
 
+---
 
 
+### jellyfin
 
+下载镜像：
+```bash
+docker pull jellyfin/jellyfin
+```
+
+获取显卡用户组ID:
+```bash
+root@Nuc8:~# ls -l /dev/dri
+total 0
+drwxr-xr-x 2 root root         80 Jul 26 12:08 by-path
+crw-rw---- 1 root video  226,   0 Jul 26 12:08 card0
+crw-rw---- 1 root render 226, 128 Jul 26 12:08 renderD128
+
+root@Nuc8:~# getent group render
+render:x:105:
+```
+这里是 `105` 
+
+---
+
+安装（注意需要配置前面获取到的用户组ID）：
+```bash
+docker run -d \
+--name jellyfin \
+--user 1000:1000 \
+-p 8096:8096 \
+-p 8920:8920 \
+-v /vol1/docker/data/jellyfin/config:/config \
+-v /vol1/docker/data/jellyfin/cache:/cache \
+-v /vol2/1000/media:/media \
+--device /dev/dri:/dev/dri \
+--group-add 105 \
+--restart unless-stopped \
+jellyfin/jellyfin:latest
+```
 
 
 
